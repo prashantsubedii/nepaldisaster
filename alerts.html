@@ -100,6 +100,13 @@
 
 <main id="main"><section><div class="wrap">
   <div class="mapsum" id="mapSummary" aria-live="polite"></div>
+  <fieldset class="mlayers" id="mapLayers">
+    <legend data-i18n="map.layers">Show on map</legend>
+    <label><input type="checkbox" id="layWarn" value="warnings" checked> <span data-i18n="map.l.warn">Warnings</span></label>
+    <label><input type="checkbox" id="layRiv" value="rivers" checked> <i class="mlg mlg--riv" aria-hidden="true"></i><span data-i18n="map.l.riv">River stations</span></label>
+    <label><input type="checkbox" id="layRain" value="rain"> <i class="mlg mlg--rain" aria-hidden="true"></i><span data-i18n="map.l.rain">Rain (24 h)</span></label>
+    <label><input type="checkbox" id="layEq" value="quakes" checked> <i class="mlg mlg--eq" aria-hidden="true"></i><span data-i18n="map.l.eq">Earthquakes</span></label>
+  </fieldset>
   <div class="mapwrap">
     <div id="map" role="region" aria-label="Live map of districts under warning"></div>
     <aside class="alist" aria-label="Districts under warning">
@@ -113,6 +120,8 @@
     <span><i class="lg lg--adv"></i> <b data-i18n="sit.adv">Advisories</b> <span data-i18n="sit.adv.s">districts with rainfall or road alerts</span></span>
     <span><i class="lg lg--size"></i> <span data-i18n="map.size">Disc size = number of alerts · dots = reporting stations</span></span>
   </div>
+
+  <div id="monitorRoot" class="monroot"></div>
 
   <!-- Real, live wind field for the Bay of Bengal depression (Windy.com ECMWF embed) -->
   <div class="windbox" id="wind">

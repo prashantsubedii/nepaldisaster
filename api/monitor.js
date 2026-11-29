@@ -1,0 +1,79 @@
+'use strict';
+/* GET /api/monitor → live river stations, rain stations and recent earthquakes.
+
+   rivers, rain: every DHM station via the BIPAD Portal (NDRRMA)
+   quakes:       the National Earthquake Monitoring & Research Centre table
+
+   Each source is cached on its own in KV, so one slow or failing source never
+   blanks the others. A failing source falls back to its last good copy, which
+   keeps its original time: the page then says "last heard from this source X
+   ago" instead of showing anything as normal. */
+
+const { cmd } = require('../lib/kv');
+const M = require('../lib/monitor');
+
+const TTL = 60;            // re-check each source at most once a minute
+const KEEP = 24 * 3600;    // keep the last good copy for a day
+
+const JSON_UA = { 'User-Agent': 'nepaldisaster.com/1.0', Accept: 'application/json' };
+// The NSC site rejects requests that don't look like a browser.
+const HTML_UA = {
+  'User-Agent': 'Mozilla/5.0 (compatible; nepaldisaster.com/1.0; +https://www.nepaldisaster.com)',
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'Accept-Language': 'en-US,en;q=0.9'
+};
+
+const SOURCES = {
+  rivers: {
+    key: 'cache:monitor:rivers:v1',
+    name: 'DHM via BIPAD (NDRRMA)',
+    async load(now) {
+      const r = await fetch(M.BIPAD_RIVER, { headers: JSON_UA, signal: AbortSignal.timeout(12000) });
+      if (!r.ok) throw new Error('bipad river ' + r.status);
+      return M.parseRivers(((await r.json()) || {}).results, now);
+    }
+  },
+  rain: {
+    key: 'cache:monitor:rain:v1',
+    name: 'DHM via BIPAD (NDRRMA)',
+    async load(now) {
+      const r = await fetch(M.BIPAD_RAIN, { headers: JSON_UA, signal: AbortSignal.timeout(12000) });
+      if (!r.ok) throw new Error('bipad rain ' + r.status);
+      return M.parseRain(((await r.json()) || {}).results, now);
+    }
+  },
+  quakes: {
+    key: 'cache:monitor:quakes:v1',
+    name: 'National Earthquake Monitoring & Research Centre',
+    async load() {
+      const r = await fetch(M.NSC_HOME, { headers: HTML_UA, signal: AbortSignal.timeout(12000) });
+      if (!r.ok) throw new Error('nsc ' + r.status);
+      return M.parseNSC(await r.text());
+    }
+  }
+};
+
+async function getSource(id, now) {
+  const s = SOURCES[id];
+  let cached = null;
+  try { const c = await cmd(['GET', s.key]); if (c) cached = JSON.parse(c); } catch (_) { /* KV not configured */ }
+  if (cached && now - cached.at < TTL * 1000) return cached;
+  try {
+    const items = await s.load(now);
+    // An empty result from a source that normally has rows is a fault, not an all-clear.
+    if (!items.length) throw new Error('empty');
+    const fresh = { at: now, source: s.name, items };
+    try { await cmd(['SET', s.key, JSON.stringify(fresh), 'EX', String(KEEP)]); } catch (_) {}
+    return fresh;
+  } catch (e) {
+    if (cached) return Object.assign({}, cached, { stale: true });
+    return { at: null, source: s.name, items: [], error: 'unavailable' };
+  }
+}
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=60');
+  const now = Date.now();
+  const [rivers, rain, quakes] = await Promise.all(Object.keys(SOURCES).map(id => getSource(id, now)));
+  res.status(200).json({ at: now, rivers, rain, quakes });
+};

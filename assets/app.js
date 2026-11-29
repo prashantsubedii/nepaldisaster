@@ -1308,8 +1308,10 @@ async function fetchDistrictWarnings(){
     const r=await fetch("/api/warnings",{signal:AbortSignal.timeout(9000)});
     if(r.ok) j=await r.json();
   }catch(_){ /* offline or endpoint unavailable */ }
-  const usable=x=>x && Array.isArray(x.districts) && x.districts.length;
-  if(!usable(j) || j.districts[0].lat==null){
+  // A working feed with no alerts is a real answer ("no district warnings"),
+  // not an outage. Only a missing payload or an explicit error is a failure.
+  const usable=x=>x && Array.isArray(x.districts) && !x.error;
+  if(!usable(j) || (j.districts.length && j.districts[0].lat==null)){
     try{ const d=await _warnDirect(); if(usable(d)) j=d; }catch(_){}
   }
   if(usable(j)) LIVE_WARN=j;
@@ -1389,7 +1391,7 @@ function _warnLiveBody(W){
     </div>`;
   const sec=(title,body,extra)=>body?`<div class="wsec"><h4 class="wsec__h">${esc(title)}${extra?`<span class="wsec__x">${esc(extra)}</span>`:""}</h4>${body}</div>`:"";
   return head
-    + sec(t("warn.h.districts"), `<div class="wchips">${_warnDistrictChips(W.districts||[])}</div>`)
+    + sec(t("warn.h.districts"), (W.districts||[]).length?`<div class="wchips">${_warnDistrictChips(W.districts)}</div>`:`<p>${esc(t("map.none"))}</p>`)
     + sec(t("warn.h.rivers"), (W.rivers||[]).length?`<div class="wrivs">${(W.rivers||[]).map(_warnRiverRow).join("")}</div>`:"", t("warn.h.rivers.x"))
     + sec(t("warn.h.roads"), (W.roads||[]).length?`<div class="wrows">${_warnSimpleList(W.roads,"road")}</div>`:"")
     + sec(t("warn.h.rain"), (W.rain||[]).length?`<div class="wrows">${_warnSimpleList(W.rain,"rain")}</div>`:"");
@@ -1583,6 +1585,188 @@ function renderWarnMap(){
       _map.flyTo(m.getLatLng(),9,{duration:.8}); setTimeout(()=>m.openPopup(),850);
     }));
   }
+}
+
+/* =========================================================================
+   LIVE MONITORING — every DHM river and rain station (via BIPAD) and the
+   latest NSC earthquakes, from /api/monitor. Shown on the alerts page as
+   extra map layers plus three panels. A source that has gone quiet says when
+   we last heard from it; it is never shown as "normal".
+   ========================================================================= */
+Object.assign(I18N.en,{
+  "mon.eye":"Live · every 1 min","mon.h":"Rivers, rain and earthquakes now",
+  "mon.lead":"Readings from every government river and rain station, and the latest earthquakes recorded by the National Seismological Centre. We relay these as published. For warnings and what to do, follow DHM, NDRRMA and your local authorities.",
+  "mon.loading":"Loading live station readings…",
+  "mon.src.ok":"updated {ago}","mon.src.quiet":"no new data — last reading {ago}","mon.src.off":"This source can't be reached right now. That does not mean all is clear — check bipadportal.gov.np and seismonepal.gov.np.",
+  "mon.ago.min":"{n} min ago","mon.ago.hr":"{n} h ago","mon.ago.day":"{n} days ago",
+  "mon.st.danger":"Above danger","mon.st.warning":"Above warning","mon.st.normal":"Below warning","mon.st.unknown":"No level set","mon.st.old":"Old reading",
+  "mon.riv.h":"River levels","mon.riv.danger":"above danger","mon.riv.warning":"above warning","mon.riv.normal":"below warning","mon.riv.unknown":"no recent reading",
+  "mon.all":"Show all {n} stations","mon.less":"Show fewer",
+  "mon.gap.warn":"{m} m below the warning mark","mon.gap.dngr":"{m} m below the danger mark",
+  "mon.rain.h":"Rain, last 24 hours","mon.rain.alert":"stations at alert level","mon.rain.wet":"of {n} stations had rain",
+  "mon.rain.none":"No rain recorded at any of the {n} reporting stations in the last 24 hours.",
+  "mon.rain.1h":"1 h","mon.rain.3h":"3 h","mon.rain.24h":"last 24 h",
+  "mon.eq.h":"Recent earthquakes","mon.eq.one":"Earthquake","mon.eq.feel":"Did you feel it?",
+  "mon.eq.note":"Earthquakes cannot be predicted. These were recorded after they happened.",
+  "mon.eq.tip.h":"In an earthquake:","mon.eq.tip":"Drop, cover and hold on. Stay away from windows and walls that can fall. Go outside only when the shaking stops.",
+  "map.layers":"Show on map","map.l.warn":"Warnings","map.l.riv":"River stations","map.l.rain":"Rain (24 h)","map.l.eq":"Earthquakes"
+});
+Object.assign(I18N.ne,{
+  "mon.eye":"प्रत्यक्ष · हरेक १ मिनेट","mon.h":"अहिलेको नदी, वर्षा र भूकम्प",
+  "mon.lead":"सरकारका सबै नदी र वर्षा मापन केन्द्रको पछिल्लो मापन, र राष्ट्रिय भूकम्प मापन केन्द्रले रेकर्ड गरेका पछिल्ला भूकम्प। यी जस्ताको तस्तै देखाइन्छ। चेतावनी र के गर्ने भन्नेबारे DHM, NDRRMA र स्थानीय निकायको निर्देशन पालना गर्नुहोस्।",
+  "mon.loading":"प्रत्यक्ष मापन लोड हुँदै…",
+  "mon.src.ok":"{ago} अद्यावधिक","mon.src.quiet":"नयाँ डाटा आएको छैन — पछिल्लो मापन {ago}","mon.src.off":"यो स्रोतमा अहिले पुग्न सकिएन। यसको अर्थ सबै ठीक छ भन्ने होइन — bipadportal.gov.np र seismonepal.gov.np हेर्नुहोस्।",
+  "mon.ago.min":"{n} मिनेट अघि","mon.ago.hr":"{n} घण्टा अघि","mon.ago.day":"{n} दिन अघि",
+  "mon.st.danger":"खतरा तहमाथि","mon.st.warning":"चेतावनी तहमाथि","mon.st.normal":"चेतावनी तहमुनि","mon.st.unknown":"तह तोकिएको छैन","mon.st.old":"पुरानो मापन",
+  "mon.riv.h":"नदीको सतह","mon.riv.danger":"खतरा तहमाथि","mon.riv.warning":"चेतावनी तहमाथि","mon.riv.normal":"चेतावनी तहमुनि","mon.riv.unknown":"हालको मापन छैन",
+  "mon.all":"सबै {n} केन्द्र देखाउनुहोस्","mon.less":"कम देखाउनुहोस्",
+  "mon.gap.warn":"चेतावनी तहभन्दा {m} मिटर तल","mon.gap.dngr":"खतरा तहभन्दा {m} मिटर तल",
+  "mon.rain.h":"पछिल्लो २४ घण्टाको वर्षा","mon.rain.alert":"सतर्कता तहका केन्द्र","mon.rain.wet":"{n} केन्द्रमध्ये वर्षा भएका",
+  "mon.rain.none":"पछिल्लो २४ घण्टामा {n} वटा केन्द्रमध्ये कतै पनि वर्षा रेकर्ड भएको छैन।",
+  "mon.rain.1h":"१ घण्टा","mon.rain.3h":"३ घण्टा","mon.rain.24h":"पछिल्लो २४ घण्टा",
+  "mon.eq.h":"पछिल्ला भूकम्प","mon.eq.one":"भूकम्प","mon.eq.feel":"तपाईंले महसुस गर्नुभयो?",
+  "mon.eq.note":"भूकम्पको पूर्वानुमान गर्न सकिँदैन। यी भूकम्प गइसकेपछि रेकर्ड गरिएका हुन्।",
+  "mon.eq.tip.h":"भूकम्प गएमा:","mon.eq.tip":"घुँडा टेक्नुहोस्, टाउको छोप्नुहोस् र समात्नुहोस्। झ्याल र ढल्न सक्ने पर्खालबाट टाढा रहनुहोस्। हल्लाइ रोकिएपछि मात्र बाहिर निस्कनुहोस्।",
+  "map.layers":"नक्सामा देखाउनुहोस्","map.l.warn":"चेतावनी","map.l.riv":"नदी केन्द्र","map.l.rain":"वर्षा (२४ घण्टा)","map.l.eq":"भूकम्प"
+});
+let LIVE_MON=null, LIVE_MON_TRIED=false, _monLayers=null, _monShowAll=false;
+const MON_COL={danger:"#D92D20", warning:"#F79009", normal:"#15803D", unknown:"#98A1AE"};
+const MON_SOURCE_OLD=30*60000;   // a source silent for 30 min gets a visible note
+async function fetchMonitor(){
+  try{
+    const r=await fetch("/api/monitor",{signal:AbortSignal.timeout(15000)});
+    if(r.ok){ const j=await r.json(); if(j && j.rivers) LIVE_MON=j; }
+  }catch(_){ /* offline: keep the last copy, its times show its age */ }
+  LIVE_MON_TRIED=true;
+  renderMonitor();
+}
+function _monAgo(ts){
+  if(!ts) return "";
+  const m=Math.max(0,Math.round((Date.now()-ts)/60000)), n=v=>toNepDigits(String(v));
+  if(m<60) return t("mon.ago.min").replace("{n}",n(m));
+  if(m<48*60) return t("mon.ago.hr").replace("{n}",n(Math.round(m/60)));
+  return t("mon.ago.day").replace("{n}",n(Math.round(m/1440)));
+}
+function _monNum(v,d){ return v==null?"—":toNepDigits(Number(v).toFixed(d)); }
+function _monStatus(s){ return t("mon.st."+(s||"unknown")); }
+/* One line under each panel title: where it came from, how fresh, and a
+   plain warning when the source has gone quiet. */
+function _monSrcLine(src){
+  if(!src) return "";
+  if(!src.at) return `<p class="mon__src mon__src--off">${esc(t("mon.src.off"))}</p>`;
+  const quiet = src.stale || (Date.now()-src.at > MON_SOURCE_OLD);
+  return `<p class="mon__src${quiet?" mon__src--off":""}">${esc(src.source)} · ${esc(quiet?t("mon.src.quiet").replace("{ago}",_monAgo(src.at)):t("mon.src.ok").replace("{ago}",_monAgo(src.at)))}</p>`;
+}
+const _monRank=s=>s==="danger"?3:s==="warning"?2:s==="normal"?1:0;
+function _monRiverRow(r){
+  const st = r.old ? "unknown" : r.status;
+  // Distance to the next mark, in metres. Some gauges read height above sea
+  // level, so a percentage of the danger mark would mislead; metres don't.
+  const mark = st==="normal" ? r.warning : st==="warning" ? r.danger : null;
+  const gap = (r.level!=null && mark!=null) ? Math.max(0, mark-r.level) : null;
+  const marks=[r.warning!=null?t("warn.lvl.warn")+" "+_monNum(r.warning,1):"", r.danger!=null?t("warn.lvl.dngr")+" "+_monNum(r.danger,1):""].filter(Boolean).join(" · ");
+  return `<li class="mrow mrow--${st}">
+    <div class="mrow__top"><strong class="mrow__n">${esc(r.name)}</strong><span class="mrow__tag">${esc(r.old?t("mon.st.old"):_monStatus(r.status))}</span></div>
+    <div class="mrow__meta mono">${esc(_monNum(r.level,2))} m${marks?" · "+esc(marks):""}${r.trend?" · "+esc(_warnTrend(r.trend)):""} · ${esc(_monAgo(r.t))}</div>
+    ${gap!=null&&!r.old?`<div class="mrow__gap">${esc(t(st==="normal"?"mon.gap.warn":"mon.gap.dngr").replace("{m}",_monNum(gap,2)))}</div>`:""}
+  </li>`;
+}
+function renderMonitor(){
+  const root=$("#monitorRoot"); if(!root) return;
+  renderMonitorMap();
+  if(!LIVE_MON){
+    root.innerHTML=`<p class="hwloading">${esc(LIVE_MON_TRIED?t("mon.src.off"):t("mon.loading"))}</p>`;
+    return;
+  }
+  const M=LIVE_MON, rv=(M.rivers.items||[]), rn=(M.rain.items||[]), qk=(M.quakes.items||[]);
+  // Rivers: worst first, then closest to its warning mark.
+  const eff=r=>r.old?"unknown":r.status;
+  const margin=r=>r.level!=null&&r.warning!=null?r.warning-r.level:Infinity;   // metres below the warning mark
+  const rivers=rv.slice().sort((a,b)=>(_monRank(eff(b))-_monRank(eff(a)))||(margin(a)-margin(b)));
+  const cnt={danger:0,warning:0,normal:0,unknown:0};
+  rv.forEach(r=>cnt[r.old?"unknown":r.status]++);
+  const shown=_monShowAll?rivers:rivers.slice(0,8);
+  // Rain: wettest 24 h first.
+  const wet=rn.filter(r=>!r.old && r.h24>0).sort((a,b)=>b.h24-a.h24);
+  const rainHot=rn.filter(r=>!r.old && (r.status==="danger"||r.status==="warning")).length;
+  const n=v=>toNepDigits(String(v));
+  root.innerHTML=`<section class="mon" aria-labelledby="monH">
+    <div class="sec-head"><div><span class="eyebrow">${esc(t("mon.eye"))}</span><h2 id="monH">${esc(t("mon.h"))}</h2></div></div>
+    <p class="mon__lead">${esc(t("mon.lead"))}</p>
+    <div class="mon__grid">
+      <article class="mcard" aria-labelledby="monRivH">
+        <h3 id="monRivH" class="mcard__h">${esc(t("mon.riv.h"))}</h3>
+        ${_monSrcLine(M.rivers)}
+        <div class="mchips">
+          <span class="mchip mchip--danger"><b>${n(cnt.danger)}</b> ${esc(t("mon.riv.danger"))}</span>
+          <span class="mchip mchip--warning"><b>${n(cnt.warning)}</b> ${esc(t("mon.riv.warning"))}</span>
+          <span class="mchip mchip--normal"><b>${n(cnt.normal)}</b> ${esc(t("mon.riv.normal"))}</span>
+          ${cnt.unknown?`<span class="mchip mchip--unknown"><b>${n(cnt.unknown)}</b> ${esc(t("mon.riv.unknown"))}</span>`:""}
+        </div>
+        ${rv.length?`<ul class="mlist">${shown.map(_monRiverRow).join("")}</ul>
+        ${rivers.length>8?`<button type="button" class="btn btn--ghost btn--sm mon__more" id="monRivMore">${esc(_monShowAll?t("mon.less"):t("mon.all").replace("{n}",n(rivers.length)))}</button>`:""}`
+        :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
+      </article>
+      <article class="mcard" aria-labelledby="monRainH">
+        <h3 id="monRainH" class="mcard__h">${esc(t("mon.rain.h"))}</h3>
+        ${_monSrcLine(M.rain)}
+        <div class="mchips">
+          <span class="mchip mchip--${rainHot?"warning":"normal"}"><b>${n(rainHot)}</b> ${esc(t("mon.rain.alert"))}</span>
+          <span class="mchip mchip--unknown"><b>${n(wet.length)}</b> ${esc(t("mon.rain.wet").replace("{n}",n(rn.length)))}</span>
+        </div>
+        ${rn.length?(wet.length?`<ul class="mlist">${wet.slice(0,8).map(r=>`<li class="mrow mrow--${r.status}">
+            <div class="mrow__top"><strong class="mrow__n">${esc(r.name)}</strong><span class="mrow__tag mono">${esc(_monNum(r.h24,1))} mm</span></div>
+            <div class="mrow__meta mono">${esc(t("mon.rain.1h"))} ${esc(_monNum(r.h1,1))} mm · ${esc(t("mon.rain.3h"))} ${esc(_monNum(r.h3,1))} mm · ${esc(_monAgo(r.t))}</div></li>`).join("")}</ul>`
+          :`<p class="mon__empty">${esc(t("mon.rain.none").replace("{n}",n(rn.length)))}</p>`)
+        :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
+      </article>
+      <article class="mcard" aria-labelledby="monEqH">
+        <h3 id="monEqH" class="mcard__h">${esc(t("mon.eq.h"))}</h3>
+        ${_monSrcLine(M.quakes)}
+        <p class="mon__note">${esc(t("mon.eq.note"))}</p>
+        ${qk.length?`<ul class="mlist">${qk.map(q=>`<li class="mrow mrow--eq${q.t&&Date.now()-q.t<86400000?" mrow--recent":""}">
+            <div class="mrow__top"><span class="meq__mag mono">${esc(_monNum(q.mag,1))}</span><strong class="mrow__n">${esc(q.place)}</strong></div>
+            <div class="mrow__meta mono">${esc(toNepDigits(q.date))} · ${esc(toNepDigits(q.local))} NPT · ${esc(_monAgo(q.t))}${q.feel?` · <a href="${esc(safeUrl(q.feel))}" target="_blank" rel="noopener">${esc(t("mon.eq.feel"))}</a>`:""}</div></li>`).join("")}</ul>`
+        :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
+        <p class="mon__tip"><strong>${esc(t("mon.eq.tip.h"))}</strong> ${esc(t("mon.eq.tip"))}</p>
+      </article>
+    </div>
+  </section>`;
+  const more=$("#monRivMore");
+  if(more) more.addEventListener("click",()=>{ _monShowAll=!_monShowAll; renderMonitor(); });
+}
+/* Map layers. Only on the alerts page (it has the layer switches). */
+function renderMonitorMap(){
+  if(!_map || !$("#mapLayers") || !window.L) return;
+  const L=window.L;
+  if(!_monLayers){
+    _monLayers={rivers:L.layerGroup(), rain:L.layerGroup(), quakes:L.layerGroup()};
+    $$("#mapLayers input").forEach(cb=>{
+      const lay=cb.value==="warnings"?_warnLayer:_monLayers[cb.value];
+      if(cb.checked && lay) lay.addTo(_map);
+      cb.addEventListener("change",()=>{ if(!lay) return; cb.checked?lay.addTo(_map):_map.removeLayer(lay); });
+    });
+  }
+  if(!LIVE_MON) return;
+  const M=LIVE_MON;
+  _monLayers.rivers.clearLayers(); _monLayers.rain.clearLayers(); _monLayers.quakes.clearLayers();
+  (M.rivers.items||[]).forEach(r=>{
+    const st=r.old?"unknown":r.status;
+    L.circleMarker([r.lat,r.lng],{radius:st==="normal"||st==="unknown"?4:7,color:"#fff",weight:1,fillColor:MON_COL[st],fillOpacity:.95})
+      .addTo(_monLayers.rivers)
+      .bindPopup(`<div class="mpop mpop--${st==="danger"?"crit":st==="warning"?"warn":"adv"}"><span class="mpop__sev">${esc(r.old?t("mon.st.old"):_monStatus(r.status))} · ${esc(t("la.river"))}</span><strong>${esc(r.name)}</strong>${r.basin?`<span class="mpop__w">${esc(r.basin)}</span>`:""}<div class="mpop__read"><b>${esc(_monNum(r.level,2))} m</b>${r.warning!=null?` · ${esc(t("warn.lvl.warn"))} ${esc(_monNum(r.warning,1))}`:""}${r.danger!=null?` · ${esc(t("warn.lvl.dngr"))} ${esc(_monNum(r.danger,1))}`:""}</div><div class="mpop__t">${esc(_monAgo(r.t))}</div></div>`);
+  });
+  (M.rain.items||[]).filter(r=>!r.old && r.h24>0).forEach(r=>{
+    L.circleMarker([r.lat,r.lng],{radius:Math.min(14,4+Math.sqrt(r.h24)*1.4),color:"#2563EB",weight:1,fillColor:"#2563EB",fillOpacity:r.status==="normal"?.25:.6})
+      .addTo(_monLayers.rain)
+      .bindPopup(`<div class="mpop mpop--adv"><span class="mpop__sev">${esc(t("la.rain"))}</span><strong>${esc(r.name)}</strong><div class="mpop__read"><b>${esc(_monNum(r.h24,1))} mm</b> · ${esc(t("mon.rain.24h"))}</div><div class="mpop__t">${esc(t("mon.rain.1h"))} ${esc(_monNum(r.h1,1))} mm · ${esc(_monAgo(r.t))}</div></div>`);
+  });
+  (M.quakes.items||[]).forEach(q=>{
+    const recent=q.t && Date.now()-q.t<86400000;
+    L.circleMarker([q.lat,q.lng],{radius:3+q.mag*2.2,color:"#7C3AED",weight:2,fillColor:"#7C3AED",fillOpacity:recent?.55:.12})
+      .addTo(_monLayers.quakes)
+      .bindPopup(`<div class="mpop"><span class="mpop__sev">${esc(t("mon.eq.one"))}</span><strong>${esc(_monNum(q.mag,1))} ML · ${esc(q.place)}</strong><div class="mpop__t">${esc(toNepDigits(q.date))} ${esc(toNepDigits(q.local))} NPT · ${esc(_monAgo(q.t))}</div></div>`);
+  });
 }
 
 /* ---- missing persons ---- */
@@ -2012,7 +2196,7 @@ function renderAll(){
   renderNews(document.body.dataset.newsLimit?+document.body.dataset.newsLimit:0); renderBriefs();
   renderHistory(); renderRelief(); renderAlerts(); renderMissing();
   renderNotifs(); renderGallery(); renderFullGallery(); renderNewsPage(); renderStatsPage(); renderMissingSummary(); renderRescuePage(); renderReliefCollected(); renderHighways(); setSync();
-  renderOfficialMissing();
+  renderOfficialMissing(); renderMonitor();
   updateThemeBtn();
 }
 
@@ -2220,6 +2404,11 @@ function wire(){
   // stays user-triggered from the alerts drawer.
   refreshWarnings();
   whileVisible(refreshWarnings, 60000);                           // every minute (was 15 min)
+  if($("#monitorRoot")){                                         // alerts page — river, rain and earthquake readings
+    renderMonitor(); fetchMonitor();
+    whileVisible(fetchMonitor, 60000);
+    document.addEventListener("visibilitychange",()=>{ if(!document.hidden) fetchMonitor(); });
+  }
   if($("#officialMissing")){ renderOfficialMissing(); loadOfficialMissing(2); }   // NDRRMA missing-persons registry
   if($("#hhRoot")){                                              // Helping Hand — community needs & offers board
     renderHelp(); fetchHelp();
@@ -2274,7 +2463,7 @@ Object.assign(I18N.en,{
   "map.size":"Disc size = number of alerts · dots = reporting stations",
   "wind.eye":"Live · ECMWF model via Windy.com","wind.h":"Bay of Bengal depression — live wind map","wind.open":"Open on Windy ↗",
   "wind.p":"Animated surface wind and pressure for the Bay of Bengal and Nepal. Follow the circulation as the depression tracks west-northwest toward Nepal.",
-  "page.alerts.h":"Live Alert Map","page.alerts.p":"Every district with a live DHM river, rainfall or Department of Roads alert on the BIPAD portal, plotted automatically and refreshed every 15 minutes. Discs are coloured by the worst level in each district.",
+  "page.alerts.h":"Live Alert Map","page.alerts.p":"Every district with a live DHM river, rainfall or Department of Roads alert on the BIPAD portal, plotted automatically and refreshed every minute. Discs are coloured by the worst level in each district. Use the switches above the map to show river stations, rain and earthquakes.",
   "sit.h":"Current Situation","sit.crit":"Critical","sit.warn":"Warnings","sit.adv":"Advisories",
   "sit.crit.s":"districts with a river above danger level","sit.warn.s":"districts with a river above warning level","sit.adv.s":"districts with rainfall or road alerts",
   "sit.src":"District alerts · BIPAD portal (NDRRMA) · last {h} h","sit.off":"Live district feed unreachable — counts unavailable, see the Alert Map","sit.load":"Loading live district alerts…",
@@ -2300,7 +2489,7 @@ Object.assign(I18N.ne,{
   "map.size":"वृत्तको आकार = सूचनाको संख्या · थोप्ला = मापन केन्द्र",
   "wind.eye":"प्रत्यक्ष · Windy.com मार्फत ECMWF मोडेल","wind.h":"बंगालको खाडीको न्यून चाप — प्रत्यक्ष हावा नक्सा","wind.open":"Windy मा खोल्नुहोस् ↗",
   "wind.p":"बंगालको खाडी र नेपालको सतही हावा र वायुचापको एनिमेटेड नक्सा। न्यून चाप पश्चिम-उत्तरपश्चिम नेपालतर्फ सर्दै गर्दा यसको घुमाइ हेर्नुहोस्।",
-  "page.alerts.h":"प्रत्यक्ष अलर्ट नक्सा","page.alerts.p":"बिपद पोर्टलमा DHM नदी, वर्षा वा सडक विभागको प्रत्यक्ष सूचना भएका सबै जिल्ला स्वतः नक्सामा — हरेक १५ मिनेटमा अद्यावधिक। प्रत्येक जिल्लाको सबैभन्दा गम्भीर तहअनुसार रङ।",
+  "page.alerts.h":"प्रत्यक्ष अलर्ट नक्सा","page.alerts.p":"बिपद पोर्टलमा DHM नदी, वर्षा वा सडक विभागको प्रत्यक्ष सूचना भएका सबै जिल्ला स्वतः नक्सामा — हरेक मिनेट अद्यावधिक। प्रत्येक जिल्लाको सबैभन्दा गम्भीर तहअनुसार रङ। नक्सामा नदी केन्द्र, वर्षा र भूकम्प पनि देखाउन सकिन्छ।",
   "sit.h":"हालको अवस्था","sit.crit":"गम्भीर","sit.warn":"चेतावनी","sit.adv":"सूचना",
   "sit.crit.s":"खतराको तहभन्दा माथि नदी भएका जिल्ला","sit.warn.s":"चेतावनी तहभन्दा माथि नदी भएका जिल्ला","sit.adv.s":"वर्षा वा सडक सूचना भएका जिल्ला",
   "sit.src":"जिल्ला सूचना · बिपद पोर्टल (NDRRMA) · पछिल्लो {h} घण्टा","sit.off":"प्रत्यक्ष जिल्ला फिड उपलब्ध छैन — संख्या देखाउन सकिएन, अलर्ट नक्सा हेर्नुहोस्","sit.load":"प्रत्यक्ष जिल्ला सूचना लोड हुँदै…",
