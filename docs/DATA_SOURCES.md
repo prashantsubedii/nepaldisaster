@@ -3,6 +3,9 @@
 What official data NepalDisaster can rely on, how fresh it is, and what we may do with it.
 Checked with read-only requests on 26 Nov 2026 (NPT). Re-check before each monsoon.
 
+In use since 30 Nov 2026: `/api/monitor` reads BIPAD rivers and rain and the NSC homepage table
+(at most once a minute per source, cached in KV). It is shown on the Live Alert Map page.
+
 Rule for the whole site: we only relay official data. If a source goes quiet, the page says
 when we last heard from it. It never falls back to "all clear".
 
