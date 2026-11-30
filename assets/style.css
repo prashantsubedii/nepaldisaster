@@ -5536,3 +5536,155 @@ a.tile:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
   .hmap__map, .hhelp, .hcard{ padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce){ .now--changed{ animation: none; } .tile{ transition: none; } }
+
+/* =========================================================================
+   OPTION B — red & white (approved 1 Dec 2026)
+   The August look people liked, rebuilt on one set of tokens:
+   - white header, near-black menu bar, crimson for the brand, buttons, the
+     current menu item and the helpline box;
+   - status colours keep their meaning (green calm, amber warning, red danger)
+     so a real danger alert still stands out from the brand red;
+   - fonts hosted by us (assets/fonts, SIL Open Font License):
+       Anek Latin / Anek Devanagari  headings   (Ek Type)
+       IBM Plex Sans / Plex Sans Devanagari  text   (IBM)
+       IBM Plex Mono  times, sources, numbers
+     Devanagari files only download when the page shows Nepali text.
+   Everything here overrides earlier layers on purpose; delete this block to
+   go back.
+   ========================================================================= */
+@font-face{ font-family: "Anek Latin"; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url(fonts/anek-latin.woff2) format("woff2-variations"), url(fonts/anek-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face{ font-family: "Anek Devanagari"; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url(fonts/anek-devanagari.woff2) format("woff2-variations"), url(fonts/anek-devanagari.woff2) format("woff2");
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF; }
+@font-face{ font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/plex-sans-400.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face{ font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500 800; font-display: swap;
+  src: url(fonts/plex-sans-600.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face{ font-family: "IBM Plex Sans Devanagari"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/plex-sans-deva-400.woff2) format("woff2");
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; }
+@font-face{ font-family: "IBM Plex Sans Devanagari"; font-style: normal; font-weight: 500 800; font-display: swap;
+  src: url(fonts/plex-sans-deva-600.woff2) format("woff2");
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; }
+@font-face{ font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/plex-mono-500.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+:root{
+  --b-head: "Anek Latin","Anek Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --b-text: "IBM Plex Sans","IBM Plex Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --b-mono: "IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --font-ui: var(--b-text); --font-editorial: var(--b-text); --font-display: var(--b-head);
+  --f-body: var(--b-text); --f-display: var(--b-head); --f-cond: var(--b-head); --f-mono: var(--b-mono);
+  --f-np: "IBM Plex Sans Devanagari","Anek Devanagari","Noto Sans Devanagari",system-ui,sans-serif;
+
+  --paper:#F4F5F7; --paper-2:#FFFFFF; --paper-3:#EDEFF3; --raise:#FFFFFF;
+  --ink:#0E1218; --ink-2:#39414D; --muted:#5F6874; --faint:#8A9199;
+  --rule:#E3E6EB; --rule-2:#CBD1DA; --line:#E3E6EB; --line-strong:#CBD1DA;
+  --accent:#C8102E; --accent-2:#9E0C24; --accent-wash:#FDEDEF;
+  --crimson:#C8102E; --crimson-ink:#9E0C24; --crimson-soft:#FDEDEF;
+  --navy:#0E1218; --navy-2:#161B23; --navy-3:#1E2530; --on-navy:#FFFFFF; --on-navy-2:#C9CDD2;
+  --slate:#0E1218; --slate-2:#161B23; --slate-3:#1E2530;
+  --hd-bg:#FFFFFF; --hd-ink:#0E1218; --hd-ink-2:#5F6874; --hd-ctl:#EDEFF3; --hd-ctl-line:#E3E6EB;
+  --r-pill:999px;
+  --ring:0 0 0 3px rgba(200,16,46,.20);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1218; --paper-2:#161B23; --paper-3:#1E2530; --raise:#161B23;
+    --ink:#ECEFF3; --ink-2:#C9CDD2; --muted:#9AA0A6; --faint:#7A828C;
+    --rule:#232B36; --rule-2:#323C4A; --line:#232B36; --line-strong:#323C4A;
+    --accent:#FF6B84; --accent-2:#FF8CA0; --accent-wash:#2A1419;
+    --crimson:#E22945; --crimson-ink:#FF6B84; --crimson-soft:#2A1419;
+    --navy:#0A0D12; --navy-2:#11151B; --navy-3:#1A2029; --on-navy-2:#B4BAC2;
+    --slate:#0A0D12; --slate-2:#11151B; --slate-3:#1A2029;
+    --hd-bg:#161B23; --hd-ink:#ECEFF3; --hd-ink-2:#9AA0A6; --hd-ctl:#1E2530; --hd-ctl-line:#323C4A;
+    --ring:0 0 0 3px rgba(255,107,132,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1218; --paper-2:#161B23; --paper-3:#1E2530; --raise:#161B23;
+  --ink:#ECEFF3; --ink-2:#C9CDD2; --muted:#9AA0A6; --faint:#7A828C;
+  --rule:#232B36; --rule-2:#323C4A; --line:#232B36; --line-strong:#323C4A;
+  --accent:#FF6B84; --accent-2:#FF8CA0; --accent-wash:#2A1419;
+  --crimson:#E22945; --crimson-ink:#FF6B84; --crimson-soft:#2A1419;
+  --navy:#0A0D12; --navy-2:#11151B; --navy-3:#1A2029; --on-navy-2:#B4BAC2;
+  --slate:#0A0D12; --slate-2:#11151B; --slate-3:#1A2029;
+  --hd-bg:#161B23; --hd-ink:#ECEFF3; --hd-ink-2:#9AA0A6; --hd-ctl:#1E2530; --hd-ctl-line:#323C4A;
+  --ring:0 0 0 3px rgba(255,107,132,.28);
+}
+
+/* type */
+body{ font-family: var(--b-text); }
+h1, h2, h3, .now__h, .tile__v, .sec-head h2, .pagehead h1, .brand__name, .foot__brand .brand__name{ font-family: var(--b-head) !important; }
+.mono, .tile__src, .now__ago, .mon__src, .mrow__meta, .ndc{ font-family: var(--b-mono); }
+html[lang="ne"] h1, html[lang="ne"] h2, html[lang="ne"] h3, html[lang="ne"] .now__h{ font-family: "Anek Devanagari","IBM Plex Sans Devanagari",var(--b-head) !important; }
+/* The "नेपाली" button sits on every page; drawing it in the phone's own font
+   stops English readers downloading the Nepali font files for one word. */
+.lang button{ font-family: system-ui,-apple-system,"Segoe UI",sans-serif !important; }
+/* Short titles in capitals, like the August site; the status line and warnings stay in sentence case. */
+.hsec__head h2, .hhelp h2, .hcard h2, .mcard__h, .hd-cap{ text-transform: uppercase; letter-spacing: .01em; font-weight: 800; }
+html[lang="ne"] .hsec__head h2, html[lang="ne"] .hhelp h2, html[lang="ne"] .hcard h2, html[lang="ne"] .mcard__h{ text-transform: none; }
+.now__h{ font-weight: 800; letter-spacing: -.005em; }
+
+/* header: white brand row, near-black menu bar */
+.hd{ background: var(--hd-bg) !important; color: var(--hd-ink) !important; border-bottom: 0; }
+.hd > .fx{ display: none !important; }
+.hd__row{ border-bottom: 1px solid var(--hd-ctl-line); }
+.brand, .brand__name{ color: var(--hd-ink) !important; }
+.brand__name{ font-weight: 800 !important; letter-spacing: .01em !important; }
+.brand__name .dot{ color: var(--crimson) !important; }
+.brand__sub{ color: var(--hd-ink-2) !important; }
+.brand__mark, :root[data-theme="dark"] .brand__mark{ background: var(--crimson) !important; }
+.clock, .clock .v{ color: var(--hd-ink) !important; }
+.clock .l{ color: var(--hd-ink-2) !important; }
+@media (min-width: 821px){ .clock{ background: var(--hd-ctl) !important; border-color: var(--hd-ctl-line) !important; } }
+.lang{ background: var(--hd-ctl) !important; border: 1px solid var(--hd-ctl-line) !important; border-radius: var(--r-pill) !important; }
+.lang button{ color: var(--hd-ink-2) !important; border-radius: var(--r-pill) !important; }
+.lang button[aria-pressed="true"]{ background: var(--paper-2) !important; color: var(--hd-ink) !important; box-shadow: 0 1px 2px rgba(0,0,0,.08) !important; }
+.theme, .hd__burger, .bell{ background: var(--hd-ctl) !important; border: 1px solid var(--hd-ctl-line) !important; color: var(--hd-ink) !important; }
+.theme:hover, .hd__burger:hover, .bell:hover{ background: var(--rule) !important; }
+.hd__burger svg, .bell svg, .theme svg{ stroke: var(--hd-ink) !important; }
+.bell .badge{ background: var(--crimson) !important; }
+.nav{ background: var(--navy) !important; border-top: 0 !important; }
+.nav a, .navdd__t{ color: #E3E6EB; }
+.nav a:hover, .navdd__t:hover{ color: #fff; }
+@media (min-width: 821px){
+  .nav__inner{ padding: 8px 0 !important; gap: 4px !important; }
+  .nav a, .navdd__t{ padding: 8px 14px !important; border-radius: var(--r-pill) !important; font-weight: 600 !important; }
+  .nav a::after, .navdd__t::after{ display: none !important; }
+  .nav a[aria-current="page"], .navdd.is-current .navdd__t{ background: var(--crimson) !important; color: #fff !important; }
+}
+@media (max-width: 820px){
+  .nav a[aria-current="page"]{ box-shadow: inset 3px 0 0 var(--crimson) !important; }
+}
+.nav .navdd__m a[aria-current="page"]{ background: var(--crimson-soft) !important; box-shadow: inset 3px 0 0 var(--crimson) !important; }
+
+/* buttons: crimson pills */
+.btn{ border-radius: var(--r-pill); font-weight: 600; }
+.btn--primary, :root[data-theme="dark"] .btn--primary{ background: var(--crimson) !important; border-color: var(--crimson) !important; color: #fff !important; }
+.btn--primary:hover, :root[data-theme="dark"] .btn--primary:hover{ background: var(--crimson-ink) !important; border-color: var(--crimson-ink) !important; color: #fff !important; }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .btn--primary{ background: var(--crimson) !important; border-color: var(--crimson) !important; color: #fff !important; }
+}
+a:focus-visible, button:focus-visible{ outline-color: var(--accent); }
+
+/* homepage pieces in Option B */
+.hhelp{ background: var(--crimson) !important; }
+.hhelp__p{ color: #FFE1E6 !important; }
+.hhelp__row{ background: #fff !important; color: #0E1218 !important; }
+.hhelp__row:hover{ background: #FFF4F6 !important; }
+.hhelp__tel{ color: #C8102E; font-family: var(--b-head); }
+.now__card, .tile, .hcard, .hpast__item, .hmap__map, .mcard{ border-radius: 18px; }
+.now__card{ border-left-width: 1px; border-top: 5px solid var(--rule-2); }
+.now--calm{ border-top-color: var(--sev-safe); }
+.now--warning{ border-top-color: var(--sev-warn); }
+.now--danger{ border-top-color: var(--sev-crit); }
+.now--unknown{ border-top-color: var(--muted); }
+.now__eye, .tile__l{ font-family: var(--b-mono); text-transform: uppercase; letter-spacing: .08em; font-size: .74rem; }
+html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ font-family: var(--f-np); text-transform: none; letter-spacing: 0; font-size: .84rem; }
+.pagehead .eyebrow{ color: #FF8CA0 !important; }

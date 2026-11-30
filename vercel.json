@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "functions": {
+    "api/monitor.js": { "maxDuration": 30 },
+    "api/history.js": { "maxDuration": 30 }
+  },
   "redirects": [
     { "source": "/lib/:path*", "destination": "/404", "permanent": false }
   ],
@@ -30,6 +34,12 @@
       "source": "/adminprashant",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {
