@@ -1603,6 +1603,9 @@ Object.assign(I18N.en,{
   "mon.riv.h":"River levels","mon.riv.danger":"above danger","mon.riv.warning":"above warning","mon.riv.normal":"below warning","mon.riv.unknown":"no recent reading",
   "mon.all":"Show all {n} stations","mon.less":"Show fewer",
   "mon.gap.warn":"{m} m below the warning mark","mon.gap.dngr":"{m} m below the danger mark",
+  "mon.ch.latest":"Latest","mon.ch.warn":"Warning","mon.ch.dngr":"Danger","mon.ch.24":"24 h","mon.ch.72":"3 days","mon.ch.168":"7 days","mon.ch.range":"Time range","mon.ch.load":"Loading chart…",
+  "mon.ch.off":"History for this station can't be reached right now.","mon.ch.keys":"Use the arrow keys to read each value.",
+  "mon.ch.sum.riv":"River level from {min} to {max}","mon.ch.sum.rain":"Rain per hour, highest {max}",
   "mon.rain.h":"Rain, last 24 hours","mon.rain.alert":"stations at alert level","mon.rain.wet":"of {n} stations had rain",
   "mon.rain.none":"No rain recorded at any of the {n} reporting stations in the last 24 hours.",
   "mon.rain.1h":"1 h","mon.rain.3h":"3 h","mon.rain.24h":"last 24 h",
@@ -1621,6 +1624,9 @@ Object.assign(I18N.ne,{
   "mon.riv.h":"नदीको सतह","mon.riv.danger":"खतरा तहमाथि","mon.riv.warning":"चेतावनी तहमाथि","mon.riv.normal":"चेतावनी तहमुनि","mon.riv.unknown":"हालको मापन छैन",
   "mon.all":"सबै {n} केन्द्र देखाउनुहोस्","mon.less":"कम देखाउनुहोस्",
   "mon.gap.warn":"चेतावनी तहभन्दा {m} मिटर तल","mon.gap.dngr":"खतरा तहभन्दा {m} मिटर तल",
+  "mon.ch.latest":"पछिल्लो","mon.ch.warn":"चेतावनी","mon.ch.dngr":"खतरा","mon.ch.24":"२४ घण्टा","mon.ch.72":"३ दिन","mon.ch.168":"७ दिन","mon.ch.range":"समय अवधि","mon.ch.load":"चार्ट लोड हुँदै…",
+  "mon.ch.off":"यो केन्द्रको इतिहास अहिले उपलब्ध छैन।","mon.ch.keys":"हरेक मान पढ्न एरो कुञ्जी प्रयोग गर्नुहोस्।",
+  "mon.ch.sum.riv":"नदीको सतह {min} देखि {max} सम्म","mon.ch.sum.rain":"प्रतिघण्टा वर्षा, सबैभन्दा बढी {max}",
   "mon.rain.h":"पछिल्लो २४ घण्टाको वर्षा","mon.rain.alert":"सतर्कता तहका केन्द्र","mon.rain.wet":"{n} केन्द्रमध्ये वर्षा भएका",
   "mon.rain.none":"पछिल्लो २४ घण्टामा {n} वटा केन्द्रमध्ये कतै पनि वर्षा रेकर्ड भएको छैन।",
   "mon.rain.1h":"१ घण्टा","mon.rain.3h":"३ घण्टा","mon.rain.24h":"पछिल्लो २४ घण्टा",
@@ -1630,6 +1636,45 @@ Object.assign(I18N.ne,{
   "map.layers":"नक्सामा देखाउनुहोस्","map.l.warn":"चेतावनी","map.l.riv":"नदी केन्द्र","map.l.rain":"वर्षा (२४ घण्टा)","map.l.eq":"भूकम्प"
 });
 let LIVE_MON=null, LIVE_MON_TRIED=false, _monLayers=null, _monShowAll=false;
+/* One station chart open at a time: {kind, id}. History is cached for 2 min
+   so the minute-by-minute refresh redraws from memory, not the network. */
+let _monOpen=null, _monHours=24;
+const _monHist={}, _monDrawn=new Set();
+function _monChartBlock(kind,id){
+  if(!_monOpen || _monOpen.kind!==kind || _monOpen.id!==id) return "";
+  const btn=h=>`<button type="button" class="mchart__h${_monHours===h?" is-on":""}" data-hours="${h}" aria-pressed="${_monHours===h}">${esc(t("mon.ch."+h))}</button>`;
+  return `<div class="mchart" data-chart="${kind}:${id}">
+    <div class="mchart__ctl" role="group" aria-label="${esc(t("mon.ch.range"))}">${btn(24)}${btn(72)}${btn(168)}</div>
+    <div class="mchart__box"><p class="mchart__msg">${esc(t("mon.ch.load"))}</p></div>
+    <p class="mchart__src"></p>
+  </div>`;
+}
+async function _monLoadHist(kind,id,hours){
+  const key=kind+":"+id+":"+hours, c=_monHist[key];
+  if(c && Date.now()-c.got<120000) return c.data;
+  let j=null;
+  try{
+    const r=await fetch(`/api/history?kind=${kind}&station=${id}&hours=${hours}`,{signal:AbortSignal.timeout(15000)});
+    if(r.ok) j=await r.json();
+  }catch(_){}
+  if(j && j.points && j.points.length){ _monHist[key]={got:Date.now(),data:j}; return j; }
+  return c?c.data:null;
+}
+async function _monMountCharts(){
+  const node=$("#monitorRoot .mchart"); if(!node || !window.NDChart) return;
+  const [kind,idS]=node.dataset.chart.split(":"), id=+idS, hours=_monHours;
+  node.querySelectorAll(".mchart__h").forEach(b=>b.addEventListener("click",()=>{ _monHours=+b.dataset.hours; renderMonitor(); }));
+  const j=await _monLoadHist(kind,id,hours);
+  const box=node.querySelector(".mchart__box"), src=node.querySelector(".mchart__src");
+  if(!box.isConnected) return;   // re-rendered while we waited
+  if(!j){ box.innerHTML=`<p class="mchart__msg">${esc(t("mon.ch.off"))}</p>`; return; }
+  const key=kind+":"+id+":"+hours;
+  const opts={digits:toNepDigits, noAnim:_monDrawn.has(key), labels:{warning:t("mon.ch.warn"), danger:t("mon.ch.dngr"),
+    summary:t(kind==="river"?"mon.ch.sum.riv":"mon.ch.sum.rain"), keys:t("mon.ch.keys"), latest:t("mon.ch.latest")}};
+  NDChart[kind](box,j,opts);
+  _monDrawn.add(key);
+  src.textContent=(j.source||"")+" · "+(j.stale?t("mon.src.quiet").replace("{ago}",_monAgo(j.at)):_monAgo(j.at));
+}
 const MON_COL={danger:"#D92D20", warning:"#F79009", normal:"#15803D", unknown:"#98A1AE"};
 const MON_SOURCE_OLD=30*60000;   // a source silent for 30 min gets a visible note
 async function fetchMonitor(){
@@ -1666,9 +1711,10 @@ function _monRiverRow(r){
   const gap = (r.level!=null && mark!=null) ? Math.max(0, mark-r.level) : null;
   const marks=[r.warning!=null?t("warn.lvl.warn")+" "+_monNum(r.warning,1):"", r.danger!=null?t("warn.lvl.dngr")+" "+_monNum(r.danger,1):""].filter(Boolean).join(" · ");
   return `<li class="mrow mrow--${st}">
-    <div class="mrow__top"><strong class="mrow__n">${esc(r.name)}</strong><span class="mrow__tag">${esc(r.old?t("mon.st.old"):_monStatus(r.status))}</span></div>
+    <div class="mrow__top"><button type="button" class="mrow__btn" data-open="river:${r.id}" aria-expanded="${!!(_monOpen&&_monOpen.kind==="river"&&_monOpen.id===r.id)}"><strong class="mrow__n">${esc(r.name)}</strong></button><span class="mrow__tag">${esc(r.old?t("mon.st.old"):_monStatus(r.status))}</span></div>
     <div class="mrow__meta mono">${esc(_monNum(r.level,2))} m${marks?" · "+esc(marks):""}${r.trend?" · "+esc(_warnTrend(r.trend)):""} · ${esc(_monAgo(r.t))}</div>
     ${gap!=null&&!r.old?`<div class="mrow__gap">${esc(t(st==="normal"?"mon.gap.warn":"mon.gap.dngr").replace("{m}",_monNum(gap,2)))}</div>`:""}
+    ${_monChartBlock("river",r.id)}
   </li>`;
 }
 function renderMonitor(){
@@ -1715,8 +1761,8 @@ function renderMonitor(){
           <span class="mchip mchip--unknown"><b>${n(wet.length)}</b> ${esc(t("mon.rain.wet").replace("{n}",n(rn.length)))}</span>
         </div>
         ${rn.length?(wet.length?`<ul class="mlist">${wet.slice(0,8).map(r=>`<li class="mrow mrow--${r.status}">
-            <div class="mrow__top"><strong class="mrow__n">${esc(r.name)}</strong><span class="mrow__tag mono">${esc(_monNum(r.h24,1))} mm</span></div>
-            <div class="mrow__meta mono">${esc(t("mon.rain.1h"))} ${esc(_monNum(r.h1,1))} mm · ${esc(t("mon.rain.3h"))} ${esc(_monNum(r.h3,1))} mm · ${esc(_monAgo(r.t))}</div></li>`).join("")}</ul>`
+            <div class="mrow__top"><button type="button" class="mrow__btn" data-open="rain:${r.id}" aria-expanded="${!!(_monOpen&&_monOpen.kind==="rain"&&_monOpen.id===r.id)}"><strong class="mrow__n">${esc(r.name)}</strong></button><span class="mrow__tag mono">${esc(_monNum(r.h24,1))} mm</span></div>
+            <div class="mrow__meta mono">${esc(t("mon.rain.1h"))} ${esc(_monNum(r.h1,1))} mm · ${esc(t("mon.rain.3h"))} ${esc(_monNum(r.h3,1))} mm · ${esc(_monAgo(r.t))}</div>${_monChartBlock("rain",r.id)}</li>`).join("")}</ul>`
           :`<p class="mon__empty">${esc(t("mon.rain.none").replace("{n}",n(rn.length)))}</p>`)
         :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
       </article>
@@ -1734,6 +1780,14 @@ function renderMonitor(){
   </section>`;
   const more=$("#monRivMore");
   if(more) more.addEventListener("click",()=>{ _monShowAll=!_monShowAll; renderMonitor(); });
+  $$("#monitorRoot .mrow__btn").forEach(btn=>btn.addEventListener("click",()=>{
+    const [kind,id]=btn.dataset.open.split(":");
+    const same=_monOpen && _monOpen.kind===kind && _monOpen.id===+id;
+    _monOpen = same ? null : {kind, id:+id};
+    renderMonitor();
+    const again=$(`#monitorRoot .mrow__btn[data-open="${kind}:${id}"]`); if(again) again.focus();
+  }));
+  _monMountCharts();
 }
 /* Map layers. Only on the alerts page (it has the layer switches). */
 function renderMonitorMap(){
