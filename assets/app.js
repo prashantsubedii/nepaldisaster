@@ -1486,6 +1486,27 @@ function popup(a){return `<div style="font-family:var(--f-mono);font-size:12px">
    ========================================================================= */
 let _map=null, _warnLayer=null, _tiles=null, _markers={};
 const WSEV={crit:"#D92D20", warn:"#F79009", adv:"#2563EB"};
+/* Status SHAPES, so nothing relies on colour alone (WCAG 1.4.1; about 1 in 12
+   men can't tell red from green). Same shape everywhere: map, lists, legends.
+     normal  ●  circle          advisory ■  square (rain or road notice)
+     warning ▲  triangle        danger   ◆  diamond
+     unknown ○  hollow circle (no recent reading)
+   Size grows with the danger, like the Australian Warning System icons. */
+const SHAPE_COL={normal:"#15803D", advisory:"#2563EB", warning:"#F79009", danger:"#D92D20", unknown:"#8A9199"};
+function _shape(kind, px){
+  const c=SHAPE_COL[kind]||SHAPE_COL.unknown, s=px||12;
+  const body = kind==="danger"  ? `<path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" fill="${c}" stroke="#fff" stroke-width="2"/>`
+             : kind==="warning" ? `<path d="M12 2 23 21H1Z" fill="${c}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`
+             : kind==="normal"  ? `<circle cx="12" cy="12" r="9" fill="${c}" stroke="#fff" stroke-width="2.5"/>`
+             : kind==="advisory"? `<rect x="3" y="3" width="18" height="18" rx="3" fill="${c}" stroke="#fff" stroke-width="2.5"/>`
+             : `<circle cx="12" cy="12" r="8" fill="#fff" stroke="${c}" stroke-width="3"/>`;
+  return `<svg class="shp shp--${kind}" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+}
+const _SHAPE_PX={normal:12, advisory:14, warning:18, danger:22, unknown:12};
+function _shapeIcon(kind){
+  const s=_SHAPE_PX[kind]||12;
+  return window.L.divIcon({className:"mk mk--"+kind, html:_shape(kind,s), iconSize:[s,s], iconAnchor:[s/2,s/2], popupAnchor:[0,-s/2]});
+}
 function _warnLevel(d){ return d.crit?"crit":(d.sev==="danger"?"warn":"adv"); }
 function _isDark(){
   const a=document.documentElement.getAttribute("data-theme");
@@ -1553,6 +1574,8 @@ function renderWarnMap(){
     const lv=_warnLevel(d), n=d.river+d.rain+d.road, col=WSEV[lv];
     const disc=L.circle([d.lat,d.lng],{radius:9000+7000*Math.sqrt(n),color:col,weight:1.5,opacity:.9,fillColor:col,fillOpacity:lv==="crit"?.30:.18,className:"wdisc wdisc--"+lv}).addTo(_warnLayer);
     disc.bindPopup(_districtPopup(d)); _markers[d.name]=disc; pts.push([d.lat,d.lng]);
+    // The disc's colour is backed by a shape at its centre: ◆ critical, ▲ warning, ■ advisory.
+    L.marker([d.lat,d.lng],{icon:_shapeIcon(lv==="crit"?"danger":lv==="warn"?"warning":"advisory"), keyboard:false, interactive:false}).addTo(_warnLayer);
     if(lv==="crit"){
       L.marker([d.lat,d.lng],{interactive:false,keyboard:false,icon:L.divIcon({className:"wpulse",html:"<i></i><i></i>",iconSize:[18,18]})}).addTo(_warnLayer);
     }
@@ -1561,7 +1584,8 @@ function renderWarnMap(){
     (arr||[]).forEach(r=>{
       if(r.lat==null) return;
       const lv=r.crit?"crit":(k==="river"?"warn":"adv");
-      L.circleMarker([r.lat,r.lng],{radius:k==="river"?6:5,color:"#fff",weight:1.5,fillColor:WSEV[lv],fillOpacity:1}).addTo(_warnLayer).bindPopup(_stationPopup(r,k));
+      const shp=lv==="crit"?"danger":lv==="warn"?"warning":"normal";
+      L.marker([r.lat,r.lng],{icon:_shapeIcon(shp==="normal"?"advisory":shp), title:(r.station||r.place||"")+" · "+t("sev."+lv)}).addTo(_warnLayer).bindPopup(_stationPopup(r,k));
       pts.push([r.lat,r.lng]);
     });
   });
@@ -1724,7 +1748,7 @@ function _monRiverRow(r){
   const gap = (r.level!=null && mark!=null) ? Math.max(0, mark-r.level) : null;
   const marks=[r.warning!=null?t("warn.lvl.warn")+" "+_monNum(r.warning,1):"", r.danger!=null?t("warn.lvl.dngr")+" "+_monNum(r.danger,1):""].filter(Boolean).join(" · ");
   return `<li class="mrow mrow--${st}">
-    <div class="mrow__top"><button type="button" class="mrow__btn" data-open="river:${r.id}" aria-expanded="${!!(_monOpen&&_monOpen.kind==="river"&&_monOpen.id===r.id)}"><strong class="mrow__n">${esc(r.name)}</strong></button><span class="mrow__tag">${esc(r.old?t("mon.st.old"):_monStatus(r.status))}</span></div>
+    <div class="mrow__top"><button type="button" class="mrow__btn" data-open="river:${r.id}" aria-expanded="${!!(_monOpen&&_monOpen.kind==="river"&&_monOpen.id===r.id)}"><strong class="mrow__n">${esc(r.name)}</strong></button><span class="mrow__tag">${_shape(st,11)} ${esc(r.old?t("mon.st.old"):_monStatus(r.status))}</span></div>
     <div class="mrow__meta mono">${esc(_monNum(r.level,2))} m${marks?" · "+esc(marks):""}${r.trend?" · "+esc(_warnTrend(r.trend)):""} · ${esc(_monAgo(r.t))}</div>
     ${gap!=null&&!r.old?`<div class="mrow__gap">${esc(t(st==="normal"?"mon.gap.warn":"mon.gap.dngr").replace("{m}",_monNum(gap,2)))}</div>`:""}
     ${_monChartBlock("river",r.id)}
@@ -1757,10 +1781,10 @@ function renderMonitor(){
         <h3 id="monRivH" class="mcard__h">${esc(t("mon.riv.h"))}</h3>
         ${_monSrcLine(M.rivers)}
         <div class="mchips">
-          <span class="mchip mchip--danger"><b>${n(cnt.danger)}</b> ${esc(t("mon.riv.danger"))}</span>
-          <span class="mchip mchip--warning"><b>${n(cnt.warning)}</b> ${esc(t("mon.riv.warning"))}</span>
-          <span class="mchip mchip--normal"><b>${n(cnt.normal)}</b> ${esc(t("mon.riv.normal"))}</span>
-          ${cnt.unknown?`<span class="mchip mchip--unknown"><b>${n(cnt.unknown)}</b> ${esc(t("mon.riv.unknown"))}</span>`:""}
+          <span class="mchip mchip--danger">${_shape("danger",11)}<b>${n(cnt.danger)}</b> ${esc(t("mon.riv.danger"))}</span>
+          <span class="mchip mchip--warning">${_shape("warning",11)}<b>${n(cnt.warning)}</b> ${esc(t("mon.riv.warning"))}</span>
+          <span class="mchip mchip--normal">${_shape("normal",11)}<b>${n(cnt.normal)}</b> ${esc(t("mon.riv.normal"))}</span>
+          ${cnt.unknown?`<span class="mchip mchip--unknown">${_shape("unknown",11)}<b>${n(cnt.unknown)}</b> ${esc(t("mon.riv.unknown"))}</span>`:""}
         </div>
         ${rv.length?`<ul class="mlist">${shown.map(_monRiverRow).join("")}</ul>
         ${rivers.length>8?`<button type="button" class="btn btn--ghost btn--sm mon__more" id="monRivMore">${esc(_monShowAll?t("mon.less"):t("mon.all").replace("{n}",n(rivers.length)))}</button>`:""}`
@@ -1819,7 +1843,7 @@ function renderMonitorMap(){
   _monLayers.rivers.clearLayers(); _monLayers.rain.clearLayers(); _monLayers.quakes.clearLayers();
   (M.rivers.items||[]).forEach(r=>{
     const st=r.old?"unknown":r.status;
-    L.circleMarker([r.lat,r.lng],{radius:st==="normal"||st==="unknown"?4:7,color:"#fff",weight:1,fillColor:MON_COL[st],fillOpacity:.95})
+    L.marker([r.lat,r.lng],{icon:_shapeIcon(st), title:r.name+" · "+(r.old?t("mon.st.old"):_monStatus(r.status)), zIndexOffset:st==="danger"?1000:st==="warning"?500:0})
       .addTo(_monLayers.rivers)
       .bindPopup(`<div class="mpop mpop--${st==="danger"?"crit":st==="warning"?"warn":"adv"}"><span class="mpop__sev">${esc(r.old?t("mon.st.old"):_monStatus(r.status))} · ${esc(t("la.river"))}</span><strong>${esc(r.name)}</strong>${r.basin?`<span class="mpop__w">${esc(r.basin)}</span>`:""}<div class="mpop__read"><b>${esc(_monNum(r.level,2))} m</b>${r.warning!=null?` · ${esc(t("warn.lvl.warn"))} ${esc(_monNum(r.warning,1))}`:""}${r.danger!=null?` · ${esc(t("warn.lvl.dngr"))} ${esc(_monNum(r.danger,1))}`:""}</div><div class="mpop__t">${esc(_monAgo(r.t))}</div></div>`);
   });
@@ -1861,6 +1885,18 @@ function _homeState(){
   return {level, rv, dRiv, wRiv, manual, dCrit, dCount, hours:W?(W.window_hours||24):72};
 }
 let _homeLast=null;
+/* One icon per level, different shape AND size, so the level reads without
+   colour: ✓ calm (circle), ▲ warning (triangle), ◆ danger (diamond, largest),
+   ? can't confirm. The words beside it say the same thing. */
+function _nowIcon(level){
+  const ic={
+    calm:`<svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="#15803D"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    warning:`<svg viewBox="0 0 24 24" width="42" height="42"><path d="M12 1.8 23 21.5H1Z" fill="#F79009" stroke-linejoin="round"/><path d="M12 9v5.5M12 17.6v.1" stroke="#1A1200" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+    danger:`<svg viewBox="0 0 24 24" width="50" height="50"><path d="M12 .8 23.2 12 12 23.2.8 12Z" fill="#D92D20"/><path d="M12 6.5v7M12 16.8v.1" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+    unknown:`<svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#8A9199" stroke-width="2.4"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.7 2.5c-.7.3-1.1.9-1.1 1.6v.6M12 17v.1" fill="none" stroke="#8A9199" stroke-width="2.2" stroke-linecap="round"/></svg>`
+  };
+  return ic[level] ? `<span class="now__icon" aria-hidden="true">${ic[level]}</span>` : "";
+}
 /* "1 river" / "3 rivers": a ".one" key is used when the count is 1 and it exists. */
 function _pl(key,c){ const k1=key+".one"; const k=(c===1 && I18N[LANG] && I18N[LANG][k1]) ? k1 : key; return t(k).replace("{n}",toNepDigits(String(c))); }
 function renderHome(){
@@ -1893,8 +1929,8 @@ function renderHome(){
   const at=Math.max(LIVE_MON?LIVE_MON.at:0, LIVE_WARN?LIVE_WARN.at:0);
   const changed=_homeLast!==null && _homeLast!==S.level && S.level!=="loading"; _homeLast=S.level;
   root.innerHTML=`<div class="wrap"><div class="now__card now--${S.level}${changed?" now--changed":""}">
-    <p class="now__eye"><span class="now__dot" aria-hidden="true"></span><span>${esc(t("home.eye"))}</span>${at?`<span class="now__ago">· ${esc(_monAgo(at))}</span>`:""}</p>
-    <h1 id="nowH" class="now__h">${esc(h)}</h1>
+    <p class="now__eye"><span>${esc(t("home.eye"))}</span>${at?`<span class="now__ago">· ${esc(_monAgo(at))}</span>`:""}</p>
+    <div class="now__head">${_nowIcon(S.level)}<h1 id="nowH" class="now__h">${esc(h)}</h1></div>
     ${p?`<p class="now__p">${esc(p)}</p>`:""}
     ${acts}
   </div></div>`;
