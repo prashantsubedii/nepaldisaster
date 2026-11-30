@@ -5842,3 +5842,11 @@ html.map-full-open, html.map-full-open body{ overflow: hidden; }
   #map.homemap, .hmap__map #map.homemap, .mapwrap #map{ height: min(52vh, 330px) !important; }
 }
 @media (max-width: 640px){ .leaflet-control-attribution{ font-size: 9px !important; max-width: 100%; } }
+
+/* ---------- Extra map layers: switches and the one-line notes under the map ---------- */
+.mlg--sat{ background: linear-gradient(90deg, #4FA3E0, #F5D547); border-radius: 2px; }
+.mlg--fire{ background: #E8590C; }
+.mlg--ls{ background: #FDB022; border-radius: 2px; box-shadow: inset 0 0 0 3px #F97316; }
+.mnotes{ display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.mnote{ margin: 0; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper-2); font-size: .84rem; line-height: 1.5; color: var(--ink-2); }
+.mnote b{ color: var(--ink); font-weight: 600; }

@@ -24,46 +24,36 @@
 })();
 
 /* ================== LIGHT / DARK THEME ==================
-   Three states, in the order a viewer expects:
-     "system"  (default) — follow the OS, via the prefers-color-scheme media query
-     "light" / "dark"    — an explicit choice, stamped on <html data-theme>
-
+   Two states, "light" and "dark", stamped on <html data-theme>.
    Applied here at the top of the script rather than in wire(), because wire()
    runs after first paint and the page would visibly flash the wrong palette on
-   every navigation. The CSS defines the light palette on bare :root, redefines
-   it under prefers-color-scheme:dark guarded by :not([data-theme="light"]), and
-   again under [data-theme="dark"] — so the toggle wins in both directions and
-   "system" still tracks the OS. */
+   every navigation. */
 const THEME_KEY = "nd_theme";
-/* Default is LIGHT (owner, 2026-09-24). "system" is still reachable from the
-   toggle, and is then stored explicitly so it survives the next visit. */
-function storedTheme(){
-  try{ const v = localStorage.getItem(THEME_KEY); return (v==="light"||v==="dark"||v==="system") ? v : "light"; }
-  catch(e){ return "light"; }
-}
+/* Two choices only, light and dark (owner, 2026-12-01). Default is light
+   (owner, 2026-09-24). Anyone who had picked the old "follow my device" option
+   keeps whatever their device shows today, saved as light or dark. */
 function systemPrefersDark(){
   return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
 }
-function effectiveTheme(){
-  const t = storedTheme();
-  return t === "system" ? (systemPrefersDark() ? "dark" : "light") : t;
+function storedTheme(){
+  try{
+    const v = localStorage.getItem(THEME_KEY);
+    if(v==="light"||v==="dark") return v;
+    if(v==="system"){ const m=systemPrefersDark()?"dark":"light"; localStorage.setItem(THEME_KEY,m); return m; }
+  }catch(e){}
+  return "light";
 }
+function effectiveTheme(){ return storedTheme(); }
 function applyTheme(){
-  const t = storedTheme();
-  const root = document.documentElement;
-  if(t === "system") root.removeAttribute("data-theme");
-  else root.setAttribute("data-theme", t);
+  const cur = storedTheme();
+  document.documentElement.setAttribute("data-theme", cur);
   // Keep the browser UI (address bar, form controls) in step.
-  const dark = effectiveTheme() === "dark";
   const meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute("content", dark ? "#081624" : "#0B1F33");
+  if(meta) meta.setAttribute("content", cur==="dark" ? "#161B23" : "#FFFFFF");
   updateThemeBtn();
 }
-/* Cycle light → dark → system, so a viewer can always get back to "follow my OS"
-   without clearing site data. */
 function toggleTheme(){
-  const order = ["light", "dark", "system"];
-  const next = order[(order.indexOf(storedTheme()) + 1) % order.length];
+  const next = storedTheme()==="dark" ? "light" : "dark";
   try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
   applyTheme();
   if(typeof toast === "function") toast(t("theme." + next));
@@ -78,13 +68,6 @@ function updateThemeBtn(){
   b.dataset.mode = cur;
 }
 applyTheme();
-// Follow the OS live while the viewer is on "system".
-try{
-  const mq = window.matchMedia("(prefers-color-scheme: dark)");
-  const onChange = () => { if(storedTheme() === "system") applyTheme(); };
-  if(mq.addEventListener) mq.addEventListener("change", onChange);
-  else if(mq.addListener) mq.addListener(onChange);
-}catch(e){}
 
 /* ================== CONNECTION + INTEGRITY MONITORING ==================
    Offline state is shown as a slim status pill in the page chrome, not as a
@@ -1952,11 +1935,12 @@ function renderMonitorMap(){
   if(!_map || !$("#mapLayers") || !window.L) return;
   const L=window.L;
   if(!_monLayers){
-    _monLayers={rivers:L.layerGroup(), rain:L.layerGroup(), quakes:L.layerGroup()};
+    _monLayers={rivers:L.layerGroup(), rain:L.layerGroup(), quakes:L.layerGroup(), satrain:L.layerGroup(), fires:L.layerGroup(), landslide:L.layerGroup()};
     $$("#mapLayers input").forEach(cb=>{
       const lay=cb.value==="warnings"?_warnLayer:_monLayers[cb.value];
-      if(cb.checked && lay) lay.addTo(_map);
-      cb.addEventListener("change",()=>{ if(!lay) return; cb.checked?lay.addTo(_map):_map.removeLayer(lay); });
+      const on=()=>{ if(!lay) return; if(cb.checked){ lay.addTo(_map); _loadExtra(cb.value); } else _map.removeLayer(lay); _extraNotes(); };
+      if(cb.checked) on();
+      cb.addEventListener("change",on);
     });
   }
   if(!LIVE_MON) return;
@@ -2164,6 +2148,83 @@ Object.assign(I18N.ne,{
   "home.past.bg.w":"११ अक्टोबर २०२६ · गोरखा","home.past.bg.t":"बूढीगण्डकी बाढी",
   "home.past.bk.w":"२६ अगस्ट २०२६ · रसुवादेखि नवलपरासीसम्म","home.past.bk.t":"भोटेकोशी–त्रिशूली हिमनदी बाढी",
   "home.past.st.w":"आधिकारिक तथ्यांक","home.past.st.t":"२०२६ बाढी: मृत्यु, बेपत्ता र उद्धार"
+});
+
+/* ---------------------------------------------------------------------------
+   EXTRA MAP LAYERS — off by default, loaded only when switched on.
+   satrain    NASA GPM IMERG satellite rain estimate (half-hourly, a few hours late)
+   fires      NASA FIRMS heat spots, last 24 h (VIIRS + MODIS)
+   landslide  Rainfall-triggered landslide susceptibility, Kincey et al. 2023 (CC BY 4.0)
+   Each one says what it is, where it comes from and how old it is, under the map.
+   --------------------------------------------------------------------------- */
+const _extra={satrain:null, fires:null, landslide:null};
+function _inNepal(lat,lng){
+  if(!_geo) return true;
+  let c=false;
+  _geo.outline.features.forEach(f=>{ const g=f.geometry; (g.type==="MultiPolygon"?g.coordinates:[g.coordinates]).forEach(p=>{ const poly=p[0];
+    for(let i=0,j=poly.length-1;i<poly.length;j=i++){ const [xi,yi]=poly[i],[xj,yj]=poly[j];
+      if((yi>lat)!==(yj>lat) && lng<(xj-xi)*(lat-yi)/(yj-yi)+xi) c=!c; } }); });
+  return c;
+}
+async function _loadExtra(kind){
+  const L=window.L; if(!L || !_monLayers || !_monLayers[kind] || _extra[kind]) return;
+  _extra[kind]={state:"loading"}; _extraNotes();
+  try{
+    if(kind==="satrain"){
+      const j=await fetch("/api/satrain",{signal:AbortSignal.timeout(30000)}).then(r=>r.json());
+      if(!j.time) throw new Error("none");
+      L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${j.layer}/default/${j.time}/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png`,
+        {maxNativeZoom:6, maxZoom:13, opacity:.65, attribution:"Satellite rain: NASA GPM IMERG"}).addTo(_monLayers.satrain);
+      _extra.satrain={state:"ok", t:Date.parse(j.time)};
+    } else if(kind==="fires"){
+      await _loadGeo();
+      const j=await fetch("/api/fires",{signal:AbortSignal.timeout(30000)}).then(r=>r.json());
+      if(j.error) throw new Error("none");
+      const pts=(j.points||[]).filter(p=>_inNepal(p.lat,p.lng));
+      pts.forEach(p=>window.L.circleMarker([p.lat,p.lng],{radius:4,color:"#fff",weight:1,fillColor:"#E8590C",fillOpacity:.95})
+        .bindTooltip(`${esc(t("map.fire.one"))} · ${esc(_monDate(p.t))}`,{direction:"top",className:"mtip",opacity:1})
+        .addTo(_monLayers.fires));
+      _extra.fires={state:"ok", n:pts.length, at:j.at};
+    } else if(kind==="landslide"){
+      const j=await fetch("assets/geo/landslide.json").then(r=>r.json());
+      L.imageOverlay("assets/geo/landslide.png", j.bounds, {opacity:1, interactive:false, className:"ls-ov",
+        attribution:"Landslide susceptibility: Kincey et al. 2023 (CC BY 4.0)"}).addTo(_monLayers.landslide);
+      _extra.landslide={state:"ok"};
+    }
+  }catch(_){ _extra[kind]={state:"off"}; setTimeout(()=>{ _extra[kind]=null; },60000); }
+  _extraNotes();
+}
+/* One short line per switched-on extra layer: what it shows, source, time. */
+function _extraNotes(){
+  const box=$("#mapNotes"); if(!box) return;
+  const on=k=>{ const cb=$(`#mapLayers input[value="${k}"]`); return cb && cb.checked; };
+  const rows=[];
+  const line=(k,html)=>rows.push(`<p class="mnote mnote--${k}">${html}</p>`);
+  ["satrain","fires","landslide"].forEach(k=>{
+    if(!on(k)) return; const st=_extra[k];
+    if(!st || st.state==="loading"){ line(k,esc(t("map.x.load"))); return; }
+    if(st.state==="off"){ line(k,esc(t("map.x.off"))); return; }
+    if(k==="satrain") line(k,`<b>${esc(t("map.l.satrain"))}.</b> ${esc(t("map.x.satrain").replace("{when}",_monDate(st.t)).replace("{ago}",_monAgo(st.t)))}`);
+    if(k==="fires") line(k,`<b>${esc(t("map.l.fires"))}.</b> ${esc(t("map.x.fires").replace("{n}",toNepDigits(String(st.n))))}`);
+    if(k==="landslide") line(k,`<b>${esc(t("map.l.landslide"))}.</b> ${esc(t("map.x.landslide"))}`);
+  });
+  box.innerHTML=rows.join(""); box.hidden=!rows.length;
+}
+Object.assign(I18N.en,{
+  "map.l.satrain":"Satellite rain","map.l.fires":"Fire hotspots","map.l.landslide":"Landslide risk zones",
+  "map.x.load":"Loading…","map.x.off":"This layer can't be reached right now.",
+  "map.x.satrain":"NASA GPM satellite estimate of rain falling at {when} ({ago}). NASA publishes it a few hours late; it is an estimate, not a rain gauge. Blue is light rain, yellow and red are heavy. If the map shows none, the satellite saw no rain over Nepal then.",
+  "map.x.fires":"{n} heat spots seen by NASA satellites over Nepal in the last 24 hours (FIRMS). Most are forest or farm fires; a heat spot is not a confirmed fire.",
+  "map.x.landslide":"Places where landslides are more likely after heavy rain: yellow-orange is high, bright orange is very high. A long-term risk map from a national model (Kincey et al. 2023), not a warning for today.",
+  "map.fire.one":"Heat spot"
+});
+Object.assign(I18N.ne,{
+  "map.l.satrain":"भू-उपग्रह वर्षा","map.l.fires":"आगलागी बिन्दु","map.l.landslide":"पहिरो जोखिम क्षेत्र",
+  "map.x.load":"लोड हुँदै…","map.x.off":"यो तह अहिले उपलब्ध छैन।",
+  "map.x.satrain":"{when} मा परिरहेको वर्षाको NASA GPM भू-उपग्रह अनुमान ({ago})। NASA ले यो केही घण्टा ढिलो प्रकाशित गर्छ; यो अनुमान हो, वर्षा मापक होइन। नीलो हल्का, पहेँलो र रातो भारी वर्षा। नक्सामा केही नदेखिए, त्यतिबेला भू-उपग्रहले नेपालमा वर्षा देखेन।",
+  "map.x.fires":"पछिल्लो २४ घण्टामा NASA भू-उपग्रहले नेपालमा देखेका {n} ताप बिन्दु (FIRMS)। धेरैजसो वन वा खेतको आगो हुन्; ताप बिन्दु पुष्टि भएको आगलागी होइन।",
+  "map.x.landslide":"भारी वर्षापछि पहिरो जाने सम्भावना बढी भएका ठाउँ: पहेँलो-सुन्तला उच्च, चम्किलो सुन्तला अति उच्च। राष्ट्रिय मोडेल (Kincey et al. 2023) बाट बनेको दीर्घकालीन जोखिम नक्सा, आजको चेतावनी होइन।",
+  "map.fire.one":"ताप बिन्दु"
 });
 
 /* ---- missing persons ---- */
@@ -2861,7 +2922,7 @@ Object.assign(I18N.en,{
   "map.size":"Disc size = number of alerts · dots = reporting stations",
   "wind.eye":"Live · ECMWF model via Windy.com","wind.h":"Bay of Bengal depression — live wind map","wind.open":"Open on Windy ↗",
   "wind.p":"Animated surface wind and pressure for the Bay of Bengal and Nepal. Follow the circulation as the depression tracks west-northwest toward Nepal.",
-  "page.alerts.h":"Live Alert Map","page.alerts.p":"Every district with a live DHM river, rainfall or Department of Roads alert on the BIPAD portal, plotted automatically and refreshed every minute. Discs are coloured by the worst level in each district. Use the switches above the map to show river stations, rain and earthquakes.",
+  "page.alerts.h":"Live Alert Map","page.alerts.p":"Every district with a live DHM river, rainfall or Department of Roads alert on the BIPAD portal, plotted automatically and refreshed every minute. Discs are coloured by the worst level in each district. Use the switches above the map to show river stations, rain, earthquakes, satellite rain, fire hotspots and landslide risk zones.",
   "sit.h":"Current Situation","sit.crit":"Critical","sit.warn":"Warnings","sit.adv":"Advisories",
   "sit.crit.s":"districts with a river above danger level","sit.warn.s":"districts with a river above warning level","sit.adv.s":"districts with rainfall or road alerts",
   "sit.src":"District alerts · BIPAD portal (NDRRMA) · last {h} h","sit.off":"Live district feed unreachable — counts unavailable, see the Alert Map","sit.load":"Loading live district alerts…",
@@ -2887,7 +2948,7 @@ Object.assign(I18N.ne,{
   "map.size":"वृत्तको आकार = सूचनाको संख्या · थोप्ला = मापन केन्द्र",
   "wind.eye":"प्रत्यक्ष · Windy.com मार्फत ECMWF मोडेल","wind.h":"बंगालको खाडीको न्यून चाप — प्रत्यक्ष हावा नक्सा","wind.open":"Windy मा खोल्नुहोस् ↗",
   "wind.p":"बंगालको खाडी र नेपालको सतही हावा र वायुचापको एनिमेटेड नक्सा। न्यून चाप पश्चिम-उत्तरपश्चिम नेपालतर्फ सर्दै गर्दा यसको घुमाइ हेर्नुहोस्।",
-  "page.alerts.h":"प्रत्यक्ष अलर्ट नक्सा","page.alerts.p":"बिपद पोर्टलमा DHM नदी, वर्षा वा सडक विभागको प्रत्यक्ष सूचना भएका सबै जिल्ला स्वतः नक्सामा — हरेक मिनेट अद्यावधिक। प्रत्येक जिल्लाको सबैभन्दा गम्भीर तहअनुसार रङ। नक्सामा नदी केन्द्र, वर्षा र भूकम्प पनि देखाउन सकिन्छ।",
+  "page.alerts.h":"प्रत्यक्ष अलर्ट नक्सा","page.alerts.p":"बिपद पोर्टलमा DHM नदी, वर्षा वा सडक विभागको प्रत्यक्ष सूचना भएका सबै जिल्ला स्वतः नक्सामा — हरेक मिनेट अद्यावधिक। प्रत्येक जिल्लाको सबैभन्दा गम्भीर तहअनुसार रङ। नक्सामा नदी केन्द्र, वर्षा, भूकम्प, भू-उपग्रह वर्षा, आगलागी बिन्दु र पहिरो जोखिम क्षेत्र पनि देखाउन सकिन्छ।",
   "sit.h":"हालको अवस्था","sit.crit":"गम्भीर","sit.warn":"चेतावनी","sit.adv":"सूचना",
   "sit.crit.s":"खतराको तहभन्दा माथि नदी भएका जिल्ला","sit.warn.s":"चेतावनी तहभन्दा माथि नदी भएका जिल्ला","sit.adv.s":"वर्षा वा सडक सूचना भएका जिल्ला",
   "sit.src":"जिल्ला सूचना · बिपद पोर्टल (NDRRMA) · पछिल्लो {h} घण्टा","sit.off":"प्रत्यक्ष जिल्ला फिड उपलब्ध छैन — संख्या देखाउन सकिएन, अलर्ट नक्सा हेर्नुहोस्","sit.load":"प्रत्यक्ष जिल्ला सूचना लोड हुँदै…",
@@ -2917,7 +2978,7 @@ Object.assign(I18N.en,{
   "npop.eye":"Latest update","npop.badge":"JUST IN","npop.read":"Read the full story ↗","npop.all":"All bulletins",
   "npop.dismiss":"Dismiss","npop.auto":"Newest headline · checked every 10 minutes","npop.more":"more new headlines",
   "npop.brief.read":"Read the full report ↗",
-  "theme.light":"Theme: light","theme.dark":"Theme: dark","theme.system":"Theme: follows your device",
+  "theme.light":"Light mode · switch to dark","theme.dark":"Dark mode · switch to light",
   "notif.h":"Alerts","notif.eye":"Signal Feed","notif.clear":"Clear all","notif.empty":"No active alerts.","notif.count":"active","notif.enable":"Notify me",
   "fpop.eye":"Risky Flood Alert","fpop.red":"RED · SEVERE","fpop.orange":"ORANGE · RISKY","fpop.title":"Flood alert — Nepal",
   "fpop.region":"Affected area","fpop.issued":"Issued","fpop.source":"Source","fpop.report":"View official report ↗",
@@ -3039,7 +3100,7 @@ Object.assign(I18N.ne,{
   "npop.eye":"पछिल्लो अद्यावधिक","npop.badge":"भर्खरै","npop.read":"पूरा समाचार पढ्नुहोस् ↗","npop.all":"सबै समाचार",
   "npop.dismiss":"बन्द गर्नुहोस्","npop.auto":"नवीनतम शीर्षक · हरेक १० मिनेटमा जाँच","npop.more":"थप नयाँ शीर्षक",
   "npop.brief.read":"पूरा समाचार पढ्नुहोस् ↗",
-  "theme.light":"थिम: उज्यालो","theme.dark":"थिम: अँध्यारो","theme.system":"थिम: यन्त्रअनुसार",
+  "theme.light":"उज्यालो मोड · अँध्यारोमा बदल्नुहोस्","theme.dark":"अँध्यारो मोड · उज्यालोमा बदल्नुहोस्",
   "notif.h":"अलर्टहरू","notif.eye":"सिग्नल फिड","notif.clear":"सबै हटाउनुहोस्","notif.empty":"कुनै सक्रिय अलर्ट छैन।","notif.count":"सक्रिय","notif.enable":"सूचना पाउनुहोस्",
   "fpop.eye":"जोखिमपूर्ण बाढी अलर्ट","fpop.red":"रातो · गम्भीर","fpop.orange":"सुन्तला · जोखिमपूर्ण","fpop.title":"बाढी अलर्ट — नेपाल",
   "fpop.region":"प्रभावित क्षेत्र","fpop.issued":"जारी","fpop.source":"स्रोत","fpop.report":"आधिकारिक रिपोर्ट हेर्नुहोस् ↗",

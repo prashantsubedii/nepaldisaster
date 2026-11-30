@@ -1,0 +1,1 @@
+{"bounds":[[26.299,80.0012],[30.5215,88.2544]],"crs":"utm45","level":2,"cellMetres":240,"classes":{"high":">= 0.55","veryHigh":">= 0.70"},"pixels":{"inNepal":1015127,"high":32582,"veryHigh":2396},"source":"Kincey et al. (2023), National-scale rainfall-triggered landslide susceptibility, Nepal. Zenodo 10.5281/zenodo.8307964, CC BY 4.0"}
