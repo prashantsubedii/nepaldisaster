@@ -19,31 +19,31 @@
    IBM Plex / Archivo system; no gradients.
    ============================================================ */
 .about-head{ background:var(--paper-2); border-bottom:1px solid var(--line); text-align:center; padding:56px 20px 44px; }
-.about-head__eyebrow{ font-family:var(--f-cond); text-transform:uppercase; letter-spacing:.16em; font-size:.72rem; font-weight:700; color:var(--crimson); }
-.about-head__title{ font-family:var(--f-display); font-weight:900; font-size:clamp(2rem,5vw,3rem); letter-spacing:-.02em; color:var(--ink); line-height:1.06; margin:.32em 0 .28em; }
+.about-head__eyebrow{ font-family:var(--f-cond); text-transform:none; letter-spacing:0; font-size:0.75rem; font-weight:500; color:var(--crimson); }
+.about-head__title{ font-family:var(--f-display); font-weight:500; font-size:clamp(2rem,5vw,3rem); letter-spacing:-.02em; color:var(--ink); line-height:1.06; margin:.32em 0 .28em; }
 .about-head__sub{ color:var(--muted); font-size:1rem; max-width:580px; margin:0 auto; line-height:1.62; }
 
 .people{ max-width:900px; margin:0 auto; padding:44px 18px 82px; display:flex; flex-direction:column; gap:22px; }
 .person{
   display:grid; grid-template-columns:190px 1fr;
   background:var(--paper-2); border:1px solid var(--line); border-radius:12px;
-  overflow:hidden; box-shadow:0 2px 12px rgba(20,24,30,.05);
-  transition:box-shadow .16s ease, border-color .16s ease;
+  overflow:hidden; 
+  transition:border-color .16s ease;
 }
-.person:hover{ box-shadow:0 8px 26px rgba(20,24,30,.10); border-color:var(--line-strong); }
+.person:hover{ border-color:var(--line-strong); }
 .person__media{ display:grid; place-items:center; padding:28px 22px; background:var(--paper-3); border-right:1px solid var(--line); }
 .person__photo{ width:132px; height:132px; border-radius:14px; object-fit:cover; display:block; background:#fff; border:1px solid var(--line); box-shadow:0 4px 14px rgba(0,0,0,.08); }
 .person__photo--contain{ object-fit:contain; padding:14px; }
-.person__ph{ display:none; width:132px; height:132px; border-radius:14px; place-items:center; font-family:var(--f-display); font-weight:800; font-size:2.1rem; color:var(--crimson); background:#fff; border:1px solid var(--line); box-shadow:0 4px 14px rgba(0,0,0,.08); }
+.person__ph{ display:none; width:132px; height:132px; border-radius:14px; place-items:center; font-family:var(--f-display); font-weight:500; font-size:2rem; color:var(--crimson); background:#fff; border:1px solid var(--line); box-shadow:0 4px 14px rgba(0,0,0,.08); }
 
 .person__body{ padding:30px 34px; min-width:0; }
-.person__name{ font-family:var(--f-display); font-weight:800; font-size:clamp(1.45rem,3vw,1.9rem); letter-spacing:-.01em; margin:0 0 12px; color:var(--ink); line-height:1.12; }
-.person__role{ display:inline-block; font-family:var(--f-cond); text-transform:uppercase; letter-spacing:.06em; font-weight:700; font-size:.68rem; color:var(--crimson); border:1px solid var(--crimson); padding:5px 11px; border-radius:2px; }
-.person__bio{ color:var(--ink-2); font-size:.94rem; line-height:1.72; margin:17px 0 0; }
+.person__name{ font-family:var(--f-display); font-weight:500; font-size:clamp(1.45rem,3vw,1.9rem); letter-spacing:-.01em; margin:0 0 12px; color:var(--ink); line-height:1.12; }
+.person__role{ display:inline-block; font-family:var(--f-cond); text-transform:none; letter-spacing:0; font-weight:500; font-size:0.75rem; color:var(--crimson); border:1px solid var(--crimson); padding:5px 11px; border-radius:2px; }
+.person__bio{ color:var(--ink-2); font-size:1rem; line-height:1.72; margin:17px 0 0; }
 .person__tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:19px; }
-.person__tag{ font-family:var(--f-cond); text-transform:uppercase; letter-spacing:.05em; font-weight:700; font-size:.64rem; color:var(--ink-2); background:var(--paper-3); border:1px solid var(--line-strong); border-radius:2px; padding:5px 10px; }
+.person__tag{ font-family:var(--f-cond); text-transform:none; letter-spacing:0; font-weight:500; font-size:0.75rem; color:var(--ink-2); background:var(--paper-3); border:1px solid var(--line-strong); border-radius:2px; padding:5px 10px; }
 .person__links{ display:flex; flex-wrap:wrap; gap:9px; margin-top:21px; }
-.person__link{ display:inline-flex; align-items:center; gap:8px; font-family:var(--f-cond); text-transform:uppercase; letter-spacing:.05em; font-weight:700; font-size:.72rem; color:var(--ink); text-decoration:none; background:var(--paper-2); border:1px solid var(--line-strong); border-radius:2px; padding:8px 13px; transition:border-color .15s, color .15s; }
+.person__link{ display:inline-flex; align-items:center; gap:8px; font-family:var(--f-cond); text-transform:none; letter-spacing:0; font-weight:500; font-size:0.75rem; color:var(--ink); text-decoration:none; background:var(--paper-2); border:1px solid var(--line-strong); border-radius:2px; padding:8px 13px; transition:border-color .15s, color .15s; }
 .person__link svg{ width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 .person__link:hover{ border-color:var(--crimson); color:var(--crimson); }
 
@@ -117,22 +117,22 @@
         <button type="button" class="navdd__t" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.weather">Weather</span><svg class="navdd__car" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
         <div class="navdd__m" role="menu">
         <a href="weather.html"><b data-i18n="nav.wx.fc">Forecast &amp; Rain Warning</b><small data-i18n="nav.wx.fc.s">5-day forecast · DHM warning · live wind</small></a>
-        <a href="alerts.html"><b data-i18n="nav.alerts">Live Alert Map</b><small data-i18n="nav.alerts.s">Every warned district, plotted automatically</small></a>
+        <a href="alerts.html"><b data-i18n="nav.alerts">Live alert map</b><small data-i18n="nav.alerts.s">Every warned district, plotted automatically</small></a>
         </div>
       </div>
-      <a href="news.html" data-i18n="nav.news">Live News</a>
+      <a href="news.html" data-i18n="nav.news">Live news</a>
       <div class="navdd navdd--flood">
         <button type="button" class="navdd__t" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.flood">Floods</span><svg class="navdd__car" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
         <div class="navdd__m" role="menu">
         <a href="nepal-floods.html"><b data-i18n="nav.fl.ov">Flood Overview</b><small data-i18n="nav.fl.ov.s">Cause, timeline &amp; affected districts</small></a>
         <a href="stats.html"><b data-i18n="nav.fl.stats">Situation Details</b><small data-i18n="nav.stats.s">Deaths, missing, rescued — official figures</small></a>
-        <a href="missing.html"><b data-i18n="nav.missing">Missing Persons</b><small data-i18n="nav.missing.s">Search the list · how to report</small></a>
+        <a href="missing.html"><b data-i18n="nav.missing">Missing persons</b><small data-i18n="nav.missing.s">Search the list · how to report</small></a>
         <a href="rescue.html"><b data-i18n="nav.rescue">Rescued</b><small data-i18n="nav.rescue.s">Named NDRRMA rescue registry</small></a>
-        <a href="relief.html"><b data-i18n="nav.relief">Relief Fund</b><small data-i18n="nav.relief.s">Donate to the PM Disaster Relief Fund</small></a>
+        <a href="relief.html"><b data-i18n="nav.relief">Relief fund</b><small data-i18n="nav.relief.s">Donate to the PM Disaster Relief Fund</small></a>
         </div>
       </div>
       <a href="history.html" data-i18n="nav.history">History</a>
-      <a href="highway-updates.html" data-i18n="nav.highway">Highway Updates</a>
+      <a href="highway-updates.html" data-i18n="nav.highway">Highway updates</a>
     </div></div></nav>
 </header>
 
@@ -140,7 +140,7 @@
 
 <section class="about-head">
   <div class="about-head__eyebrow">NepalDisaster.com &diams; The People Behind It</div>
-  <h1 class="about-head__title">Builders &amp; Contributors</h1>
+  <h1 class="about-head__title">Builders &amp; contributors</h1>
   <p class="about-head__sub">The people who designed, built and maintain this open civic information service during the 2026 Nepal floods.</p>
 </section>
 
@@ -263,23 +263,23 @@
     <div>
       <h4 data-i18n="foot.sections">Sections</h4>
       <a href="index.html" data-i18n="nav.home">Home</a>
-      <a href="news.html" data-i18n="nav.news">Live News</a>
-      <a href="alerts.html" data-i18n="nav.alerts">Alert Map</a>
-      <a href="missing.html" data-i18n="nav.missing">Missing Persons</a>
-      <a href="relief.html" data-i18n="nav.relief">Relief Fund</a>
+      <a href="news.html" data-i18n="nav.news">Live news</a>
+      <a href="alerts.html" data-i18n="nav.alerts">Alert map</a>
+      <a href="missing.html" data-i18n="nav.missing">Missing persons</a>
+      <a href="relief.html" data-i18n="nav.relief">Relief fund</a>
       <a href="history.html" data-i18n="nav.history">History</a>
     </div>
     <div>
-      <h4>Quick Links</h4>
+      <h4>Quick links</h4>
       <a href="https://bipadportal.gov.np" target="_blank" rel="noopener">BIPAD Portal (NDRRMA)</a>
       <a href="https://nepalpolice.gov.np" target="_blank" rel="noopener">Nepal Police</a>
       <a href="https://www.nrcs.org" target="_blank" rel="noopener">Nepal Red Cross</a>
       <a href="https://opmcm.gov.np" target="_blank" rel="noopener">Office of the PM</a>
-      <a href="about-developer.html" style="color:var(--crimson);font-weight:600">About Developer ↗</a>
+      <a href="about-developer.html" style="color:var(--crimson);font-weight:500">About the developer ↗</a>
     </div>
   </div>
   <div class="wrap foot__bar">
-    <span>© <span data-year>2026</span> NEPALDISASTER.COM · <span data-i18n="foot.rights">Civic information service</span></span>
+    <span>© <span data-year>2026</span> NepalDisaster.com · <span data-i18n="foot.rights">Civic information service</span></span>
     <span data-i18n="foot.verify">Data provisional · Verify official sources before acting</span>
   </div>
 </footer>

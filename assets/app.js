@@ -839,25 +839,25 @@ const HISTORY = [
 const I18N = {
  en:{
   "brand.sub":"National Emergency Information Service",
-  "nav.home":"Home","nav.alerts":"Alert Map","nav.missing":"Missing Persons","nav.relief":"Relief Fund","nav.history":"History",
+  "nav.home":"Home","nav.alerts":"Alert map","nav.missing":"Missing persons","nav.relief":"Relief fund","nav.history":"History",
   "eas.label":"Active Event","eas.recent":"Recent event","eas.status":"National Status","clock.l":"NPT · Kathmandu",
   "nstat.badge":"All clear · Monitoring","nstat.updated":"Updated","nstat.whatwewatch":"What we are watching","nstat.recovery":"Flood recovery →",
   "hero.note.ok":"Status reflects official DHM, NDRRMA and Department of Roads feeds as of {date}. \"No active emergency\" means no nationwide warning is in force — localised hazards can still occur, so check the Weather and Live Alert Map pages before travelling, and always verify with official sources.",
   "la.allclear":"No active warnings","la.allclear.s":"No nationwide warning is currently in force. Open the live Alert Map for district-level river and rainfall conditions. Monitoring continues.",
-  "hero.eyebrow":"Active Disaster · Live Situation",
+  "hero.eyebrow":"Active disaster · live situation",
   "hero.note":"Early, provisional figures from the 11 October Budhi Gandaki flood in Gorkha — counts vary between outlets and will change as surveys continue. Live news and highway notices below update on their own; verify with Nepal Police and the local administration.",
-  "hero.help":"Emergency Helplines","hero.report":"Report an Incident",
+  "hero.help":"Emergency helplines","hero.report":"Report an Incident",
   "stat.deaths":"Confirmed Deaths","stat.missing":"Reported Missing","stat.foreign":"Foreign Nationals Missing","stat.rescued":"Total Rescued",
   "stat.bgHomes":"Homes Swept Away","stat.bgBridges":"Bridges Destroyed","stat.bgMarkets":"Market Bazaars Hit","stat.bgDeaths":"Deaths Reported",
-  "hwhome.eye":"Roads · Dashain travel · auto-updating","hwhome.h":"Highway & Travel","hwhome.more":"Full highway status →","hwhome.load":"Loading live road notices…","hwhome.none":"No live road notices right now — confirm your route on 103 before you travel.",
+  "hwhome.eye":"Roads · Dashain travel · auto-updating","hwhome.h":"Highway & travel","hwhome.more":"Full highway status →","hwhome.load":"Loading live road notices…","hwhome.none":"No live road notices right now — confirm your route on 103 before you travel.",
   "hwhome.note":"The flood is on the Budhi Gandaki in Gorkha, not the main highways — but Dashain traffic is heavy this week and rivers and slopes stay dangerous. Confirm your route with the traffic police (103) before you set off.",
-  "briefs.eye":"Latest · auto-updating","briefs.h":"Latest Disaster Briefs","briefs.more":"All news →","briefs.load":"Loading latest briefs…",
-  "fdet.back":"Back to home","fdet.eye":"Active event · full report","fdet.facts.eye":"Verified so far · figures will change","fdet.facts.h":"Key Facts","fdet.note":"Counts vary between outlets in the first hours of a disaster and will change as damage surveys continue. Verify with Nepal Police and the Gorkha district administration before acting.","fdet.src.eye":"Published reporting","fdet.src.h":"Sources",
+  "briefs.eye":"Latest · auto-updating","briefs.h":"Latest disaster briefs","briefs.more":"All news →","briefs.load":"Loading latest briefs…",
+  "fdet.back":"Back to home","fdet.eye":"Active event · full report","fdet.facts.eye":"Verified so far · figures will change","fdet.facts.h":"Key facts","fdet.note":"Counts vary between outlets in the first hours of a disaster and will change as damage surveys continue. Verify with Nepal Police and the Gorkha district administration before acting.","fdet.src.eye":"Published reporting","fdet.src.h":"Sources",
   "stat.sub.deaths":"Nepal Police · rising","stat.sub.missing":"incl. 592 foreign","stat.sub.foreign":"tourists & NRNs","stat.sub.rescued":"NDRRMA · live count","stat.tap":"Tap for breakdown →",
-  "sec.hl.eye":"Call for Help · Toll-free 24×7","sec.hl.h":"Emergency Helplines",
-  "hl.national":"National","hl.district":"Affected Districts","hl.more":"All helplines →",
+  "sec.hl.eye":"Call for help · toll-free 24×7","sec.hl.h":"Emergency helplines",
+  "hl.national":"National","hl.district":"Affected districts","hl.more":"All helplines →",
   "hl.note":"Source: NDRRMA emergency helpline notice. If a line is busy, dial 100 (Police) or 102 (Ambulance).",
-  "sec.news.eye":"From Published Reporting · Verify Independently","sec.news.h":"Latest Bulletins","news.more":"All bulletins →","nav.news":"Live News",
+  "sec.news.eye":"From published reporting · verify independently","sec.news.h":"Latest bulletins","news.more":"All bulletins →","nav.news":"Live news",
   "sec.rep.eye":"Community Channel","sec.rep.h":"Share This Page",
   "rep.inc.h":"Report an Incident","rep.inc.p":"Seen a landslide, blocked road, or people in danger? Call the district emergency line — it helps responders act faster.","rep.inc.btn":"Call DEOC 1234",
   "rep.sh.h":"Share This Page","rep.sh.p":"Forward verified helplines and alerts to people in affected areas. Do not forward rumours.",
@@ -865,10 +865,10 @@ const I18N = {
   "foot.about":"An independent civic information service aggregating publicly available disaster data for Nepal. Not an official government site — always verify critical information with official sources.",
   "foot.sections":"Sections","foot.sources":"Official Sources",
   "foot.rights":"Civic information service","foot.verify":"Data provisional · Verify official sources before acting",
-  "page.alerts.h":"Alert Map","page.alerts.p":"Impact zones and active warnings along the Bhote Koshi–Trishuli corridor, updated {date}. Coordinates are approximate. Live GDACS flood alerts (UN/EC) arrive separately every few minutes — open the bell in the header to read them.",
-  "page.missing.h":"Missing Persons","page.missing.p":"Report a missing person and use the official channels to trace people. This site does not maintain its own verified list.",
-  "page.relief.h":"Relief Fund","page.relief.p":"Official Prime Minister's relief fund account details, transcribed from the PMO notice. Verify every detail before transferring.",
-  "page.history.h":"Disaster History","page.history.p":"Choose any major disaster in Nepal to read a detailed, section-by-section account drawn live from Wikipedia — for record and preparedness.",
+  "page.alerts.h":"Alert map","page.alerts.p":"Impact zones and active warnings along the Bhote Koshi–Trishuli corridor, updated {date}. Coordinates are approximate. Live GDACS flood alerts (UN/EC) arrive separately every few minutes — open the bell in the header to read them.",
+  "page.missing.h":"Missing persons","page.missing.p":"Report a missing person and use the official channels to trace people. This site does not maintain its own verified list.",
+  "page.relief.h":"Relief fund","page.relief.p":"Official Prime Minister's relief fund account details, transcribed from the PMO notice. Verify every detail before transferring.",
+  "page.history.h":"Disaster history","page.history.p":"Choose any major disaster in Nepal to read a detailed, section-by-section account drawn live from Wikipedia — for record and preparedness.",
   "hist.lives":"Lives lost",
   "mf.h":"Keep a note on a missing person","mf.name":"Full name","mf.age":"Age","mf.gender":"Gender","mf.seen":"Last seen location","mf.date":"Last seen (date)","mf.contact":"Contact number","mf.desc":"Identifying details","mf.photo":"Photo","mf.drop":"Click to attach a recent photo","mf.submit":"Save note on this device",
   "mf.note":"This form does not transmit to authorities. It saves an unverified note in your browser so you can relay details to Nepal Police / ICRC Restoring Family Links. For a life-threatening emergency dial 100.",
@@ -1042,7 +1042,7 @@ function renderTicker(){
   const track=$("#tickerTrack"); if(!track) return;
   let items;
   if(LIVE_NEWS && LIVE_NEWS.length){
-    items=LIVE_NEWS.slice(0,14).map(n=>`<span class="ticker__item"><span class="src">${esc((n.source||"NEWS").toUpperCase().slice(0,24))}</span>${esc(n.title)}</span>`).join("");
+    items=LIVE_NEWS.slice(0,14).map(n=>`<span class="ticker__item"><span class="src">${esc(n.source||"News")}</span>${esc(n.title)}</span>`).join("");
   }else{
     items=TICKER.map(x=>`<span class="ticker__item"><span class="src">${esc(x.src)}</span>${esc(TL(x))}</span>`).join("");
   }
@@ -1148,7 +1148,7 @@ function renderBriefs(){
   if(LIVE_NEWS && LIVE_NEWS.length){
     g.innerHTML=LIVE_NEWS.slice(0,6).map(n=>`
       <a class="brief" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">
-        <span class="brief__src mono">${esc((n.source||"NEWS").toUpperCase().slice(0,18))}</span>
+        <span class="brief__src mono">${esc(n.source||"News")}</span>
         <span class="brief__t">${esc(n.title)}</span>
         <span class="brief__d mono">${esc(newsDate(n))}</span>
       </a>`).join("");
@@ -1157,7 +1157,7 @@ function renderBriefs(){
   if(typeof NEWS!=="undefined" && NEWS.length){
     g.innerHTML=NEWS.slice(0,6).map(n=>{const id=NEWS.indexOf(n);return `
       <a class="brief" href="news.html?id=${id}">
-        <span class="brief__src mono">${esc((n.src||"NEWS").toUpperCase().slice(0,18))}</span>
+        <span class="brief__src mono">${esc(n.src||"News")}</span>
         <span class="brief__t">${esc(TL(n.title))}</span>
         <span class="brief__d mono">${esc(n.time||"")}</span>
       </a>`;}).join("");
@@ -1172,12 +1172,10 @@ function renderNews(limit){
     const live = limit?LIVE_NEWS.slice(0,limit):LIVE_NEWS;
     g.innerHTML=live.map(n=>`
       <a class="news news--watch news--live" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" aria-label="${esc(n.title)}">
-        <div class="news__cover" aria-hidden="true"><span class="news__cover-k">${esc(t("news.live"))}</span><span class="news__cover-t">${esc(n.source||"")}</span><span class="news__cover-d">${esc(newsDate(n))}</span></div>
         <div class="news__body">
-          <div class="news__meta"><span class="tagsq tagsq--watch">${esc(t("news.live"))}</span><span class="news__time mono">${esc(newsDate(n))}</span></div>
+          <div class="news__meta"><span class="news__time mono">${esc(n.source||"")}${n.source?" · ":""}${esc(newsDate(n))}</span></div>
           <h3>${esc(n.title)}</h3>
-          <div class="news__src">SRC · ${esc(n.source)}</div>
-          <div class="news__read">${esc(t("news.source"))} ↗</div>
+          <div class="news__read">${esc(t("news.source"))}</div>
         </div>
       </a>`).join("");
     return;
@@ -1190,7 +1188,7 @@ function renderNews(limit){
         <div class="news__meta"><span class="tagsq tagsq--${n.sev}">${esc(TL(n.tag))}</span><span class="news__time mono">${esc(n.time)}</span></div>
         <h3>${esc(TL(n.title))}</h3>
         <p>${esc(TL(n.body))}</p>
-        <div class="news__src">SRC · ${esc(n.src)}</div>
+        <div class="news__src">${esc(n.src)}</div>
         <div class="news__read">${esc(t("news.read"))} →</div>
       </div>
     </article>`;}).join("");
@@ -1302,7 +1300,6 @@ async function fetchDistrictWarnings(){
   if(usable(j)) LIVE_WARN=j;
   LIVE_WARN_TRIED=true;
   renderTodayWarningsSection(); renderSituation(); renderLatestAlerts(); renderWarnMap(); renderHome();
-  setTimeout(()=>$$(".sit__n").forEach(countUp),30);
   return !!LIVE_WARN;
 }
 
@@ -1451,7 +1448,7 @@ function renderTodayWarningsSection(){
   </section>`;
 }
 
-function popup(a){return `<div style="font-family:var(--f-mono);font-size:12px"><strong>${esc(TL(a.place))}</strong><br>${esc(a.sev.toUpperCase())} · ${esc(TL(a.desc))}<br>${a.lat.toFixed(4)}, ${a.lng.toFixed(4)}</div>`;}
+function popup(a){return `<div style="font-family:var(--f-mono);font-size:0.75rem"><strong>${esc(TL(a.place))}</strong><br>${esc(capWord(a.sev))} · ${esc(TL(a.desc))}<br>${a.lat.toFixed(4)}, ${a.lng.toFixed(4)}</div>`;}
 /* =========================================================================
    LIVE ALERT MAP — every district BIPAD (DHM river + rainfall stations, Dept.
    of Roads) has warned in the current window, plotted automatically.
@@ -2687,7 +2684,7 @@ function setBurger(open){
    closes. Inside the mobile burger menu they expand in place.
    ========================================================================= */
 Object.assign(I18N.en,{
-  "nav.flood":"Floods","nav.fl.stats":"Situation Details","nav.wx.fc":"Forecast & Rain Warning","nav.wx.fc.s":"5-day forecast · DHM warning · live wind",
+  "nav.flood":"Floods","nav.fl.stats":"Situation Details","nav.wx.fc":"Forecast & rain warning","nav.wx.fc.s":"5-day forecast · DHM warning · live wind",
   "nav.alerts.s":"Every warned district, plotted automatically","nav.fl.ov":"Flood Overview","nav.fl.ov.s":"Cause, timeline & affected districts",
   "nav.stats.s":"Deaths, missing, rescued — official figures","nav.missing.s":"Search the list · how to report",
   "nav.rescue.s":"Named NDRRMA rescue registry","nav.relief.s":"Donate to the PM Disaster Relief Fund"
@@ -2714,73 +2711,8 @@ function wireNavDropdowns(){
   document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeAll(); });
 }
 
-/* =========================================================================
-   MOTION LAYER — the "live monitoring" feel, kept cheap and safe.
-   - Animated navy surfaces (.fx): a drifting topographic-contour field, a
-     slow radar sweep and falling rain on the masthead, hero and footer.
-     Transform/opacity only, on their own layers — never background-position,
-     which would repaint the whole header every frame on low-end phones.
-   - Scroll reveal: ONLY elements that start below the fold are ever hidden,
-     so nothing already on screen can get stuck invisible (the backgrounded-tab
-     trap that bit the popups). Re-rendered cards just appear.
-   - Count-up on headline figures, aborted the moment anything else (a live
-     refresh) writes the number, and skipped in hidden tabs.
-   All of it is off under prefers-reduced-motion.
-   ========================================================================= */
-const _RM=()=>window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-function injectFx(){
-  const add=(host,kind)=>{
-    if(!host || host.querySelector(":scope > .fx")) return;
-    const fx=document.createElement("div");
-    fx.className="fx fx--"+kind; fx.setAttribute("aria-hidden","true");
-    fx.innerHTML='<i class="fx__topo"></i><i class="fx__sweep"></i>'+(kind!=="foot"?'<i class="fx__rain"></i>':"")+(kind==="hd"?'<i class="fx__scan"></i>':"");
-    host.insertBefore(fx, host.firstChild);
-    host.classList.add("has-fx");
-  };
-  add($(".hd"),"hd"); add($(".hero"),"hero"); add($(".foot"),"foot"); add($(".pagehead"),"page");
-}
-const REVEAL_SEL=".sec-head,.hl,.news,.acard,.sit,.pcard,.sd,.wx-card,.qa-btn,.hwcard,.hwroute,.windbox,.mapwrap,.rwarn,.wx-warn,.histpick__b,.omrow,.mcard,.hist";
-let _revIO=null;
-function _revealScan(root){
-  if(!_revIO) return;
-  const vh=window.innerHeight||800;
-  (root||document).querySelectorAll(REVEAL_SEL).forEach(el=>{
-    if(el.dataset.rv) return; el.dataset.rv="1";
-    const r=el.getBoundingClientRect();
-    if(r.top<vh*0.92) return;                 // already on (or near) screen: never hide it
-    const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;
-    el.style.setProperty("--rv-d",(Math.min(sib,5)*70)+"ms");
-    el.classList.add("rv-wait"); _revIO.observe(el);
-  });
-}
-function initReveal(){
-  if(_RM() || !("IntersectionObserver" in window)) return;
-  _revIO=new IntersectionObserver(es=>es.forEach(e=>{
-    if(!e.isIntersecting) return;
-    e.target.classList.remove("rv-wait"); e.target.classList.add("rv-in"); _revIO.unobserve(e.target);
-  }),{rootMargin:"0px 0px -6% 0px",threshold:.08});
-  _revealScan();
-  let q=null;
-  new MutationObserver(()=>{ clearTimeout(q); q=setTimeout(()=>_revealScan(),120); })
-    .observe(document.querySelector("main")||document.body,{childList:true,subtree:true});
-}
-function countUp(el){
-  if(!el || el.dataset.cu || _RM() || document.hidden) return;
-  const txt=el.textContent.trim();
-  if(!/^[0-9][0-9,]*$/.test(txt)) return;     // ASCII integers only (skip Devanagari / "—")
-  el.dataset.cu="1";
-  const target=+txt.replace(/,/g,""); if(!target) return;
-  const fmt=n=>Math.round(n).toLocaleString("en-US"), t0=performance.now(), dur=1100;
-  let last=null;
-  const step=now=>{
-    if(last!==null && el.textContent!==last) return;          // someone else updated it: stop
-    const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3);
-    last=fmt(target*e); el.textContent=last;
-    if(k<1) requestAnimationFrame(step); else el.textContent=txt;
-  };
-  requestAnimationFrame(step);
-}
-function runCountUps(){ $$(".hstat .n, .sit__n, .sd__n").forEach(countUp); }
+/* The old motion layer (animated backgrounds, staggered scroll reveal,
+   count-up numbers) was removed in the design clean-up: see DESIGN_RULES.md. */
 
 function wire(){
   // lang toggle
@@ -2823,11 +2755,10 @@ function wire(){
   heroSlideshow();
   // year
   $$("[data-year]").forEach(e=>e.textContent=new Date().getFullYear());
-  injectChrome(); injectFx(); wireNavDropdowns();
+  injectChrome(); wireNavDropdowns();
   initMap(); initMissingForm(); initHistoryDetail();
   setLang(LANG);
   tickClocks(); setInterval(tickClocks,1000);
-  initReveal(); setTimeout(runCountUps,60);
   // Render the stamp, but do NOT record a sync: nothing has been fetched yet,
   // and passing nptNow() here would have the page vouch for figures no source
   // had confirmed. The first liveRefresh() below sets it for real.
@@ -2922,25 +2853,25 @@ Object.assign(I18N.en,{
   "map.size":"Disc size = number of alerts · dots = reporting stations",
   "wind.eye":"Live · ECMWF model via Windy.com","wind.h":"Bay of Bengal depression — live wind map","wind.open":"Open on Windy ↗",
   "wind.p":"Animated surface wind and pressure for the Bay of Bengal and Nepal. Follow the circulation as the depression tracks west-northwest toward Nepal.",
-  "page.alerts.h":"Live Alert Map","page.alerts.p":"Every district with a live DHM river, rainfall or Department of Roads alert on the BIPAD portal, plotted automatically and refreshed every minute. Discs are coloured by the worst level in each district. Use the switches above the map to show river stations, rain, earthquakes, satellite rain, fire hotspots and landslide risk zones.",
-  "sit.h":"Current Situation","sit.crit":"Critical","sit.warn":"Warnings","sit.adv":"Advisories",
+  "page.alerts.h":"Live alert map","page.alerts.p":"Every district with a live DHM river, rainfall or Department of Roads alert on the BIPAD portal, plotted automatically and refreshed every minute. Discs are coloured by the worst level in each district. Use the switches above the map to show river stations, rain, earthquakes, satellite rain, fire hotspots and landslide risk zones.",
+  "sit.h":"Current situation","sit.crit":"Critical","sit.warn":"Warnings","sit.adv":"Advisories",
   "sit.crit.s":"districts with a river above danger level","sit.warn.s":"districts with a river above warning level","sit.adv.s":"districts with rainfall or road alerts",
   "sit.src":"District alerts · BIPAD portal (NDRRMA) · last {h} h","sit.off":"Live district feed unreachable — counts unavailable, see the Alert Map","sit.load":"Loading live district alerts…",
-  "sev.crit":"CRITICAL","sev.warn":"WARNING","sev.adv":"ADVISORY","sev.safe":"RESOLVED",
+  "sev.crit":"Critical","sev.warn":"Warning","sev.adv":"Advisory","sev.safe":"Resolved",
   "la.h":"Latest Alerts","la.eye":"Warnings · Live","la.more":"All alerts →","la.details":"View details →",
   "la.rain":"Heavy rain","la.river":"River level","la.road":"Road","la.national":"Nationwide · DHM",
   "la.off":"The live district feed could not be reached, so only the national warning is shown.",
-  "ln.h":"Latest News","res.h":"Emergency Resources","res.roads":"Highway Updates",
+  "ln.h":"Latest News","res.h":"Emergency Resources","res.roads":"Highway updates",
   "map.h":"Live Disaster Map","map.eye":"Flood-affected corridor · Rasuwa → Chitwan","map.more":"Full alert map →",
   "rw.updated":"Updated","rw.view":"View alert","rw.map":"View map",
   "nav.weather":"Weather",
   "rw.precautions":"Precautions",
-  "rw.forecast":"Weather forecast →","rw.allprec":"All precautions","rw.highway":"Highway precautions","rw.riskflag":"HIGH RISK","rw.details":"Full report & safety →","rw.recent":"RECENT EVENT · NOT AN ACTIVE WARNING",
+  "rw.forecast":"Weather forecast →","rw.allprec":"All precautions","rw.highway":"Highway precautions","rw.riskflag":"High risk","rw.details":"Full report & safety →","rw.recent":"Recent event · not an active warning",
   "wx.now.rain":"rain","wx.now.hum":"humidity","wx.hi":"Hi","wx.lo":"Lo","wx.rain":"Rain","wx.pop":"Chance",
   "wx.loading":"Loading the live forecast…","wx.fail":"The live forecast could not be reached right now. Follow the DHM warning above and check dhm.gov.np.",
-  "wx.forecast.eye":"5-Day Forecast · Live","wx.forecast.h":"Forecast for flood-hit & at-risk districts",
+  "wx.forecast.eye":"5-day forecast · live","wx.forecast.h":"Forecast for flood-hit & at-risk districts",
   "wx.attrib":"Live data from Open-Meteo, refreshed every 15 minutes. Rainfall totals are per day; \"Chance\" is the peak probability of precipitation. Treat as guidance and defer to DHM (dhm.gov.np) for official warnings.",
-  "page.weather.h":"Weather & Rainfall Warning","page.weather.p":"The live DHM heavy-rain warning and a 5-day forecast for the flood-hit corridor and the provinces named in today's alert.",
+  "page.weather.h":"Weather & rainfall warning","page.weather.p":"The live DHM heavy-rain warning and a 5-day forecast for the flood-hit corridor and the provinces named in today's alert.",
   "qa.flood.k":"Flood Situation","qa.flood.t":"Flood Stats →","qa.wx.k":"Live Forecast","qa.wx.t":"Weather & Rain Warning →","qa.climate.k":"Cause & Context","qa.climate.t":"Nepal Climate Action →"
 });
 Object.assign(I18N.ne,{
@@ -2974,24 +2905,24 @@ Object.assign(I18N.ne,{
    v3 ADDITIONS — notifications, GLOF alert, live images, gallery, news page
    ========================================================================= */
 Object.assign(I18N.en,{
-  "news.read":"Read full bulletin","news.live":"LIVE",
-  "npop.eye":"Latest update","npop.badge":"JUST IN","npop.read":"Read the full story ↗","npop.all":"All bulletins",
+  "news.read":"Read full bulletin","news.live":"Live",
+  "npop.eye":"Latest update","npop.badge":"Just in","npop.read":"Read the full story ↗","npop.all":"All bulletins",
   "npop.dismiss":"Dismiss","npop.auto":"Newest headline · checked every 10 minutes","npop.more":"more new headlines",
   "npop.brief.read":"Read the full report ↗",
   "theme.light":"Light mode · switch to dark","theme.dark":"Dark mode · switch to light",
-  "notif.h":"Alerts","notif.eye":"Signal Feed","notif.clear":"Clear all","notif.empty":"No active alerts.","notif.count":"active","notif.enable":"Notify me",
-  "fpop.eye":"Risky Flood Alert","fpop.red":"RED · SEVERE","fpop.orange":"ORANGE · RISKY","fpop.title":"Flood alert — Nepal",
+  "notif.h":"Alerts","notif.eye":"Signal feed","notif.clear":"Clear all","notif.empty":"No active alerts.","notif.count":"active","notif.enable":"Notify me",
+  "fpop.eye":"Risky Flood Alert","fpop.red":"Red · severe","fpop.orange":"Orange · risky","fpop.title":"Flood alert — Nepal",
   "fpop.region":"Affected area","fpop.issued":"Issued","fpop.source":"Source","fpop.report":"View official report ↗",
-  "fpop.dismiss":"Dismiss","fpop.view":"See all alerts","fpop.auto":"Auto-checked every few minutes · GDACS (UN/EC)","fpop.live":"LIVE",
-  "warn.badge":"TODAY · HIGH ALERT","warn.eye":"Today's Flood Warning","warn.count":"districts on flood / landslide watch","warn.legend":"Red = under today's riverside alert (NDRRMA)","warn.reopen":"Today's district warnings","warn.sevlabel":"Riverside alert today",
-  "warn.live.badge":"LIVE · OFFICIAL FEED","warn.live.h":"Today's Flood, Rainfall & Road Alerts",
+  "fpop.dismiss":"Dismiss","fpop.view":"See all alerts","fpop.auto":"Auto-checked every few minutes · GDACS (UN/EC)","fpop.live":"Live",
+  "warn.badge":"Today · high alert","warn.eye":"Today's Flood Warning","warn.count":"districts on flood / landslide watch","warn.legend":"Red = under today's riverside alert (NDRRMA)","warn.reopen":"Today's district warnings","warn.sevlabel":"Riverside alert today",
+  "warn.live.badge":"Live · official feed","warn.live.h":"Today's flood, rainfall & road alerts",
   "warn.live.sub":"{d} districts carrying {a} active alerts in the last {h} hours, from NDRRMA's BIPAD portal — DHM river and rainfall stations plus Department of Roads closures.",
   "warn.loading":"Loading today's official alerts…",
-  "warn.stale.badge":"CACHED BULLETIN","warn.stale.note":"The live NDRRMA feed could not be reached, so this is the last bulletin stored with the site. Treat it as background, not as today's warning, and check the official portal before acting.",
+  "warn.stale.badge":"Cached bulletin","warn.stale.note":"The live NDRRMA feed could not be reached, so this is the last bulletin stored with the site. Treat it as background, not as today's warning, and check the official portal before acting.",
   "warn.s.districts":"districts","warn.s.rivers":"river stations","warn.s.roads":"roads closed","warn.s.crit":"above danger level",
   "warn.h.districts":"Districts with active alerts","warn.h.rivers":"River stations","warn.h.rivers.x":"level against the station's own warning and danger marks","warn.h.roads":"Roads closed","warn.h.rain":"Heavy rainfall",
   "warn.k.river":"flood","warn.k.rain":"rain","warn.k.road":"road",
-  "warn.st.danger":"ABOVE DANGER","warn.st.warn":"ABOVE WARNING","warn.lvl.warn":"warn","warn.lvl.dngr":"danger",
+  "warn.st.danger":"Above danger","warn.st.warn":"Above warning","warn.lvl.warn":"warn","warn.lvl.dngr":"danger",
   "warn.trend.rising":"rising","warn.trend.falling":"falling","warn.trend.steady":"steady",
   "warn.ago.min":"updated {n} min ago","warn.ago.hr":"updated {n} h ago","warn.ago.day":"updated {n} days ago",
   "warn.do.h":"What to do:","warn.do.p":"If you are on a riverbank or below a steep slope in one of these districts, move to higher ground now. Do not cross a flooded road or an active landslide. Confirm any journey with the local traffic office on 103.",
@@ -2999,12 +2930,12 @@ Object.assign(I18N.en,{
   "warn.strip":"{r} is above its danger level — {d}. Move off the banks.",
   "glof.tag":"GLOF Watch",
   "gallery.eye":"From the Affected Areas","gallery.h":"Ground Gallery","gallery.load":"Loading photos…","gallery.none":"Photos could not be loaded right now. See the official article.","gallery.loadall":"View all photos →","page.gallery.h":"Photo Gallery","page.gallery.p":"Photographs from the affected areas, from published news sources and Wikimedia. Verify context independently.",
-  "page.news.h":"Live Bulletins","page.news.p":"Detailed reporting on the current disaster, compiled from published and official sources. Verify independently.",
+  "page.news.h":"Live bulletins","page.news.p":"Detailed reporting on the current disaster, compiled from published and official sources. Verify independently.",
   "news.back":"← All bulletins","news.source":"Read at original source ↗","news.overview":"Situation overview","news.overview.src":"Live from Wikipedia · 2026 China–Nepal floods",
   "hist.readmore":"Read full article on Wikipedia ↗","hist.loading":"Loading details from Wikipedia…","hist.tap":"Tap for details",
   "hist.choose":"Choose a disaster","hist.year":"Year","hist.kind":"Type","hist.err":"Full details are unavailable right now — open the Wikipedia article below.",
   "relief.scan":"Scan to donate","relief.fonepay":"Fonepay — PM Disaster Relief Fund","relief.fonepay.p":"Scan this Fonepay QR with any Nepali banking or wallet app to donate to the Prime Minister's relief fund.",
-  "nav.highway":"Highway Updates",
+  "nav.highway":"Highway updates",
   "nav.help":"Helping Hand",
   "hh.band.tag":"New","hh.band.h":"Helping Hand — ask for help, or offer it","hh.band.p":"Food, drinking water, shelter, medicine, blood, transport. Post what you need or what you can give, and find people near you.","hh.band.cta":"Open the board →",
   "page.hh.eye":"Community Mutual Aid","page.hh.h":"Helping Hand","page.hh.p":"A public board for the two halves of a disaster response that rarely find each other in time: people who need food, water, shelter, medicine, blood or a way out, and people nearby who have those things to give. Post either side, search by district, and call directly.",
@@ -3029,19 +2960,19 @@ Object.assign(I18N.en,{
   "hh.f.detail.need":"What exactly do you need, and by when?","hh.f.detail.offer":"What can you provide, how much, and where can you deliver or receive?",
   "hh.f.phone":"Phone number","hh.f.consent":"Show my phone number publicly so people can reach me",
   "hh.c.food":"Food","hh.c.water":"Drinking water","hh.c.shelter":"Shelter","hh.c.medical":"Medical / medicine","hh.c.blood":"Blood donation","hh.c.rescue":"Rescue / evacuation","hh.c.transport":"Transport","hh.c.clothing":"Clothing & bedding","hh.c.baby":"Baby & child supplies","hh.c.hygiene":"Hygiene & sanitation","hh.c.power":"Power & charging","hh.c.volunteer":"Volunteers","hh.c.money":"Cash / relief fund","hh.c.other":"Other",
-  "hh.u.critical":"CRITICAL","hh.u.urgent":"URGENT","hh.u.normal":"Normal",
+  "hh.u.critical":"Critical","hh.u.urgent":"Urgent","hh.u.normal":"Normal",
   "hh.k.need":"Needs help","hh.k.offer":"Offering help","hh.all":"All",
   "hh.search":"Search district, place or need…","hh.people":"people","hh.nocontact":"No public contact — reply through a local relief point",
-  "hh.markdone":"Mark as resolved","hh.resolved":"RESOLVED","hh.flag":"Report","hh.flag.confirm":"Report this post as fake, abusive or a scam?","hh.flag.ok":"Reported. Thank you — posts reported by several people are hidden automatically.",
+  "hh.markdone":"Mark as resolved","hh.resolved":"Resolved","hh.flag":"Report","hh.flag.confirm":"Report this post as fake, abusive or a scam?","hh.flag.ok":"Reported. Thank you — posts reported by several people are hidden automatically.",
   "hh.now":"just now","hh.min":"{n} min ago","hh.hr":"{n} h ago","hh.day":"{n} d ago",
   "hh.loading":"Loading the board…","hh.empty":"Nothing matches that filter yet. Try 'All', or be the first to post.","hh.empty.off":"The board could not be loaded. Use the helplines above.",
   "hh.sending":"Posting…","hh.posted":"Posted to the board.","hh.doneok":"Marked as resolved.",
   "hh.err.required":"District and details are both required.","hh.err.phone":"Add a phone number, or untick the box.","hh.err.send":"Could not post. Check your connection and try again.",
   "hh.off.h":"The shared board is offline","hh.off.p":"Posts cannot be saved or loaded right now, so nothing you write here would reach anyone. Please use the emergency helplines above instead.","hh.off.form":"Posting is disabled while the board is offline — your message would not reach anyone. Use the helplines above.",
   "hh.legend":"Posts are submitted by the public, are not verified by NepalDisaster.com, and expire after 21 days.",
-  "page.hw.eye":"Roads & Mobility","page.hw.h":"Highway Updates","page.hw.p":"Live status of Nepal's major highways — open, closed and one-way sections by province, with the reason, expected reopening and safe detours. Verify locally before you travel.",
+  "page.hw.eye":"Roads & mobility","page.hw.h":"Highway updates","page.hw.p":"Live status of Nepal's major highways — open, closed and one-way sections by province, with the reason, expected reopening and safe detours. Verify locally before you travel.",
   "hw.updated":"Updated","hw.refresh":"Refresh","hw.all":"All","hw.f.closed":"Closed","hw.f.oneway":"One-way","hw.f.open":"Open",
-  "hw.st.closed":"CLOSED","hw.st.oneway":"ONE-WAY","hw.st.caution":"CAUTION","hw.st.open":"OPEN",
+  "hw.st.closed":"Closed","hw.st.oneway":"One-way","hw.st.caution":"Caution","hw.st.open":"Open",
   "hw.reason":"Reason","hw.eta":"Est. reopening","hw.detour":"Detour","hw.contact":"Contact","hw.since":"Status","hw.route":"route",
   "hw.hero":"Road command","hw.hero.closed":"highways closed","hw.hero.line":"{o} one-way · {c} on caution · {open} open · {t} routes monitored",
   "hw.critical":"Critical — closed & restricted","hw.critical.sub":"Plan around these before you travel","hw.other":"Other routes by province",
@@ -3505,7 +3436,7 @@ function openNewsPopup(pick){
       <h3 class="npop__h">${titleHTML}</h3>
       ${body?`<p class="npop__body">${esc(body)}</p>`:""}
       ${figs}
-      ${src?`<div class="npop__src">SRC · ${esc(src)}</div>`:""}
+      ${src?`<div class="npop__src">${esc(src)}</div>`:""}
       <div class="npop__actions">
         <a class="btn btn--primary btn--sm" href="${esc(safeUrl(href))}"${ext?' target="_blank" rel="noopener"':''}>${esc(pick.pinned?t("npop.brief.read"):t("npop.read"))}</a>
         <a class="btn btn--ghost btn--sm" href="news.html">${esc(t("npop.all"))}</a>
@@ -3709,7 +3640,7 @@ function openWarningsPopup(){
           <button class="btn btn--ghost" id="fpopEnable"${notifSupported()&&Notification.permission==="default"?"":" hidden"}>${BELL_ICO}<span>${esc(t("notif.enable"))}</span></button>
           <button class="btn btn--ghost" id="fpopMore">${esc(t("fpop.view"))}</button>
         </div>
-        <div class="fpop__foot">SRC · ${esc(src)}</div>
+        <div class="fpop__foot">${esc(src)}</div>
       </div>
     </div>`;
   pop.setAttribute("aria-hidden","false");
@@ -4048,7 +3979,7 @@ function injectChrome(){
     const hw=document.createElement("a");
     hw.href="highway-updates.html";
     hw.setAttribute("data-i18n","nav.highway");
-    hw.textContent="Highway Updates";
+    hw.textContent="Highway updates";
     const after=navInner.querySelector('a[href="alerts.html"]');
     if(after && after.nextSibling) navInner.insertBefore(hw, after.nextSibling);
     else if(after) navInner.appendChild(hw);
@@ -4089,7 +4020,7 @@ function injectChrome(){
   if(!$("#notif")){
     const scrim=document.createElement("div"); scrim.className="scrim"; scrim.id="scrim"; document.body.appendChild(scrim);
     const p=document.createElement("aside"); p.className="notif"; p.id="notif"; p.setAttribute("aria-label","Alerts"); p.setAttribute("aria-hidden","true");
-    p.innerHTML=`<div class="notif__h"><div><span class="eyebrow" data-i18n="notif.eye">Signal Feed</span><h3 data-i18n="notif.h">Alerts</h3></div><button class="notif__x" id="notifX" aria-label="Close">${XICON}</button></div>
+    p.innerHTML=`<div class="notif__h"><div><span class="eyebrow" data-i18n="notif.eye">Signal feed</span><h3 data-i18n="notif.h">Alerts</h3></div><button class="notif__x" id="notifX" aria-label="Close">${XICON}</button></div>
       <button class="notif__warn" id="warnReopen"><span class="notif__warn-l">${XTRI}<span data-i18n="warn.reopen">Today's district warnings</span></span><span class="notif__warn-n mono" id="warnReopenN"></span></button>
       <div class="notif__bar"><span class="lbl"><span id="notifCount">0</span> <span data-i18n="notif.count">active</span></span><button class="notif__enable" id="notifEnable" hidden>${BELL_ICO}<span class="ntf-lbl" data-i18n="notif.enable">Notify me</span></button><button class="notif__clear" id="notifClear" data-i18n="notif.clear">Clear all</button></div>
       <div class="notif__list" id="notifList"></div>`;
@@ -4142,7 +4073,7 @@ function renderNotifs(){
     <div class="nrow nrow--${n.sev}">
       <div class="nrow__t"><span class="nrow__tag">${esc(TL(n.tag))}</span><span class="nrow__time mono">${esc(n.time)}</span></div>
       <div class="nrow__msg">${esc(TL(n.msg))}</div>
-      <div class="nrow__src">SRC · ${esc(n.src)}${n.url?` · <a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" style="color:var(--crimson)">${esc(t("news.source"))}</a>`:""}</div>
+      <div class="nrow__src">${esc(n.src)}${n.url?` · <a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" style="color:var(--crimson)">${esc(t("news.source"))}</a>`:""}</div>
     </div>`).join("");
 }
 
@@ -4241,10 +4172,10 @@ async function newsDetail(root,id){
       <div style="margin:0 0 12px"><span class="tagsq tagsq--${n.sev}">${esc(TL(n.tag))}</span></div>
       ${n.img?`<div id="artThumb"><div class="article__thumb" style="height:260px;display:grid;place-items:center">${THUMB_PH}</div></div>`:""}
       <h1>${esc(TL(n.title))}</h1>
-      <div class="article__meta"><span>${esc(n.time)}</span><span>SRC · ${esc(n.src)}</span></div>
+      <div class="article__meta"><span>${esc(n.time)}</span><span>${esc(n.src)}</span></div>
       <p class="article__lead">${esc(TL(n.body))}</p>
       <p>${esc(TL(n.long))}</p>
-      <div class="article__src"><span class="livechip"><i></i> ${esc(t("news.overview"))}</span> <span class="mono" style="font-size:.66rem;color:var(--muted)">${esc(t("news.overview.src"))}</span><div id="wikiOv" style="margin-top:8px">…</div></div>
+      <div class="article__src"><span class="livechip"><i></i> ${esc(t("news.overview"))}</span> <span class="mono" style="font-size:0.75rem;color:var(--muted)">${esc(t("news.overview.src"))}</span><div id="wikiOv" style="margin-top:8px">…</div></div>
       <div class="row-wrap" style="margin-top:8px">
         <a class="btn btn--primary" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(t("news.source"))}</a>
         <button class="btn btn--ghost" id="artBack2">${esc(t("news.back2"))}</button>
@@ -4267,18 +4198,18 @@ Object.assign(I18N.en,{
   "stat.tap":I18N.en["stat.tap"]||"Tap for breakdown →",
   "news.back2":"← Back","news.prev":"‹ Prev","news.next":"Next ›",
   "sync.updated":"Synced","sync.auto":"live · every 10 min","eas.onset":"Elapsed since onset","nav.stats":"Details","nav.seo":"SEO Page","nav.about":"About Dev",
-  "page.stats.h":"Detailed Situation Figures","page.stats.p":"Category-wise breakdown from NDRRMA and Nepal Police, compiled from published situation reports. All figures are provisional and being revised.",
+  "page.stats.h":"Detailed situation figures","page.stats.p":"Category-wise breakdown from NDRRMA and Nepal Police, compiled from published situation reports. All figures are provisional and being revised.",
   "stats.src":"Source","stats.na":"Awaiting official figures — see the NDRRMA situation report.","stats.official":"NDRRMA situation report ↗","stats.fb":"NDRRMA updates (Facebook) ↗","stats.field":"Field updates · mirvictor ↗",
   "stats.disclaimer":"Provisional figures as of {date}. Headline numbers refresh automatically every 10 minutes from the NDRRMA rescue API, this site’s curated official feed and the Wikipedia article, in that order of authority. Totals differ between sources and are revised often. This page does not replace official NDRRMA / Nepal Police bulletins — verify before republishing.",
-  "om.eye":"Official Registry · NDRRMA · live","om.h":"Missing Persons Named by NDRRMA",
+  "om.eye":"Official registry · NDRRMA · live","om.h":"Missing persons named by NDRRMA",
   "om.p":"Read-only mirror of the missing-persons list on the NDRRMA National Disaster Portal, refreshed automatically. These are entries the authority has published for family tracing — separate from the community reports above. The official portal remains authoritative.",
   "om.count":"named in the official registry","om.search":"Search a name…","om.none":"No entries match your search.","om.loading":"Loading the official registry…","om.failed":"The NDRRMA registry could not be reached.","om.retry":"Try again",
   "om.open":"Open the NDRRMA missing-persons portal ↗","om.more":"Show more","om.nat":"Nationality","om.status":"Status","om.remarks":"Remarks",
-  "msum.eye":"Overview · Provisional","msum.h":"Missing at a Glance","msum.bycountry":"Foreign nationals missing, by country","msum.total":"Total missing","msum.foreign":"Foreign nationals",
+  "msum.eye":"Overview · Provisional","msum.h":"Missing at a glance","msum.bycountry":"Foreign nationals missing, by country","msum.total":"Total missing","msum.foreign":"Foreign nationals",
   "msum.note":"Provisional (NDRRMA). Foreign nationals missing or out of contact. Names are released through Nepal Police and NDRRMA — trace individuals via the official channels below.",
-  "relief.qr.h":"Scan a QR to Donate","relief.qr.p":"Scan any of these official Fonepay QR codes for the PM Disaster Relief Fund with your banking or wallet app.",
+  "relief.qr.h":"Scan a QR to donate","relief.qr.p":"Scan any of these official Fonepay QR codes for the PM Disaster Relief Fund with your banking or wallet app.",
   "relief.portal.h":"Donate Online","relief.portal.p":"Contribute through the official Government of Nepal online portal for the PM Disaster Relief Fund, operated via NCHL.",
-  "relief.portal.btn":"Open official PMDRF portal ↗","relief.portal.note":"Opens the official Government portal pmdrf.nchl.com.np in a new tab. For security it cannot be embedded here — confirm the web address before paying.","relief.banks.h":"Bank Account Details","relief.tab.portal":"PMDRF Portal","relief.tab.qr":"Show QR","relief.tab.banks":"Bank Details","relief.portal.blocked":"The Government portal blocks embedding for security, so it may show blank below. Use the button above to open it safely in a new tab."
+  "relief.portal.btn":"Open official PMDRF portal ↗","relief.portal.note":"Opens the official Government portal pmdrf.nchl.com.np in a new tab. For security it cannot be embedded here — confirm the web address before paying.","relief.banks.h":"Bank account details","relief.tab.portal":"PMDRF Portal","relief.tab.qr":"Show QR","relief.tab.banks":"Bank details","relief.portal.blocked":"The Government portal blocks embedding for security, so it may show blank below. Use the button above to open it safely in a new tab."
 });
 Object.assign(I18N.ne,{
   "news.back2":"← फर्कनुहोस्","news.prev":"‹ अघिल्लो","news.next":"अर्को ›",
@@ -4350,11 +4281,11 @@ function renderStatsPage(){
            unfalsifiable from the reader's side. -->
       <span class="syncstamp mono" data-updated></span>
       <span style="display:inline-flex;gap:14px;flex-wrap:wrap;margin-top:4px">
-        <a href="https://bipadportal.gov.np" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:600">${esc(t("stats.official"))}</a>
-        <a href="https://www.facebook.com/NDRRMA" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:600">${esc(t("stats.fb"))}</a>
-        <a href="https://nepalpolice.gov.np" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:600">Nepal Police ↗</a>
-        <a href="https://nepalarmy.mil.np" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:600">Nepal Army ↗</a>
-        <a href="https://www.facebook.com/mirvictor" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:600">${esc(t("stats.field"))}</a>
+        <a href="https://bipadportal.gov.np" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">${esc(t("stats.official"))}</a>
+        <a href="https://www.facebook.com/NDRRMA" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">${esc(t("stats.fb"))}</a>
+        <a href="https://nepalpolice.gov.np" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">Nepal Police ↗</a>
+        <a href="https://nepalarmy.mil.np" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">Nepal Army ↗</a>
+        <a href="https://www.facebook.com/mirvictor" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">${esc(t("stats.field"))}</a>
       </span></p>
     <div class="sd-grid">${STATS_DETAIL.map(s=>`
       <section class="sd" id="${s.id}">
@@ -4446,7 +4377,7 @@ function renderMissingSummary(){
   el.innerHTML=`
     <div class="msum">
       <div class="msum__top">
-        <div><span class="eyebrow" data-i18n="msum.eye">Overview</span><h3 data-i18n="msum.h">Missing at a Glance</h3></div>
+        <div><span class="eyebrow" data-i18n="msum.eye">Overview</span><h3 data-i18n="msum.h">Missing at a glance</h3></div>
         <div class="msum__kpis">
           <div class="msum__kpi"><div class="k mono">${esc(totalMissing)}</div><div class="l">${esc(t("msum.total"))}</div></div>
           <div class="msum__kpi"><div class="k mono" style="color:var(--danger)">${esc(foreignTotal)}</div><div class="l">${esc(t("msum.foreign"))}</div></div>
@@ -4470,7 +4401,7 @@ function renderMissingSummary(){
    ========================================================================= */
 Object.assign(I18N.en,{
   "nav.rescue":"Rescued",
-  "page.rescue.h":"Rescued Persons","page.rescue.eye":"Official Registry · NDRRMA",
+  "page.rescue.h":"Rescued persons","page.rescue.eye":"Official registry · NDRRMA",
   "page.rescue.p":"Register of people rescued in the 2026 floods, mirrored from the NDRRMA National Disaster Portal. Names and details are published by NDRRMA for family tracing — the official portal remains authoritative. Verify before acting.",
   "rescue.total":"Named in the public registry","rescue.grandtotal":"Total rescued (NDRRMA live)","rescue.nepali":"Nepali (named)","rescue.foreign":"Foreign (named)",
   "rescue.all":"All","rescue.name":"Name","rescue.age":"Age","rescue.loc":"Rescued at","rescue.date":"Date","rescue.status":"Status",
@@ -4695,7 +4626,7 @@ async function renderRescuePage(){
       <div class="rescue__foot" id="rescueFoot"></div>
       <p class="verify rescue__srcnote">${esc(t("rescue.note"))}<br>
         <span class="mono" style="color:var(--muted)">${esc(t("rescue.updated"))}: ${esc(toNepDigits(when||"—"))}</span> ·
-        <a href="https://ndrrma.gov.np/np/rescue" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:600">${esc(t("rescue.official"))}</a>
+        <a href="https://ndrrma.gov.np/np/rescue" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">${esc(t("rescue.official"))}</a>
       </p>
     </div>`;
   paintRescueList();
@@ -4713,10 +4644,10 @@ async function renderRescuePage(){
    Edit these figures to update; donor amounts are in millions of NPR.
    ========================================================================= */
 Object.assign(I18N.en,{
-  "rfund.eye":"PM Disaster Relief Fund","rfund.h":"Collected & Released",
-  "rfund.total":"Total Collected","rfund.released":"Released to Districts","rfund.balance":"Balance in Fund",
+  "rfund.eye":"PM Disaster Relief Fund","rfund.h":"Collected & released",
+  "rfund.total":"Total collected","rfund.released":"Released to districts","rfund.balance":"Balance in fund",
   "rfund.split":"As of 11 September the fund holds {npr} in its rupee accounts and a further USD {usd} (about {fx}) in its dollar accounts, for a combined total of about Rs 13.23 billion (US$86.69 million).",
-  "rfund.top":"Named Contributors","rfund.top.share":"about {p}% of the total — a sample, not a breakdown","rfund.updated":"Updated",
+  "rfund.top":"Named contributors","rfund.top.share":"about {p}% of the total — a sample, not a breakdown","rfund.updated":"Updated",
   "rfund.note":"The fund passed Rs 13.23 billion (about US$86.69 million) by 11 September — most of it raised by QR code, a large share in donations of under Rs 100. It holds roughly Rs 9.68 billion in rupee accounts and US$23.28 million in foreign-currency accounts. Rs 1 billion was released on 1 September through the District Disaster Management Committees, for rescue and relief, immediate infrastructure repairs and temporary housing — leaving the balance shown. Districts apply through their own disaster management committees; the Fund Management Committee is chaired by the Home Secretary. The contributors below are only those whose donations were announced publicly, so they are a sample of the total, not a breakdown of it — thousands of individual donations are never itemised. The total rises daily and syncs automatically. Source: OPMCM / Wikipedia, via NepalNews / The Rising Nepal / myRepublica — verify before relying on any amount."
 });
 Object.assign(I18N.ne,{
@@ -4801,7 +4732,7 @@ function renderReliefCollected(){
   el.innerHTML=`
     <div class="rfund">
       <div class="rfund__top">
-        <div><span class="eyebrow" data-i18n="rfund.eye">PM Disaster Relief Fund</span><h3 data-i18n="rfund.h">Collected &amp; Released</h3></div>
+        <div><span class="eyebrow" data-i18n="rfund.eye">PM Disaster Relief Fund</span><h3 data-i18n="rfund.h">Collected &amp; released</h3></div>
         <div class="rfund__kpis">
           <div class="rfund__kpi"><div class="k mono">${esc(M(fmtMoney(collected)))}</div><div class="l">${esc(t("rfund.total"))}</div></div>
           <div class="rfund__kpi"><div class="k mono">${esc(M(fmtMoney(released)))}</div><div class="l">${esc(t("rfund.released"))}</div></div>
@@ -4858,7 +4789,7 @@ function setSync(d){
   const stale = _lastSyncMs && (Date.now()-_lastSyncMs) > SYNC_STALE_MS;
   const tail  = stale ? " · "+(LANG==="ne"?"स्रोत अनुपलब्ध":"source unreachable") : " · "+t("sync.auto");
   $$("[data-updated]").forEach(e=>{
-    e.textContent=(t("sync.updated")+" "+s+tail).toUpperCase();
+    e.textContent=t("sync.updated")+" "+s+tail;
     e.classList.toggle("is-stale", !!stale);
   });
 }
@@ -5432,7 +5363,7 @@ function renderHomeHighways(){
   if(!HOME_HW.length){ g.innerHTML=`<p class="hwhome__load mono">${esc(t("hwhome.none"))}</p>`; return; }
   g.innerHTML=HOME_HW.slice(0,6).map(n=>`
     <a class="hwhome__row" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">
-      <span class="hwhome__src mono">${esc((n.source||"ROAD").toUpperCase().slice(0,18))}</span>
+      <span class="hwhome__src mono">${esc(n.source||"Road")}</span>
       <span class="hwhome__t">${esc(n.title)}</span>
     </a>`).join("");
   renderHome();
@@ -5507,7 +5438,7 @@ function renderHighways(){
   </div>`;
 
   /* ---- national overview / situation report ---- */
-  const summary=HW_DATA.summary?`<div class="hwsum"><span class="hwsum__eye">${esc(t("hw.summary"))}</span><p>${esc(TL(HW_DATA.summary))}</p>${HW_DATA.source?`<div class="hwsum__src">SRC · ${esc(HW_DATA.source)}</div>`:""}</div>`:"";
+  const summary=HW_DATA.summary?`<div class="hwsum"><span class="hwsum__eye">${esc(t("hw.summary"))}</span><p>${esc(TL(HW_DATA.summary))}</p>${HW_DATA.source?`<div class="hwsum__src">${esc(HW_DATA.source)}</div>`:""}</div>`:"";
 
   /* ---- filter chips ---- */
   const chip=(f,label,n,cls)=>`<button class="hwchip${cls?" hwchip--"+cls:""}${HW_FILTER===f?" is-on":""}" data-hwf="${f}"><span class="hwchip__l">${esc(label)}</span>${n!=null?`<span class="hwchip__n mono">${n}</span>`:""}</button>`;

@@ -1,0 +1,96 @@
+# Design rules
+
+Binding for every change to how nepaldisaster.com looks. Read this before touching
+HTML, CSS or the markup that `assets/app.js` renders. If a change breaks a rule,
+change the rule here first and say why in the pull request.
+
+The look is **Option B, red and white** (approved 1 Dec 2026): white header,
+near-black menu bar, crimson for the brand. Tokens live at the top of the
+Option B layer in `assets/style.css`. The **design rules layer** at the end of
+that file enforces this document over the older layers.
+
+## Never
+
+- **Raw hex colours outside a token definition.** Add a `--token` and use it. Leaflet marker colours in `app.js` are the only exception, because the map draws them as SVG attributes.
+- **Gradients.** This covers backgrounds, text and borders, and swatches too. A legend swatch is one flat colour.
+- **Glows, and shadows on things that sit on the page.** Cards, tiles, buttons, badges, photos and the logo mark get no shadow.
+- **Cards inside cards.** Lists inside a card are rows divided by 1px rules, not boxes. Panel headings are text, not dark bands.
+- **Coloured stripes down the edge of a card, row or menu item.** This covers `border-left` ≥ 2px, `inset` box-shadow bars and `::before` bars. Status is shown by a badge with a word, never by a stripe alone.
+- **All-capitals text and tracked "eyebrow" labels.** The only exception is listed under Always.
+- **Title Case in interface text.** Use sentence case. Proper nouns keep their capitals: place names, Nepal Police, NDRRMA, PM Relief Fund, event names such as "2015 Gorkha Earthquake".
+- **`.toUpperCase()` on anything a reader sees.**
+- **Font weights other than 400 and 500**, except the heading exception below. Do not leave `<b>`, `<strong>` or headings at the browser's default bold. They are set to 500.
+- **Font sizes off the scale.**
+- **Positive letter-spacing.** Tight negative tracking on large headings is allowed.
+- **Icons inside tinted rounded boxes or circles.** This includes a check mark inside a filled circle.
+- **Emoji or decorative symbols (⚠ 📰 📍) in headings, labels or buttons.**
+- **Looping or decorative animation.** This means animated backgrounds, radar sweeps, rain, pulsing dots, count-up numbers and staggered scroll reveals.
+- **Motion of 300 ms or longer, and overshoot ("spring", bounce) easing.**
+- **Monospace for sentences.** Mono is for times, dates, sources and figures only.
+- **The same fact shown twice on one card**, such as the source, the date or "Live" in both a cover and the body, or "SRC ·" before a source name.
+- **Status colours on surfaces.** A closed road is a neutral card with a red "Closed" badge, not a pink card.
+- **Text below 4.5:1 contrast** against its background, in either theme. Check badges in dark mode too.
+
+## Always
+
+### Colour tokens
+
+Use these names. Light values are listed, and dark values are defined beside them in `assets/style.css`.
+
+| Role | Token | Light |
+|---|---|---|
+| Page background | `--paper` | `#F4F5F7` |
+| Card / surface | `--paper-2` | `#FFFFFF` |
+| Sunken surface | `--paper-3` | `#EDEFF3` |
+| Text | `--ink` | `#0E1218` |
+| Secondary text | `--ink-2` | `#39414D` |
+| Muted text | `--muted` | `#5F6874` |
+| Border | `--rule` / `--rule-2` | `#E3E6EB` / `#CBD1DA` |
+| Brand accent | `--crimson` (fills), `--accent` (text on dark) | `#C8102E` |
+| Text on accent | `--on-accent` | `#FFFFFF` |
+| Menu bar | `--navy` | `#0E1218` |
+| Helpline box | `--help-bg`, `--help-ink`, `--help-row`, `--help-tel` | one red in both themes |
+| Road status | `--st-closed-bg`, `--st-oneway-bg`, `--st-caution-bg`/`--st-caution-ink`, `--st-open-bg`, `--st-on` | AA in both themes |
+| Severity | `--sev-crit`, `--sev-warn`, `--sev-adv`, `--sev-safe` | meaning only |
+| Map layers | `--layer-sat`, `--layer-fire`, `--layer-ls`, `--layer-ls-2` | legend swatches |
+
+- Surfaces stay neutral. The crimson accent appears only on the brand mark, primary buttons, the current menu item, links and the helpline box.
+- Severity colours mark meaning (danger, warning, advisory, calm) and always come with a word or a shape, never colour alone.
+
+### Type
+
+- **Faces:** Anek Latin / Anek Devanagari for headings, IBM Plex Sans / Plex Sans Devanagari for text, IBM Plex Mono for times, sources and figures. All are self-hosted in `assets/fonts`.
+- **Scale:** 12, 14, 16, 18, 20, 24, 32, 40 and 48 px. Write them as rem (0.75, 0.875, 1, 1.125, 1.25, 1.5, 2, 2.5, 3). Nothing goes below 12 px except the map's credit line (Leaflet attribution, 9–10 px).
+- **Fluid sizes:** large headings may use `clamp()` between two steps of the scale.
+- **Weights:** 400 for text, 500 for headings, labels, buttons, `<b>` and `<strong>`.
+- **Heading exception (agreed with the owner):** Option B page titles and section titles are bold capitals: `.pagehead h1`, `.sec-head h2`, `.hsec__head h2`, `.hhelp h2`, `.hcard h2`, `.histview__t`. They use weight 700, `text-transform: uppercase` and letter-spacing .01em, in English only. In Nepali they are not transformed. Everything below them (card titles, footer columns, drawer titles) is sentence case at 500.
+- **Wordmark:** "NEPALDISASTER.com" is the logo. It keeps its capitals and weight 700.
+
+### Shape
+
+- **Radii:** 5, 8, 10, 12, 16 and 18 px (`--r-xs`, `--r-sm`, `--r`, `--r-lg`, `--r-xl`; 18 px on home cards), plus 999 px for pills (`--r-pill`).
+- **Borders:** 1 px, `--rule` or `--rule-2`.
+- **Shadows:** only on things that float: dropdown menus, the alerts drawer, toasts, map tooltips, map controls and the full-screen map button.
+
+### Motion
+
+- Interface transitions take 100–200 ms. Exits are faster than entries. Easing is `--ease` (`cubic-bezier(.22,.61,.36,1)`), never overshoot.
+- Buttons press down to `scale(.97)` in 100 ms.
+- Focus rings and keyboard highlights appear instantly (`transition: none`). Only the mouse gets a glide.
+- No animation loops. A live state is shown by text ("Live", "updated 2 min ago"), not by a pulse.
+- `prefers-reduced-motion: reduce` turns all transitions off. That rule is in the base layer, so keep it there.
+
+### Copy
+
+- Sentence case, short and specific. Say what the thing is and where it comes from.
+- Status words are words: Closed, One-way, Caution, Open, Critical, Warning, Advisory.
+- Links to other sites end in a single ↗. Links within the site end in a single →.
+
+## How to check a change
+
+1. Screenshot each page you touched in light and dark at 1280 px, and in light at 375 px.
+2. Look for anything on the **Never** list, especially stripes, boxes inside boxes, capitals and shadows.
+3. Make sure nothing scrolls sideways at 375 px.
+4. Check the page in Nepali (नेपाली) for clipped Devanagari.
+
+The scan scripts used for the clean-up are described in `unslop-ui-design-report.md`.
