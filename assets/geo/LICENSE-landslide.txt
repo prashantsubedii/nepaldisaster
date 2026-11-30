@@ -1,0 +1,8 @@
+landslide.png is derived from:
+Kincey, M.E. et al. (2023) National-scale rainfall-triggered landslide susceptibility and exposure in Nepal.
+Zenodo. https://doi.org/10.5281/zenodo.8307964
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+Changes: read from the dataset's own overview at 240 m, reprojected from WGS 84 / UTM 45N (EPSG:32645,
+read from the GeoTIFF header) to Web Mercator, clipped to Nepal's 2020 official outline, and reduced to two
+classes: high (0.55 to 0.70) and very high (0.70 and above).
