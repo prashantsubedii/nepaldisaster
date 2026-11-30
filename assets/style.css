@@ -5939,3 +5939,10 @@ div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px 
 :root{ --st-closed-bg:#B42318; --st-open-bg:#067647; --st-on:#FFFFFF; }
 .hwbadge--closed{ background: var(--st-closed-bg) !important; color: var(--st-on) !important; border-color: var(--st-closed-bg) !important; }
 .hwbadge--open{ background: var(--st-open-bg) !important; color: var(--st-on) !important; border-color: var(--st-open-bg) !important; }
+
+/* ---------- no looping animation anywhere ----------
+   These pulses only show during an active warning. The 200 ms cap above
+   turned their slow loops into rapid flashing, so they are switched off:
+   the dot or ring stays, it just does not pulse. */
+.ticker__tag .sq, .livechip i, .fpop__dot, .hwhero__pulse, .twarn__badge-dot,
+.rwarn__badge svg, .sit--crit::after, .wpulse i{ animation: none !important; }
