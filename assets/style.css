@@ -5425,3 +5425,39 @@ html[lang="ne"] .fdet-fact__l{ text-transform: none; letter-spacing: 0; font-fam
 .mrow--recent .meq__mag{ background: #7C3AED; color: #fff; }
 @media (max-width: 980px){ .mon__grid{ grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px){ .mon__grid{ grid-template-columns: 1fr; } }
+
+/* ---------- Station charts (assets/chart.js) ---------- */
+.mrow__btn{ all: unset; cursor: pointer; display: inline; border-radius: 4px; }
+.mrow__btn:hover .mrow__n{ text-decoration: underline; }
+.mrow__btn:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.mrow__btn[aria-expanded="true"] .mrow__n{ color: var(--accent); }
+.mchart{ margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.mchart__ctl{ display: flex; gap: 4px; }
+.mchart__h{ font: inherit; font-size: .74rem; font-weight: 600; padding: 4px 9px; min-height: 30px; border-radius: var(--r-pill); border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink-2); cursor: pointer; }
+.mchart__h.is-on{ background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+.mchart__h:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.mchart__box{ position: relative; min-height: 190px; }
+.mchart__msg, .mchart__src{ margin: 0; font-size: .74rem; color: var(--muted); }
+.mchart__msg{ padding: 80px 0; text-align: center; }
+.ndc{ display: block; overflow: visible; touch-action: pan-y; font-family: var(--f-mono, ui-monospace, monospace); }
+.ndc:focus{ outline: none; }
+.ndc:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.ndc__grid{ stroke: var(--rule); stroke-width: 1; }
+.ndc__grid--v{ stroke-dasharray: 2 4; }
+.ndc__ylab, .ndc__xlab{ fill: var(--muted); font-size: 10px; }
+.ndc__mark{ stroke-width: 1.5; stroke-dasharray: 6 4; }
+.ndc__mark--warn{ stroke: var(--sev-warn); }
+.ndc__mark--danger{ stroke: var(--sev-crit); }
+.ndc__marklab{ font-size: 10px; font-weight: 700; }
+.ndc__marklab--warn{ fill: var(--sev-warn); }
+.ndc__marklab--danger{ fill: var(--sev-crit); }
+.ndc__line{ fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke: var(--sev-adv); }
+.ndc__line--warn{ stroke: var(--sev-warn); }
+.ndc__line--danger{ stroke: var(--sev-crit); }
+.ndc__area{ fill: var(--sev-adv); opacity: .08; }
+.ndc__area--warn{ fill: var(--sev-warn); }
+.ndc__area--danger{ fill: var(--sev-crit); }
+.ndc__bar{ fill: var(--sev-adv); }
+.ndc__curline{ stroke: var(--ink-2); stroke-width: 1; }
+.ndc__curdot{ fill: var(--paper-2); stroke: var(--ink); stroke-width: 2; }
+.ndc__tip{ margin: 0 0 4px; font-size: .78rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; min-height: 1.3em; }

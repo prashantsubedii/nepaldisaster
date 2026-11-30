@@ -42,4 +42,18 @@ assert.deepStrictEqual([q[0].mag, q[0].place, q[0].lat, q[0].lng, q[0].bs], [4, 
 assert.strictEqual(q[0].feel, 'https://seismonepal.gov.np/ne/earthquakes/form/1385');
 assert.deepStrictEqual(M.parseNSC('<html>maintenance</html>'), []);
 
+// History: oldest first, one point per time, marks taken from the rows.
+const hr = M.parseHistory('river', [
+  { title: 'Roshi Khola at Panauti', waterLevelOn: '2026-11-30T23:00:00+05:45', waterLevel: 4.311, warningLevel: 4.6, dangerLevel: 5 },
+  { title: 'Roshi Khola at Panauti', waterLevelOn: '2026-11-30T22:50:00+05:45', waterLevel: 4.3 },
+  { title: 'dup', waterLevelOn: '2026-11-30T22:50:00+05:45', waterLevel: 9 },
+  { title: 'no level', waterLevelOn: '2026-11-30T22:40:00+05:45', waterLevel: null }
+]);
+assert.deepStrictEqual([hr.name, hr.warning, hr.danger, hr.points.length, hr.points[0].v, hr.points[1].v], ['Roshi Khola at Panauti', 4.6, 5, 2, 4.3, 4.31]);
+const hn = M.parseHistory('rain', [
+  { title: 'Hardinath', measuredOn: '2026-11-30T23:00:16+05:45', averages: [{ interval: 1, value: 1.24 }] },
+  { title: 'Hardinath', measuredOn: '2026-11-30T22:00:15+05:45', averages: [{ interval: 1, value: 0 }] }
+]);
+assert.deepStrictEqual(hn.points.map(p => p.v), [0, 1.2]);
+
 console.log('monitor parsers: all checks passed');
