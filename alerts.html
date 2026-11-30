@@ -100,7 +100,7 @@
   <fieldset class="mlayers" id="mapLayers">
     <legend data-i18n="map.layers">Show on map</legend>
     <label><input type="checkbox" id="layWarn" value="warnings" checked> <span data-i18n="map.l.warn">Warnings</span></label>
-    <label><input type="checkbox" id="layRiv" value="rivers" checked> <i class="mlg mlg--riv" aria-hidden="true"></i><span data-i18n="map.l.riv">River stations</span></label>
+    <label><input type="checkbox" id="layRiv" value="rivers" checked> <span class="mlg-shapes" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#15803D"/></svg><svg width="11" height="11" viewBox="0 0 24 24"><path d="M12 2 23 21H1Z" fill="#F79009"/></svg><svg width="11" height="11" viewBox="0 0 24 24"><path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" fill="#D92D20"/></svg></span><span data-i18n="map.l.riv">River stations</span></label>
     <label><input type="checkbox" id="layRain" value="rain"> <i class="mlg mlg--rain" aria-hidden="true"></i><span data-i18n="map.l.rain">Rain (24 h)</span></label>
     <label><input type="checkbox" id="layEq" value="quakes" checked> <i class="mlg mlg--eq" aria-hidden="true"></i><span data-i18n="map.l.eq">Earthquakes</span></label>
   </fieldset>
@@ -112,9 +112,9 @@
     </aside>
   </div>
   <div class="legend">
-    <span><i class="lg lg--crit"></i> <b data-i18n="sit.crit">Critical</b> <span data-i18n="sit.crit.s">districts with a river above danger level</span></span>
-    <span><i class="lg lg--warn"></i> <b data-i18n="sit.warn">Warnings</b> <span data-i18n="sit.warn.s">districts with a river above warning level</span></span>
-    <span><i class="lg lg--adv"></i> <b data-i18n="sit.adv">Advisories</b> <span data-i18n="sit.adv.s">districts with rainfall or road alerts</span></span>
+    <span><i class="lg lg--crit"></i><svg class="shp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" fill="#D92D20"/></svg> <b data-i18n="sit.crit">Critical</b> <span data-i18n="sit.crit.s">districts with a river above danger level</span></span>
+    <span><i class="lg lg--warn"></i><svg class="shp" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 23 21H1Z" fill="#F79009"/></svg> <b data-i18n="sit.warn">Warnings</b> <span data-i18n="sit.warn.s">districts with a river above warning level</span></span>
+    <span><i class="lg lg--adv"></i><svg class="shp" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#2563EB"/></svg> <b data-i18n="sit.adv">Advisories</b> <span data-i18n="sit.adv.s">districts with rainfall or road alerts</span></span>
     <span><i class="lg lg--size"></i> <span data-i18n="map.size">Disc size = number of alerts · dots = reporting stations</span></span>
   </div>
 
