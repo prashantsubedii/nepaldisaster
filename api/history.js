@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
     ? `https://bipadportal.gov.np/api/v1/river/?format=json&station=${station}&ordering=-water_level_on&water_level_on__gt=${since}&limit=1200`
     : `https://bipadportal.gov.np/api/v1/rain/?format=json&station=${station}&ordering=-measured_on&measured_on__gt=${since}&limit=400`;
   try {
-    const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(12000) });
+    const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(25000) });
     if (!r.ok) throw new Error('bipad ' + r.status);
     const rows = ((await r.json()) || {}).results || [];
     const out = M.parseHistory(kind, rows);

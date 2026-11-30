@@ -1659,7 +1659,7 @@ async function _monLoadHist(kind,id,hours){
   if(c && Date.now()-c.got<120000) return c.data;
   let j=null;
   try{
-    const r=await fetch(`/api/history?kind=${kind}&station=${id}&hours=${hours}`,{signal:AbortSignal.timeout(15000)});
+    const r=await fetch(`/api/history?kind=${kind}&station=${id}&hours=${hours}`,{signal:AbortSignal.timeout(30000)});
     if(r.ok) j=await r.json();
   }catch(_){}
   if(j && j.points && j.points.length){ _monHist[key]={got:Date.now(),data:j}; return j; }
@@ -1684,7 +1684,7 @@ const MON_COL={danger:"#D92D20", warning:"#F79009", normal:"#15803D", unknown:"#
 const MON_SOURCE_OLD=30*60000;   // a source silent for 30 min gets a visible note
 async function fetchMonitor(){
   try{
-    const r=await fetch("/api/monitor",{signal:AbortSignal.timeout(15000)});
+    const r=await fetch("/api/monitor",{signal:AbortSignal.timeout(30000)});
     if(r.ok){ const j=await r.json(); if(j && j.rivers) LIVE_MON=j; }
   }catch(_){ /* offline: keep the last copy, its times show its age */ }
   LIVE_MON_TRIED=true;

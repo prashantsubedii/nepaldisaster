@@ -28,7 +28,7 @@ const SOURCES = {
     key: 'cache:monitor:rivers:v1',
     name: 'DHM via BIPAD (NDRRMA)',
     async load(now) {
-      const r = await fetch(M.BIPAD_RIVER, { headers: JSON_UA, signal: AbortSignal.timeout(12000) });
+      const r = await fetch(M.BIPAD_RIVER, { headers: JSON_UA, signal: AbortSignal.timeout(25000) });
       if (!r.ok) throw new Error('bipad river ' + r.status);
       return M.parseRivers(((await r.json()) || {}).results, now);
     }
@@ -37,7 +37,7 @@ const SOURCES = {
     key: 'cache:monitor:rain:v1',
     name: 'DHM via BIPAD (NDRRMA)',
     async load(now) {
-      const r = await fetch(M.BIPAD_RAIN, { headers: JSON_UA, signal: AbortSignal.timeout(12000) });
+      const r = await fetch(M.BIPAD_RAIN, { headers: JSON_UA, signal: AbortSignal.timeout(25000) });
       if (!r.ok) throw new Error('bipad rain ' + r.status);
       return M.parseRain(((await r.json()) || {}).results, now);
     }
@@ -46,7 +46,7 @@ const SOURCES = {
     key: 'cache:monitor:quakes:v1',
     name: 'National Earthquake Monitoring & Research Centre',
     async load() {
-      const r = await fetch(M.NSC_HOME, { headers: HTML_UA, signal: AbortSignal.timeout(12000) });
+      const r = await fetch(M.NSC_HOME, { headers: HTML_UA, signal: AbortSignal.timeout(25000) });
       if (!r.ok) throw new Error('nsc ' + r.status);
       return M.parseNSC(await r.text());
     }
