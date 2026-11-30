@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0B1F33">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Nepal Disaster Alerts — Live Weather, Flood &amp; Highway Status | NepalDisaster.com</title>
-<meta name="description" content="ACTIVE: 2026 Budhi Gandaki flash flood, Gorkha (11 Oct 2026). Live updates, highway and Dashain travel notices, emergency helplines, river monitoring and verified news. Independent 24/7 Nepal emergency information service." />
+<meta name="description" content="Live disaster information for Nepal: warnings, river levels, rain, earthquakes and highway notices from official sources, with emergency helplines. In English and Nepali." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@
 <meta property="og:url" content="https://www.nepaldisaster.com/" />
 <meta property="og:site_name" content="NepalDisaster.com" />
 <meta property="og:title" content="Nepal Disaster Alerts — Live Weather, Flood &amp; Highway Status" />
-<meta property="og:description" content="ACTIVE: 2026 Budhi Gandaki flash flood, Gorkha (11 Oct 2026). Live updates, highway and Dashain travel notices, emergency helplines, river monitoring and verified news." />
+<meta property="og:description" content="Live warnings, river levels, rain, earthquakes and highway notices for Nepal, from official sources. In English and Nepali." />
 <meta property="og:image" content="https://www.nepaldisaster.com/favicon/favicon-512.png" />
 <meta property="og:image:width" content="512" />
 <meta property="og:image:height" content="512" />
@@ -48,7 +48,7 @@
 <meta property="og:locale:alternate" content="ne_NP" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Nepal Disaster Alerts — Live Weather, Flood &amp; Highway Status" />
-<meta name="twitter:description" content="ACTIVE: 2026 Budhi Gandaki flash flood, Gorkha (11 Oct 2026). Live updates, highway and Dashain travel notices, emergency helplines and verified news." />
+<meta name="twitter:description" content="Live warnings, river levels, rain, earthquakes and highway notices for Nepal, from official sources." />
 <meta name="twitter:image" content="https://www.nepaldisaster.com/favicon/favicon-512.png" />
 <meta name="twitter:image:alt" content="NepalDisaster.com" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://www.nepaldisaster.com/#organization","name":"NepalDisaster.com","alternateName":"Nepal Disaster — National Emergency Information Service","url":"https://www.nepaldisaster.com/","logo":{"@type":"ImageObject","@id":"https://www.nepaldisaster.com/#logo","url":"https://www.nepaldisaster.com/favicon/favicon-512.png","contentUrl":"https://www.nepaldisaster.com/favicon/favicon-512.png","width":512,"height":512,"caption":"NepalDisaster.com"},"image":{"@id":"https://www.nepaldisaster.com/#logo"},"description":"Independent emergency information service tracking the 2026 Nepal floods — live death toll, missing persons, rescue registry, highway status, alerts and relief.","foundingDate":"2026","areaServed":{"@type":"Country","name":"Nepal"},"knowsLanguage":["en","ne"]},{"@type":"WebSite","@id":"https://www.nepaldisaster.com/#website","url":"https://www.nepaldisaster.com/","name":"NepalDisaster.com","description":"Live Nepal flood and disaster information service.","publisher":{"@id":"https://www.nepaldisaster.com/#organization"},"inLanguage":["en","ne"]},{"@type":"Event","@id":"https://www.nepaldisaster.com/#event-2026-floods","name":"2026 Nepal Floods (Bhotekoshi–Trishuli glacier-collapse flood)","alternateName":["Bhotekoshi flood 2026","Rasuwa flood 2026","Nepal floods 2026"],"description":"A glacier collapse near Langtang Lirung inside Nepal sent a catastrophic flash flood down the Bhote Koshi and Trishuli rivers on 26 August 2026, killing hundreds across Rasuwa, Nuwakot, Dhading, Chitwan and Nawalparasi.","startDate":"2026-08-26T08:37:00+05:45","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Rasuwa, Nuwakot, Dhading, Chitwan and Nawalparasi districts, Nepal","address":{"@type":"PostalAddress","addressCountry":"NP"}}},{"@type":"WebPage","@id":"https://www.nepaldisaster.com/#webpage","url":"https://www.nepaldisaster.com/","name":"Nepal Disaster Alerts — Live Weather, Flood & Highway Status","description":"Nepal status: calm — no active national emergency (Oct 2026). Live weather and river monitoring, highway status, emergency helplines, and ongoing recovery from the 2026 Bhote Koshi–Trishuli flood.","isPartOf":{"@id":"https://www.nepaldisaster.com/#website"},"about":{"@id":"https://www.nepaldisaster.com/#event-2026-floods"},"primaryImageOfPage":{"@id":"https://www.nepaldisaster.com/#logo"},"datePublished":"2026-08-26","dateModified":"2026-10-02","inLanguage":"en","publisher":{"@id":"https://www.nepaldisaster.com/#organization"}}]}</script>
@@ -105,44 +105,50 @@
   </nav>
 </header>
 
-<!-- EAS strip -->
-<div class="eas" role="status" aria-live="polite">
-  <div class="eas__inner">
-    <span class="eas__sq" aria-hidden="true"></span>
-    <span class="eas__label" data-i18n="eas.label">Active Event</span>
-    <span class="eas__msg" data-eas>—</span>
-    <span class="eas__time mono" data-elapsed>--:--:-- NPT</span>
-  </div>
-</div>
+<main id="main" class="home">
 
-<main id="main" class="mh">
-
-  <!-- ACTIVE EMERGENCY — the live DHM rainfall warning (RAINWARN in app.js) -->
-  <section class="mh-alert" aria-label="Active emergency">
-    <div class="wrap"><div id="rainWarnRoot" data-compact="1"></div></div>
-  </section>
-
-  <!-- HEADLINE + KEY FIGURES -->
-  <section class="mh-hero" aria-labelledby="hero-h">
+  <!-- 1. NEPAL RIGHT NOW: one answer, computed from the live feeds (renderHome in app.js) -->
+  <section class="now" id="nowRoot" aria-live="polite" aria-labelledby="nowH">
     <div class="wrap">
-      <span class="mh-kicker">
-        <span class="mh-kicker__dot" aria-hidden="true"></span>
-        <span data-i18n="eas.label">Active Event</span><span class="mh-kicker__sep">·</span><span class="mono" data-event-date>—</span>
-      </span>
-      <h1 id="hero-h" data-event-title>2026 Budhi Gandaki Flood</h1>
-      <p class="mh-hero__region" data-event-region>Gorkha · Chumanubri · Budhi Gandaki corridor · downstream to the Trishuli at Dobhan</p>
-      <div class="mh-stats" id="heroStats"></div>
-      <p class="mh-hero__note" data-i18n="hero.note"></p>
-      <div class="mh-hero__cta">
-        <a class="btn btn--primary" href="#helplines" data-i18n="hero.help">Emergency Helplines</a>
-        <a class="btn btn--ghost" href="flood-details.html">Full report →</a>
-        <a class="btn btn--ghost" href="stats.html" data-i18n="nav.stats">Situation</a>
+      <div class="now__card now--loading">
+        <p class="now__eye"><span class="now__dot" aria-hidden="true"></span><span data-i18n="home.eye">Nepal right now</span></p>
+        <h1 id="nowH" class="now__h" data-i18n="home.loading">Checking the live feeds…</h1>
       </div>
     </div>
   </section>
 
-  <!-- BRIEF HIGHLIGHTS — latest bulletins + highway updates, side by side -->
-  <section class="mh-briefs" aria-label="Latest highlights">
+  <!-- 2. FOUR LIVE READINGS -->
+  <section class="tiles" aria-label="Live readings">
+    <div class="wrap tiles__grid" id="homeTiles"></div>
+  </section>
+
+  <!-- 3. MAP + HELPLINES -->
+  <section class="hmap" aria-label="Live map and helplines">
+    <div class="wrap hmap__row">
+      <div class="hmap__map">
+        <div class="hsec__head">
+          <h2 data-i18n="home.map.h">Live map</h2>
+          <a class="hsec__more" href="alerts.html" data-i18n="home.map.more">Open full map</a>
+        </div>
+        <fieldset class="mlayers" id="mapLayers">
+          <legend data-i18n="map.layers">Show on map</legend>
+          <label><input type="checkbox" id="layWarn" value="warnings" checked> <span data-i18n="map.l.warn">Warnings</span></label>
+          <label><input type="checkbox" id="layRiv" value="rivers" checked> <i class="mlg mlg--riv" aria-hidden="true"></i><span data-i18n="map.l.riv">River stations</span></label>
+          <label><input type="checkbox" id="layRain" value="rain"> <i class="mlg mlg--rain" aria-hidden="true"></i><span data-i18n="map.l.rain">Rain (24 h)</span></label>
+          <label><input type="checkbox" id="layEq" value="quakes" checked> <i class="mlg mlg--eq" aria-hidden="true"></i><span data-i18n="map.l.eq">Earthquakes</span></label>
+        </fieldset>
+        <div id="map" class="homemap" role="region" aria-label="Live map of Nepal"></div>
+      </div>
+      <aside class="hhelp" id="helplines" aria-labelledby="hhelpH">
+        <h2 id="hhelpH" data-i18n="home.help.h">Need help now?</h2>
+        <p class="hhelp__p" data-i18n="home.help.p">Call first. Say where you are, what happened, and how many people need help.</p>
+        <ul class="hhelp__list" id="homeHelp"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4. NEWS + ROADS (live feeds) -->
+  <section class="mh-briefs" aria-label="Latest news and road notices">
     <div class="wrap mh-cols">
       <div class="mh-card">
         <div class="mh-card__head">
@@ -162,29 +168,39 @@
     </div>
   </section>
 
-  <!-- EXPLORE — quick links into the deeper pages -->
-  <section class="mh-explore" aria-label="Sections">
-    <div class="wrap">
-      <div class="mh-explore__grid">
-        <a class="mh-tile" href="weather.html"><span class="mh-tile__t" data-i18n="nav.weather">Weather</span><span class="mh-tile__s" data-i18n="nav.wx.fc">Forecast &amp; Rain Warning</span></a>
-        <a class="mh-tile" href="alerts.html"><span class="mh-tile__t" data-i18n="nav.alerts">Live Alert Map</span><span class="mh-tile__s" data-i18n="map.eye">Districts warned now</span></a>
-        <a class="mh-tile" href="stats.html"><span class="mh-tile__t" data-i18n="nav.fl.stats">Situation Details</span><span class="mh-tile__s" data-i18n="nav.stats.s">Deaths, missing, rescued</span></a>
-        <a class="mh-tile" href="missing.html"><span class="mh-tile__t" data-i18n="nav.missing">Missing Persons</span><span class="mh-tile__s" data-i18n="nav.missing.s">Search the list · how to report</span></a>
-        <a class="mh-tile" href="rescue.html"><span class="mh-tile__t" data-i18n="nav.rescue">Rescued</span><span class="mh-tile__s" data-i18n="nav.rescue.s">Named NDRRMA registry</span></a>
-        <a class="mh-tile" href="relief.html"><span class="mh-tile__t" data-i18n="nav.relief">Relief Fund</span><span class="mh-tile__s" data-i18n="nav.relief.s">Donate to the PM fund</span></a>
+  <!-- 5. PEOPLE + ALERTS -->
+  <section class="hduo" aria-label="Missing people and alerts">
+    <div class="wrap hduo__grid">
+      <div class="hcard">
+        <h2 data-i18n="home.people.h">Missing &amp; rescued</h2>
+        <p data-i18n="home.people.p">Search the official lists from NDRRMA and Nepal Police. To report someone missing, call Police on 100 or the Nepal Red Cross family tracing service.</p>
+        <div class="hcard__cta">
+          <a class="btn btn--primary btn--sm" href="missing.html" data-i18n="home.people.missing">Missing persons</a>
+          <a class="btn btn--sm" href="rescue.html" data-i18n="home.people.rescued">Rescued list</a>
+        </div>
+      </div>
+      <div class="hcard">
+        <h2 data-i18n="home.alerts.h">Get alerts on this device</h2>
+        <p data-i18n="home.alerts.p">Turn on notifications and we tell you when a new official flood alert comes in. Nothing else.</p>
+        <div class="hcard__cta">
+          <button type="button" class="btn btn--primary btn--sm" id="homeAlertsBtn" data-i18n="home.alerts.btn">Turn on alerts</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- EMERGENCY RESOURCES -->
-  <section id="helplines" class="mh-help" aria-labelledby="hl-h">
+  <!-- 6. PAST EVENTS (the old flood pages live here now) -->
+  <section class="hpast" aria-labelledby="hpastH">
     <div class="wrap">
-      <div class="mh-card__head mh-card__head--center">
-        <h2 id="hl-h" data-i18n="res.h">Emergency Resources</h2>
-        <span class="mh-more mono" data-i18n="sec.hl.eye">Call for Help</span>
+      <div class="hsec__head">
+        <h2 id="hpastH" data-i18n="home.past.h">Past events</h2>
+        <a class="hsec__more" href="history.html" data-i18n="home.past.more">All history</a>
       </div>
-      <div class="grid-hl mh-hl" id="hlNational"></div>
-      <p class="mh-card__note mh-card__note--center" data-i18n="hl.note"></p>
+      <div class="hpast__grid">
+        <a class="hpast__item" href="flood-details.html"><span class="hpast__when" data-i18n="home.past.bg.w">11 Oct 2026 · Gorkha</span><span class="hpast__t" data-i18n="home.past.bg.t">Budhi Gandaki flash flood</span></a>
+        <a class="hpast__item" href="nepal-floods.html"><span class="hpast__when" data-i18n="home.past.bk.w">26 Aug 2026 · Rasuwa to Nawalparasi</span><span class="hpast__t" data-i18n="home.past.bk.t">Bhote Koshi–Trishuli glacier flood</span></a>
+        <a class="hpast__item" href="stats.html"><span class="hpast__when" data-i18n="home.past.st.w">Official figures</span><span class="hpast__t" data-i18n="home.past.st.t">Deaths, missing and rescued, 2026 floods</span></a>
+      </div>
     </div>
   </section>
 

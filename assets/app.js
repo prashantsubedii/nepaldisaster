@@ -808,7 +808,9 @@ const ALERTS = [
 const HELPLINES = {
   national:[
     {crit:true,  tel:"100",  name:{en:"Nepal Police",ne:"नेपाल प्रहरी"}, desc:{en:"Emergency",ne:"आपत्काल"}},
+    {crit:true,  tel:"101",  name:{en:"Fire brigade",ne:"दमकल"}, desc:{en:"Fire and rescue",ne:"आगलागी र उद्धार"}},
     {crit:true,  tel:"102",  name:{en:"Ambulance",ne:"एम्बुलेन्स"}, desc:{en:"Medical transport",ne:"चिकित्सा यातायात"}},
+    {crit:false, tel:"103",  name:{en:"Traffic police",ne:"ट्राफिक प्रहरी"}, desc:{en:"Road status before you travel",ne:"यात्राअघि सडकको अवस्था"}},
     {crit:true,  tel:"1114", name:{en:"Armed Police Force",ne:"सशस्त्र प्रहरी बल"}, desc:{en:"Disaster response",ne:"विपद् प्रतिकार्य"}},
     {crit:true,  tel:"1115", name:{en:"Health Helpline",ne:"स्वास्थ्य हेल्पलाइन"}, desc:{en:"Health emergency & info",ne:"स्वास्थ्य आपत्काल र जानकारी"}}
   ],
@@ -1316,7 +1318,7 @@ async function fetchDistrictWarnings(){
   }
   if(usable(j)) LIVE_WARN=j;
   LIVE_WARN_TRIED=true;
-  renderTodayWarningsSection(); renderSituation(); renderLatestAlerts(); renderWarnMap();
+  renderTodayWarningsSection(); renderSituation(); renderLatestAlerts(); renderWarnMap(); renderHome();
   setTimeout(()=>$$(".sit__n").forEach(countUp),30);
   return !!LIVE_WARN;
 }
@@ -1496,7 +1498,10 @@ function _labelUrl(){ return _ESRI+(_isDark()?"World_Dark_Gray_Reference":"World
 let _labels=null;
 function initMap(){
   const el=$("#map"); if(!el || !window.L) return;
-  _map=window.L.map("map",{scrollWheelZoom:false,zoomControl:true,minZoom:6}).setView([28.25,84.1],7);
+  // On a phone the homepage map is a preview: one-finger drags scroll the page
+  // instead of panning, so nobody gets stuck on it. The full map pans as usual.
+  const preview=el.classList.contains("homemap") && window.L.Browser.mobile;
+  _map=window.L.map("map",{scrollWheelZoom:false,zoomControl:true,minZoom:6,dragging:!preview,tap:!preview}).setView([28.25,84.1],7);
   // Restrained gray basemap so the alert discs are the loudest thing on screen.
   _tiles=window.L.tileLayer(_tileUrl(),{maxZoom:16,attribution:"Tiles &copy; Esri — Esri, HERE, Garmin, &copy; OpenStreetMap contributors · Alerts: BIPAD (NDRRMA)"}).addTo(_map);
   // Place names float above the discs but never catch clicks meant for them.
@@ -1683,7 +1688,7 @@ async function fetchMonitor(){
     if(r.ok){ const j=await r.json(); if(j && j.rivers) LIVE_MON=j; }
   }catch(_){ /* offline: keep the last copy, its times show its age */ }
   LIVE_MON_TRIED=true;
-  renderMonitor();
+  renderMonitor(); renderHome();
 }
 function _monAgo(ts){
   if(!ts) return "";
@@ -1691,6 +1696,14 @@ function _monAgo(ts){
   if(m<60) return t("mon.ago.min").replace("{n}",n(m));
   if(m<48*60) return t("mon.ago.hr").replace("{n}",n(Math.round(m/60)));
   return t("mon.ago.day").replace("{n}",n(Math.round(m/1440)));
+}
+const _MON_EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const _MON_NE=["जनवरी","फेब्रुअरी","मार्च","अप्रिल","मे","जुन","जुलाई","अगस्ट","सेप्टेम्बर","अक्टोबर","नोभेम्बर","डिसेम्बर"];
+/* "24 Nov · 18:31 NPT" in Nepal time, whatever the reader's clock says. */
+function _monDate(ms){
+  if(!ms) return "";
+  const d=new Date(ms+(5*60+45)*60000), p=x=>String(x).padStart(2,"0");
+  return toNepDigits(d.getUTCDate()+" "+(LANG==="ne"?_MON_NE:_MON_EN)[d.getUTCMonth()]+" · "+p(d.getUTCHours())+":"+p(d.getUTCMinutes()))+" NPT";
 }
 function _monNum(v,d){ return v==null?"—":toNepDigits(Number(v).toFixed(d)); }
 function _monStatus(s){ return t("mon.st."+(s||"unknown")); }
@@ -1718,8 +1731,8 @@ function _monRiverRow(r){
   </li>`;
 }
 function renderMonitor(){
-  const root=$("#monitorRoot"); if(!root) return;
   renderMonitorMap();
+  const root=$("#monitorRoot"); if(!root) return;
   if(!LIVE_MON){
     root.innerHTML=`<p class="hwloading">${esc(LIVE_MON_TRIED?t("mon.src.off"):t("mon.loading"))}</p>`;
     return;
@@ -1772,7 +1785,7 @@ function renderMonitor(){
         <p class="mon__note">${esc(t("mon.eq.note"))}</p>
         ${qk.length?`<ul class="mlist">${qk.map(q=>`<li class="mrow mrow--eq${q.t&&Date.now()-q.t<86400000?" mrow--recent":""}">
             <div class="mrow__top"><span class="meq__mag mono">${esc(_monNum(q.mag,1))}</span><strong class="mrow__n">${esc(q.place)}</strong></div>
-            <div class="mrow__meta mono">${esc(toNepDigits(q.date))} · ${esc(toNepDigits(q.local))} NPT · ${esc(_monAgo(q.t))}${q.feel?` · <a href="${esc(safeUrl(q.feel))}" target="_blank" rel="noopener">${esc(t("mon.eq.feel"))}</a>`:""}</div></li>`).join("")}</ul>`
+            <div class="mrow__meta mono">${esc(_monDate(q.t))} · ${esc(_monAgo(q.t))}${q.feel?` · <a href="${esc(safeUrl(q.feel))}" target="_blank" rel="noopener">${esc(t("mon.eq.feel"))}</a>`:""}</div></li>`).join("")}</ul>`
         :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
         <p class="mon__tip"><strong>${esc(t("mon.eq.tip.h"))}</strong> ${esc(t("mon.eq.tip"))}</p>
       </article>
@@ -1822,6 +1835,178 @@ function renderMonitorMap(){
       .bindPopup(`<div class="mpop"><span class="mpop__sev">${esc(t("mon.eq.one"))}</span><strong>${esc(_monNum(q.mag,1))} ML · ${esc(q.place)}</strong><div class="mpop__t">${esc(toNepDigits(q.date))} ${esc(toNepDigits(q.local))} NPT · ${esc(_monAgo(q.t))}</div></div>`);
   });
 }
+
+/* =========================================================================
+   HOMEPAGE — "Nepal right now". One answer at the top, worked out from the
+   live feeds every time they refresh:
+     danger   a river above its danger mark, a district with a critical alert,
+              or a red warning we issued by hand in the last 7 days
+     warning  a river above its warning mark, any district alert, or any
+              hand-issued warning in the last 7 days
+     calm     ONLY when both river stations and district alerts answered
+     unknown  a feed could not be reached: we say so, never "all clear"
+   ========================================================================= */
+function _homeState(){
+  const mon=LIVE_MON, W=LIVE_WARN;
+  const rv=(mon && mon.rivers && !mon.rivers.error) ? (mon.rivers.items||[]).filter(r=>!r.old) : null;
+  const dRiv=(rv||[]).filter(r=>r.status==="danger"), wRiv=(rv||[]).filter(r=>r.status==="warning");
+  const manual=(RAINWARN.active && !RAINWARN_STALE) ? RAINWARN : null;
+  const dCrit=W?(W.critical||0):0, dCount=W?(W.count||0):0;
+  let level;
+  if(dRiv.length || dCrit || (manual && manual.level==="red")) level="danger";
+  else if(wRiv.length || dCount || manual) level="warning";
+  else if(rv && rv.length && W) level="calm";
+  else if(!LIVE_MON_TRIED || !LIVE_WARN_TRIED) level="loading";
+  else level="unknown";
+  return {level, rv, dRiv, wRiv, manual, dCrit, dCount, hours:W?(W.window_hours||24):72};
+}
+let _homeLast=null;
+/* "1 river" / "3 rivers": a ".one" key is used when the count is 1 and it exists. */
+function _pl(key,c){ const k1=key+".one"; const k=(c===1 && I18N[LANG] && I18N[LANG][k1]) ? k1 : key; return t(k).replace("{n}",toNepDigits(String(c))); }
+function renderHome(){
+  const root=$("#nowRoot"); if(!root) return;
+  const S=_homeState(), n=v=>toNepDigits(String(v));
+  const names=a=>a.slice(0,3).map(r=>r.name).join(", ")+(a.length>3?" "+t("home.more").replace("{n}",n(a.length-3)):"");
+  let h, p="", acts="";
+  if(S.level==="danger"){
+    h = S.dRiv.length ? _pl("home.danger.riv",S.dRiv.length)
+      : S.manual ? TL(S.manual.title) : _pl("home.danger.dist",S.dCrit);
+    p = S.dRiv.length ? names(S.dRiv)+". "+t("home.danger.do") : t("home.danger.do");
+  } else if(S.level==="warning"){
+    h = S.wRiv.length ? _pl("home.warn.riv",S.wRiv.length)
+      : S.dCount ? _pl("home.warn.dist",S.dCount) : TL(S.manual.title);
+    p = S.wRiv.length ? names(S.wRiv)+". "+t("home.warn.do") : t("home.warn.do");
+  } else if(S.level==="calm"){
+    h = t("home.calm.h");
+    p = t("home.calm.p").replace("{n}",n(S.rv.length)).replace("{h}",n(S.hours));
+  } else if(S.level==="unknown"){
+    h = t("home.unknown.h"); p = t("home.unknown.p");
+  } else { h = t("home.loading"); }
+  if(S.level==="danger"||S.level==="warning"){
+    acts=`<div class="now__cta">
+      ${S.manual?`<a class="btn btn--primary" href="flood-details.html">${esc(t("home.cta.report"))}</a>`:""}
+      <a class="btn ${S.manual?"":"btn--primary"}" href="alerts.html">${esc(t("home.cta.map"))}</a>
+      <a class="btn" href="#helplines">${esc(t("home.cta.help"))}</a></div>`;
+  } else if(S.level!=="loading"){
+    acts=`<div class="now__cta"><a class="btn" href="alerts.html">${esc(t("home.cta.map"))}</a><a class="btn" href="#helplines">${esc(t("home.cta.help"))}</a></div>`;
+  }
+  const at=Math.max(LIVE_MON?LIVE_MON.at:0, LIVE_WARN?LIVE_WARN.at:0);
+  const changed=_homeLast!==null && _homeLast!==S.level && S.level!=="loading"; _homeLast=S.level;
+  root.innerHTML=`<div class="wrap"><div class="now__card now--${S.level}${changed?" now--changed":""}">
+    <p class="now__eye"><span class="now__dot" aria-hidden="true"></span><span>${esc(t("home.eye"))}</span>${at?`<span class="now__ago">· ${esc(_monAgo(at))}</span>`:""}</p>
+    <h1 id="nowH" class="now__h">${esc(h)}</h1>
+    ${p?`<p class="now__p">${esc(p)}</p>`:""}
+    ${acts}
+  </div></div>`;
+  _renderHomeTiles(S);
+  _renderHomeHelp();
+}
+function _renderHomeTiles(S){
+  const g=$("#homeTiles"); if(!g) return;
+  const n=v=>toNepDigits(String(v)), M=LIVE_MON;
+  const tile=(href,label,big,cls,sub,src)=>`<a class="tile tile--${cls}" href="${href}">
+      <span class="tile__l">${esc(label)}</span>
+      <span class="tile__v">${big}</span>
+      <span class="tile__s">${esc(sub)}</span>
+      <span class="tile__src">${esc(src)}</span></a>`;
+  const wait=label=>`<div class="tile tile--wait"><span class="tile__l">${esc(label)}</span><span class="tile__s">${esc(LIVE_MON_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></div>`;
+  let html="";
+  // Rivers
+  if(M && M.rivers && M.rivers.items && M.rivers.items.length){
+    const it=M.rivers.items, c={danger:0,warning:0,normal:0,old:0};
+    it.forEach(r=>{ if(r.old) c.old++; else if(c[r.status]!=null) c[r.status]++; else c.old++; });
+    const cls=c.danger?"danger":c.warning?"warning":"normal";
+    html+=tile("alerts.html#monitorRoot",t("mon.riv.h"),
+      `${n(c.normal)} <small>${esc(t("home.tile.riv.of").replace("{n}",n(it.length)))}</small>`,cls,
+      t("home.tile.riv.sub").replace("{w}",n(c.warning)).replace("{d}",n(c.danger)).replace("{o}",n(c.old)),
+      "DHM · "+_monAgo(M.rivers.at));
+  } else html+=wait(t("mon.riv.h"));
+  // Rain
+  if(M && M.rain && M.rain.items && M.rain.items.length){
+    const it=M.rain.items.filter(r=>!r.old), wet=it.filter(r=>r.h24>0).sort((a,b)=>b.h24-a.h24);
+    const hot=it.filter(r=>r.status==="danger"||r.status==="warning").length;
+    const top=wet[0];
+    html+=tile("alerts.html#monitorRoot",t("mon.rain.h"),
+      `${n((top?top.h24:0).toFixed(1))} <small>mm</small>`, hot?"warning":"rain",
+      (top?t("home.tile.rain.top").replace("{s}",top.name)+" ":"")+t("home.tile.rain.sub").replace("{w}",n(wet.length)).replace("{n}",n(it.length)).replace("{a}",n(hot)),
+      "DHM · "+_monAgo(M.rain.at));
+  } else html+=wait(t("mon.rain.h"));
+  // Earthquake
+  if(M && M.quakes && M.quakes.items && M.quakes.items.length){
+    const q=M.quakes.items[0];
+    html+=tile("alerts.html#monitorRoot",t("home.tile.eq"),
+      `${n(q.mag.toFixed(1))} <small>ML</small>`,"eq",
+      q.place+" · "+_monDate(q.t)+" · "+_monAgo(q.t),
+      "NSC · "+t("home.tile.eq.note"));
+  } else html+=wait(t("home.tile.eq"));
+  // Roads: the newest road notice, as published
+  if(HOME_HW && HOME_HW.length){
+    const r=HOME_HW[0];
+    html+=`<a class="tile tile--road" href="highway-updates.html">
+      <span class="tile__l">${esc(t("home.tile.road"))}</span>
+      <span class="tile__t">${esc(r.title)}</span>
+      <span class="tile__src">${esc((r.source||"")+(r.ts?" · "+_monAgo(r.ts):""))}</span></a>`;
+  } else html+=`<a class="tile tile--road" href="highway-updates.html"><span class="tile__l">${esc(t("home.tile.road"))}</span><span class="tile__s">${esc(HOME_HW?t("hwhome.none"):t("home.tile.load"))}</span></a>`;
+  g.innerHTML=html;
+}
+function _renderHomeHelp(){
+  const ul=$("#homeHelp"); if(!ul || ul.dataset.lang===LANG) return;
+  ul.dataset.lang=LANG;
+  ul.innerHTML=HELPLINES.national.map(h=>`<li><a class="hhelp__row" href="tel:${esc(h.tel)}">
+      <span class="hhelp__name">${esc(TL(h.name))}</span><span class="hhelp__tel mono">${esc(toNepDigits(h.tel))}</span></a></li>`).join("");
+}
+Object.assign(I18N.en,{
+  "home.eye":"Nepal right now","home.loading":"Checking the live feeds…","home.more":"and {n} more",
+  "home.danger.riv":"{n} rivers above danger level","home.danger.riv.one":"1 river above danger level",
+  "home.danger.dist":"Critical alerts in {n} districts","home.danger.dist.one":"Critical alert in 1 district",
+  "home.danger.do":"If you are near these rivers, move to higher ground now and follow local authorities.",
+  "home.warn.riv":"{n} rivers above warning level","home.warn.riv.one":"1 river above warning level",
+  "home.warn.dist":"Alerts in {n} districts","home.warn.dist.one":"Alert in 1 district",
+  "home.warn.do":"Stay away from riverbanks and check the live map for your area.",
+  "home.calm.h":"No active disaster warnings",
+  "home.calm.p":"All {n} reporting river stations are below their warning level, and DHM has issued no district alerts in the last {h} hours. Roads in the hills can still close for landslide work.",
+  "home.unknown.h":"We can't confirm the situation right now",
+  "home.unknown.p":"Our live feeds can't be reached. This does not mean all is clear. Check bipadportal.gov.np, or call 100 in an emergency.",
+  "home.cta.report":"Full report","home.cta.map":"Open live map","home.cta.help":"Emergency numbers",
+  "home.tile.load":"Loading…","home.tile.off":"Source not reachable right now",
+  "home.tile.riv.of":"of {n} normal","home.tile.riv.sub":"{w} above warning · {d} above danger · {o} not reporting",
+  "home.tile.rain.top":"Highest: {s}.","home.tile.rain.sub":"{w} of {n} stations had rain · {a} at alert level",
+  "home.tile.eq":"Latest earthquake","home.tile.eq.note":"can't be predicted","home.tile.road":"Latest road notice",
+  "home.map.h":"Live map","home.map.more":"Open full map",
+  "home.help.h":"Need help now?","home.help.p":"Call first. Say where you are, what happened, and how many people need help.",
+  "home.people.h":"Missing & rescued","home.people.p":"Search the official lists from NDRRMA and Nepal Police. To report someone missing, call Police on 100 or the Nepal Red Cross family tracing service.",
+  "home.people.missing":"Missing persons","home.people.rescued":"Rescued list",
+  "home.alerts.h":"Get alerts on this device","home.alerts.p":"Turn on notifications and we tell you when a new official flood alert comes in. Nothing else.","home.alerts.btn":"Turn on alerts",
+  "home.past.h":"Past events","home.past.more":"All history",
+  "home.past.bg.w":"11 Oct 2026 · Gorkha","home.past.bg.t":"Budhi Gandaki flash flood",
+  "home.past.bk.w":"26 Aug 2026 · Rasuwa to Nawalparasi","home.past.bk.t":"Bhote Koshi–Trishuli glacier flood",
+  "home.past.st.w":"Official figures","home.past.st.t":"Deaths, missing and rescued, 2026 floods"
+});
+Object.assign(I18N.ne,{
+  "home.eye":"अहिलेको नेपाल","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
+  "home.danger.riv":"{n} नदी खतरा तहमाथि","home.danger.dist":"{n} जिल्लामा गम्भीर सूचना",
+  "home.danger.do":"यी नदी नजिक हुनुहुन्छ भने तुरुन्त अग्लो स्थानमा जानुहोस् र स्थानीय निकायको निर्देशन मान्नुहोस्।",
+  "home.warn.riv":"{n} नदी चेतावनी तहमाथि","home.warn.dist":"{n} जिल्लामा सूचना",
+  "home.warn.do":"नदी किनारबाट टाढा रहनुहोस् र आफ्नो क्षेत्रका लागि प्रत्यक्ष नक्सा हेर्नुहोस्।",
+  "home.calm.h":"कुनै सक्रिय विपद् चेतावनी छैन",
+  "home.calm.p":"मापन गरिरहेका सबै {n} नदी केन्द्र चेतावनी तहमुनि छन्, र पछिल्लो {h} घण्टामा DHM ले कुनै जिल्ला सूचना जारी गरेको छैन। पहाडी सडक पहिरो हटाउने कामका लागि अझै बन्द हुन सक्छन्।",
+  "home.unknown.h":"अहिले अवस्था पुष्टि गर्न सकिएन",
+  "home.unknown.p":"हाम्रा प्रत्यक्ष स्रोतमा पुग्न सकिएन। यसको अर्थ सबै ठीक छ भन्ने होइन। bipadportal.gov.np हेर्नुहोस्, वा आपत्कालमा १०० मा फोन गर्नुहोस्।",
+  "home.cta.report":"पूरा विवरण","home.cta.map":"प्रत्यक्ष नक्सा","home.cta.help":"आपत्कालीन नम्बर",
+  "home.tile.load":"लोड हुँदै…","home.tile.off":"स्रोतमा अहिले पुग्न सकिएन",
+  "home.tile.riv.of":"सामान्य (कुल {n})","home.tile.riv.sub":"{w} चेतावनी तहमाथि · {d} खतरा तहमाथि · {o} मापन छैन",
+  "home.tile.rain.top":"सबैभन्दा बढी: {s}।","home.tile.rain.sub":"{n} केन्द्रमध्ये {w} मा वर्षा · {a} सतर्कता तहमा",
+  "home.tile.eq":"पछिल्लो भूकम्प","home.tile.eq.note":"पूर्वानुमान गर्न सकिँदैन","home.tile.road":"पछिल्लो सडक सूचना",
+  "home.map.h":"प्रत्यक्ष नक्सा","home.map.more":"पूरा नक्सा",
+  "home.help.h":"अहिले सहयोग चाहियो?","home.help.p":"पहिले फोन गर्नुहोस्। तपाईं कहाँ हुनुहुन्छ, के भयो र कति जनालाई सहयोग चाहिन्छ भन्नुहोस्।",
+  "home.people.h":"बेपत्ता र उद्धार","home.people.p":"NDRRMA र नेपाल प्रहरीको आधिकारिक सूची खोज्नुहोस्। बेपत्ता व्यक्तिको खबर गर्न प्रहरी १०० वा नेपाल रेडक्रसको पारिवारिक खोज सेवामा सम्पर्क गर्नुहोस्।",
+  "home.people.missing":"बेपत्ता व्यक्ति","home.people.rescued":"उद्धार सूची",
+  "home.alerts.h":"यो उपकरणमा सूचना पाउनुहोस्","home.alerts.p":"सूचना खोल्नुहोस्, नयाँ आधिकारिक बाढी सूचना आएमा हामी जानकारी दिन्छौं। अरू केही होइन।","home.alerts.btn":"सूचना खोल्नुहोस्",
+  "home.past.h":"विगतका घटना","home.past.more":"सबै इतिहास",
+  "home.past.bg.w":"११ अक्टोबर २०२६ · गोरखा","home.past.bg.t":"बूढीगण्डकी बाढी",
+  "home.past.bk.w":"२६ अगस्ट २०२६ · रसुवादेखि नवलपरासीसम्म","home.past.bk.t":"भोटेकोशी–त्रिशूली हिमनदी बाढी",
+  "home.past.st.w":"आधिकारिक तथ्यांक","home.past.st.t":"२०२६ बाढी: मृत्यु, बेपत्ता र उद्धार"
+});
 
 /* ---- missing persons ---- */
 const MSTATE={filter:"all",query:""};
@@ -2250,7 +2435,7 @@ function renderAll(){
   renderNews(document.body.dataset.newsLimit?+document.body.dataset.newsLimit:0); renderBriefs();
   renderHistory(); renderRelief(); renderAlerts(); renderMissing();
   renderNotifs(); renderGallery(); renderFullGallery(); renderNewsPage(); renderStatsPage(); renderMissingSummary(); renderRescuePage(); renderReliefCollected(); renderHighways(); setSync();
-  renderOfficialMissing(); renderMonitor();
+  renderOfficialMissing(); renderMonitor(); renderHome();
   updateThemeBtn();
 }
 
@@ -2458,7 +2643,8 @@ function wire(){
   // stays user-triggered from the alerts drawer.
   refreshWarnings();
   whileVisible(refreshWarnings, 60000);                           // every minute (was 15 min)
-  if($("#monitorRoot")){                                         // alerts page — river, rain and earthquake readings
+  if($("#homeAlertsBtn")) $("#homeAlertsBtn").addEventListener("click",()=>notifOpen());
+  if($("#monitorRoot") || $("#nowRoot")){                        // alerts page + homepage — river, rain and earthquake readings
     renderMonitor(); fetchMonitor();
     whileVisible(fetchMonitor, 60000);
     document.addEventListener("visibilitychange",()=>{ if(!document.hidden) fetchMonitor(); });
@@ -5030,6 +5216,7 @@ function renderHomeHighways(){
       <span class="hwhome__src mono">${esc((n.source||"ROAD").toUpperCase().slice(0,18))}</span>
       <span class="hwhome__t">${esc(n.title)}</span>
     </a>`).join("");
+  renderHome();
 }
 async function fetchHomeHighways(){
   if(!$("#hwHomeList")) return;
