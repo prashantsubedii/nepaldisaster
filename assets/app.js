@@ -1628,7 +1628,8 @@ function initMap(){
   _map.createPane("nmask").style.zIndex=250;
   _map.createPane("nlines").style.zIndex=300;
   const lp=_map.createPane("nlabels"); lp.style.zIndex=450; lp.style.pointerEvents="none";
-  _tiles=L.tileLayer(_tileUrl(),{maxZoom:13,attribution:"Terrain &copy; Esri · Boundaries: Survey Department map, 20 May 2020 (nepal-geojson, MIT) · Data: DHM/BIPAD (NDRRMA), NSC"}).addTo(_map);
+  _tiles=L.tileLayer(_tileUrl(),{maxZoom:13,attribution:"Terrain &copy; Esri · Border: Survey Dept. 2020 map (nepal-geojson, MIT) · Data: DHM/BIPAD, NSC · <a href=\"https://leafletjs.com\" target=\"_blank\" rel=\"noopener\">Leaflet</a>"}).addTo(_map);
+  _map.attributionControl.setPrefix(false);
   _warnLayer=L.layerGroup().addTo(_map);
   _cooperative(_map, el);
   _fullscreenControl(_map, el);
@@ -1636,7 +1637,14 @@ function initMap(){
   _loadGeo().then(()=>{
     _drawBase();
     // Open on the whole country, the 2020 north-west tip included.
-    if(_geo && !el.dataset.fitted){ _map.fitBounds(L.geoJSON(_geo.outline).getBounds(),{padding:[12,12]}); }
+    if(_geo && !el.dataset.fitted){
+      const nb=L.geoJSON(_geo.outline).getBounds();
+      // On a narrow phone the whole country needs a lower zoom than 6.
+      _map.setMinZoom(4);                      // getBoundsZoom never goes below the current minimum
+      const fz=_map.getBoundsZoom(nb,false,L.point(16,16));
+      _map.setMinZoom(Math.min(6, Math.floor(fz*2)/2));
+      _map.fitBounds(nb,{padding:[8,8]});
+    }
   });
   // Follow the site's light/dark toggle and language.
   new MutationObserver(()=>{ if(_tiles) _tiles.setUrl(_tileUrl()); _drawBase(); }).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","lang"]});
