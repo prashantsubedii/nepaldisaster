@@ -5837,3 +5837,8 @@ html.map-full-open, html.map-full-open body{ overflow: hidden; }
 /* Calm map: normal stations stay quiet so anything above warning stands out. */
 .mk--normal, .mk--unknown{ opacity: .8; }
 .mk--normal:hover, .mk--unknown:hover{ opacity: 1; }
+/* Nepal is wide and short: on a phone, a shorter map shows the whole country without empty sky. */
+@media (max-width: 640px){
+  #map.homemap, .hmap__map #map.homemap, .mapwrap #map{ height: min(52vh, 330px) !important; }
+}
+@media (max-width: 640px){ .leaflet-control-attribution{ font-size: 9px !important; max-width: 100%; } }
