@@ -1502,7 +1502,7 @@ function _shape(kind, px){
              : `<circle cx="12" cy="12" r="8" fill="#fff" stroke="${c}" stroke-width="3"/>`;
   return `<svg class="shp shp--${kind}" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
 }
-const _SHAPE_PX={normal:12, advisory:14, warning:18, danger:22, unknown:12};
+const _SHAPE_PX={normal:9, advisory:14, warning:18, danger:22, unknown:9};
 function _shapeIcon(kind){
   const s=_SHAPE_PX[kind]||12;
   return window.L.divIcon({className:"mk mk--"+kind, html:_shape(kind,s), iconSize:[s,s], iconAnchor:[s/2,s/2], popupAnchor:[0,-s/2]});
@@ -1512,25 +1512,134 @@ function _isDark(){
   const a=document.documentElement.getAttribute("data-theme");
   return a==="dark" || (!a && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
 }
-// Esri gray canvas: muted, keyless (CARTO's basemaps now answer "API key required").
-const _ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
-function _tileUrl(){ return _ESRI+(_isDark()?"World_Dark_Gray_Base":"World_Light_Gray_Base")+"/MapServer/tile/{z}/{y}/{x}"; }
-function _labelUrl(){ return _ESRI+(_isDark()?"World_Dark_Gray_Reference":"World_Light_Gray_Reference")+"/MapServer/tile/{z}/{y}/{x}"; }
-let _labels=null;
+/* ---------------------------------------------------------------------------
+   BASE MAP — Nepal's official boundary (Survey Department map of 20 May 2020,
+   including Kalapani, Lipulekh and Limpiyadhura), drawn by us.
+   Foreign basemaps draw a different line in the far north-west, so we use a
+   terrain-only basemap (Esri hillshade: no borders, no labels) and add the
+   outline, provinces, districts and place names from assets/geo/nepal-map.json.
+   Everything outside Nepal is faded so the country reads first.
+   --------------------------------------------------------------------------- */
+const _HILL="https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/";
+function _tileUrl(){ return _HILL+(_isDark()?"World_Hillshade_Dark":"World_Hillshade")+"/MapServer/tile/{z}/{y}/{x}"; }
+let _geo=null, _geoP=null, _base=null;
+const _CITIES=[["Kathmandu","काठमाडौं",27.7172,85.324],["Pokhara","पोखरा",28.2096,83.9856],["Biratnagar","विराटनगर",26.4525,87.2718],
+  ["Birgunj","वीरगञ्ज",27.0104,84.877],["Bharatpur","भरतपुर",27.6833,84.4333],["Nepalgunj","नेपालगञ्ज",28.05,81.6167],["Dhangadhi","धनगढी",28.6833,80.6],
+  ["Butwal","बुटवल",27.7006,83.4483],["Janakpur","जनकपुर",26.7288,85.9263],["Hetauda","हेटौंडा",27.4284,85.0322],["Birendranagar","वीरेन्द्रनगर",28.6019,81.6339],["Dharan","धरान",26.8065,87.2846]];
+function _loadGeo(){
+  if(!_geoP) _geoP=fetch("assets/geo/nepal-map.json").then(r=>r.ok?r.json():null).catch(()=>null).then(j=>(_geo=j));
+  return _geoP;
+}
+function _baseColors(){
+  const d=_isDark();
+  return { mask:d?"#0E1218":"#F4F5F7", maskOp:d?.78:.72, outline:d?"#ECEFF3":"#0E1218", prov:d?"#9AA0A6":"#5F6874", dist:d?"#5A626C":"#AEB4BC" };
+}
+function _drawBase(){
+  if(!_map || !_geo) return;
+  const L=window.L, C=_baseColors();
+  if(_base) _base.forEach(l=>_map.removeLayer(l));
+  _base=[];
+  // 1. fade everything outside Nepal
+  const holes=[]; _geo.outline.features.forEach(f=>{
+    const g=f.geometry, polys=g.type==="MultiPolygon"?g.coordinates:[g.coordinates];
+    polys.forEach(p=>holes.push(p[0].map(c=>[c[1],c[0]])));
+  });
+  const world=[[-85,-180],[-85,180],[85,180],[85,-180]];
+  _base.push(L.polygon([world,...holes],{pane:"nmask",stroke:false,fillColor:C.mask,fillOpacity:C.maskOp,interactive:false}).addTo(_map));
+  // 2. districts: faint lines, a name on hover
+  const lang=LANG;
+  _base.push(L.geoJSON(_geo.districts,{pane:"nlines",style:{color:C.dist,weight:.7,fill:true,fillOpacity:0,opacity:.9},
+    onEachFeature:(f,l)=>{
+      l.bindTooltip(lang==="ne"&&f.properties.ne?f.properties.ne:f.properties.n,{sticky:true,direction:"top",className:"mtip",opacity:1});
+      l.on("mouseover",()=>l.setStyle({fillColor:C.outline,fillOpacity:.06}));
+      l.on("mouseout",()=>l.setStyle({fillOpacity:0}));
+    }}).addTo(_map));
+  // 3. provinces and the national outline
+  _base.push(L.geoJSON(_geo.provinces,{pane:"nlines",interactive:false,style:{color:C.prov,weight:1.4,fill:false,opacity:.9}}).addTo(_map));
+  _base.push(L.geoJSON(_geo.outline,{pane:"nlines",interactive:false,style:{color:C.outline,weight:2,fill:false,opacity:.85}}).addTo(_map));
+  // 4. labels: provinces when zoomed out, districts when zoomed in, main cities always
+  const lab=(ll,txt,cls)=>L.marker(ll,{pane:"nlabels",interactive:false,keyboard:false,icon:L.divIcon({className:"mlab "+cls,html:`<span>${esc(txt)}</span>`,iconSize:null})});
+  const prov=L.layerGroup(_geo.provinces.features.map(f=>lab(f.properties.lp,lang==="ne"?f.properties.ne:f.properties.n,"mlab--prov")));
+  const dist=L.layerGroup(_geo.districts.features.map(f=>lab(f.properties.lp,lang==="ne"?f.properties.ne:f.properties.n,"mlab--dist")));
+  const city=L.layerGroup(_CITIES.map(c=>L.marker([c[2],c[3]],{pane:"nlabels",interactive:false,keyboard:false,
+    icon:L.divIcon({className:"mlab mlab--city",html:`<i></i><span>${esc(lang==="ne"?c[1]:c[0])}</span>`,iconSize:null})})));
+  const zoomLabels=()=>{ const z=_map.getZoom(), narrow=_map.getSize().x<520;
+    // On a narrow phone, province names collide when fully zoomed out.
+    [[prov,z<8 && !(narrow && z<7)],[dist,z>=8],[city,z>=7]].forEach(([g,on])=>{ if(on&&!_map.hasLayer(g)) g.addTo(_map); if(!on&&_map.hasLayer(g)) _map.removeLayer(g); }); };
+  _base.push(prov,dist,city);
+  [prov,dist,city].forEach(g=>_map.removeLayer(g));
+  _map.off("zoomend",_map._ndZoomLabels); _map._ndZoomLabels=zoomLabels; _map.on("zoomend",zoomLabels); zoomLabels();
+}
+/* Cooperative gestures (the Google Maps pattern), so the map never traps the page:
+   - computer: the wheel scrolls the page; Ctrl/⌘ + wheel or a trackpad pinch zooms the map
+   - phone: one finger scrolls the page; two fingers move and zoom the map
+   Full-screen mode turns this off so the map takes every gesture. */
+function _cooperative(map, el){
+  const coarse=window.matchMedia && matchMedia("(pointer: coarse)").matches;
+  const hint=document.createElement("div"); hint.className="mhint"; hint.setAttribute("aria-hidden","true"); el.appendChild(hint);
+  let ht=0; const show=k=>{ if(el.classList.contains("is-full")) return; hint.textContent=t(k); hint.classList.add("on"); clearTimeout(ht); ht=setTimeout(()=>hint.classList.remove("on"),1200); };
+  const mac=/Mac|iPhone|iPad/.test(navigator.platform||"");
+  el.parentNode.addEventListener("wheel",e=>{
+    if(!el.contains(e.target) || el.classList.contains("is-full")) return;
+    if(e.ctrlKey||e.metaKey) return;                       // pinch or Ctrl+wheel: let the map zoom
+    e.stopPropagation(); show(mac?"map.hint.mac":"map.hint.ctrl");   // plain wheel: page scrolls, map stays
+  },{capture:true,passive:true});
+  if(coarse){
+    map.dragging.disable();
+    el.addEventListener("touchstart",e=>{ if(e.touches.length>=2) map.dragging.enable(); },{passive:true});
+    el.addEventListener("touchmove",e=>{ if(e.touches.length===1 && !el.classList.contains("is-full")) show("map.hint.touch"); },{passive:true});
+    el.addEventListener("touchend",e=>{ if(e.touches.length===0 && !el.classList.contains("is-full")) map.dragging.disable(); },{passive:true});
+  }
+  map._ndCoarse=coarse;
+}
+/* Full screen: the map fills the screen and takes every gesture. Esc or the button closes it. */
+function _fullscreenControl(map, el){
+  const L=window.L;
+  const C=L.Control.extend({options:{position:"topright"},onAdd(){
+    const b=L.DomUtil.create("button","mfull"); b.type="button";
+    const set=on=>{ b.innerHTML=on?'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+      :'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+      b.setAttribute("aria-label",t(on?"map.full.off":"map.full.on")); b.title=t(on?"map.full.off":"map.full.on"); b.setAttribute("aria-pressed",String(on)); };
+    const toggle=on=>{ el.classList.toggle("is-full",on); document.documentElement.classList.toggle("map-full-open",on);
+      if(on||!map._ndCoarse) map.dragging.enable(); else map.dragging.disable();
+      if(on) map.scrollWheelZoom.enable();
+      set(on); setTimeout(()=>map.invalidateSize(),60); };
+    set(false);
+    L.DomEvent.disableClickPropagation(b);
+    b.addEventListener("click",()=>toggle(!el.classList.contains("is-full")));
+    document.addEventListener("keydown",e=>{ if(e.key==="Escape" && el.classList.contains("is-full")) toggle(false); });
+    return b; }});
+  map.addControl(new C());
+}
+/* Bottom-left note: where the data comes from and how fresh it is. */
+let _freshCtl=null;
+function _updateFresh(){
+  if(!_freshCtl) return;
+  const parts=[];
+  if(LIVE_MON && LIVE_MON.rivers && LIVE_MON.rivers.at) parts.push(t("map.fresh.riv").replace("{ago}",_monAgo(LIVE_MON.rivers.at)));
+  if(LIVE_WARN && LIVE_WARN.at) parts.push(t("map.fresh.warn").replace("{ago}",_monAgo(LIVE_WARN.at)));
+  _freshCtl.getContainer().textContent=parts.join(" · ")||t("sit.load");
+}
 function initMap(){
   const el=$("#map"); if(!el || !window.L) return;
-  // On a phone the homepage map is a preview: one-finger drags scroll the page
-  // instead of panning, so nobody gets stuck on it. The full map pans as usual.
-  const preview=el.classList.contains("homemap") && window.L.Browser.mobile;
-  _map=window.L.map("map",{scrollWheelZoom:false,zoomControl:true,minZoom:6,dragging:!preview,tap:!preview}).setView([28.25,84.1],7);
-  // Restrained gray basemap so the alert discs are the loudest thing on screen.
-  _tiles=window.L.tileLayer(_tileUrl(),{maxZoom:16,attribution:"Tiles &copy; Esri — Esri, HERE, Garmin, &copy; OpenStreetMap contributors · Alerts: BIPAD (NDRRMA)"}).addTo(_map);
-  // Place names float above the discs but never catch clicks meant for them.
-  const lp=_map.createPane("labels"); lp.style.zIndex=450; lp.style.pointerEvents="none";
-  _labels=window.L.tileLayer(_labelUrl(),{maxZoom:16,pane:"labels",opacity:.9}).addTo(_map);
-  _warnLayer=window.L.layerGroup().addTo(_map);
-  // Follow the site's light/dark toggle.
-  new MutationObserver(()=>{ if(_tiles) _tiles.setUrl(_tileUrl()); if(_labels) _labels.setUrl(_labelUrl()); }).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  const L=window.L;
+  _map=L.map("map",{zoomControl:true,minZoom:6,maxZoom:13,zoomSnap:.5,zoomDelta:.5,wheelPxPerZoomLevel:90,
+    maxBounds:[[24.8,77.5],[32.2,90.5]],maxBoundsViscosity:.9,tap:false}).setView([28.3,84.1],7);
+  _map.createPane("nmask").style.zIndex=250;
+  _map.createPane("nlines").style.zIndex=300;
+  const lp=_map.createPane("nlabels"); lp.style.zIndex=450; lp.style.pointerEvents="none";
+  _tiles=L.tileLayer(_tileUrl(),{maxZoom:13,attribution:"Terrain &copy; Esri · Boundaries: Survey Department map, 20 May 2020 (nepal-geojson, MIT) · Data: DHM/BIPAD (NDRRMA), NSC"}).addTo(_map);
+  _warnLayer=L.layerGroup().addTo(_map);
+  _cooperative(_map, el);
+  _fullscreenControl(_map, el);
+  _freshCtl=L.control({position:"topleft"}); _freshCtl.onAdd=()=>L.DomUtil.create("div","mfresh"); _freshCtl.addTo(_map);
+  _loadGeo().then(()=>{
+    _drawBase();
+    // Open on the whole country, the 2020 north-west tip included.
+    if(_geo && !el.dataset.fitted){ _map.fitBounds(L.geoJSON(_geo.outline).getBounds(),{padding:[12,12]}); }
+  });
+  // Follow the site's light/dark toggle and language.
+  new MutationObserver(()=>{ if(_tiles) _tiles.setUrl(_tileUrl()); _drawBase(); }).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","lang"]});
   renderWarnMap();
 }
 function _stationPopup(r,kind){
@@ -1551,6 +1660,7 @@ function _districtPopup(d){
     <div class="mpop__t">${esc(_warnAgo(d.ts))}</div></div>`;
 }
 function renderWarnMap(){
+  _updateFresh();
   const list=$("#alertList"), cnt=$("#alertCount"), sum=$("#mapSummary");
   if(!_map || !_warnLayer){
     if(list && !LIVE_WARN) list.innerHTML=`<p class="arow__msg">${esc(LIVE_WARN_TRIED?t("sit.off"):t("sit.load"))}</p>`;
@@ -1641,7 +1751,8 @@ Object.assign(I18N.en,{
   "mon.eq.h":"Recent earthquakes","mon.eq.one":"Earthquake","mon.eq.feel":"Did you feel it?",
   "mon.eq.note":"Earthquakes cannot be predicted. These were recorded after they happened.",
   "mon.eq.tip.h":"In an earthquake:","mon.eq.tip":"Drop, cover and hold on. Stay away from windows and walls that can fall. Go outside only when the shaking stops.",
-  "map.layers":"Show on map","map.l.warn":"Warnings","map.l.riv":"River stations","map.l.rain":"Rain (24 h)","map.l.eq":"Earthquakes"
+  "map.layers":"Show on map","map.hint.ctrl":"Hold Ctrl and scroll to zoom the map","map.hint.mac":"Hold ⌘ and scroll, or pinch, to zoom the map","map.hint.touch":"Use two fingers to move the map",
+  "map.full.on":"Full-screen map","map.full.off":"Exit full screen","map.fresh.riv":"Rivers {ago}","map.fresh.warn":"Alerts {ago}","map.l.warn":"Warnings","map.l.riv":"River stations","map.l.rain":"Rain (24 h)","map.l.eq":"Earthquakes"
 });
 Object.assign(I18N.ne,{
   "mon.eye":"प्रत्यक्ष · हरेक १ मिनेट","mon.h":"अहिलेको नदी, वर्षा र भूकम्प",
@@ -1662,7 +1773,8 @@ Object.assign(I18N.ne,{
   "mon.eq.h":"पछिल्ला भूकम्प","mon.eq.one":"भूकम्प","mon.eq.feel":"तपाईंले महसुस गर्नुभयो?",
   "mon.eq.note":"भूकम्पको पूर्वानुमान गर्न सकिँदैन। यी भूकम्प गइसकेपछि रेकर्ड गरिएका हुन्।",
   "mon.eq.tip.h":"भूकम्प गएमा:","mon.eq.tip":"घुँडा टेक्नुहोस्, टाउको छोप्नुहोस् र समात्नुहोस्। झ्याल र ढल्न सक्ने पर्खालबाट टाढा रहनुहोस्। हल्लाइ रोकिएपछि मात्र बाहिर निस्कनुहोस्।",
-  "map.layers":"नक्सामा देखाउनुहोस्","map.l.warn":"चेतावनी","map.l.riv":"नदी केन्द्र","map.l.rain":"वर्षा (२४ घण्टा)","map.l.eq":"भूकम्प"
+  "map.layers":"नक्सामा देखाउनुहोस्","map.hint.ctrl":"नक्सा ठूलो-सानो गर्न Ctrl थिचेर स्क्रोल गर्नुहोस्","map.hint.mac":"नक्सा ठूलो-सानो गर्न ⌘ थिचेर स्क्रोल वा पिन्च गर्नुहोस्","map.hint.touch":"नक्सा सार्न दुई औंला प्रयोग गर्नुहोस्",
+  "map.full.on":"पूरा स्क्रिन नक्सा","map.full.off":"पूरा स्क्रिनबाट निस्कनुहोस्","map.fresh.riv":"नदी {ago}","map.fresh.warn":"सूचना {ago}","map.l.warn":"चेतावनी","map.l.riv":"नदी केन्द्र","map.l.rain":"वर्षा (२४ घण्टा)","map.l.eq":"भूकम्प"
 });
 let LIVE_MON=null, LIVE_MON_TRIED=false, _monLayers=null, _monShowAll=false;
 /* One station chart open at a time: {kind, id}. History is cached for 2 min
@@ -1828,6 +1940,7 @@ function renderMonitor(){
 }
 /* Map layers. Only on the alerts page (it has the layer switches). */
 function renderMonitorMap(){
+  _updateFresh();
   if(!_map || !$("#mapLayers") || !window.L) return;
   const L=window.L;
   if(!_monLayers){
@@ -1845,6 +1958,7 @@ function renderMonitorMap(){
     const st=r.old?"unknown":r.status;
     L.marker([r.lat,r.lng],{icon:_shapeIcon(st), title:r.name+" · "+(r.old?t("mon.st.old"):_monStatus(r.status)), zIndexOffset:st==="danger"?1000:st==="warning"?500:0})
       .addTo(_monLayers.rivers)
+      .bindTooltip(`<b>${esc(r.name)}</b><br>${esc(r.old?t("mon.st.old"):_monStatus(r.status))}${r.level!=null?" · "+esc(_monNum(r.level,2))+" m":""}`,{direction:"top",offset:[0,-6],className:"mtip",opacity:1})
       .bindPopup(`<div class="mpop mpop--${st==="danger"?"crit":st==="warning"?"warn":"adv"}"><span class="mpop__sev">${esc(r.old?t("mon.st.old"):_monStatus(r.status))} · ${esc(t("la.river"))}</span><strong>${esc(r.name)}</strong>${r.basin?`<span class="mpop__w">${esc(r.basin)}</span>`:""}<div class="mpop__read"><b>${esc(_monNum(r.level,2))} m</b>${r.warning!=null?` · ${esc(t("warn.lvl.warn"))} ${esc(_monNum(r.warning,1))}`:""}${r.danger!=null?` · ${esc(t("warn.lvl.dngr"))} ${esc(_monNum(r.danger,1))}`:""}</div><div class="mpop__t">${esc(_monAgo(r.t))}</div></div>`);
   });
   (M.rain.items||[]).filter(r=>!r.old && r.h24>0).forEach(r=>{

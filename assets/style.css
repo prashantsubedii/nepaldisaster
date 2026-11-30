@@ -5702,3 +5702,138 @@ html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ font-family: var(--f-np); t
 .now__icon{ flex: none; display: flex; }
 .now__icon svg{ display: block; }
 @media (max-width: 640px){ .now__head{ align-items: flex-start; gap: 10px; } .now__icon svg{ width: 30px; height: 30px; } .now--danger .now__icon svg{ width: 40px; height: 40px; } .now--warning .now__icon svg{ width: 36px; height: 36px; } }
+
+/* Fix: the current item inside a dropdown menu kept the white text of a
+   current top-level tab on a pale pink background (unreadable). */
+.nav .navdd__m a[aria-current="page"], .nav .navdd__m a[aria-current="page"] b{ color: var(--ink) !important; }
+.nav .navdd__m a[aria-current="page"] small{ color: var(--ink-2) !important; }
+@media (max-width: 820px){
+  .nav .navdd__m a[aria-current="page"], .nav .navdd__m a[aria-current="page"] b{ color: #fff !important; }
+  .nav .navdd__m a[aria-current="page"]{ background: rgba(255,255,255,.10) !important; }
+  .nav .navdd__m a[aria-current="page"] small{ color: #C9CDD2 !important; }
+}
+
+
+/* ---------- Contrast fixes (site-wide scan, 1 Dec 2026) ----------
+   WCAG AA: 4.5:1 for text, 3:1 for large text. Found by scanning every page
+   in light and dark with menus open. */
+/* Brand red used as TEXT is too dim on dark backgrounds (3.8:1). In dark mode
+   these 22 text uses switch to the lighter accent red; buttons keep
+   the deeper red as their background. */
+:root[data-theme="dark"] .brand__name .dot,
+:root[data-theme="dark"] .foot__brand .brand__name .dot,
+:root[data-theme="dark"] .fpop__eye,
+:root[data-theme="dark"] .hist__more,
+:root[data-theme="dark"] .hist__y,
+:root[data-theme="dark"] .histpick__y,
+:root[data-theme="dark"] .histview__kind,
+:root[data-theme="dark"] .hl__tel:hover,
+:root[data-theme="dark"] .hwcard__call,
+:root[data-theme="dark"] .hwsum__eye,
+:root[data-theme="dark"] .mh .mh-hl .hl__ic,
+:root[data-theme="dark"] .mh .mh-stats .hstat__go,
+:root[data-theme="dark"] .mh-more,
+:root[data-theme="dark"] .mh-tile__t::after,
+:root[data-theme="dark"] .news--live .news__read,
+:root[data-theme="dark"] .news--live:hover h3,
+:root[data-theme="dark"] .news__read,
+:root[data-theme="dark"] .notif__clear:hover,
+:root[data-theme="dark"] .rescue__nat--f,
+:root[data-theme="dark"] .rwarn__src a,
+:root[data-theme="dark"] .sec-head .more,
+:root[data-theme="dark"] .wx-card__ic{ color: var(--accent) !important; }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .brand__name .dot,
+  :root:not([data-theme="light"]) .foot__brand .brand__name .dot,
+  :root:not([data-theme="light"]) .fpop__eye,
+  :root:not([data-theme="light"]) .hist__more,
+  :root:not([data-theme="light"]) .hist__y,
+  :root:not([data-theme="light"]) .histpick__y,
+  :root:not([data-theme="light"]) .histview__kind,
+  :root:not([data-theme="light"]) .hl__tel:hover,
+  :root:not([data-theme="light"]) .hwcard__call,
+  :root:not([data-theme="light"]) .hwsum__eye,
+  :root:not([data-theme="light"]) .mh .mh-hl .hl__ic,
+  :root:not([data-theme="light"]) .mh .mh-stats .hstat__go,
+  :root:not([data-theme="light"]) .mh-more,
+  :root:not([data-theme="light"]) .mh-tile__t::after,
+  :root:not([data-theme="light"]) .news--live .news__read,
+  :root:not([data-theme="light"]) .news--live:hover h3,
+  :root:not([data-theme="light"]) .news__read,
+  :root:not([data-theme="light"]) .notif__clear:hover,
+  :root:not([data-theme="light"]) .rescue__nat--f,
+  :root:not([data-theme="light"]) .rwarn__src a,
+  :root:not([data-theme="light"]) .sec-head .more,
+  :root:not([data-theme="light"]) .wx-card__ic{ color: var(--accent) !important; }
+}
+:root[data-theme="dark"] [style*="color:var(--crimson)"]{ color: var(--accent) !important; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) [style*="color:var(--crimson)"]{ color: var(--accent) !important; } }
+/* The footer is dark in both themes. */
+.foot [style*="color:var(--crimson)"]{ color: #FF8CA0 !important; }
+/* Helpline box: one fixed red in both themes, so its text stays readable. */
+.hhelp{ background: #C8102E !important; }
+.hhelp__p{ color: #FFF0F2 !important; }
+.now__ago{ color: var(--muted) !important; }
+/* Stats tiles built for the dark banner, when a page shows them on a light section. */
+section:not(.hero) .hero__stats .hstat{ background: var(--paper-2) !important; border: 1px solid var(--rule) !important; }
+section:not(.hero) .hero__stats .hstat .n{ color: var(--ink) !important; }
+section:not(.hero) .hero__stats .hstat .lbl{ color: var(--ink-2) !important; }
+/* Relief fund bar labels. */
+.rfund__seg--rel{ color: var(--ink) !important; }
+:root[data-theme="dark"] .rfund__seg--bal{ color: #0E1218 !important; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rfund__seg--bal{ color: #0E1218 !important; } }
+/* Highway filter chips and section counts. */
+.hwchip.is-on, .hwchip.is-on .hwchip__l, .hwchip.is-on .hwchip__n{ color: var(--paper-2) !important; }
+.hwchip__n{ color: var(--ink-2); }
+.hwsection__n{ color: #fff !important; background: #B42318 !important; }
+.hwsection__t{ color: #B42318; }
+:root[data-theme="dark"] .hwsection__t{ color: #FDA29B; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hwsection__t{ color: #FDA29B; } }
+.hwchip:not(.is-on) .hwchip__n{ color: var(--ink-2) !important; }
+.hwsection__t{ color: #B42318 !important; }
+:root[data-theme="dark"] .hwsection__t{ color: #FDA29B !important; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hwsection__t{ color: #FDA29B !important; } }
+.rfund__ttlnote{ color: var(--ink-2) !important; }
+.eyebrow, .fdet-back, .fdet-back span{ color: var(--crimson-ink); }
+:root[data-theme="dark"] .eyebrow, :root[data-theme="dark"] .fdet-back, :root[data-theme="dark"] .fdet-back span{ color: var(--accent); }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .eyebrow, :root:not([data-theme="light"]) .fdet-back, :root:not([data-theme="light"]) .fdet-back span{ color: var(--accent); } }
+.pagehead .eyebrow{ color: #FF8CA0 !important; }
+main .eyebrow{ color: var(--crimson-ink) !important; }
+:root[data-theme="dark"] main .eyebrow{ color: var(--accent) !important; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) main .eyebrow{ color: var(--accent) !important; } }
+main .pagehead .eyebrow, .pagehead .eyebrow{ color: #FF8CA0 !important; }
+
+/* ---------- Map: official boundaries, calm labels, gestures, full screen ---------- */
+.leaflet-container{ font-family: var(--b-text); background: var(--paper-3); }
+.mlab{ background: none; border: 0; white-space: nowrap; pointer-events: none; }
+.mlab span{ display: inline-block; transform: translate(-50%,-50%); font-weight: 600; color: var(--ink-2);
+  text-shadow: 0 0 2px var(--paper-2), 0 0 2px var(--paper-2), 0 0 4px var(--paper-2); }
+.mlab--prov span{ font-family: var(--b-head); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); opacity: .8; }
+html[lang="ne"] .mlab--prov span{ letter-spacing: 0; text-transform: none; font-size: 14px; }
+.mlab--dist span{ font-size: 11px; color: var(--muted); }
+.mlab--city{ display: flex; }
+.mlab--city i{ position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1.5px var(--paper-2); }
+.mlab--city span{ transform: translate(6px,-50%); font-size: 12px; font-weight: 700; color: var(--ink); }
+.mtip{ background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule-2); border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.12); font: 500 12px/1.35 var(--b-text); padding: 5px 9px; }
+.mtip::before{ display: none; }
+.mhint{ position: absolute; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; text-align: center;
+  background: rgba(14,18,24,.55); color: #fff; font: 600 15px/1.4 var(--b-text); opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
+.mhint.on{ opacity: 1; }
+.mfull{ width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer;
+  background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule-2); box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.mfull:hover{ background: var(--paper-3); }
+.mfull:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.mfresh{ background: var(--paper-2); color: var(--ink-2); border: 1px solid var(--rule); border-radius: 6px; padding: 3px 8px; font: 500 11px/1.3 var(--b-mono); clear: none !important; margin: 10px 0 0 8px !important; }
+.leaflet-top.leaflet-left{ display: flex; align-items: flex-start; }
+.leaflet-control-attribution{ font-size: 10px !important; max-width: 70%; white-space: normal; line-height: 1.3; }
+#map.is-full{ position: fixed !important; inset: 0 !important; z-index: 3000 !important; width: 100vw !important; height: 100vh !important; height: 100dvh !important; border-radius: 0 !important; margin: 0 !important; }
+html.map-full-open, html.map-full-open body{ overflow: hidden; }
+.leaflet-control-zoom a{ width: 34px !important; height: 34px !important; line-height: 34px !important; }
+@media (prefers-reduced-motion: reduce){ .mhint{ transition: none; } }
+/* The site caps img/svg at 100% width; Leaflet's custom panes are 0 px wide,
+   so their vector layers (boundaries, mask) need the same exemption Leaflet
+   gives its own overlay pane. */
+.leaflet-container .leaflet-pane > svg{ max-width: none !important; max-height: none !important; }
+/* Calm map: normal stations stay quiet so anything above warning stands out. */
+.mk--normal, .mk--unknown{ opacity: .8; }
+.mk--normal:hover, .mk--unknown:hover{ opacity: 1; }
