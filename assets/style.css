@@ -1,7 +1,45 @@
 /* =========================================================================
-   NepalDisaster.com — shared styles
-   Flat civic/emergency design: hard edges, 1px borders, mono figures,
-   single crimson accent, off-white paper + near-black slate. Cleaned up.
+   NepalDisaster.com stylesheet. Read DESIGN_RULES.md before changing it.
+
+   The file is a stack of parts that override each other, so ORDER MATTERS:
+   a later part wins over an earlier one at equal specificity. Fonts and the
+   colour tokens come first, the design rules part comes last. Put a change
+   in the last part that already styles that component.
+
+   Parts:
+      1. Statistics and history, Missing and rescue, Header and menu and more
+      2. Header and menu, Base and layout
+      3. Page heads and footer, Base and layout, News
+      4. Header and menu
+      5. Header and menu
+      6. Header and menu
+      7. Missing and rescue, Statistics and history, News
+      8. Header and menu
+      9. Relief fund
+     10. Popups and alerts drawer, Base and layout
+     11. Popups and alerts drawer, Warnings
+     12. Highways
+     13. Header and menu, Popups and alerts drawer, Missing and rescue and more
+     14. Warnings
+     15. Header and menu, Statistics and history, Page heads and footer
+     16. Warnings, Header and menu, Popups and alerts drawer
+     17. Popups and alerts drawer, Header and menu, Relief fund and more
+     18. Weather, Warnings, Popups and alerts drawer and more
+     19. Header and menu, Statistics and history, Base and layout and more
+     20. Warnings, News, Home page and more
+     21. Header and menu, Map and live monitoring, News and more
+     22. Statistics and history, Warnings, Tokens and more
+     23. Home page, Base and layout, Page heads and footer
+     24. Statistics and history, Home page, Header and menu and more
+     25. Map and live monitoring, Home page, Missing and rescue
+     26. Home page
+     27. Option B, the approved look: fonts, colour tokens, header, map and live monitoring, header and menu
+     28. Design rules (enforces DESIGN_RULES.md over everything above)
+   ========================================================================= */
+
+/* =========================================================================
+   Part 1: Statistics and history, Missing and rescue, Header and menu and more
+   353 rules. Styles: .msum, .notif, .histview, .mcard, .fund, .histpick, .sd, .hl, elements, .news, .nrow, .foot, .brand, .article
    ========================================================================= */
 
 *, *::before, *::after {
@@ -603,11 +641,7 @@ html[lang="ne"] .sd__t { text-transform: none; font-family: var(--f-np); }
 .sd__src { font-family: var(--f-mono); font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--line); }
 
 @media (max-width: 760px) { .sd-grid { grid-template-columns: 1fr; } }
-
-/* ---------- gallery ---------- */
 .gcell--msg { grid-column: 1 / -1; display: grid; place-items: center; aspect-ratio: auto; padding: 22px; color: var(--muted); font-family: var(--f-mono); font-size: 0.75rem; text-align: center; }
-
-/* lightbox */
 
 /* ---------- news article detail page ---------- */
 .article { max-width: 820px; margin: 0 auto; width: 100%; }
@@ -745,8 +779,6 @@ html[lang="ne"] .nrow__tag { text-transform: none; letter-spacing: 0; font-famil
 }
 @media (prefers-reduced-motion: reduce) { .notif, .scrim { transition: none; } }
 
-/* ---------- GLOF banner ---------- */
-
 /* ---------- live badge ---------- */
 .livechip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-cond); text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 0.75rem; color: var(--relief); }
 .livechip i { width: 8px; height: 8px; background: var(--relief); border-radius: 50%; }
@@ -758,10 +790,13 @@ html[lang="ne"] .livechip { text-transform: none; letter-spacing: 0; font-family
 html[lang="ne"] .relief-block__h h3 { text-transform: none; font-family: var(--f-np); }
 .relief-block__h .eyebrow { color: #9AA0A6; }
 
-/* ======================== MOBILE HEADER & ALIGNMENT REFINEMENT ======================== */
+/* =========================================================================
+   Part 2: Header and menu, Base and layout
+   16 rules. Styles: .hd, .brand, .bell, elements, .lang
+   ========================================================================= */
 /* Prevent any left-cutting or horizontal scroll */
 html, body {
-  overflow-x: clip !important;   /* clip, not hidden: hidden makes <html> a scroll container and kills position:sticky on every descendant */
+  overflow-x: clip !important;
 }
 
 /* Ensure wrap is perfectly centered and symmetric */
@@ -836,8 +871,8 @@ html, body {
 }
 
 /* =========================================================================
-   ANIMATIONS & VISUAL POLISH (v17)
-   Smooth entry, interactive hover feedback, status pulses, and zero-overflow
+   Part 3: Page heads and footer, Base and layout, News
+   19 rules. Styles: .foot, .news, .wrap, elements, .hero
    ========================================================================= */
 
 /* Universal zero-overflow & symmetric box model */
@@ -998,8 +1033,8 @@ html, body {
 }
 
 /* =========================================================================
-   HAMBURGER & MOBILE HEADER BAR OPTIMIZATION (v18)
-   Guaranteed hamburger visibility on <=820px, alert inside dropdown, room for logo
+   Part 4: Header and menu
+   21 rules. Styles: .hd, .nav, .brand, .bell, .clock, .lang
    ========================================================================= */
 
 /* Desktop defaults (> 820px) */
@@ -1132,9 +1167,8 @@ html, body {
 }
 
 /* =========================================================================
-   SMOOTH MOBILE MENU & HAMBURGER (v19)
-   Replaces the instant display:none/flex pop with an animated slide-down.
-   The JS only toggles `.open`, so a CSS transition is all that's needed.
+   Part 5: Header and menu
+   16 rules. Styles: .nav, .hd
    ========================================================================= */
 @media (max-width: 820px) {
   /* Collapsed state: laid out (flex) but clipped to zero height and faded out,
@@ -1202,18 +1236,19 @@ html, body {
 }
 
 /* =========================================================================
-   MOBILE TICKER CLOCK (v20) — running NPT time docked in the LIVE ticker on
-   small screens, since the header clock is hidden there.
+   Part 6: Header and menu
+   2 rules. Styles: .ticker
    ========================================================================= */
 /* Time stacked inside the red LIVE block (LIVE above, running NPT time below). */
 .ticker__tag { justify-content: center; line-height: 1; }
 .ticker__time {
   font-family: var(--f-mono);
-  line-height: 1;   /* align under the "LIVE" text, past the square */
+  line-height: 1;
 }
 
 /* =========================================================================
-   RESCUE PORTAL (v20) — named NDRRMA rescue registry, site-native styling.
+   Part 7: Missing and rescue, Statistics and history, News
+   63 rules. Styles: .rescue, .rstat, .news
    ========================================================================= */
 .rescue { width: 100%; }
 .rescue__kpis {
@@ -1325,10 +1360,8 @@ html[lang="ne"] .rescue__perpage label { text-transform: none; letter-spacing: 0
 }
 
 /* =========================================================================
-   BRAND FIT ON SMALL SCREENS (v21) — guarantee "NEPALDISASTER.com" never
-   clips its ".com" behind the header tools, even when the wide Archivo 900
-   face is loaded. Free up space (tighter lang toggle) and give the wordmark
-   a little headroom so it always fits.
+   Part 8: Header and menu
+   8 rules. Styles: .brand, .hd, .lang
    ========================================================================= */
 @media (max-width: 480px) {
   .hd__tools { gap: 5px !important; }
@@ -1348,7 +1381,8 @@ html[lang="ne"] .rescue__perpage label { text-transform: none; letter-spacing: 0
 }
 
 /* =========================================================================
-   RELIEF FUND — COLLECTED-SO-FAR PANEL (v22)
+   Part 9: Relief fund
+   25 rules. Styles: .rfund
    ========================================================================= */
 .rfund { border: 1px solid var(--line); border-left: 4px solid var(--relief); background: var(--paper-2); padding: 18px; margin-bottom: 22px; width: 100%; }
 .rfund__top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 14px; }
@@ -1377,8 +1411,8 @@ html[lang="ne"] .rfund__note { font-family: var(--f-np); }
 @media (max-width: 480px) { .rfund__row { grid-template-columns: 104px 1fr 66px; } }
 
 /* =========================================================================
-   RISKY FLOOD ALERT popup — modal that matches the flat civic design:
-   hard edges, 1px border, a thick severity bar down the left, mono meta.
+   Part 10: Popups and alerts drawer, Base and layout
+   29 rules. Styles: .fpop, .ico-tri, .notif
    ========================================================================= */
 .fpop {
   position: fixed; inset: 0; z-index: 210;
@@ -1469,7 +1503,8 @@ html[lang="ne"] .fpop__foot { font-family: var(--f-np); }
 .notif__x { align-items: center; justify-content: center; }
 
 /* =========================================================================
-   TODAY'S FLOOD WARNING popup — district-level bulletin (wide card).
+   Part 11: Popups and alerts drawer, Warnings
+   12 rules. Styles: .wsev, .notif, .fpop, .wdate
    ========================================================================= */
 .fpop__card--wide { max-width: 544px; }
 .wdate { margin-left: auto; font-family: var(--f-mono); font-size: 0.75rem; color: var(--muted); }
@@ -1489,8 +1524,6 @@ html[lang="ne"] .fpop__foot { font-family: var(--f-np); }
 html[lang="ne"] .wsev__l { font-family: var(--f-np); letter-spacing: 0; }
 .wsev__names { font-size: 0.875rem; font-weight: 500; color: var(--ink); }
 
-/* Full district list — calm, comma-separated text grouped by province (no boxes) */
-
 /* "Today's district warnings" reopen control in the alerts drawer */
 .notif__warn {
   display: flex; align-items: center; gap: 10px; width: 100%;
@@ -1507,7 +1540,8 @@ html[lang="ne"] .notif__warn { font-family: var(--f-np); text-transform: none; l
 }
 
 /* =========================================================================
-   HIGHWAY UPDATES page  (redesigned — road command layout)
+   Part 12: Highways
+   114 rules. Styles: .hwcard, .hwhero, .hwchip, .hwsection, .hwnews, .hwsum, .hwbadge, .hwprov, .hwlive, .hwprecau, .hwgrid, .hwchips, .hwallclear, .hwlegendnote
    ========================================================================= */
 .hwloading { color: var(--muted); font-family: var(--f-mono); font-size: 0.875rem; padding: 24px 0; }
 
@@ -1663,20 +1697,8 @@ html[lang="ne"] .hwlegendnote, html[lang="ne"] .hwprecau li { font-family: var(-
 }
 
 /* =========================================================================
-   v7 — MODERN UI
-   =========================================================================
-   Markup and behaviour are untouched: every rule targets a class the renderers
-   already emit, so live figures, alerts, the map, registries, the highway
-   board, i18n and print keep working exactly as before.
-
-   The look is the modern one — soft elevated surfaces, real corner radii, a
-   generous type scale, motion on interaction, and a full light/dark palette.
-   What it does NOT bring back is the ornamental colour that made the first
-   attempt read as generic: no coloured stripe down the edge of every card, no
-   scatter of small coloured dots through the chrome, no four-hue filled tag
-   chips. Depth and typography carry the hierarchy; colour is kept for the few
-   places where it actually means something — a danger label, a closed road,
-   the emergency band.
+   Part 13: Header and menu, Popups and alerts drawer, Missing and rescue and more
+   216 rules. Styles: .npop, .hl, .abar, .news, .hstat, .omrow, .sd, .theme, .nav, .eas, .sec-head, .ombar, .hero, .nrow
    ========================================================================= */
 
 /* ---------- 1. tokens ---------------------------------------------------- */
@@ -1794,10 +1816,6 @@ section{ padding: clamp(40px, 6vw, 76px) 0; }
 .hstat::before{ inset: 0 0 auto 0;
 }
 .hstat::after{ content: none; }
-
-/* Death — deep rose left accent, neutral number */
-
-/* Missing — muted amber left accent */
 
 /* Rescue — teal/emerald left accent */
 
@@ -1999,8 +2017,6 @@ html[lang="ne"] .omrow__s{ text-transform: none; }
 /* ---------- 20. footer --------------------------------------------------- */
 .foot__top{ padding-top: 50px; padding-bottom: 38px; gap: 36px; }
 .hist{ border-radius: var(--r); }
-
-/* ---------- 21. latest-news popup --------------------------------------- */
 /* A corner card, not a centre-screen modal with a backdrop: the page stays
    usable behind it and nothing has to be dismissed to reach a helpline. */
 .npop{
@@ -2119,7 +2135,8 @@ html[lang="ne"] .npop__h{ font-family: var(--f-np); }
 }
 
 /* =========================================================================
-   24. TODAY'S DISTRICT WARNINGS COMPONENT & MODERN UI REFINEMENTS
+   Part 14: Warnings
+   20 rules. Styles: .twarn
    ========================================================================= */
 .twarn {
   margin: 36px 0 20px;
@@ -2235,28 +2252,9 @@ html[lang="ne"] .twarn__title { font-family: var(--f-np); letter-spacing: 0; }
   }
 }
 
-/* ---------- scroll-reveal entrance animations ---------- */
-
 /* =========================================================================
-   v23 — TOP BAR RHYTHM, LIGHTER TOLL TILES, LIVE WARNINGS, HELPING HAND
-
-   Three things drove this layer:
-
-   1. The toll tiles were carrying colour three times over — a saturated left
-      rail, a tinted card wash AND a tinted number — so the hero read as a row
-      of red/amber/green blocks and the figures themselves got lost in them.
-      Colour still has to say which figure is which; it just does not need to
-      say it three times. One rail, one dot, and numbers that are essentially
-      white with the faintest cast.
-
-   2. The clock had no fixed home. On desktop it floated in the header tools;
-      on mobile it was hidden there and re-appeared stacked inside the LIVE
-      ticker block on a hand-tuned left padding that only lined up at one font
-      size. And the emergency band simply deleted its own message below 680px,
-      leaving a label and a timestamp with a hole between them.
-
-   3. New components: the live district-warning panel and the Helping Hand
-      board.
+   Part 15: Header and menu, Statistics and history, Page heads and footer
+   33 rules. Styles: .ticker, .hstat, .eas, .clock, .hero
    ========================================================================= */
 
 /* ---------- 1. ticker + the running NPT clock ---------------------------- */
@@ -2293,8 +2291,6 @@ html[lang="ne"] .twarn__title { font-family: var(--f-np); letter-spacing: 0; }
   .ticker__live{ padding: 0 8px; gap: 6px; }
   .ticker__time{ padding: 0 8px; font-size: 0.75rem; }
 }
-
-/* ---------- 2. header clock (desktop) ----------------------------------- */
 /* Boxed like the language switch beside it, so the header tools read as one
    row of equal-weight controls rather than loose text next to buttons. */
 @media (min-width: 821px){
@@ -2339,8 +2335,6 @@ html[lang="ne"] .twarn__title { font-family: var(--f-np); letter-spacing: 0; }
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   }
 }
-
-/* ---------- 4. hero toll tiles ------------------------------------------ */
 /* Uniform surface for all four; severity lives in the rail and the dot. */
 .hero__stats{ gap: 10px; }
 
@@ -2368,10 +2362,9 @@ html[lang="ne"] .twarn__title { font-family: var(--f-np); letter-spacing: 0; }
   .hero__stats{ grid-template-columns: repeat(2, 1fr); gap: 8px; }
 }
 
-/* ---------- 5. Helping Hand in the nav ---------------------------------- */
-
 /* =========================================================================
-   LIVE DISTRICT WARNINGS — shared by the popup and the alerts-page panel
+   Part 16: Warnings, Header and menu, Popups and alerts drawer
+   56 rules. Styles: .wriv, .abar, .wrow, .wstat, .wchip, .wsec, .twarn, .wstats, .wchips, .wrivs, .wrows, .fpop
    ========================================================================= */
 .wstats{
   display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
@@ -2487,56 +2480,21 @@ html[lang="ne"] .abar__link{ text-transform: none; letter-spacing: 0; font-famil
 .abar__x:hover{ border-color: var(--ink-2); }
 .abar__acts{ display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
 
-/* ---------- 7. Helping Hand band on the home page ----------------------- */
-
 /* =========================================================================
-   HELPING HAND (v24) — replaces the first pass at this page.
-
-   What was wrong with that pass: every label on the page was set in condensed
-   uppercase at .58–.60rem, so the form read as a wall of tiny shouting
-   micro-captions with nothing to anchor the eye; fourteen category filters sat
-   in one wrapping ribbon of pills; and the form itself was an undifferentiated
-   grid of inputs with no grouping, so "what do you need" and "how do we call
-   you" carried exactly the same visual weight.
-
-   This pass:
-   • Body-font sentence-case labels at a readable size. Condensed caps are kept
-     for exactly two things — the need/offer badge and section eyebrows — so
-     they mean something again.
-   • The form is grouped into three fieldsets that match the three questions
-     actually being asked: what, where, and how to reach you.
-   • The page opens on the choice the reader arrived with, as two large
-     buttons, and the form appears under the one they pick.
-   • Fourteen categories become one select; the side filter stays as a
-     segmented control, which is the only choice worth showing as buttons.
+   Part 17: Popups and alerts drawer, Header and menu, Relief fund and more
+   50 rules. Styles: .npop, .rfund, .hd, .syncstamp, .fpop, .nav, .sr, .#map, .ico-x, .notif, .ticker, .eas
    ========================================================================= */
 
 .sr{
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-
-/* ---------- section headings -------------------------------------------- */
-
-/* ---------- the safety notice ------------------------------------------- */
-
-/* ---------- the two intent buttons -------------------------------------- */
-
-/* ---------- the form ---------------------------------------------------- */
-
-/* ---------- the board toolbar ------------------------------------------- */
-
-/* ---------- the cards --------------------------------------------------- */
-
-/* ---------- 8. keep the map underneath the overlays --------------------- */
 /* Leaflet gives its internal panes z-index 400-700, and .leaflet-container is
    position:relative with z-index:auto — which does NOT open a stacking
    context, so those panes compete in the ROOT one and paint straight over the
    alert dialog (z-index 210) and the notifications drawer. Pinning the
    container to z-index 0 contains them without touching Leaflet's own layering. */
 #map, .leaflet-container{ position: relative; z-index: 0; }
-
-/* ---------- 9. pinned briefing card ------------------------------------- */
 /* Same corner card as any headline, given a picture, a highlighted phrase and
    the three figures the briefing moved. Slightly wider, because a 384px card
    with a 16:9 image above three stat columns starts to feel cramped. */
@@ -2595,7 +2553,6 @@ html[lang="ne"] .rfund__split{ font-family: var(--f-np); }
   font-weight: 400; font-size: 0.75rem;
 }
 html[lang="ne"] .rfund__ttlnote{ font-family: var(--f-np); }
-
 
 /* ---------- 11. the close cross on every popup -------------------------
    XICON is inserted as a bare `<svg class="ico-x">` with no width, height,
@@ -2675,7 +2632,6 @@ html[lang="ne"] .rfund__ttlnote{ font-family: var(--f-np); }
 .syncstamp:empty{ display: none; }
 .syncstamp.is-stale{ color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, var(--rule)); }
 
-
 /* ---------- 25. A quieter top of the page -------------------------------
    The masthead used to hold 125px of the viewport permanently: a 69px brand
    row (logo, sub-label, clock, language, theme, bell) stacked on a 56px nav
@@ -2731,9 +2687,8 @@ html[lang="ne"] .rfund__ttlnote{ font-family: var(--f-np); }
 }
 
 /* =========================================================================
-   WEATHER TAB + RAINFALL WARNING
-   Flat, 1px-bordered surfaces, single-accent, token-driven so light/dark both
-   work. A left colour bar carries severity (watch/orange = amber). No shadows.
+   Part 18: Weather, Warnings, Popups and alerts drawer and more
+   85 rules. Styles: .rwarn, .wx-day, .wx-card, .rpop, .wx-warn, .hwrain, .wx-grid, .rainwarn-sec, .wx-attrib, .wx-msg
    ========================================================================= */
 
 /* --- Homepage rainfall-warning banner (stacked above the flood hero) --- */
@@ -2770,8 +2725,6 @@ html[lang="ne"] .rfund__ttlnote{ font-family: var(--f-np); }
 .rwarn__src{ margin: 12px 0 0; color: var(--muted); font-size: 0.75rem; }
 .rwarn__src a{ text-decoration: none; }
 .rwarn__src a:hover{ text-decoration: underline; }
-
-/* --- Homepage quick-action band --- */
 
 /* --- Weather page: warning block --- */
 .wx-warn{
@@ -2893,31 +2846,8 @@ html[lang="ne"] .rfund__ttlnote{ font-family: var(--f-np); }
 }
 
 /* =========================================================================
-   v8 — CIVIC NAVY THEME (2026-09-24)
-   Owner-supplied palette, full re-skin with every feature and layout kept:
-
-     Primary / navigation  Deep Navy      #0B1F33
-     Main background       Soft Off-White #F6F8FA
-     Cards                 White          #FFFFFF
-     Primary text          Near Black     #17212B
-     Secondary text        Slate          #667085
-     Borders               Cool Gray      #DDE3E9
-     Critical alert        Emergency Red  #D92D20
-     Warning               Amber          #F79009
-     Safe / resolved       Green          #15803D
-     Information           Blue           #2563EB
-
-   Roles, so colour keeps meaning something:
-   - Navy is the chrome: masthead, nav, hero, footer, primary buttons.
-   - Blue marks what you can act on: links, focus rings, secondary accents.
-     --accent and the legacy --crimson both point at it now, because across
-     the older layers they were used as the link/brand colour, not as danger.
-   - Red (--danger, --band) is reserved for critical alerts: the event band,
-     death figures, closed roads, critical helplines.
-   - Amber has TWO tokens: --amber (#F79009) for fills and bars, and --watch
-     (#B54708) for amber TEXT, since #F79009 on white is only about 2.2:1.
-   - Green for resolved / relief / rescued.
-   Everything is token-driven; dark mode re-maps the same roles.
+   Part 19: Header and menu, Statistics and history, Base and layout and more
+   128 rules. Styles: .nav, .hstat, .rwarn, .btn, .hl, .hero, .eas, .news, .sec-head, .sd, elements, .tagsq, .notif, .wx-card
    ========================================================================= */
 :root{
   --sh-crim:0 1px 3px rgba(225, 29, 72, 0.14);
@@ -3097,8 +3027,6 @@ section[style*="var(--slate)"] .sec-head .more{ background: transparent; color: 
 .field input:focus, .field select:focus, .field textarea:focus, .regsearch input:focus, .ombar__search input:focus{ border-color: var(--info); box-shadow: var(--ring); }
 .chip[aria-pressed="true"]{ background: var(--navy); border-color: var(--navy); color: #fff; }
 
-/* missing-person cards keep the red top: the card itself is a missing report */
-
 /* notification drawer: red only for the warning count */
 .notif{ background: var(--paper-2); }
 .notif__warn{ background: var(--danger-soft); color: var(--ink); }
@@ -3153,14 +3081,8 @@ html[lang="ne"] .eas__msg{ font-family: var(--f-np); }
 .rpop__lead{ display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* =========================================================================
-   v8.1 — "EMERGENCY INTELLIGENCE" RULES (owner brief, 2026-09-24)
-   Government emergency dashboard x modern newsroom x live monitoring.
-   - Severity is a 4-6px LEFT border on a calm white card, never a tinted card:
-       CRITICAL #D92D20 · WARNING #F79009 · ADVISORY #2563EB · RESOLVED #15803D
-   - Inter for UI; Source Serif 4 for news and article text; Noto Devanagari
-     (sans for UI, serif for editorial) so Nepali is first-class.
-   - 8-12px radii, borders over shadows, no gradients, no pills, no glass,
-     minimal motion, no oversized hero copy. Timestamps always visible.
+   Part 20: Warnings, News, Home page and more
+   52 rules. Styles: .news, .sit, .sitnow, .rwarn, .latest, .eas, .article, .twarn, .hstat, .rpop, .reveal, .hero, .wx-card, .homemap
    ========================================================================= */
 
 /* ---------- editorial type ---------- */
@@ -3240,10 +3162,6 @@ html[lang="ne"] .pcard p, html[lang="ne"] .rwarn__lead, html[lang="ne"] .wx-warn
 @media (max-width: 900px){ .latest{ grid-template-columns: 1fr; } }
 .latest .sec-head h2{ font-size: clamp(1.25rem, 3vw, 1.5rem); }
 
-/* news stacked in its column: compact rows, photo (when the story has its own) at the side */
-
-/* ---------- emergency resources ---------- */
-
 /* ---------- timestamps are data: tabular mono everywhere ---------- */
 .news__time, .rwarn__ago, .rwarn__win, .sitnow__src, [data-clock], [data-elapsed]{ font-variant-numeric: tabular-nums; }
 
@@ -3255,11 +3173,8 @@ html[lang="ne"] .pcard p, html[lang="ne"] .rwarn__lead, html[lang="ne"] .wx-warn
 .eas__label{ color: #FFB4AB; border-right-color: rgba(255,255,255,.18); }
 
 /* =========================================================================
-   v9 — LIVE MONITORING LAYER (2026-09-24, owner request)
-   Red logo, Bhotekoshi Flood / Weather nav menus, animated navy surfaces,
-   scroll reveal, equal bulletin cards, and the live district alert map.
-   Everything animated is transform/opacity on its own layer and switches off
-   under prefers-reduced-motion.
+   Part 21: Header and menu, Map and live monitoring, News and more
+   122 rules. Styles: .navdd, .news, .nav, .arow, .mpop, .msum2, .sit, .lg, .windbox, .mapwrap, .pagehead, .alist, .wpulse, .brand
    ========================================================================= */
 
 /* ---------- logo: red in header, nav rail and footer ---------- */
@@ -3447,10 +3362,8 @@ html[lang="ne"] .news__cover-k, html[lang="ne"] .news__cover-t{ font-family: var
 .news__cover-t{ display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* =========================================================================
-   CALM STATE — shown when NATIONAL.normal is true (no active emergency).
-   Turns the red emergency band green, gives the hero reassurance tiles, and
-   styles the "all clear · monitoring" status panel. Nothing here loads unless
-   app.js adds the --ok classes, so emergency mode is unaffected.
+   Part 22: Statistics and history, Warnings, Tokens and more
+   21 rules. Styles: .hstat, .rwarn, :root tokens, .eas, .hero
    ========================================================================= */
 :root{
   --sev-crit:#D92D20; --sev-warn:#F79009; --sev-adv:#2563EB; --sev-safe:#15803D; --ok:#0E7A52; --ok-ink:#0B6344; --ok-soft:#ECFDF5; --ok-band:#0C5A3C; }
@@ -3468,7 +3381,7 @@ html[lang="ne"] .news__cover-k, html[lang="ne"] .news__cover-t{ font-family: var
 /* top band → calm green */
 :root[data-theme="dark"] .eas.eas--ok, .eas.eas--ok{ background: var(--ok-band); }
 .eas--ok .eas__label{ border-right-color: rgba(255,255,255,.3); }
-.eas--ok .eas__time{ display: none; }           /* no running crisis timer in calm mode */
+.eas--ok .eas__time{ display: none; }
 
 /* hero reassurance tiles */
 .hero__stats--ok{ grid-template-columns: repeat(4, 1fr); }
@@ -3496,8 +3409,8 @@ html[lang="ne"] .news__cover-k, html[lang="ne"] .news__cover-t{ font-family: var
 .rwarn--ok .rwarn__src a{ color: var(--ok-ink); }
 
 /* =========================================================================
-   2026-10-11 — Budhi Gandaki rebuild: Poppins headings, tighter rhythm,
-   homepage Highway & Travel band (Dashain).
+   Part 23: Home page, Base and layout, Page heads and footer
+   11 rules. Styles: .hwhome, elements, .hero
    ========================================================================= */
 /* Poppins wants a touch more tracking control at display sizes */
 h1, h2, h3, .hero h1, .rwarn__title, .sec-head h2{ font-family: var(--f-display); }
@@ -3505,8 +3418,6 @@ h1, h2, h3, .hero h1, .rwarn__title, .sec-head h2{ font-family: var(--f-display)
 
 /* Close the oversized gaps the owner flagged — calmer vertical rhythm */
 main > section{ padding: clamp(26px, 4vw, 46px) 0; }
-
-/* Quick-action: Highway & Travel (navy/advisory accent) */
 
 /* ---------- Homepage Highway & Travel band ---------- */
 .hwhome{ background: var(--paper-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -3522,7 +3433,8 @@ main > section{ padding: clamp(26px, 4vw, 46px) 0; }
 .hwhome__load{ grid-column: 1 / -1; margin: 0; padding: 12px 2px; font-size: 0.875rem; color: var(--muted); }
 
 /* =========================================================================
-   2026-10-11 (pass 2): brief-first homepage, details page, popup/align fixes
+   Part 24: Statistics and history, Home page, Header and menu and more
+   42 rules. Styles: .brief, .rwarn, .fdet-fact, .briefs, .fdet-head, .fdet-srclist, .hd, .eas, .fdet-back, .fdet-facts, .brand, .fdet-sub, .fdet-note, .fdet-cta
    ========================================================================= */
 
 /* ---- Short EAS strip: keep it to one line, never a paragraph ---- */
@@ -3583,18 +3495,9 @@ html[lang="ne"] .fdet-fact__l{ text-transform: none; letter-spacing: 0; font-fam
 .hd__spacer{ flex: 1 1 auto; }
 
 /* =========================================================================
-   MODERN MINIMAL HOMEPAGE  (.mh)  — owner request 2026-10-13
-   Brief-first, Apple-type, airy. Scoped to the homepage <main class="mh">
-   so every other page keeps its existing layout. Restyles the JS-rendered
-   inner markup (.hstat / .brief / .hwhome__row / .hl) on this page only.
+   Part 25: Map and live monitoring, Home page, Missing and rescue
+   90 rules. Styles: .ndc, .mrow, .mon, .mchart, .mchip, .mh-card, .mlayers, .mlg, .mh-cols, .mh-more, .mcard, .mh-briefs, .mh-list, .monroot
    ========================================================================= */
-
-/* --- active emergency band --- */
-
-/* --- hero: headline + key figures --- */
-
-/* --- key figures (JS fills #heroStats with .hstat anchors) --- */
-/* "all clear" tiles */
 
 /* --- brief highlights: two cards --- */
 .mh-briefs{ padding:14px 0 10px; }
@@ -3620,8 +3523,6 @@ html[lang="ne"] .fdet-fact__l{ text-transform: none; letter-spacing: 0; font-fam
 
 /* rows inside the cards (.brief + .hwhome__row rendered by app.js) */
 .mh-list{ display:flex; flex-direction:column; }
-
-/* --- explore tiles --- */
 
 /* --- helplines --- */
 
@@ -3713,10 +3614,8 @@ html[lang="ne"] .fdet-fact__l{ text-transform: none; letter-spacing: 0; font-fam
 .ndc__tip{ margin: 0 0 4px; font-size: 0.75rem; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; min-height: 1.3em; }
 
 /* =========================================================================
-   HOMEPAGE — "Nepal right now" (index.html, renderHome in app.js)
-   One status card, four live tiles, map + helplines, people + alerts, past.
-   Colour carries meaning only: green calm, amber warning, red danger,
-   grey when we can't confirm. Motion: a 200 ms fade on state change only.
+   Part 26: Home page
+   66 rules. Styles: .now, .tile, .hhelp, .hpast, .hmap, .hcard, .hsec, .home, .tiles, .hduo
    ========================================================================= */
 .home{ display: flex; flex-direction: column; gap: 22px; padding: 22px 0 48px; }
 .home > section{ padding: 0; margin: 0; }
@@ -3787,19 +3686,8 @@ a.tile:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce){ .now--changed{ animation: none; } .tile{ transition: none; } }
 
 /* =========================================================================
-   OPTION B — red & white (approved 1 Dec 2026)
-   The August look people liked, rebuilt on one set of tokens:
-   - white header, near-black menu bar, crimson for the brand, buttons, the
-     current menu item and the helpline box;
-   - status colours keep their meaning (green calm, amber warning, red danger)
-     so a real danger alert still stands out from the brand red;
-   - fonts hosted by us (assets/fonts, SIL Open Font License):
-       Anek Latin / Anek Devanagari  headings   (Ek Type)
-       IBM Plex Sans / Plex Sans Devanagari  text   (IBM)
-       IBM Plex Mono  times, sources, numbers
-     Devanagari files only download when the page shows Nepali text.
-   Everything here overrides earlier layers on purpose; delete this block to
-   go back.
+   Part 27: Option B, the approved look: fonts, colour tokens, header, map and live monitoring, header and menu
+   119 rules. Styles: .now, .nav, .mlab, .brand, .eyebrow, .mk, :root tokens, elements, .lang, .hd, .btn, .rfund, .clock, .hero
    ========================================================================= */
 @font-face{ font-family: "Anek Latin"; font-style: normal; font-weight: 100 800; font-display: swap;
   src: url(fonts/anek-latin.woff2) format("woff2");
@@ -3939,11 +3827,6 @@ html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ text-transform: none; lette
   .nav .navdd__m a[aria-current="page"]{ background: rgba(255,255,255,.10) !important; }
   .nav .navdd__m a[aria-current="page"] small{ color: #C9CDD2 !important; }
 }
-
-
-/* ---------- Contrast fixes (site-wide scan, 1 Dec 2026) ----------
-   WCAG AA: 4.5:1 for text, 3:1 for large text. Found by scanning every page
-   in light and dark with menus open. */
 /* Brand red used as TEXT is too dim on dark backgrounds (3.8:1). In dark mode
    these 22 text uses switch to the lighter accent red; buttons keep
    the deeper red as their background. */
@@ -3985,7 +3868,6 @@ html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ text-transform: none; lette
 }
 :root[data-theme="dark"] [style*="color:var(--crimson)"]{ color: var(--accent) !important; }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) [style*="color:var(--crimson)"]{ color: var(--accent) !important; } }
-/* The footer is dark in both themes. */
 /* Helpline box: one fixed red in both themes, so its text stays readable. */
 .now__ago{ color: var(--muted) !important; }
 /* Stats tiles built for the dark banner, when a page shows them on a light section. */
@@ -4054,9 +3936,8 @@ html.map-full-open, html.map-full-open body{ overflow: hidden; }
 .mnote b{ color: var(--ink); font-weight: 500; }
 
 /* =========================================================================
-   DESIGN RULES LAYER (design clean-up, 1 Dec 2026)
-   Enforces DESIGN_RULES.md on top of every earlier layer. Read that file
-   before changing UI. Earlier layers use !important, so this one has to.
+   Part 28: Design rules (enforces DESIGN_RULES.md over everything above)
+   67 rules. Styles: .brief, .nav, .hhelp, :root tokens, .btn, .hwsection, .hwbadge, .pagehead, .now, .panel, .mlg, elements, .verify, .foot
    ========================================================================= */
 
 /* ---------- tokens added for colours that were raw hex in Option B ---------- */
@@ -4119,8 +4000,6 @@ html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ font-family: var(--f-np) !i
 .verify, .msum__note, .rfund__note{ border-left: 0 !important; padding-left: 0 !important; }
 /* The current menu item is marked by its fill, not by a bar. */
 .nav a[aria-current="page"], .nav .navdd__m a[aria-current="page"]{ box-shadow: none !important; }
-
-/* ---------- no cards inside cards ---------- */
 /* Panel headings were near-black bands inside white cards: now plain headings. */
 .panel__h, .fund__h, .relief-block__h{
   background: transparent !important; color: var(--ink) !important; border-left: 0 !important;
@@ -4185,8 +4064,6 @@ div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px 
 .hwcard, .hwcard--closed, .hwcard--caution, .hwcard--oneway, .hwcard--open{ background: var(--paper-2) !important; border-color: var(--rule) !important; }
 /* Helpline icons stand on their own: no tinted rounded box behind them. */
 .hl__ic, .hl--crit .hl__ic{ background: none !important; border: 0 !important; box-shadow: none !important; }
-
-/* ---------- found by the phone-width and pseudo-element scan ---------- */
 /* Stripes drawn with ::before, a gradient strip, and a pulsing dot: removed. */
 .hwcard::before, .hstat::before, .twarn__card::before{ display: none !important; }
 .sit--crit::after{ display: none !important; }
