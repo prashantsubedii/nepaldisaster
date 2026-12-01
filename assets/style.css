@@ -3352,7 +3352,7 @@ html[lang="ne"] .news__cover-k, html[lang="ne"] .news__cover-t{ font-family: var
 
 /* ---------- motion off when asked ---------- */
 @media (prefers-reduced-motion: reduce){
-  .fx i, .wpulse i, .sit--crit::after, .rwarn__badge svg{ animation: none !important; }
+  .wpulse i, .sit--crit::after, .rwarn__badge svg{ animation: none !important; }
   .sit:hover, .hl:hover, .news:hover{ transform: none; }
 }
 @media (max-width: 820px){ .navdd__t{ width: 100%; margin: 0; } .navdd__m{ padding-left: 14px; } }
@@ -3759,7 +3759,6 @@ html[lang="ne"] .hsec__head h2, html[lang="ne"] .hhelp h2, html[lang="ne"] .hcar
 
 /* header: white brand row, near-black menu bar */
 .hd{ background: var(--hd-bg) !important; color: var(--hd-ink) !important; border-bottom: 0; }
-.hd > .fx{ display: none !important; }
 .hd__row{ border-bottom: 1px solid var(--hd-ctl-line); }
 .brand, .brand__name{ color: var(--hd-ink) !important; }
 .brand__name{ letter-spacing: 0 !important; }

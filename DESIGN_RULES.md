@@ -6,8 +6,10 @@ change the rule here first and say why in the pull request.
 
 The look is **Option B, red and white** (approved 1 Dec 2026): white header,
 near-black menu bar, crimson for the brand. Tokens live at the top of the
-Option B layer in `assets/style.css`. The **design rules layer** at the end of
-that file enforces this document over the older layers.
+Option B part of `assets/style.css`. The **design rules** part at the end of
+that file enforces this document over the earlier parts. The table of contents
+at the top of the stylesheet lists every part; order matters, so add a change
+to the last part that already styles that component.
 
 ## Never
 
