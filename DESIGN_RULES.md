@@ -56,6 +56,7 @@ Use these names. Light values are listed, and dark values are defined beside the
 | Severity | `--sev-crit`, `--sev-warn`, `--sev-adv`, `--sev-safe` | meaning only |
 | Map layers | `--layer-sat`, `--layer-fire`, `--layer-ls`, `--layer-ls-2` | legend swatches |
 
+- Component colours that predate this file (stat stripes, earthquake purple, map backgrounds, popup text) are tokens too, in the design rules part's token block, with the same value in both themes. Reuse one before adding a new one.
 - Surfaces stay neutral. The crimson accent appears only on the brand mark, primary buttons, the current menu item, links and the helpline box.
 - Severity colours mark meaning (danger, warning, advisory, calm) and always come with a word or a shape, never colour alone.
 
