@@ -76,7 +76,7 @@ The 13 remaining "card inside card" hits are buttons, form fields, photos, progr
 - The tinted boxes behind helpline icons, notes and panel headings.
 
 ## Found but not fixed
-- **Raw hex colours in the older style parts.** The follow-up code clean-up removed every rule that could never apply and every declaration that is always overridden (`style.css` went from 5,949 to about 4,090 lines). That took raw hex values outside custom properties from about 312 down to 143. Those 143 still render, so each one needs a token and a design decision about its dark-mode value. That's a design task, not a deletion.
+- ~~Raw hex colours in the older style parts.~~ **Done:** every colour in `style.css` is now a named token. The 137 that still rendered got tokens with the same value in both themes (`--stat-death`, `--eq`, `--hero-btn-ink`...), defined in the design rules part, so nothing changed on screen. Choosing better dark-mode values for them is a separate design decision.
 - **The stylesheet is still ordered parts that override each other.** Most rules can't be moved into component groups without changing which one wins, because many overrides rely on `!important` at equal specificity (348 uses). The file now has a table of contents and accurate part banners instead. Untangling the `!important` chains is the remaining step.
 - **36 hex colours in `assets/app.js`.** These are map marker and chart colours that Leaflet and the chart code write into SVG attributes, where CSS variables can't reach.
 - **Fluid headings** (`clamp()`) land between scale steps, for example 25, 30 or 42 px. Allowed by the rules.
