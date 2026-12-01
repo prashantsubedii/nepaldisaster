@@ -295,27 +295,41 @@ node tools/fetch_rescues.js
 ## File Structure
 ```
 nepaldisaster/
-├── index.html                     # Home + hero dashboard
-├── news.html                      # Live news (20 bulletins)
-├── stats.html                     # Situation figures (detailed breakdown)
-├── alerts.html                    # Interactive alert map
-├── missing.html                   # Missing persons directory
-├── rescue.html                    # Rescued persons registry (NDRRMA)
-├── relief.html                    # Relief fund tracker
-├── history.html                   # Event timeline
-├── gallery.html                   # Flood photos gallery
-├── about-developer.html           # Developer profile + credits
+├── index.html                  # Home: "Nepal right now", live readings, map, helplines
+├── alerts.html                 # Full alert map: district warnings, rivers, rain, quakes, extra layers
+├── weather.html                # Forecast and DHM rainfall warning
+├── news.html                   # Live bulletins
+├── highway-updates.html        # Road status by province
+├── missing.html                # Missing persons: official channels + NDRRMA registry
+├── rescue.html                 # Rescued persons registry (NDRRMA)
+├── relief.html                 # PM relief fund: totals, QR codes, bank accounts
+├── stats.html                  # Detailed situation figures
+├── history.html                # Past disasters (Wikipedia)
+├── nepal-floods.html           # 2026 floods overview and FAQ
+├── flood-details.html          # Budhi Gandaki flood report
+├── nepal-disaster.html         # About the service
+├── about-developer.html        # Builders and contributors
+├── adminprashant.html          # Owner's admin page (visitor analytics, sign-in required)
 ├── assets/
-│   ├── app.js                     # Core logic (1,400+ lines)
-│   ├── style.css                  # Responsive design + animations (1,700+ lines)
-│   ├── live_data.json             # Authoritative casualty/stats baseline
-│   └── rescues.json               # NDRRMA snapshot (528 records)
-├── tools/
-│   └── fetch_rescues.js           # Node.js script to refresh NDRRMA snapshot
-├── favicon/                       # Icon set (32x32, 16x16, 192x192, 512x512, manifest)
-├── _headers                       # Netlify/Cloudflare security + cache headers
-└── README.md                      # This file
+│   ├── app.js                  # All page logic, rendering and the EN/NE translation tables
+│   ├── style.css               # One stylesheet in ordered parts; see its table of contents
+│   ├── chart.js                # River and rain charts
+│   ├── warn-normalize.js       # Turns BIPAD alerts into district warnings (shared with api/)
+│   ├── admin.js                # Admin page logic
+│   ├── fonts/                  # Self-hosted Anek and IBM Plex (SIL Open Font License)
+│   ├── geo/                    # Nepal outline/districts and the landslide overlay (with licences)
+│   └── *.json                  # Data baselines and caches refreshed by tools/ and the workflows
+├── api/                        # Vercel serverless functions (one per endpoint, e.g. /api/warnings)
+├── lib/                        # Shared server code: KV cache, auth, geo, monitoring parsers
+├── tools/                      # Data refresh and SEO scripts; test_monitor.js is the parser test
+├── scripts/                    # Deploy and password-hash helpers
+├── docs/                       # Data sources; design clean-up screenshots
+├── DESIGN_RULES.md             # Binding UI rules: read before changing any page or style
+├── vercel.json                 # Routes, headers and function limits
+└── .github/workflows/          # Scheduled data refresh and deploy
 ```
+
+**Tests:** `node tools/test_monitor.js` checks the river, rain and earthquake parsers.
 
 ---
 

@@ -76,10 +76,10 @@ The 13 remaining "card inside card" hits are buttons, form fields, photos, progr
 - The tinted boxes behind helpline icons, notes and panel headings.
 
 ## Found but not fixed
-- **282 raw hex colours in the older style layers** (v7 to v9, "civic navy", the Budhi Gandaki rebuilds). `style.css` has about 14 stacked layers, and most of these colours are overridden by later layers and never render. Converting them one by one would risk breaking dark mode for no visible change. The right fix is a separate job: delete the dead layers and keep Option B plus the rules layer as the only source.
-- **30 raw hex values in the Option B layer** itself. The ones that render are now overridden by tokens in the rules layer. Folding them into Option B belongs to the same consolidation job.
+- **Raw hex colours in the older style parts.** The follow-up code clean-up removed every rule that could never apply and every declaration that is always overridden (`style.css` went from 5,949 to about 4,090 lines). That took raw hex values outside custom properties from about 312 down to 143. Those 143 still render, so each one needs a token and a design decision about its dark-mode value. That's a design task, not a deletion.
+- **The stylesheet is still ordered parts that override each other.** Most rules can't be moved into component groups without changing which one wins, because many overrides rely on `!important` at equal specificity (348 uses). The file now has a table of contents and accurate part banners instead. Untangling the `!important` chains is the remaining step.
 - **36 hex colours in `assets/app.js`.** These are map marker and chart colours that Leaflet and the chart code write into SVG attributes, where CSS variables can't reach.
 - **Fluid headings** (`clamp()`) land between scale steps, for example 25, 30 or 42 px. Allowed by the rules.
 - **`adminprashant.html`** still has uppercase labels, gradients and shadows in its own inline styles. It's the private admin page and is outside this pass.
-- **The layer stack uses `!important` heavily.** The rules layer has to use it too to win. That will also go away with the consolidation.
+
 - **The embedded Windy map** logs its own errors ("DI error: Module layers not defined") on the alerts and weather pages, before and after this pass. They are third-party and harmless to the page.
