@@ -77,13 +77,18 @@ The 13 remaining "card inside card" hits are buttons, form fields, photos, progr
 
 ## Found but not fixed
 - ~~Raw hex colours in the older style parts.~~ **Done:** every colour in `style.css` is now a named token. The 137 that still rendered got tokens with the same value in both themes (`--stat-death`, `--eq`, `--hero-btn-ink`...), defined in the design rules part, so nothing changed on screen. Choosing better dark-mode values for them is a separate design decision.
-- **The stylesheet is still ordered parts that override each other.** The file has a table of contents and accurate part banners. **`!important` cut from 448 to 319 declarations:** a script checked each one against every other rule that could reach the same element (the rest of `style.css`, Leaflet's CSS, the about page's own styles, inline styles and animations) and removed it only where the rule still wins without it. Six plain declarations that always lost to an `!important` copy of the same rule were deleted. A computed-style comparison of all 14 pages in 15 states, sizes and spacing included, with the map loaded, showed no change. The 319 that remain are load-bearing:
-  - 159 would lose to a more specific rule in an earlier part.
-  - 100 beat another `!important`; dropping them would hand the win back.
-  - 53 override an inline `style` in the pages or the script.
-  - 7 hold a property that an animation also sets.
+- **The stylesheet is still ordered parts that override each other.** The file has a table of contents and accurate part banners. **`!important` cut from 448 to 300 declarations** in two passes (#20 and #21). A script checked each one against every other rule that could reach the same element: the rest of `style.css`, Leaflet's CSS, the about page's own styles, inline styles (including those the script sets) and animations. It removed the `!important` only where the rule still wins without it.
 
-  Removing those means rewriting the competing rules, part by part, and checking each page by eye.
+  The second pass also deleted 103 declarations that never apply. In each case an `!important` rule with the same or a wider property matches every element the deleted rule matches, in the same or a wider screen-size range, and always wins. Examples are Nepali font rules that a shared label rule already covers, and stripes and tints that the design-rules layer switches off. The empty rules and `@media` blocks this left behind were removed.
+
+  A computed-style comparison of all 14 pages in 15 states, sizes and spacing included, with the map loaded, showed no change. The 300 that remain are load-bearing:
+  - 142 would lose to a more specific rule.
+  - 98 beat another `!important`.
+  - 53 override inline styles.
+  - 7 hold an animated property.
+
+  Most of the rest can't be proven safe without knowing where the script inserts elements on the page. Removing them means rewriting the competing rules part by part and checking each page by eye.
+
 - **36 hex colours in `assets/app.js`.** These are map marker and chart colours that Leaflet and the chart code write into SVG attributes, where CSS variables can't reach.
 - **Fluid headings** (`clamp()`) land between scale steps, for example 25, 30 or 42 px. Allowed by the rules.
 - **`adminprashant.html`** still has uppercase labels, gradients and shadows in its own inline styles. It's the private admin page and is outside this pass.
