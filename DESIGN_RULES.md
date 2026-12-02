@@ -88,6 +88,7 @@ Use these names. Light values are listed, and dark values are defined beside the
 - Sentence case, short and specific. Say what the thing is and where it comes from.
 - Status words are words: Closed, One-way, Caution, Open, Critical, Warning, Advisory.
 - Links to other sites end in a single ↗. Links within the site end in a single →.
+- Profile links (GitHub, LinkedIn, X) are the brand icon alone, 18 px in a 32 px target, with the service name as `aria-label`. A personal site is its plain domain. Neither gets an arrow. Icons are from Simple Icons (CC0).
 
 ## How to check a change
 
