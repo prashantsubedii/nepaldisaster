@@ -1,0 +1,31 @@
+# How to run the site locally
+
+## Pages only (no live data)
+
+Any static file server works. From the repository root:
+
+```bash
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000/index.html. Calls to `/api/*` fail, so live panels show their
+loading or "last heard" states. That is enough for layout, text and translation work.
+
+## Pages and server functions
+
+1. Install the Vercel CLI: `npm i -g vercel`.
+2. Create `.env.local` (never commit it) with:
+
+   | Variable | Used by | Purpose |
+   |---|---|---|
+   | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | `lib/kv.js` | Upstash Redis cache and analytics |
+   | `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` | `api/login.js` | Admin sign-in. Make the hash with `node scripts/hash-password.mjs` |
+   | `SESSION_SECRET` | `lib/auth.js` | Signs the admin session cookie |
+
+3. Run `vercel dev` and open the address it prints.
+
+## Checks before a pull request
+
+- `node tools/test_monitor.js`: parser tests for rivers, rain and earthquakes.
+- Look at every page you changed in light and dark at 1280 px, and in light at 375 px, in English
+  and Nepali (see `DESIGN_RULES.md`, "How to check a change").
