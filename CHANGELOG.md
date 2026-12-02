@@ -5,6 +5,8 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- About page rebuilt as "About the team": team with roles and what each person built, how the
+  site works, data sources and citation; Ashish Gaire added, Codyza removed (#23).
 - Project documentation: research record, architecture (arc42), decision records, endpoint
   reference, how-to guides, this changelog and a citation file.
 
