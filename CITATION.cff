@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use or refer to NepalDisaster.com, please cite it as below."
+title: "NepalDisaster.com: a bilingual relay of official hazard information for Nepal"
+type: software
+authors:
+  - family-names: Subedi
+    given-names: Prashant
+  - family-names: Gaire
+    given-names: Ashish
+repository-code: "https://github.com/prashantsubedii/nepaldisaster"
+url: "https://nepaldisaster.com"
+date-released: 2026-08-27
+keywords:
+  - disaster information
+  - Nepal
+  - floods
+  - early warning
+  - crisis informatics
+abstract: >-
+  An independent, bilingual (English and Nepali) emergency information site that gathers
+  official hazard data for Nepal (river and rain stations, district warnings, earthquakes,
+  road status, casualty and rescue figures) into one fast page, shows the age of every
+  figure, and never reports "all clear" when a source goes quiet. Launched on 27 August 2026,
+  the day after the 2026 Rasuwa–Trishuli flood began.
