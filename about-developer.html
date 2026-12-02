@@ -24,9 +24,13 @@
 .member__built{ margin: 12px 0 0; padding: 0; list-style: none; max-width: 68ch; }
 .member__built li{ position: relative; padding-left: 16px; color: var(--ink-2); font-size: 0.875rem; line-height: 1.6; }
 .member__built li::before{ content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 1px; background: var(--muted); }
-.member__links{ display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 0.875rem; }
-.member__links a{ color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
-.member__links a:hover{ text-decoration-color: currentColor; }
+.member__links{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 12px 0 0 -6px; padding: 0; list-style: none; font-size: 0.875rem; }
+.member__site{ display: inline-block; padding: 6px; margin-right: 8px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
+.member__site:hover{ text-decoration-color: currentColor; }
+.member__icon{ display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-sm); color: var(--muted); transition: color 150ms var(--ease), background-color 150ms var(--ease); }
+.member__icon svg{ fill: currentColor; }
+.member__icon:hover{ color: var(--ink); background: var(--paper-3); }
+.member__icon:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; transition: none; }
 .facts{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
 .facts h3{ font-family: var(--b-head); font-size: 1.125rem; font-weight: 500; margin: 0; color: var(--ink); }
 .facts p{ margin: 6px 0 0; color: var(--ink-2); font-size: 0.875rem; line-height: 1.6; }
@@ -148,9 +152,9 @@
         <div>
           <h3 class="member__name">Prashant Subedi</h3>
           <p class="member__role">Creator and lead developer</p>
-          <p class="member__bio">Prashant Subedi is an aspiring AI/ML engineer and researcher from Gaindakot, Nepal, studying for a B.Sc. in Computer Science and Information Technology (CSIT) at Lumbini ICT Campus, Tribhuvan University. He builds intelligent systems with machine learning and deep learning, turning research ideas into software people can use. He started NepalDisaster.com on 27 August 2026, the day after the flood began, to give the public fast, accurate, bilingual disaster information.</p>
-          <ul class="member__built"><li>First version of the site, launched in a day</li><li>Daily updates through the emergency: casualty figures, rescue registry, relief fund</li><li>Visitor analytics and the admin page</li></ul>
-          <ul class="member__links"><li><a href="https://prashantsubedi.info.np" target="_blank" rel="noopener">Website ↗</a></li><li><a href="https://github.com/prashantsubedii" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="https://linkedin.com/in/prashantsubedii" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://twitter.com/prashantsubedii" target="_blank" rel="noopener">X ↗</a></li></ul>
+          <p class="member__bio">An aspiring AI/ML engineer and researcher from Gaindakot, Nepal, studying B.Sc. CSIT at Lumbini ICT Campus, Tribhuvan University. He started NepalDisaster.com on 27 August 2026, the day after the flood began, and kept it updated every day through the emergency.</p>
+          <ul class="member__built"><li>First version of the site, launched in a day</li><li>Casualty figures, rescue registry and relief fund pages</li><li>Visitor analytics and the admin page</li></ul>
+          <ul class="member__links"><li><a class="member__site" href="https://prashantsubedi.info.np" target="_blank" rel="noopener">prashantsubedi.info.np</a></li><li><a class="member__icon" href="https://github.com/prashantsubedii" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li><li><a class="member__icon" href="https://linkedin.com/in/prashantsubedii" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li><li><a class="member__icon" href="https://twitter.com/prashantsubedii" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li></ul>
         </div>
       </li>
       <li class="member">
@@ -159,9 +163,9 @@
         <div>
           <h3 class="member__name">Ashish Gaire</h3>
           <p class="member__role">Developer: live data, design and documentation</p>
-          <p class="member__bio">Ashish Gaire is a full-stack developer. He joined in October 2026 and turned the site from hand-updated pages into a live service that reads official data every minute.</p>
-          <ul class="member__built"><li>Live river, rain and earthquake monitoring, with a chart for every station</li><li>Map layers for satellite rain, fire hotspots and landslide risk</li><li>Security fixes, the site's design rules and the project documentation</li></ul>
-          <ul class="member__links"><li><a href="https://ashishgaire.com" target="_blank" rel="noopener">Website ↗</a></li><li><a href="https://github.com/aashishgaire999" target="_blank" rel="noopener">GitHub ↗</a></li></ul>
+          <p class="member__bio">A full-stack developer studying Computer Science at Southwest Minnesota State University. He joined in October 2026 and turned the site from hand-updated pages into a live service that reads official data every minute.</p>
+          <ul class="member__built"><li>Live river, rain and earthquake monitoring, with a chart for every station</li><li>District warnings in about a minute, down from up to 35 minutes</li><li>The "Nepal right now" homepage and the official Nepal map</li><li>Map layers for satellite rain, fire hotspots and landslide risk</li><li>Status shapes and words, so nothing relies on colour alone</li><li>Security fixes, hourly data refresh and automatic deploys</li><li>The site's design rules and the project documentation</li></ul>
+          <ul class="member__links"><li><a class="member__site" href="https://ashishgaire.com" target="_blank" rel="noopener">ashishgaire.com</a></li><li><a class="member__icon" href="https://github.com/aashishgaire999" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li><li><a class="member__icon" href="https://www.linkedin.com/in/ashishgaire/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li><li><a class="member__icon" href="https://x.com/nifjustice" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li></ul>
         </div>
       </li>
       <li class="member">
@@ -169,9 +173,9 @@
         <span class="person__ph member__photo" hidden aria-hidden="true">AG</span>
         <div>
           <h3 class="member__name">Ayush Gaire</h3>
-          <p class="member__role">Contributor: software engineer</p>
-          <p class="member__bio">Ayush Gaire is a software engineer. He contributed to NepalDisaster.com, helping shape the live-data pipeline, the flood-alert system and the bilingual interface, with a builder's focus on shipping software that reaches people when it matters most.</p>
-          <ul class="member__links"><li><a href="https://ayushgaire.com" target="_blank" rel="noopener">Website ↗</a></li></ul>
+          <p class="member__role">Contributor</p>
+          <p class="member__bio">A software engineer. He helped shape the live-data pipeline, the flood-alert system and the bilingual interface.</p>
+          <ul class="member__links"><li><a class="member__site" href="https://ayushgaire.com" target="_blank" rel="noopener">ayushgaire.com</a></li><li><a class="member__icon" href="https://github.com/ayushgaire" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li><li><a class="member__icon" href="https://www.linkedin.com/in/ayush-gaire-131612345/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li></ul>
         </div>
       </li>
     </ul>
@@ -195,7 +199,7 @@
 
   <section class="about-sec"><div class="wrap">
     <div class="sec-head"><h2 data-i18n="about.code">Source code and citation</h2></div>
-    <p class="about-note"><span data-i18n="about.code.p">The code and its documentation are public. To cite the project, use "Cite this repository" on GitHub.</span> <a href="https://github.com/prashantsubedii/nepaldisaster" target="_blank" rel="noopener">GitHub ↗</a></p>
+    <p class="about-note"><span data-i18n="about.code.p1">The code and its documentation are on</span> <a href="https://github.com/prashantsubedii/nepaldisaster" target="_blank" rel="noopener">GitHub</a><span data-i18n="about.code.p2">. To cite the project, use "Cite this repository" there.</span></p>
     <p class="about-note" data-i18n="about.code.issue">Spotted a problem? Open an issue on GitHub, or contact us through the links above.</p>
   </div></section>
 </main>
@@ -221,7 +225,7 @@
       <a href="https://nepalpolice.gov.np" target="_blank" rel="noopener">Nepal Police</a>
       <a href="https://www.nrcs.org" target="_blank" rel="noopener">Nepal Red Cross</a>
       <a href="https://opmcm.gov.np" target="_blank" rel="noopener">Office of the PM</a>
-      <a href="about-developer.html" style="color:var(--crimson);font-weight:500">About the team ↗</a>
+      <a href="about-developer.html" style="color:var(--crimson);font-weight:500">About the team</a>
     </div>
   </div>
   <div class="wrap foot__bar">
