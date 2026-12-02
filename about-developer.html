@@ -7,53 +7,47 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#0B1F33">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>About the Developer | NepalDisaster.com</title>
-<meta name="description" content="About the developer behind NepalDisaster.com, the independent emergency information service tracking Nepal’s 2026 floods." />
+<title>About the Team | NepalDisaster.com</title>
+<meta name="description" content="The people who build NepalDisaster.com, how the service works and where its data comes from." />
 
 <link rel="stylesheet" href="assets/style.css">
 <style>
-/* ============================================================
-   About page — clean editorial layout (page-scoped).
-   Light section header + three stacked, full-width people cards
-   with a portrait rail on the left. Matches the site's crimson /
-   IBM Plex / Archivo system; no gradients.
-   ============================================================ */
-.about-head{ background:var(--paper-2); border-bottom:1px solid var(--line); text-align:center; padding:56px 20px 44px; }
-.about-head__eyebrow{ font-family:var(--f-cond); text-transform:none; letter-spacing:0; font-size:0.75rem; font-weight:500; color:var(--crimson); }
-.about-head__title{ font-family:var(--f-display); font-weight:500; font-size:clamp(2rem,5vw,3rem); letter-spacing:-.02em; color:var(--ink); line-height:1.06; margin:.32em 0 .28em; }
-.about-head__sub{ color:var(--muted); font-size:1rem; max-width:580px; margin:0 auto; line-height:1.62; }
-
-.people{ max-width:900px; margin:0 auto; padding:44px 18px 82px; display:flex; flex-direction:column; gap:22px; }
-.person{
-  display:grid; grid-template-columns:190px 1fr;
-  background:var(--paper-2); border:1px solid var(--line); border-radius:12px;
-  overflow:hidden; 
-  transition:border-color .16s ease;
+/* About page: the people behind the site. Tokens and type scale from DESIGN_RULES.md. */
+.team{ padding: 32px 0 8px; }
+.team__list{ list-style: none; margin: 0; padding: 0; }
+.member:first-child{ padding-top: 8px; }
+.member{ display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+.member__photo, .person__ph{ width: 112px; height: 112px; border-radius: var(--r-lg); object-fit: cover; background: var(--paper-3); display: block; }
+.member__name{ font-family: var(--b-head); font-size: 1.5rem; font-weight: 500; line-height: 1.2; margin: 0; color: var(--ink); }
+.member__role{ margin: 4px 0 0; font-size: 0.875rem; color: var(--muted); }
+.member__bio{ margin: 12px 0 0; max-width: 68ch; color: var(--ink-2); line-height: 1.6; }
+.member__built{ margin: 12px 0 0; padding: 0; list-style: none; max-width: 68ch; }
+.member__built li{ position: relative; padding-left: 16px; color: var(--ink-2); font-size: 0.875rem; line-height: 1.6; }
+.member__built li::before{ content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 1px; background: var(--muted); }
+.member__links{ display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 0.875rem; }
+.member__links a{ color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
+.member__links a:hover{ text-decoration-color: currentColor; }
+.facts{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.facts h3{ font-family: var(--b-head); font-size: 1.125rem; font-weight: 500; margin: 0; color: var(--ink); }
+.facts p{ margin: 6px 0 0; color: var(--ink-2); font-size: 0.875rem; line-height: 1.6; }
+.sources{ margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; font-size: 0.875rem; color: var(--ink-2); line-height: 1.9; }
+.about-sec{ padding: 32px 0; border-top: 1px solid var(--rule); }
+.about-sec .sec-head{ margin-bottom: 20px; }
+.about-note{ color: var(--ink-2); max-width: 68ch; line-height: 1.6; margin: 0; }
+.about-note + .about-note{ margin-top: 8px; }
+.about-note a{ color: var(--ink); }
+@media (max-width: 700px){
+  .member{ grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; row-gap: 0; align-items: center; }
+  .member > div{ display: contents; }
+  .member__photo, .person__ph{ width: 64px; height: 64px; border-radius: var(--r); grid-row: 1 / span 2; }
+  .member__name{ font-size: 1.25rem; align-self: end; }
+  .member__role{ align-self: start; }
+  .member__bio, .member__built, .member__links{ grid-column: 1 / -1; }
+  .facts{ grid-template-columns: 1fr; gap: 16px; }
+  .sources{ columns: 1; }
 }
-.person:hover{ border-color:var(--line-strong); }
-.person__media{ display:grid; place-items:center; padding:28px 22px; background:var(--paper-3); border-right:1px solid var(--line); }
-.person__photo{ width:132px; height:132px; border-radius:14px; object-fit:cover; display:block; background:#fff; border:1px solid var(--line); box-shadow:0 4px 14px rgba(0,0,0,.08); }
-.person__photo--contain{ object-fit:contain; padding:14px; }
-.person__ph{ display:none; width:132px; height:132px; border-radius:14px; place-items:center; font-family:var(--f-display); font-weight:500; font-size:2rem; color:var(--crimson); background:#fff; border:1px solid var(--line); box-shadow:0 4px 14px rgba(0,0,0,.08); }
-
-.person__body{ padding:30px 34px; min-width:0; }
-.person__name{ font-family:var(--f-display); font-weight:500; font-size:clamp(1.45rem,3vw,1.9rem); letter-spacing:-.01em; margin:0 0 12px; color:var(--ink); line-height:1.12; }
-.person__role{ display:inline-block; font-family:var(--f-cond); text-transform:none; letter-spacing:0; font-weight:500; font-size:0.75rem; color:var(--crimson); border:1px solid var(--crimson); padding:5px 11px; border-radius:2px; }
-.person__bio{ color:var(--ink-2); font-size:1rem; line-height:1.72; margin:17px 0 0; }
-.person__tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:19px; }
-.person__tag{ font-family:var(--f-cond); text-transform:none; letter-spacing:0; font-weight:500; font-size:0.75rem; color:var(--ink-2); background:var(--paper-3); border:1px solid var(--line-strong); border-radius:2px; padding:5px 10px; }
-.person__links{ display:flex; flex-wrap:wrap; gap:9px; margin-top:21px; }
-.person__link{ display:inline-flex; align-items:center; gap:8px; font-family:var(--f-cond); text-transform:none; letter-spacing:0; font-weight:500; font-size:0.75rem; color:var(--ink); text-decoration:none; background:var(--paper-2); border:1px solid var(--line-strong); border-radius:2px; padding:8px 13px; transition:border-color .15s, color .15s; }
-.person__link svg{ width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-.person__link:hover{ border-color:var(--crimson); color:var(--crimson); }
-
-@media (max-width:620px){
-  .about-head{ padding:44px 18px 36px; }
-  .person{ grid-template-columns:1fr; }
-  .person__media{ border-right:none; border-bottom:1px solid var(--line); padding:26px 20px; }
-  .person__body{ padding:24px 22px 26px; text-align:center; }
-  .person__tags, .person__links{ justify-content:center; }
-}
+.member .person__ph[hidden]{ display: none; }
+.person__ph{ place-items: center; font-family: var(--b-head); font-size: 1.25rem; color: var(--ink-2); }
 </style>
 <!-- SEO-START (generated) -->
 <link rel="canonical" href="https://www.nepaldisaster.com/about-developer" />
@@ -79,8 +73,8 @@
 <meta property="og:type" content="profile" />
 <meta property="og:url" content="https://www.nepaldisaster.com/about-developer" />
 <meta property="og:site_name" content="NepalDisaster.com" />
-<meta property="og:title" content="About the Developer" />
-<meta property="og:description" content="About the developer behind NepalDisaster.com, the independent emergency information service tracking Nepal’s 2026 floods." />
+<meta property="og:title" content="About the Team" />
+<meta property="og:description" content="The people who build NepalDisaster.com, how the service works and where its data comes from." />
 <meta property="og:image" content="https://www.nepaldisaster.com/favicon/favicon-512.png" />
 <meta property="og:image:width" content="512" />
 <meta property="og:image:height" content="512" />
@@ -88,11 +82,11 @@
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="ne_NP" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="About the Developer" />
-<meta name="twitter:description" content="About the developer behind NepalDisaster.com, the independent emergency information service tracking Nepal’s 2026 floods." />
+<meta name="twitter:title" content="About the Team" />
+<meta name="twitter:description" content="The people who build NepalDisaster.com, how the service works and where its data comes from." />
 <meta name="twitter:image" content="https://www.nepaldisaster.com/favicon/favicon-512.png" />
 <meta name="twitter:image:alt" content="NepalDisaster.com" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://www.nepaldisaster.com/#organization","name":"NepalDisaster.com","alternateName":"Nepal Disaster — National Emergency Information Service","url":"https://www.nepaldisaster.com/","logo":{"@type":"ImageObject","@id":"https://www.nepaldisaster.com/#logo","url":"https://www.nepaldisaster.com/favicon/favicon-512.png","contentUrl":"https://www.nepaldisaster.com/favicon/favicon-512.png","width":512,"height":512,"caption":"NepalDisaster.com"},"image":{"@id":"https://www.nepaldisaster.com/#logo"},"description":"Independent emergency information service tracking the 2026 Nepal floods — live death toll, missing persons, rescue registry, highway status, alerts and relief.","foundingDate":"2026","areaServed":{"@type":"Country","name":"Nepal"},"knowsLanguage":["en","ne"]},{"@type":"WebSite","@id":"https://www.nepaldisaster.com/#website","url":"https://www.nepaldisaster.com/","name":"NepalDisaster.com","description":"Live Nepal flood and disaster information service.","publisher":{"@id":"https://www.nepaldisaster.com/#organization"},"inLanguage":["en","ne"]},{"@type":"WebPage","@id":"https://www.nepaldisaster.com/about-developer#webpage","url":"https://www.nepaldisaster.com/about-developer","name":"About the Developer — NepalDisaster.com","description":"About the developer behind NepalDisaster.com, the independent emergency information service tracking Nepal’s 2026 floods.","isPartOf":{"@id":"https://www.nepaldisaster.com/#website"},"primaryImageOfPage":{"@id":"https://www.nepaldisaster.com/#logo"},"datePublished":"2026-08-26","dateModified":"2026-09-27","inLanguage":"en","publisher":{"@id":"https://www.nepaldisaster.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://www.nepaldisaster.com/about-developer#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.nepaldisaster.com/"},{"@type":"ListItem","position":2,"name":"About the Developer","item":"https://www.nepaldisaster.com/about-developer"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://www.nepaldisaster.com/#organization","name":"NepalDisaster.com","alternateName":"Nepal Disaster — National Emergency Information Service","url":"https://www.nepaldisaster.com/","logo":{"@type":"ImageObject","@id":"https://www.nepaldisaster.com/#logo","url":"https://www.nepaldisaster.com/favicon/favicon-512.png","contentUrl":"https://www.nepaldisaster.com/favicon/favicon-512.png","width":512,"height":512,"caption":"NepalDisaster.com"},"image":{"@id":"https://www.nepaldisaster.com/#logo"},"description":"Independent emergency information service tracking the 2026 Nepal floods — live death toll, missing persons, rescue registry, highway status, alerts and relief.","foundingDate":"2026","areaServed":{"@type":"Country","name":"Nepal"},"knowsLanguage":["en","ne"]},{"@type":"WebSite","@id":"https://www.nepaldisaster.com/#website","url":"https://www.nepaldisaster.com/","name":"NepalDisaster.com","description":"Live Nepal flood and disaster information service.","publisher":{"@id":"https://www.nepaldisaster.com/#organization"},"inLanguage":["en","ne"]},{"@type":"WebPage","@id":"https://www.nepaldisaster.com/about-developer#webpage","url":"https://www.nepaldisaster.com/about-developer","name":"About the Team — NepalDisaster.com","description":"The people who build NepalDisaster.com, how the service works and where its data comes from.","isPartOf":{"@id":"https://www.nepaldisaster.com/#website"},"primaryImageOfPage":{"@id":"https://www.nepaldisaster.com/#logo"},"datePublished":"2026-08-26","dateModified":"2026-12-02","inLanguage":"en","publisher":{"@id":"https://www.nepaldisaster.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://www.nepaldisaster.com/about-developer#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.nepaldisaster.com/"},{"@type":"ListItem","position":2,"name":"About the Team","item":"https://www.nepaldisaster.com/about-developer"}]}]}</script>
 <!-- SEO-END -->
 </head>
 <body>
@@ -138,120 +132,72 @@
 
 <div class="eas" role="status" aria-live="polite"><div class="eas__inner"><span class="eas__sq" aria-hidden="true"></span><span class="eas__label" data-i18n="eas.label">Active Event</span><span class="eas__msg" data-eas>—</span><span class="eas__time mono" data-elapsed>--:--:-- NPT</span></div></div>
 
-<section class="about-head">
-  <div class="about-head__eyebrow">NepalDisaster.com &diams; The People Behind It</div>
-  <h1 class="about-head__title">Builders &amp; contributors</h1>
-  <p class="about-head__sub">The people who designed, built and maintain this open civic information service during the 2026 Nepal floods.</p>
-</section>
+<div class="pagehead"><div class="pagehead__in">
+  <span class="eyebrow" data-i18n="about.eyebrow">About</span>
+  <h1 data-i18n="about.h">The people behind it</h1>
+  <p data-i18n="about.p">NepalDisaster.com is an independent service built by volunteers. It relays official information only. It is not run by the government.</p>
+</div></div>
 
 <main id="main">
-  <div class="people">
+  <section class="team"><div class="wrap">
+    <div class="sec-head"><h2 data-i18n="about.team">Team</h2></div>
+    <ul class="team__list">
+      <li class="member">
+        <img class="member__photo" src="https://www.prashantsubedi.info.np/assets/images/profile.jpg" alt="" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" data-fallback="avatar">
+        <span class="person__ph member__photo" hidden aria-hidden="true">PS</span>
+        <div>
+          <h3 class="member__name">Prashant Subedi</h3>
+          <p class="member__role">Creator and lead developer</p>
+          <p class="member__bio">Prashant Subedi is an aspiring AI/ML engineer and researcher from Gaindakot, Nepal, studying for a B.Sc. in Computer Science and Information Technology (CSIT) at Lumbini ICT Campus, Tribhuvan University. He builds intelligent systems with machine learning and deep learning, turning research ideas into software people can use. He started NepalDisaster.com on 27 August 2026, the day after the flood began, to give the public fast, accurate, bilingual disaster information.</p>
+          <ul class="member__built"><li>First version of the site, launched in a day</li><li>Daily updates through the emergency: casualty figures, rescue registry, relief fund</li><li>Visitor analytics and the admin page</li></ul>
+          <ul class="member__links"><li><a href="https://prashantsubedi.info.np" target="_blank" rel="noopener">Website ↗</a></li><li><a href="https://github.com/prashantsubedii" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="https://linkedin.com/in/prashantsubedii" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://twitter.com/prashantsubedii" target="_blank" rel="noopener">X ↗</a></li></ul>
+        </div>
+      </li>
+      <li class="member">
+        <img class="member__photo" src="assets/team/ashish-gaire.jpg" alt="" width="112" height="112" loading="lazy" data-fallback="avatar">
+        <span class="person__ph member__photo" hidden aria-hidden="true">AG</span>
+        <div>
+          <h3 class="member__name">Ashish Gaire</h3>
+          <p class="member__role">Developer: live data, design and documentation</p>
+          <p class="member__bio">Ashish Gaire is a full-stack developer. He joined in October 2026 and turned the site from hand-updated pages into a live service that reads official data every minute.</p>
+          <ul class="member__built"><li>Live river, rain and earthquake monitoring, with a chart for every station</li><li>Map layers for satellite rain, fire hotspots and landslide risk</li><li>Security fixes, the site's design rules and the project documentation</li></ul>
+          <ul class="member__links"><li><a href="https://ashishgaire.com" target="_blank" rel="noopener">Website ↗</a></li><li><a href="https://github.com/aashishgaire999" target="_blank" rel="noopener">GitHub ↗</a></li></ul>
+        </div>
+      </li>
+      <li class="member">
+        <img class="member__photo" src="https://ayushgaire.com/profile.jpg" alt="" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" data-fallback="avatar">
+        <span class="person__ph member__photo" hidden aria-hidden="true">AG</span>
+        <div>
+          <h3 class="member__name">Ayush Gaire</h3>
+          <p class="member__role">Contributor: software engineer</p>
+          <p class="member__bio">Ayush Gaire is a software engineer. He contributed to NepalDisaster.com, helping shape the live-data pipeline, the flood-alert system and the bilingual interface, with a builder's focus on shipping software that reaches people when it matters most.</p>
+          <ul class="member__links"><li><a href="https://ayushgaire.com" target="_blank" rel="noopener">Website ↗</a></li></ul>
+        </div>
+      </li>
+    </ul>
+  </div></section>
 
-    <!-- 1 · Prashant Subedi -->
-    <article class="person">
-      <div class="person__media">
-        <img class="person__photo" src="https://www.prashantsubedi.info.np/assets/images/profile.jpg" alt="Prashant Subedi" data-fallback="avatar" referrerpolicy="no-referrer">
-        <div class="person__ph">PS</div>
-      </div>
-      <div class="person__body">
-        <h2 class="person__name">Prashant Subedi</h2>
-        <span class="person__role">Creator &middot; AI/ML Engineer &amp; Researcher &middot; Nepal</span>
-        <p class="person__bio">
-          Prashant Subedi is an aspiring AI/ML Engineer and Researcher from Gaindakot, Nepal, currently pursuing a
-          B.Sc. in Computer Science and Information Technology (CSIT) at Lumbini ICT Campus, Tribhuvan University.
-          He engineers intelligent systems powered by machine learning and deep learning, turning research ideas
-          into real, usable software. He built and maintains NepalDisaster.com as an open civic information service
-          during the August 2026 Nepal floods to deliver fast, accurate, bilingual disaster information to the public.
-        </p>
-        <div class="person__tags" aria-label="Focus areas">
-          <span class="person__tag">Machine Learning</span>
-          <span class="person__tag">Deep Learning</span>
-          <span class="person__tag">Research</span>
-          <span class="person__tag">Python</span>
-          <span class="person__tag">Web Engineering</span>
-        </div>
-        <div class="person__links" aria-label="Prashant Subedi links">
-          <a class="person__link" href="https://prashantsubedi.info.np" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg>
-            <span>prashantsubedi.info.np</span>
-          </a>
-          <a class="person__link" href="https://github.com/prashantsubedii" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6 3.6 4.9 3.9 4.9 3.9a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 3.5 10.3c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>
-            <span>GitHub</span>
-          </a>
-          <a class="person__link" href="https://linkedin.com/in/prashantsubedii" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 17v-7" stroke-width="1.9"/></svg>
-            <span>LinkedIn</span>
-          </a>
-          <a class="person__link" href="https://twitter.com/prashantsubedii" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l7 9.5M4 20l6.5-7M20 4l-7 8M13.5 12L20 20h-4l-4.5-6L7 20H4l6.5-7.5"/></svg>
-            <span>X / Twitter</span>
-          </a>
-        </div>
-      </div>
-    </article>
+  <section class="about-sec"><div class="wrap">
+    <div class="sec-head"><h2 data-i18n="about.how">How we work</h2></div>
+    <ul class="facts">
+      <li><h3 data-i18n="about.how1.h">Official data only</h3><p data-i18n="about.how1.p">Every figure comes from a government agency or a recognised international service, and names its source.</p></li>
+      <li><h3 data-i18n="about.how2.h">Every figure shows its age</h3><p data-i18n="about.how2.p">If a source goes quiet, the page says when we last heard from it. It never shows "all clear" instead.</p></li>
+      <li><h3 data-i18n="about.how3.h">English and Nepali</h3><p data-i18n="about.how3.p">Every page works in both languages, on a phone, on a slow connection.</p></li>
+    </ul>
+  </div></section>
 
-    <!-- 2 · Aayush Gaire -->
-    <article class="person">
-      <div class="person__media">
-        <img class="person__photo" src="https://ayushgaire.com/profile.jpg" alt="Aayush Gaire" data-fallback="avatar" referrerpolicy="no-referrer">
-        <div class="person__ph">AG</div>
-      </div>
-      <div class="person__body">
-        <h2 class="person__name">Aayush Gaire</h2>
-        <span class="person__role">Contributor &middot; Software Engineer &middot; Founder of Codyza</span>
-        <p class="person__bio">
-          Aayush Gaire is a software engineer and the founder of Codyza, a developer-collaboration community.
-          He contributed to NepalDisaster.com&mdash;helping shape the live-data pipeline, flood-alert system and
-          bilingual interface&mdash;bringing a builder's focus on shipping real, usable software that reaches people
-          when it matters most.
-        </p>
-        <div class="person__tags" aria-label="Focus areas">
-          <span class="person__tag">Software Engineering</span>
-          <span class="person__tag">Full-Stack</span>
-          <span class="person__tag">Product</span>
-          <span class="person__tag">Founder</span>
-        </div>
-        <div class="person__links" aria-label="Aayush Gaire links">
-          <a class="person__link" href="https://ayushgaire.com" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg>
-            <span>ayushgaire.com</span>
-          </a>
-        </div>
-      </div>
-    </article>
+  <section class="about-sec"><div class="wrap">
+    <div class="sec-head"><h2 data-i18n="about.src">Where the data comes from</h2></div>
+    <ul class="sources">
+      <li>NDRRMA, through the BIPAD portal</li><li>Department of Hydrology and Meteorology</li><li>National Seismological Centre</li><li>Nepal Police</li><li>Office of the Prime Minister</li><li>GDACS (UN and European Commission)</li><li>NASA (satellite rain and fire hotspots)</li><li>Kincey et al. 2023 (landslide susceptibility)</li>
+    </ul>
+  </div></section>
 
-    <!-- 3 · Codyza -->
-    <article class="person">
-      <div class="person__media">
-        <img class="person__photo person__photo--contain" src="https://www.codyza.com/logo/codyza-mark-v2.png" alt="Codyza logo" data-fallback="avatar" referrerpolicy="no-referrer">
-        <div class="person__ph">CZ</div>
-      </div>
-      <div class="person__body">
-        <h2 class="person__name">Codyza</h2>
-        <span class="person__role">Contributor &middot; Developer Collaboration Community</span>
-        <p class="person__bio">
-          &ldquo;Build. Learn. Deploy. Grow Together.&rdquo; Codyza connects developers, designers and builders to find
-          useful work, form small crews and ship real projects together&mdash;through open bounties with XP rewards,
-          member progression (Codyza Quest) and verified portfolios backed by a GitHub repository and a live URL.
-          Based in Marshall, Minnesota, it supported the making of NepalDisaster.com.
-        </p>
-        <div class="person__tags" aria-label="What Codyza does">
-          <span class="person__tag">Community</span>
-          <span class="person__tag">Open Bounties</span>
-          <span class="person__tag">Verified Portfolios</span>
-          <span class="person__tag">Mentorship</span>
-        </div>
-        <div class="person__links" aria-label="Codyza links">
-          <a class="person__link" href="https://codyza.com" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg>
-            <span>codyza.com</span>
-          </a>
-        </div>
-      </div>
-    </article>
-
-  </div>
+  <section class="about-sec"><div class="wrap">
+    <div class="sec-head"><h2 data-i18n="about.code">Source code and citation</h2></div>
+    <p class="about-note"><span data-i18n="about.code.p">The code and its documentation are public. To cite the project, use "Cite this repository" on GitHub.</span> <a href="https://github.com/prashantsubedii/nepaldisaster" target="_blank" rel="noopener">GitHub ↗</a></p>
+    <p class="about-note" data-i18n="about.code.issue">Spotted a problem? Open an issue on GitHub, or contact us through the links above.</p>
+  </div></section>
 </main>
 
 <footer class="foot">
@@ -275,7 +221,7 @@
       <a href="https://nepalpolice.gov.np" target="_blank" rel="noopener">Nepal Police</a>
       <a href="https://www.nrcs.org" target="_blank" rel="noopener">Nepal Red Cross</a>
       <a href="https://opmcm.gov.np" target="_blank" rel="noopener">Office of the PM</a>
-      <a href="about-developer.html" style="color:var(--crimson);font-weight:500">About the developer ↗</a>
+      <a href="about-developer.html" style="color:var(--crimson);font-weight:500">About the team ↗</a>
     </div>
   </div>
   <div class="wrap foot__bar">
