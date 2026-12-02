@@ -1,0 +1,61 @@
+# Changelog
+
+Notable changes to NepalDisaster.com, newest first. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Unreleased
+
+- Project documentation: research record, architecture (arc42), decision records, endpoint
+  reference, how-to guides, this changelog and a citation file.
+
+## 2026-12-02
+
+- Stylesheet: 103 declarations that never applied are removed, and `!important` is cut from 448 to 300
+  across two passes, with no visible change (#20, #21).
+
+## 2026-12-01
+
+- Every remaining raw colour in the stylesheet is a named token (#19).
+- Dead CSS and script code removed; stylesheet documented in ordered parts (#18).
+
+## 2026-11-30
+
+- Design clean-up: calmer, consistent interface and binding design rules in `DESIGN_RULES.md` (#17).
+- Map: satellite rain, fire hotspots and landslide risk zones; Light/Dark theme toggle (#16).
+- Map fits all of Nepal on phones (#15); official Nepal map, calm gestures, readable text (#14).
+- Status shapes and icons, so nothing relies on colour alone (#13).
+- Red and white look and new fonts (#12); new homepage, "Nepal right now" (#11).
+- River and rain charts for every station (#10).
+
+## 2026-11-29
+
+- Live monitoring of river stations, rain stations and earthquakes (#9).
+
+## 2026-11-26
+
+- Deploys use the owner's Vercel token instead of a deploy hook (#8).
+
+## 2026-11-25
+
+- Phase 0 data check: official sources, freshness and licences documented (#7).
+- District warnings and flood alerts arrive in about a minute instead of up to ~35 minutes (#6).
+- Events not re-confirmed for 7 days stop showing as "Active emergency" (#5).
+- Menu: "Bhotekoshi Flood" renamed "Floods" (#4).
+
+## 2026-11-17
+
+- Security fixes: sign-in limits, visitor-counter cap, code files hidden, safe links, missing-person wording (#3).
+
+## 2026-10-24
+
+- Hourly refresh of news and highway snapshots, followed by a deploy (#2).
+
+## 2026-10-23
+
+- SEO: headline in the HTML, generated sitemap, admin path out of `robots.txt` (#1).
+
+## 2026-08-27 to 2026-10-13
+
+- Site launched on 27 Aug 2026, the day after the flood began, and updated daily through the
+  emergency: casualty figures, rescue registry, relief fund, highway status, live news, Budhi
+  Gandaki flood report (61 commits by the project owner).
