@@ -19,7 +19,7 @@ the person before it goes into a paper.
 |---|---|---|
 | Prashant Subedi | Conceptualization; Software; Data curation; Project administration | Repository owner; first commit 27 Aug 2026; 61 commits, 27 Aug – 13 Oct 2026 |
 | Ashish Gaire | Software; Methodology; Validation; Visualization; Writing (documentation) | PRs #1–#20 (23 Oct – 2 Dec 2026) |
-| Ayush Gaire | *to be confirmed* | *to be confirmed* |
+| Ayush Gaire | Investigation (research); Validation (testing, bug finding); Writing – review & editing (documentation) | Confirmed by the team, 2 Dec 2026; listed on the About page |
 
 Other contributors and advisors are added here when they contribute.
 
