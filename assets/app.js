@@ -2608,10 +2608,13 @@ function renderWeather(){
         const wi=wxInfo(day.weather_code[di]);
         const mm=Math.round(day.precipitation_sum[di]||0);
         const pop=Math.round(day.precipitation_probability_max[di]||0);
-        return `<div class="wx-day ${_wxRainClass(mm)}">
+        const hi=Math.round(day.temperature_2m_max[di]), lo=Math.round(day.temperature_2m_min[di]);
+        const say=`${_wxDayName(iso)}, ${LANG==="ne"?wi.ne:wi.en}, ${t("wx.hi")} ${hi}°, ${t("wx.lo")} ${lo}°, ${t("wx.rain")} ${mm}mm, ${t("wx.pop")} ${pop}%`;
+        return `<div class="wx-day ${_wxRainClass(mm)}" role="group" aria-label="${esc(toNepDigits(say))}" title="${esc(LANG==="ne"?wi.ne:wi.en)}">
           <div class="wx-day__d">${esc(toNepDigits(_wxDayName(iso)))}</div>
-          <div class="wx-day__ic" aria-hidden="true">${wxIcon(wi.k)}</div>
-          <div class="wx-day__t mono"><b>${esc(toNepDigits(String(Math.round(day.temperature_2m_max[di]))))}°</b> ${esc(toNepDigits(String(Math.round(day.temperature_2m_min[di]))))}°</div>
+          <div class="wx-day__ic wx-ic--${wi.k}" aria-hidden="true">${wxIcon(wi.k)}</div>
+          <div class="wx-day__t mono"><b>${esc(toNepDigits(String(hi)))}°</b> ${esc(toNepDigits(String(lo)))}°</div>
+          <div class="wx-day__bar" style="--w:${mm>0?Math.max(6,Math.min(100,mm)):0}%" aria-hidden="true"></div>
           <div class="wx-day__mm mono">${esc(toNepDigits(String(mm)))}mm</div>
           <div class="wx-day__pop mono">${esc(toNepDigits(String(pop)))}%</div>
         </div>`;
@@ -2633,9 +2636,9 @@ function renderWeather(){
           </span>
         </div>
         <div class="wx-card__days">
-          <div class="wx-day wx-day--hd"><div class="wx-day__d"></div><div></div><div class="wx-day__t">${esc(t("wx.hi"))}/${esc(t("wx.lo"))}</div><div class="wx-day__mm">${esc(t("wx.rain"))}</div><div class="wx-day__pop">${esc(t("wx.pop"))}</div></div>
           ${days}
         </div>
+        <p class="wx-card__key">${esc(t("wx.hi"))} / ${esc(t("wx.lo"))} · ${esc(t("wx.rain"))} · ${esc(t("wx.pop"))}</p>
       </article>`;
     }).join("");
   } else if(WEATHER_TRIED){
