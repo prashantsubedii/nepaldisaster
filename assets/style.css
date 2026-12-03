@@ -3821,3 +3821,9 @@ div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px;
 .nrow__sep{ margin: 16px 16px 0; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
 
 @media print{ .hx, .hx__tabs{ display: none !important; } }
+
+/* Devanagari needs room above and below the line: its marks reach higher and
+   lower than Latin letters. A box that hides its overflow must not squeeze it
+   (the logo tagline was cut at the top and bottom in Nepali). */
+html[lang="ne"] .brand__sub{ line-height: 1.6; }
+html[lang="ne"] .news h3{ line-height: 1.5; }
