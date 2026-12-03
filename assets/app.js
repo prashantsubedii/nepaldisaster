@@ -3652,8 +3652,9 @@ function notifClose(){const p=$("#notif"),s=$("#scrim"); if(!p)return; p.classLi
    counted. */
 function liveAlertCount(){
   const events=LIVE_ALERTS.filter(n=>!NOTIF_CLEARED.has(n.id)).length;
-  const districts=LIVE_WARN ? (LIVE_WARN.count||0)
-        : (typeof WARNINGS!=="undefined" && WARNINGS.active!==false ? (WARNINGS.count||0) : 0);
+  // Only the live feed counts. The built-in bulletin (WARNINGS) is from 1 Sept 2026,
+  // so it must never stand in for a feed that has not answered yet or has failed.
+  const districts=LIVE_WARN ? (LIVE_WARN.count||0) : 0;
   return events+districts;
 }
 function renderNotifs(){
