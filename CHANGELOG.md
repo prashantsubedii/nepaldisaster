@@ -5,6 +5,8 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Nepali text is no longer cut off: the logo tagline and a heading on the missing-persons page were being
+  clipped because their line height was too tight for Devanagari.
 - New header: one bar on desktop, and a slim top bar plus a bottom tab bar on phones. The five main
   sections are Now, Map, Weather, Roads and News, with everything else under More. The
   "Recent event" strip is kept under the header, as before. The Alerts count shows only what is live now (it used to show the 13
