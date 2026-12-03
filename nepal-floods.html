@@ -53,55 +53,27 @@
 </head>
 <body data-news-limit="6">
 <a href="#main" class="skip">Skip to content</a>
-<header class="hd">
-  <div class="wrap hd__row">
-    <a class="brand" href="index.html">
+<header class="hx">
+  <div class="wrap hx__row">
+    <a class="brand hx__brand" href="index.html" aria-label="NepalDisaster.com home">
       <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 3 6v6c0 5 3.8 8.4 9 10 5.2-1.6 9-5 9-10V6l-9-4Z" stroke="#fff" stroke-width="1.6"/><path d="M12 7v6M12 16h.01" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
-      <span class="brand__id"><span class="brand__name">NEPALDISASTER<span class="dot">.com</span></span><span class="brand__sub" data-i18n="brand.sub">National Emergency Information Service</span></span>
+      <span class="brand__id"><span class="brand__name">NEPALDISASTER<span class="dot">.com</span></span><span class="brand__sub" data-i18n="brand.sub">Independent disaster information for Nepal</span></span>
     </a>
-    <div class="hd__spacer"></div>
-    <div class="hd__tools">
-      <div class="clock"><div class="l" data-i18n="clock.l">NPT · Kathmandu</div><div class="v mono" data-clock>--:--:--</div></div>
-      <div class="lang" role="group" aria-label="Language">
-        <button data-lang="en" aria-pressed="true">EN</button>
-        <button data-lang="ne" aria-pressed="false">नेपाली</button>
+    <nav class="hx__nav" aria-label="Primary"><a href="index.html" data-i18n="hx.now">Now</a><a href="alerts.html" data-i18n="hx.map">Map</a><a href="weather.html" data-i18n="hx.weather">Weather</a><a href="highway-updates.html" data-i18n="hx.roads">Roads</a><a href="news.html" data-i18n="hx.news">News</a><button class="hx__morebtn" type="button" data-more aria-expanded="false" aria-controls="hxMore" aria-haspopup="true" data-current="true"><span data-i18n="hx.more">More</span><svg class="hx__chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></nav>
+    <div class="hx__menu" id="hxMore" hidden>
+      <div class="wrap hx__menu-in">
+        <div class="hx__col"><p class="hx__h" data-i18n="nav.flood">Floods</p><ul><li><a href="flood-details.html"><b data-i18n="hx.bg">Budhi Gandaki flood report</b><small data-i18n="hx.bg.s">11 Oct 2026 · full report and safety</small></a></li><li><a href="nepal-floods.html"><b data-i18n="nav.fl.ov">Flood overview</b><small data-i18n="nav.fl.ov.s">Cause, timeline & affected districts</small></a></li><li><a href="stats.html"><b data-i18n="nav.fl.stats">Situation details</b><small data-i18n="nav.stats.s">Deaths, missing, rescued — official figures</small></a></li><li><a href="missing.html"><b data-i18n="nav.missing">Missing persons</b><small data-i18n="nav.missing.s">Search the list · how to report</small></a></li><li><a href="rescue.html"><b data-i18n="nav.rescue">Rescued</b><small data-i18n="nav.rescue.s">Named NDRRMA rescue registry</small></a></li><li><a href="relief.html"><b data-i18n="nav.relief">Relief fund</b><small data-i18n="nav.relief.s">Donate to the PM Disaster Relief Fund</small></a></li></ul></div>
+        <div class="hx__col"><p class="hx__h" data-i18n="hx.ref">Reference</p><ul><li class="hx__ph-only"><a href="weather.html"><b data-i18n="hx.weather.full">Weather and rain warning</b><small data-i18n="nav.wx.fc.s">5-day forecast · DHM warning · live wind</small></a></li><li><a href="history.html"><b data-i18n="nav.history">History</b><small data-i18n="hx.hist.s">Past floods, landslides and earthquakes</small></a></li><li><a href="about-developer.html"><b data-i18n="hx.team">About the team</b><small data-i18n="hx.team.s">Who builds this and where the data comes from</small></a></li></ul></div>
       </div>
-      <button class="hd__burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+    <div class="hx__tools">
+      <span class="hx__time mono" data-clock-hm title="Nepal time">--:-- NPT</span>
+      <button class="hx__lang" id="langBtn" type="button" lang="ne">नेपाली</button>
+      <button class="hx__icon" id="themeBtn" type="button" data-mode="light"><svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.6 4.6M19.4 19.4l-1.5-1.5M17.9 6.1l1.5-1.5M4.6 19.4l1.5-1.5"/></svg><svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"/></svg></button>
+      <button class="hx__alerts" id="bell" type="button" aria-label="Alerts"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="hx__alerts-l" data-i18n="notif.h">Alerts</span><span class="hx__count mono" id="bellBadge" hidden>0</span></button>
     </div>
   </div>
-  <nav class="nav" aria-label="Primary">
-    <div class="wrap"><div class="nav__inner" id="navInner">
-      <a href="index.html" data-i18n="nav.home">Home</a>
-      <div class="navdd navdd--wx">
-        <button type="button" class="navdd__t" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.weather">Weather</span><svg class="navdd__car" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
-        <div class="navdd__m" role="menu">
-        <a href="weather.html"><b data-i18n="nav.wx.fc">Forecast &amp; Rain Warning</b><small data-i18n="nav.wx.fc.s">5-day forecast · DHM warning · live wind</small></a>
-        <a href="alerts.html"><b data-i18n="nav.alerts">Live alert map</b><small data-i18n="nav.alerts.s">Every warned district, plotted automatically</small></a>
-        </div>
-      </div>
-      <a href="news.html" data-i18n="nav.news">Live news</a>
-      <div class="navdd navdd--flood is-current">
-        <button type="button" class="navdd__t" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav.flood">Floods</span><svg class="navdd__car" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
-        <div class="navdd__m" role="menu">
-        <a href="nepal-floods.html" aria-current="page"><b data-i18n="nav.fl.ov">Flood Overview</b><small data-i18n="nav.fl.ov.s">Cause, timeline &amp; affected districts</small></a>
-        <a href="stats.html"><b data-i18n="nav.fl.stats">Situation Details</b><small data-i18n="nav.stats.s">Deaths, missing, rescued — official figures</small></a>
-        <a href="missing.html"><b data-i18n="nav.missing">Missing persons</b><small data-i18n="nav.missing.s">Search the list · how to report</small></a>
-        <a href="rescue.html"><b data-i18n="nav.rescue">Rescued</b><small data-i18n="nav.rescue.s">Named NDRRMA rescue registry</small></a>
-        <a href="relief.html"><b data-i18n="nav.relief">Relief fund</b><small data-i18n="nav.relief.s">Donate to the PM Disaster Relief Fund</small></a>
-        </div>
-      </div>
-      <a href="history.html" data-i18n="nav.history">History</a>
-      <a href="highway-updates.html" data-i18n="nav.highway">Highway updates</a>
-    </div></div>
-  </nav>
 </header>
-<div class="eas" role="status" aria-live="polite">
-  <div class="eas__inner">
-    <span class="eas__sq" aria-hidden="true"></span>
-    <span class="eas__label" data-i18n="eas.label">Active Event</span>
-    <span class="eas__msg" data-eas>—</span>
-    <span class="eas__time mono" data-elapsed>--:--:-- NPT</span>
-  </div>
 </div>
 
 <main id="main">
@@ -224,6 +196,7 @@
   </div>
   <div class="wrap foot__bar"><span>&copy; <span data-year>2026</span> NepalDisaster.com &middot; <span data-i18n="foot.rights">Civic information service</span></span><span data-i18n="foot.verify">Data provisional &middot; Verify official sources before acting</span></div>
 </footer>
+<nav class="hx__tabs" aria-label="Sections"><a href="index.html"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="hx.now">Now</span></a><a href="alerts.html"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span data-i18n="hx.map">Map</span></a><a href="highway-updates.html"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span data-i18n="hx.roads">Roads</span></a><a href="news.html"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span data-i18n="hx.news">News</span></a><button type="button" data-more aria-expanded="false" aria-controls="hxMore" aria-haspopup="true" data-current="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg><span data-i18n="hx.more">More</span></button></nav>
 <script src="assets/warn-normalize.js"></script>
 <script src="assets/app.js"></script>
 </body>
