@@ -2011,13 +2011,46 @@ function renderHome(){
   _renderHomeTiles(S);
   _renderHomeHelp();
 }
+/* Tile previews: a small picture of the same data the tile states in words, so
+   the numbers can be read at a glance. They are decorative (aria-hidden); the
+   tile's text carries every figure. The Nepal outline comes from the file the
+   map already loads. */
+let _pvShape=null, _pvAsked=false;
+function _pvGeo(){
+  if(_pvShape) return _pvShape;
+  if(!_geo||!_geo.outline){
+    if(!_pvAsked){ _pvAsked=true; _loadGeo().then(()=>{ if(_geo&&_geo.outline) renderHome(); }); }
+    return null;
+  }
+  const rings=[];
+  (_geo.outline.features||[]).forEach(f=>{
+    const g=f.geometry||{};
+    if(g.type==="Polygon") g.coordinates.forEach(r=>rings.push(r));
+    else if(g.type==="MultiPolygon") g.coordinates.forEach(pl=>pl.forEach(r=>rings.push(r)));
+  });
+  if(!rings.length) return null;
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  rings.forEach(r=>r.forEach(([x,y])=>{ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }));
+  const W=220, k=Math.cos(((y0+y1)/2)*Math.PI/180), H=Math.round(W*(y1-y0)/((x1-x0)*k));
+  const px=(lng,lat)=>[+((lng-x0)/(x1-x0)*W).toFixed(1), +((y1-lat)/(y1-y0)*H).toFixed(1)];
+  const d=rings.map(r=>"M"+r.map(([x,y])=>px(x,y).join(",")).join("L")+"Z").join("");
+  return (_pvShape={W,H,d,px});
+}
+function _pvMap(draw){
+  const g=_pvGeo(); if(!g) return "";
+  return `<span class="pv" aria-hidden="true"><svg viewBox="0 0 ${g.W} ${g.H}" preserveAspectRatio="xMinYMid meet" focusable="false"><path class="pv__land" d="${g.d}"/>${draw(g)}</svg></span>`;
+}
+function _pvBar(parts){
+  const total=parts.reduce((a,x)=>a+x.n,0)||1;
+  return `<span class="pv" aria-hidden="true"><span class="pv__bar">${parts.filter(x=>x.n).map(x=>`<i style="width:${(x.n/total*100).toFixed(2)}%;background:${x.c}"></i>`).join("")}</span></span>`;
+}
 function _renderHomeTiles(S){
   const g=$("#homeTiles"); if(!g) return;
   const n=v=>toNepDigits(String(v)), M=LIVE_MON;
-  const tile=(href,label,big,cls,sub,src)=>`<a class="tile tile--${cls}" href="${href}">
+  const tile=(href,label,big,cls,sub,src,pv)=>`<a class="tile tile--${cls}" href="${href}">
       <span class="tile__l">${esc(label)}</span>
       <span class="tile__v">${big}</span>
-      <span class="tile__s">${esc(sub)}</span>
+      <span class="tile__s">${esc(sub)}</span>${pv||""}
       <span class="tile__src">${esc(src)}</span></a>`;
   const wait=label=>`<div class="tile tile--wait"><span class="tile__l">${esc(label)}</span><span class="tile__s">${esc(LIVE_MON_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></div>`;
   let html="";
@@ -2029,7 +2062,8 @@ function _renderHomeTiles(S){
     html+=tile("alerts.html#monitorRoot",t("mon.riv.h"),
       `${n(c.normal)} <small>${esc(t("home.tile.riv.of").replace("{n}",n(it.length)))}</small>`,cls,
       t("home.tile.riv.sub").replace("{w}",n(c.warning)).replace("{d}",n(c.danger)).replace("{o}",n(c.old)),
-      "DHM · "+_monAgo(M.rivers.at));
+      "DHM · "+_monAgo(M.rivers.at),
+      _pvBar([{n:c.normal,c:"var(--sev-safe)"},{n:c.warning,c:"var(--sev-warn)"},{n:c.danger,c:"var(--sev-crit)"},{n:c.old,c:"var(--rule-2)"}]));
   } else html+=wait(t("mon.riv.h"));
   // Rain
   if(M && M.rain && M.rain.items && M.rain.items.length){
@@ -2039,7 +2073,8 @@ function _renderHomeTiles(S){
     html+=tile("alerts.html#monitorRoot",t("mon.rain.h"),
       `${n((top?top.h24:0).toFixed(1))} <small>mm</small>`, hot?"warning":"rain",
       (top?t("home.tile.rain.top").replace("{s}",top.name)+" ":"")+t("home.tile.rain.sub").replace("{w}",n(wet.length)).replace("{n}",n(it.length)).replace("{a}",n(hot)),
-      "DHM · "+_monAgo(M.rain.at));
+      "DHM · "+_monAgo(M.rain.at),
+      _pvMap(g=>wet.filter(r=>isFinite(r.lat)&&isFinite(r.lng)).map(r=>{ const [x,y]=g.px(r.lng,r.lat); return `<circle cx="${x}" cy="${y}" r="${Math.min(7,1.6+Math.sqrt(r.h24)*1.4).toFixed(1)}" fill="var(--sev-adv)" fill-opacity=".55"/>`; }).join("")));
   } else html+=wait(t("mon.rain.h"));
   // Earthquake
   if(M && M.quakes && M.quakes.items && M.quakes.items.length){
@@ -2047,16 +2082,21 @@ function _renderHomeTiles(S){
     html+=tile("alerts.html#monitorRoot",t("home.tile.eq"),
       `${n(q.mag.toFixed(1))} <small>ML</small>`,"eq",
       q.place+" · "+_monDate(q.t)+" · "+_monAgo(q.t),
-      "NSC · "+t("home.tile.eq.note"));
+      "NSC · "+t("home.tile.eq.note"),
+      isFinite(q.lat)&&isFinite(q.lng)?_pvMap(g=>{ const [x,y]=g.px(q.lng,q.lat), r=(4+q.mag*2.2).toFixed(1);
+        return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--eq)" fill-opacity=".18" stroke="var(--eq)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--eq)"/>`; }):"");
   } else html+=wait(t("home.tile.eq"));
-  // Roads: the newest road notice, as published
-  if(HOME_HW && HOME_HW.length){
-    const r=HOME_HW[0];
-    html+=`<a class="tile tile--road" href="highway-updates.html">
-      <span class="tile__l">${esc(t("home.tile.road"))}</span>
-      <span class="tile__t">${esc(r.title)}</span>
-      <span class="tile__src">${esc((r.source||"")+(r.ts?" · "+_monAgo(r.ts):""))}</span></a>`;
-  } else html+=`<a class="tile tile--road" href="highway-updates.html"><span class="tile__l">${esc(t("home.tile.road"))}</span><span class="tile__s">${esc(HOME_HW?t("hwhome.none"):t("home.tile.load"))}</span></a>`;
+  // Roads: closure notices from the Department of Roads (via BIPAD), never a news headline.
+  // No notice is not "all clear" (a road can close before one is published), and a feed
+  // that cannot be reached is shown as such, not as "none".
+  const RD=LIVE_WARN&&Array.isArray(LIVE_WARN.roads)?LIVE_WARN.roads:null;
+  if(RD){
+    const k=RD.length, hrs=LIVE_WARN.window_hours||72, r0=RD[0]||{};
+    const first=[r0.station||r0.place,r0.district].filter(Boolean).join(" · ");
+    html+=tile("highway-updates.html",t("home.tile.road"),k?n(k):esc(t("home.tile.road.none")),k?"warning":"road",
+      k?first+(k>1?" "+t("home.tile.road.more").replace("{n}",n(k-1)):""):t("home.tile.road.sub").replace("{h}",n(hrs)),
+      "BIPAD · "+_monAgo(LIVE_WARN.at));
+  } else html+=`<a class="tile tile--road" href="highway-updates.html"><span class="tile__l">${esc(t("home.tile.road"))}</span><span class="tile__s">${esc(LIVE_WARN_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></a>`;
   g.innerHTML=html;
 }
 function _renderHomeHelp(){
@@ -2081,7 +2121,7 @@ Object.assign(I18N.en,{
   "home.tile.load":"Loading…","home.tile.off":"Source not reachable right now",
   "home.tile.riv.of":"of {n} normal","home.tile.riv.sub":"{w} above warning · {d} above danger · {o} not reporting",
   "home.tile.rain.top":"Highest: {s}.","home.tile.rain.sub":"{w} of {n} stations had rain · {a} at alert level",
-  "home.tile.eq":"Latest earthquake","home.tile.eq.note":"can't be predicted","home.tile.road":"Latest road notice",
+  "home.tile.eq":"Latest earthquake","home.tile.eq.note":"can't be predicted","home.tile.road":"Road closure notices","home.tile.road.none":"None","home.tile.road.more":"+{n} more","home.tile.road.sub":"From the Department of Roads, in the last {h} hours. A road can be blocked before a notice is published.",
   "home.map.h":"Live map","home.map.more":"Open full map",
   "home.help.h":"Need help now?","home.help.p":"Call first. Say where you are, what happened, and how many people need help.",
   "home.people.h":"Missing & rescued","home.people.p":"Search the official lists from NDRRMA and Nepal Police. To report someone missing, call Police on 100 or the Nepal Red Cross family tracing service.",
@@ -2106,7 +2146,7 @@ Object.assign(I18N.ne,{
   "home.tile.load":"लोड हुँदै…","home.tile.off":"स्रोतमा अहिले पुग्न सकिएन",
   "home.tile.riv.of":"सामान्य (कुल {n})","home.tile.riv.sub":"{w} चेतावनी तहमाथि · {d} खतरा तहमाथि · {o} मापन छैन",
   "home.tile.rain.top":"सबैभन्दा बढी: {s}।","home.tile.rain.sub":"{n} केन्द्रमध्ये {w} मा वर्षा · {a} सतर्कता तहमा",
-  "home.tile.eq":"पछिल्लो भूकम्प","home.tile.eq.note":"पूर्वानुमान गर्न सकिँदैन","home.tile.road":"पछिल्लो सडक सूचना",
+  "home.tile.eq":"पछिल्लो भूकम्प","home.tile.eq.note":"पूर्वानुमान गर्न सकिँदैन","home.tile.road":"सडक अवरोध सूचना","home.tile.road.none":"छैन","home.tile.road.more":"+{n} थप","home.tile.road.sub":"सडक विभागबाट, पछिल्लो {h} घण्टामा। सूचना प्रकाशित हुनुअघि पनि सडक अवरुद्ध हुन सक्छ।",
   "home.map.h":"प्रत्यक्ष नक्सा","home.map.more":"पूरा नक्सा",
   "home.help.h":"अहिले सहयोग चाहियो?","home.help.p":"पहिले फोन गर्नुहोस्। तपाईं कहाँ हुनुहुन्छ, के भयो र कति जनालाई सहयोग चाहिन्छ भन्नुहोस्।",
   "home.people.h":"बेपत्ता र उद्धार","home.people.p":"NDRRMA र नेपाल प्रहरीको आधिकारिक सूची खोज्नुहोस्। बेपत्ता व्यक्तिको खबर गर्न प्रहरी १०० वा नेपाल रेडक्रसको पारिवारिक खोज सेवामा सम्पर्क गर्नुहोस्।",
