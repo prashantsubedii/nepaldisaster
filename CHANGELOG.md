@@ -5,6 +5,10 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- The Budhi Gandaki flood account no longer repeats in full on the weather and statistics pages. Once an event
+  is no longer an active warning, those pages show a short card (title, date, age, two sentences) with a
+  link to the full report. The full account, precautions and travel note stay on the flood details page,
+  and while an event is an active warning the full version still shows everywhere.
 - Home page restructured so each thing can be found at a glance. A "Find what you need" row of eight
   tiles leads to the live map, weather, roads, news, helplines and the rest. "Media reports" is now a
   collapsible section with topic chips, and stories that several outlets reported are shown once (with
