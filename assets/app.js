@@ -4152,13 +4152,13 @@ function renderStatsPage(){
       const bars=s.rows?_sdBarRows(s.rows):null;
       if(!_sdInit && bars && bars.filter(x=>x!==null).length>=0.7*bars.length && window.matchMedia && matchMedia("(min-width: 901px)").matches) _sdOpen.add(s.id);   // sections that are mostly a ranking start open on wide screens
       return `
-      <details class="sd" id="${s.id}"${_sdOpen.has(s.id)?" open":""}>
+      <details class="sd${_SD_TILES.includes(s.id)&&s.big?" sd--tiled":""}" id="${s.id}"${_sdOpen.has(s.id)?" open":""}>
         <summary class="sd__head sd--${s.sev}">
           ${s.big?`<div class="sd__n mono">${esc(toNepDigits(s.big))}</div>`:""}
           <div class="sd__tt"><div class="sd__t">${esc(TL(s.title))}</div>${s.unit?`<div class="sd__u mono">${esc(TL(s.unit).replace(/\{n\}/g, toNepDigits(s.big||"")))}</div>`:""}</div>
           <svg class="sd__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </summary>
-        ${s.rows?`<table class="sd__table">${s.rows.map((r,i)=>`<tr${bars&&bars[i]!==null?` class="sd__rk" style="--w:${bars[i]}%"`:""}><td>${esc(r[0])}</td><td class="mono">${esc(toNepDigits(r[1]))}</td></tr>`).join("")}</table>`:""}
+        ${s.rows?`<table class="sd__table">${s.rows.map((r,i)=>`<tr${bars&&bars[i]!==null?` class="sd__rk" style="--w:${bars[i]}"`:""}><td>${esc(r[0])}</td><td class="mono">${esc(toNepDigits(r[1]))}</td></tr>`).join("")}</table>`:""}
         ${s.note?`<p class="sd__note">${esc(TL(s.note).replace(/\{n\}/g, toNepDigits(s.big||"")))}</p>`:(!s.rows?`<p class="sd__note">${esc(t("stats.na"))}</p>`:"")}
         <div class="sd__src">${esc(t("stats.src"))} · ${esc(s.src)}</div>
       </details>`;}).join("")}</div>`;

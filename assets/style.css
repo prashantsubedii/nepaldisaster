@@ -3754,6 +3754,7 @@ details.sd > summary:focus-visible{ outline: 2px solid var(--accent); outline-of
 .sd__tt{ flex: 1 1 auto; min-width: 0; }
 .sd__chev{ flex: none; width: 20px; height: 20px; margin-left: auto; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms var(--ease); }
 details.sd[open] > summary .sd__chev{ transform: rotate(90deg); }
+.sd--tiled .sd__n{ display: none; }   /* the same number is in the tile above */
 .sd__table td:first-child{ position: relative; }
 .sd__rk td:first-child::after{ content: ""; position: absolute; left: 24px; bottom: 4px; height: 4px; width: calc((100% - 24px) * var(--w) / 100); max-width: calc(100% - 24px); background: var(--ink-2); border-radius: 2px; opacity: .55; }
 .sd__rk td:first-child{ padding-bottom: 16px; }
