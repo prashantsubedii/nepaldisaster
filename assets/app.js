@@ -814,8 +814,8 @@ const HISTORY = [
   {id:"eq2023", year:"2023", kind:{en:"Earthquake",ne:"भूकम्प"}, stat:"157", title:{en:"Jajarkot Earthquake",ne:"जाजरकोट भूकम्प"}, desc:{en:"An M5.7 night-time quake destroyed thousands of homes in Karnali.",ne:"राति गएको ५.७ म्याग्निच्युडको भूकम्पले कर्णालीमा हजारौं घर ध्वस्त।"}, wiki:"2023 Nepal earthquake"},
   {id:"eq2015", year:"2015", kind:{en:"Earthquake",ne:"भूकम्प"}, stat:"~8,970", title:{en:"Gorkha Earthquake",ne:"गोरखा भूकम्प"}, desc:{en:"M7.8 quake devastated the Kathmandu Valley and 14 districts.",ne:"७.८ म्याग्निच्युडको भूकम्पले काठमाडौं उपत्यका र १४ जिल्ला ध्वस्त।"}, wiki:"April 2015 Nepal earthquake"},
   {id:"sn2014", year:"2014", kind:{en:"Blizzard",ne:"हिमपात"}, stat:"43+", title:{en:"Annapurna Snowstorm",ne:"अन्नपूर्ण हिमपात विपद्"}, desc:{en:"A sudden blizzard on the Annapurna Circuit killed trekkers and guides.",ne:"अन्नपूर्ण पदमार्गमा अचानक आएको हिमपातले पदयात्री र गाइडको ज्यान लियो।"}, wiki:"2014 Nepal snowstorm disaster"},
-  {id:"ls2014", year:"2014", kind:{en:"Landslide",ne:"पहिरो"}, stat:"156", title:{en:"Jure Landslide",ne:"जुरे पहिरो"}, desc:{en:"A landslide in Sindhupalchok dammed the Sunkoshi river.",ne:"सिन्धुपाल्चोकको पहिरोले सुनकोशी नदी थुनियो।"}, wiki:"2014 Sunkoshi landslide"},
-  {id:"fl2017", year:"2017", kind:{en:"Flood",ne:"बाढी"}, stat:"160+", title:{en:"Terai Floods",ne:"तराई बाढी"}, desc:{en:"Monsoon floods across the southern plains displaced hundreds of thousands.",ne:"मनसुनी बाढीले दक्षिणी तराईमा लाखौं विस्थापित।"}, wiki:"2017 Nepal floods"},
+  {id:"ls2014", year:"2014", kind:{en:"Landslide",ne:"पहिरो"}, stat:"156", title:{en:"Jure Landslide",ne:"जुरे पहिरो"}, desc:{en:"A landslide in Sindhupalchok dammed the Sunkoshi river.",ne:"सिन्धुपाल्चोकको पहिरोले सुनकोशी नदी थुनियो।"}, wiki:"2014 Sunkoshi blockage"},
+  {id:"fl2017", year:"2017", kind:{en:"Flood",ne:"बाढी"}, stat:"160+", title:{en:"Terai Floods",ne:"तराई बाढी"}, desc:{en:"Monsoon floods across the southern plains displaced hundreds of thousands.",ne:"मनसुनी बाढीले दक्षिणी तराईमा लाखौं विस्थापित।"}, wiki:"2017 South Asian floods"},
   {id:"fl1993", year:"1993", kind:{en:"Flood",ne:"बाढी"}, stat:"1,336", title:{en:"Southern Nepal Floods",ne:"दक्षिणी नेपाल बाढी"}, desc:{en:"Catastrophic monsoon flooding across central and southern Nepal.",ne:"मध्य र दक्षिणी नेपालमा विनाशकारी मनसुनी बाढी।"}, wiki:"1993 Nepal floods"},
   {id:"eq1988", year:"1988", kind:{en:"Earthquake",ne:"भूकम्प"}, stat:"721", title:{en:"Udayapur Earthquake",ne:"उदयपुर भूकम्प"}, desc:{en:"M6.9 quake damaged tens of thousands of homes in eastern Nepal.",ne:"६.९ म्याग्निच्युडको भूकम्पले पूर्वी नेपालमा हजारौं घर क्षति।"}, wiki:"1988 Nepal earthquake"},
   {id:"eq1934", year:"1934", kind:{en:"Earthquake",ne:"भूकम्प"}, stat:"~10,700", title:{en:"Nepal–Bihar Earthquake",ne:"नेपाल–बिहार भूकम्प"}, desc:{en:"M8.0 quake flattened much of the Kathmandu Valley.",ne:"८.० म्याग्निच्युडको भूकम्पले काठमाडौं उपत्यकाको ठूलो भाग ध्वस्त।"}, wiki:"1934 Nepal–India earthquake"}
@@ -1104,6 +1104,7 @@ document.addEventListener("error", e=>{
     case "hl": if(img.parentNode) img.parentNode.innerHTML=window.__hlfallback(img); break;
     case "avatar": { img.style.display="none"; const ph=img.parentNode&&img.parentNode.querySelector(".person__ph"); if(ph){ ph.hidden=false; ph.style.display="grid"; } break; }
     case "qr": { img.style.display="none"; const fb=document.getElementById("qrFallback"); if(fb) fb.style.display="block"; break; }
+    case "htlthumb": img.style.display="none"; break;
     case "npopthumb": { const box=img.closest(".npop__thumb"); if(box) box.remove(); break; }
   }
 }, true);
@@ -1224,6 +1225,32 @@ function renderNews(limit){
   });
   fillThumbs();
 }
+/* TIMELINE STRIP. Every disaster in time order with its Wikipedia picture, so the page opens
+   on faces and years, not a list of names. Pictures load from the same Wikipedia summaries the
+   detail view uses; if one is missing the tile keeps the year and the toll. */
+function _htlStrip(picked){
+  const rows=HISTORY.slice().sort((a,b)=>+a.year-+b.year);
+  return `<div class="htl" role="group" aria-label="${esc(t("hist.tl"))}"><ol class="htl__l">${rows.map(h=>`
+    <li class="htl__i"><button type="button" class="htl__b${h.id===picked?" is-on":""}" data-hist="${esc(h.id)}" aria-pressed="${h.id===picked}">
+      <span class="htl__img" data-htl="${esc(h.wiki)}"><span class="htl__k">${esc(TL(h.kind))}</span></span>
+      <span class="htl__y mono">${esc(toNepDigits(h.year))}</span>
+      <span class="htl__t">${esc(TL(h.title))}</span>
+      <span class="htl__s mono">${esc(toNepDigits(h.stat))} ${esc(t("hist.lives"))}</span>
+    </button></li>`).join("")}</ol></div>`;
+}
+function _htlPics(g){
+  $$(".htl__img",g).forEach(box=>{
+    fetchWiki(box.dataset.htl).then(j=>{
+      const u=j&&j.thumbnail&&j.thumbnail.source; if(!u||!box.isConnected) return;
+      const im=new Image(); im.alt=""; im.decoding="async"; im.loading="lazy"; im.setAttribute("data-fallback","htlthumb"); im.src=u;
+      box.appendChild(im);
+    }).catch(()=>{});
+  });
+}
+function _htlCenter(g){
+  const l=$(".htl__l",g), on=$(".htl__b.is-on",g); if(!l||!on) return;
+  l.scrollTo({left:on.offsetLeft-(l.clientWidth-on.offsetWidth)/2,behavior:"smooth"});
+}
 function renderHistory(){
   const g=$("#histList"); if(!g) return;
   const picked = g.dataset.picked || HISTORY[0].id;
@@ -1234,7 +1261,7 @@ function renderHistory(){
       <span class="histpick__t">${esc(TL(h.title))}</span>
       <span class="histpick__k">${esc(TL(h.kind))}</span>
     </button>`).join("");
-  g.innerHTML=`
+  g.innerHTML=_htlStrip(picked)+`
     <div class="histwrap">
       <nav class="histpick" aria-label="${esc(t("hist.choose"))}">
         <div class="histpick__lbl eyebrow">${esc(t("hist.choose"))}</div>
@@ -1242,7 +1269,7 @@ function renderHistory(){
       </nav>
       <section class="histview" id="histView" aria-live="polite"></section>
     </div>`;
-  renderHistView(picked);
+  renderHistView(picked); _htlPics(g);
 }
 function renderHistView(id){
   const view=$("#histView"); if(!view) return;
@@ -2932,7 +2959,7 @@ Object.assign(I18N.en,{
   "page.news.h":"Live bulletins","page.news.p":"Detailed reporting on the current disaster, compiled from published and official sources. Verify independently.",
   "news.source":"Read at original source ↗","news.overview":"Situation overview","news.overview.src":"Live from Wikipedia · 2026 China–Nepal floods",
   "hist.readmore":"Read full article on Wikipedia ↗","hist.loading":"Loading details from Wikipedia…",
-  "hist.choose":"Choose a disaster","hist.year":"Year","hist.kind":"Type","hist.err":"Full details are unavailable right now — open the Wikipedia article below.",
+  "hist.tl":"Timeline of major disasters","hist.choose":"Choose a disaster","hist.year":"Year","hist.kind":"Type","hist.err":"Full details are unavailable right now — open the Wikipedia article below.",
   "relief.scan":"Scan to donate",
   "nav.highway":"Highway updates",
   
@@ -3060,7 +3087,7 @@ Object.assign(I18N.ne,{
   "page.news.h":"प्रत्यक्ष बुलेटिन","page.news.p":"हालको विपद्बारे प्रकाशित र आधिकारिक स्रोतबाट संकलित विस्तृत समाचार। स्वतन्त्र रुजु गर्नुहोस्।",
   "news.source":"मूल स्रोतमा पढ्नुहोस् ↗","news.overview":"अवस्था सारांश","news.overview.src":"विकिपिडियाबाट प्रत्यक्ष · २०२६ चीन–नेपाल बाढी",
   "hist.readmore":"विकिपिडियामा पूरा लेख पढ्नुहोस् ↗","hist.loading":"विकिपिडियाबाट विवरण लोड हुँदै…",
-  "hist.choose":"विपद् छान्नुहोस्","hist.year":"साल","hist.kind":"प्रकार","hist.err":"अहिले पूरा विवरण उपलब्ध छैन — तल विकिपिडिया लेख खोल्नुहोस्।",
+  "hist.tl":"प्रमुख विपद्हरूको समयरेखा","hist.choose":"विपद् छान्नुहोस्","hist.year":"साल","hist.kind":"प्रकार","hist.err":"अहिले पूरा विवरण उपलब्ध छैन — तल विकिपिडिया लेख खोल्नुहोस्।",
   "relief.scan":"स्क्यान गरी दान गर्नुहोस्",});
 
 /* GLOF advisory (real: NDRRMA vigilance request; suspected Tibet-side GLOF) */
@@ -3981,11 +4008,11 @@ async function loadHistBody(h){
 function initHistoryDetail(){
   const g=$("#histList"); if(!g) return;
   g.addEventListener("click",e=>{
-    const b=e.target.closest(".histpick__b"); if(!b) return;
+    const b=e.target.closest(".histpick__b,.htl__b"); if(!b) return;
     const id=b.dataset.hist; if(!id || id===g.dataset.picked) return;
     g.dataset.picked=id;
-    $$(".histpick__b",g).forEach(x=>{ const on=x.dataset.hist===id; x.classList.toggle("is-on",on); x.setAttribute("aria-pressed",String(on)); });
-    renderHistView(id);
+    $$(".histpick__b,.htl__b",g).forEach(x=>{ const on=x.dataset.hist===id; x.classList.toggle("is-on",on); x.setAttribute("aria-pressed",String(on)); });
+    renderHistView(id); _htlCenter(g);
     const view=$("#histView"); if(view) view.scrollIntoView({behavior:"smooth",block:"nearest"});
   });
 }

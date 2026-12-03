@@ -5,6 +5,11 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- History page: a timeline strip now opens the page, with the nine disasters in time order, each showing its
+  Wikipedia picture, year and toll. Tapping one opens it below, exactly as the list on the side does. If a picture
+  is missing the tile shows its type and keeps the year and the toll. The list and the detail view are unchanged,
+  except that two entries (Jure landslide, 2017 Terai floods) pointed at Wikipedia pages that do not exist, so their
+  details never loaded; they now point at the right articles.
 - The Budhi Gandaki flood account no longer repeats in full on the weather and statistics pages. Once an event
   is no longer an active warning, those pages show a short card (title, date, age, two sentences) with a
   link to the full report. The full account, precautions and travel note stay on the flood details page,
