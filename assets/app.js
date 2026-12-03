@@ -61,7 +61,11 @@ function updateThemeBtn(){
   const b = document.getElementById("themeBtn");
   if(!b) return;
   const cur = storedTheme();
-  const label = (typeof t === "function") ? t("theme." + cur) : cur;
+  // The button is in the page markup, so this first runs while the file is still
+  // loading, before the translation table exists. Fall back to the mode name,
+  // and wire() / renderAll() set the translated label as soon as it does.
+  let label = cur;
+  try{ label = t("theme." + cur); }catch(e){}
   b.setAttribute("aria-label", label);
   b.setAttribute("title", label);
   b.dataset.mode = cur;
@@ -820,7 +824,7 @@ const HISTORY = [
 /* -------------------- I18N (UI chrome) -------------------- */
 const I18N = {
  en:{
-  "brand.sub":"National Emergency Information Service",
+  "brand.sub":"Independent disaster information for Nepal",
   "nav.home":"Home","nav.alerts":"Alert map","nav.missing":"Missing persons","nav.relief":"Relief fund","nav.history":"History",
   "eas.label":"Active Event","eas.recent":"Recent event","eas.status":"National Status","clock.l":"NPT · Kathmandu",
   "nstat.badge":"All clear · Monitoring","nstat.whatwewatch":"What we are watching","nstat.recovery":"Flood recovery →",
@@ -861,7 +865,7 @@ const I18N = {
   "toast.copied":"Copied","toast.saved":"Unverified note saved to your browser. Please relay it to Nepal Police / ICRC RFL."
  },
  ne:{
-  "brand.sub":"राष्ट्रिय आपत्कालीन सूचना सेवा",
+  "brand.sub":"नेपालका लागि स्वतन्त्र विपद् जानकारी",
   "nav.home":"गृह","nav.alerts":"चेतावनी नक्सा","nav.missing":"बेपत्ता व्यक्ति","nav.relief":"राहत कोष","nav.history":"इतिहास",
   "eas.label":"सक्रिय विपद्","eas.recent":"हालैको घटना","eas.status":"राष्ट्रिय अवस्था","clock.l":"नेपाली समय · काठमाडौं",
   "nstat.badge":"सब ठीक · निगरानीमा","nstat.whatwewatch":"हामी के निगरानी गर्दैछौं","nstat.recovery":"बाढी पुनर्लाभ →",
@@ -939,7 +943,7 @@ function setLang(lang){
   document.documentElement.setAttribute("lang",LANG);
   $$("[data-i18n]").forEach(el=>{ el.textContent = applyTokens(t(el.getAttribute("data-i18n"))); });
   $$("[data-i18n-ph]").forEach(el=>{ el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
-  $$(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===LANG)));
+  const lb=$("#langBtn"); if(lb){ lb.textContent=LANG==="ne"?"English":"नेपाली"; lb.setAttribute("lang",LANG==="ne"?"en":"ne"); lb.setAttribute("aria-label",t("hx.lang.aria")); }
   renderAll();
 }
 
@@ -967,7 +971,7 @@ function elapsedStr(){
   const core = (d>0 ? d+"d " : "") + p(h)+":"+p(m)+":"+p(s);
   return LANG==="ne" ? toNepDigits(core) : core;
 }
-function tickClocks(){const d=nptNow();$$("[data-clock]").forEach(e=>e.textContent=fmt(d));$$("[data-elapsed]").forEach(e=>e.textContent=elapsedStr());}
+function tickClocks(){const d=nptNow();$$("[data-clock]").forEach(e=>e.textContent=fmt(d));$$("[data-clock-hm]").forEach(e=>e.textContent=fmt(d).slice(0,5)+" NPT");$$("[data-elapsed]").forEach(e=>e.textContent=elapsedStr());}
 
 /* ---- phone icon ---- */
 const PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"/></svg>';
@@ -2586,37 +2590,30 @@ function renderAll(){
   updateThemeBtn();
 }
 
-/* ---- mobile nav / hamburger (module scope so injectChrome can also call it) ---- */
-const BURGER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
-const CLOSE_ICON  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>';
-function setBurger(open){
-  const burger=$("#burger"), nav=$("#navInner");
-  if(!burger||!nav) return;
-  nav.classList.toggle("open", open);
-  burger.classList.toggle("is-active", open);
-  burger.setAttribute("aria-expanded", String(open));
-  burger.setAttribute("aria-label", open ? "Close Menu" : "Menu");
-  burger.innerHTML = open ? CLOSE_ICON : BURGER_ICON;
-  // The mobile menu hangs off the brand row, so the condensed masthead has to
-  // unfold while it is open — and re-evaluate against the scroll position the
-  // moment it closes. See the .hd--min wiring in wire().
-  const hd=document.querySelector('.hd');
-  if(hd){
-    if(open) hd.classList.remove('hd--min');
-    else window.dispatchEvent(new Event('scroll'));
-  }
-}
-
 /* ---- global wiring ---- */
 /* =========================================================================
-   NAV DROPDOWNS — "Weather" (forecast + live alert map) and "Bhotekoshi
-   Flood" (overview, situation, missing, rescued, relief). Hover opens them on
-   desktop pointers; click/tap toggles everywhere; Esc or an outside click
-   closes. Inside the mobile burger menu they expand in place.
+   MORE PANEL: the sections that are not in the main bar (floods, history, the
+   team; on phones also weather). One panel serves the desktop "More" button
+   and the phone tab bar's "More". Click or tap toggles it; Esc, a click
+   outside, a link, or moving focus out closes it. Hover does not open it.
    ========================================================================= */
 Object.assign(I18N.en,{
-  "nav.flood":"Floods","nav.fl.stats":"Situation Details","nav.wx.fc":"Forecast & rain warning","nav.wx.fc.s":"5-day forecast · DHM warning · live wind",
-  "nav.alerts.s":"Every warned district, plotted automatically","nav.fl.ov":"Flood Overview","nav.fl.ov.s":"Cause, timeline & affected districts",
+  "hx.now":"Now","hx.map":"Map","hx.weather":"Weather","hx.roads":"Roads","hx.news":"News","hx.more":"More",
+  "hx.weather.full":"Weather and rain warning","hx.ref":"Reference","hx.hist.s":"Past floods, landslides and earthquakes",
+  "hx.team":"About the team","hx.team.s":"Who builds this and where the data comes from",
+  "hx.bg":"Budhi Gandaki flood report","hx.bg.s":"11 Oct 2026 · full report and safety",
+  "hx.lang.aria":"Switch language to Nepali","notif.earlier":"Earlier notices (September 2026 flood)",
+});
+Object.assign(I18N.ne,{
+  "hx.now":"अहिले","hx.map":"नक्सा","hx.weather":"मौसम","hx.roads":"सडक","hx.news":"समाचार","hx.more":"थप",
+  "hx.weather.full":"मौसम र वर्षा चेतावनी","hx.ref":"सन्दर्भ","hx.hist.s":"विगतका बाढी, पहिरो र भूकम्प",
+  "hx.team":"टोलीबारे","hx.team.s":"यो कसले बनाउँछ र तथ्यांक कहाँबाट आउँछ",
+  "hx.bg":"बुढीगण्डकी बाढीको प्रतिवेदन","hx.bg.s":"११ अक्टोबर २०२६ · पूर्ण प्रतिवेदन र सुरक्षा",
+  "hx.lang.aria":"भाषा अंग्रेजीमा बदल्नुहोस्","notif.earlier":"अघिल्ला सूचना (२०२६ सेप्टेम्बरको बाढी)",
+});
+Object.assign(I18N.en,{
+  "nav.flood":"Floods","nav.fl.stats":"Situation details","nav.wx.fc":"Forecast & rain warning","nav.wx.fc.s":"5-day forecast · DHM warning · live wind",
+  "nav.alerts.s":"Every warned district, plotted automatically","nav.fl.ov":"Flood overview","nav.fl.ov.s":"Cause, timeline & affected districts",
   "nav.stats.s":"Deaths, missing, rescued — official figures","nav.missing.s":"Search the list · how to report",
   "nav.rescue.s":"Named NDRRMA rescue registry","nav.relief.s":"Donate to the PM Disaster Relief Fund"
 });
@@ -2626,56 +2623,37 @@ Object.assign(I18N.ne,{
   "nav.stats.s":"मृत्यु, बेपत्ता, उद्धार — आधिकारिक तथ्यांक","nav.missing.s":"सूची खोज्नुहोस् · प्रहरीलाई कसरी खबर गर्ने",
   "nav.rescue.s":"NDRRMA उद्धार अभिलेख","nav.relief.s":"प्रधानमन्त्री विपद् राहत कोषमा सहयोग"
 });
-function wireNavDropdowns(){
-  const dds=$$(".navdd"); if(!dds.length) return;
-  const desktopHover=()=>window.matchMedia && matchMedia("(hover: hover) and (min-width: 821px)").matches;
-  const set=(dd,open)=>{ dd.classList.toggle("open",open); const b=dd.querySelector(".navdd__t"); if(b) b.setAttribute("aria-expanded",String(open)); };
-  const closeAll=except=>dds.forEach(d=>{ if(d!==except) set(d,false); });
-  dds.forEach(dd=>{
-    const btn=dd.querySelector(".navdd__t"); if(!btn) return;
-    btn.addEventListener("click",e=>{ e.stopPropagation(); const o=!dd.classList.contains("open"); closeAll(dd); set(dd,o); });
-    let t=null;
-    dd.addEventListener("mouseenter",()=>{ if(!desktopHover()) return; clearTimeout(t); closeAll(dd); set(dd,true); });
-    dd.addEventListener("mouseleave",()=>{ if(!desktopHover()) return; t=setTimeout(()=>set(dd,false),160); });
-  });
-  document.addEventListener("click",e=>{ if(!e.target.closest(".navdd")) closeAll(); });
-  document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeAll(); });
+function wireMore(){
+  const panel=$("#hxMore"); if(!panel) return;
+  const btns=$$("[data-more]");
+  const set=open=>{ panel.hidden=!open; btns.forEach(b=>b.setAttribute("aria-expanded",String(open))); };
+  const visibleBtn=()=>btns.find(b=>b.offsetParent!==null);
+  btns.forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation();
+    const opening=panel.hidden; set(opening);
+    // Opened from the keyboard (detail 0): move focus to the first link so Tab
+    // and Shift+Tab work from inside the panel.
+    if(opening && e.detail===0){ const a=[...panel.querySelectorAll("a")].find(x=>x.offsetParent!==null); if(a) a.focus(); }
+  }));
+  document.addEventListener("click",e=>{ if(!panel.hidden && !e.target.closest("#hxMore")) set(false); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !panel.hidden){ set(false); const b=visibleBtn(); if(b) b.focus(); } });
+  panel.addEventListener("click",e=>{ if(e.target.closest("a")) set(false); });
+  document.addEventListener("focusin",e=>{ if(!panel.hidden && !e.target.closest("#hxMore") && !e.target.closest("[data-more]")) set(false); });
 }
 
 /* The old motion layer (animated backgrounds, staggered scroll reveal,
    count-up numbers) was removed in the design clean-up: see DESIGN_RULES.md. */
 
 function wire(){
-  // lang toggle
-  $$(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
-  // mobile nav (with X icon morph and outside-click dismiss)
-  const burger=$("#burger"), nav=$("#navInner");
-  if(burger&&nav){
-    burger.addEventListener("click", e=>{
-      e.stopPropagation();
-      setBurger(!nav.classList.contains("open"));
-    });
-    document.addEventListener("click", e=>{
-      if(nav.classList.contains("open") && !e.target.closest("#navInner") && !e.target.closest("#burger")){
-        setBurger(false);
-      }
-    });
-    nav.addEventListener("click", e=>{
-      if(e.target.tagName==="A") setBurger(false);
-    });
-    document.addEventListener("keydown", e=>{
-      if(e.key==="Escape" && nav.classList.contains("open")){
-        setBurger(false);
-      }
-    });
-  }
+  // language: one button that switches to the other language
+  const langBtn=$("#langBtn"); if(langBtn) langBtn.addEventListener("click",()=>setLang(LANG==="ne"?"en":"ne"));
   // copy buttons (relief bank details and any [data-copy])
   document.addEventListener("click",e=>{
     const cb=e.target.closest("[data-copy]"); if(cb){copy(cb.getAttribute("data-copy"));}
   });
   // year
   $$("[data-year]").forEach(e=>e.textContent=new Date().getFullYear());
-  injectChrome(); wireNavDropdowns();
+  injectChrome(); wireMore();
   initMap(); initMissingForm(); initHistoryDetail();
   setLang(LANG);
   tickClocks(); setInterval(tickClocks,1000);
@@ -2702,7 +2680,7 @@ function wire(){
   // Life-safety feeds re-check every minute while the page is in view, and at
   // once when the reader comes back to the tab (hidden tabs skip, to save data).
   const whileVisible=(fn,ms)=>setInterval(()=>{ if(!document.hidden) fn(); },ms);
-  const refreshWarnings=()=>fetchDistrictWarnings().then(()=>{ updateWarnReopen(); renderAlertBar(); });
+  const refreshWarnings=()=>fetchDistrictWarnings().then(()=>{ updateWarnReopen(); renderNotifs(); renderAlertBar(); });
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ fetchLiveAlerts(); refreshWarnings(); } });
   fetchLiveAlerts();                                              // live flood alerts (GDACS)…
   whileVisible(fetchLiveAlerts, 60000);                           // …every minute (was 3 min)
@@ -3430,7 +3408,7 @@ function renderAlertBar(){
   if(!host){
     host=document.createElement("div");
     host.id="alertBar"; host.setAttribute("role","status");
-    const anchor=$(".eas")||$("header.hd");
+    const anchor=$("header.hx");
     if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(host, anchor.nextSibling);
     else document.body.insertBefore(host, document.body.firstChild);
   }
@@ -3604,9 +3582,6 @@ async function fetchWiki(title){
 
 
 /* ---------- notifications ---------- */
-const THEME_SUN='<svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.6 4.6M19.4 19.4l-1.5-1.5M17.9 6.1l1.5-1.5M4.6 19.4l1.5-1.5"/></svg>';
-const THEME_MOON='<svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"/></svg>';
-const BELL='<svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
 /* inline bell that inherits its button's text colour (white on crimson, ink on ghost) */
 const BELL_ICO='<svg class="ico-bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
 /* crisp SVG close cross (replaces the ✕ glyph) — matches the icon system */
@@ -3626,127 +3601,10 @@ function injectChrome(){
     time.setAttribute("data-clock",""); time.textContent="--:--:--";
     tag.appendChild(live); tag.appendChild(time);
   }
-  // bell in header tools (desktop)
-  const tools=$(".hd__tools");
-  // light/dark toggle, next to the language switch
-  if(tools && !$("#themeBtn")){
-    const tb=document.createElement("button");
-    tb.className="theme"; tb.id="themeBtn"; tb.type="button";
-    tb.innerHTML=THEME_SUN+THEME_MOON;
-    const lang=tools.querySelector(".lang");
-    tools.insertBefore(tb, lang||null);
-    tb.addEventListener("click", toggleTheme);
-    updateThemeBtn();
-  }
-  if(tools && !$("#bell")){
-    const b=document.createElement("button");
-    b.className="bell"; b.id="bell"; b.setAttribute("aria-label","Alerts");
-    b.innerHTML=BELL+'<span class="badge mono" id="bellBadge">0</span>';
-    const burger=$("#burger"); tools.insertBefore(b, burger||null);
-    b.addEventListener("click",notifOpen);
-  }
+  // theme and alerts buttons are in the page markup; attach their behaviour
+  const themeBtn=$("#themeBtn"); if(themeBtn){ themeBtn.addEventListener("click", toggleTheme); updateThemeBtn(); }
+  const bell=$("#bell"); if(bell) bell.addEventListener("click", notifOpen);
 
-  /* ---------------------------------------------------------------------
-     Condense the masthead once the reader scrolls.
-
-     The header is sticky and was 125px tall: a brand row (mark, sub-label,
-     clock, language, theme, bell, burger) over a 56px nav rail. With the
-     ticker and the event strip above it, a third of a laptop viewport was
-     chrome before a single figure was visible. Someone arriving here is
-     usually after a helpline or a road status, so the page itself has to win
-     the space back.
-
-     Past 90px of scroll the brand row folds away (CSS animates max-height, so
-     the sticky offset never jumps) and the mark slides into the nav rail, so
-     the site keeps its identity while costing 56px instead of 125px. It
-     un-folds at the top of the page and whenever the burger menu is open —
-     the mobile menu hangs off the brand row.
-
-     The listener is passive and rAF-throttled: it must never make scrolling
-     stutter on the low-end phones this site is mostly read on.
-     --------------------------------------------------------------------- */
-  const hdEl=document.querySelector(".hd"), navRail=$("#navInner");
-  if(hdEl && navRail && !navRail.querySelector(".nav__mark")){
-    const mark=document.createElement("a");
-    mark.className="nav__mark"; mark.href="index.html";
-    mark.setAttribute("aria-label","NepalDisaster.com — home");
-    mark.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 8.4 9 10 5.2-1.6 9-5 9-10V6l-9-4Z" stroke="#fff" stroke-width="1.6"/><path d="M12 7v6M12 16h.01" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
-    navRail.insertBefore(mark, navRail.firstChild);
-  }
-  if(hdEl){
-    const ON=90, OFF=40;                 // hysteresis, so it cannot flicker
-    let ticking=false, min=false;
-    const apply=()=>{
-      ticking=false;
-      if(navRail && navRail.classList.contains("open")){   // mobile menu open
-        if(min){ min=false; hdEl.classList.remove("hd--min"); }
-        return;
-      }
-      const y=window.scrollY||document.documentElement.scrollTop||0;
-      if(!min && y>ON){ min=true; hdEl.classList.add("hd--min"); }
-      else if(min && y<OFF){ min=false; hdEl.classList.remove("hd--min"); }
-    };
-    // rAF does NOT fire in a hidden tab — the same trap the news popup hit. A
-    // reader who opens this page in a background tab, scrolls after switching
-    // to it, and never triggers a rAF would be left with a stale header, so
-    // fall through to a direct call while hidden and re-check on wake.
-    const onScroll=()=>{
-      if(ticking) return;
-      ticking=true;
-      if(document.visibilityState==="hidden") apply();
-      else requestAnimationFrame(apply);
-    };
-    window.addEventListener("scroll", onScroll, {passive:true});
-    window.addEventListener("resize", onScroll, {passive:true});
-    document.addEventListener("visibilitychange", onScroll);
-    apply();
-  }
-
-  // Highway Updates nav link — injected on every page that doesn't already carry
-  // it (only highway-updates.html hardcodes it, to mark itself current), so one
-  // edit here keeps the nav consistent sitewide without touching each HTML file.
-  const navInner=$("#navInner");
-  if(navInner && !navInner.querySelector('a[href="highway-updates.html"]')){
-    const hw=document.createElement("a");
-    hw.href="highway-updates.html";
-    hw.setAttribute("data-i18n","nav.highway");
-    hw.textContent="Highway updates";
-    const after=navInner.querySelector('a[href="alerts.html"]');
-    if(after && after.nextSibling) navInner.insertBefore(hw, after.nextSibling);
-    else if(after) navInner.appendChild(hw);
-    else navInner.appendChild(hw);
-  }
-  // Weather nav link — injected on every page that doesn't hardcode it (only
-  // weather.html marks itself current), placed right after Alert Map so the two
-  // live-hazard tabs sit together.
-  if(navInner && !navInner.querySelector('a[href="weather.html"]')){
-    const wx=document.createElement("a");
-    wx.href="weather.html";
-    wx.setAttribute("data-i18n","nav.weather");
-    wx.textContent="Weather";
-    const after=navInner.querySelector('a[href="alerts.html"]');
-    if(after && after.nextSibling) navInner.insertBefore(wx, after.nextSibling);
-    else if(after) navInner.appendChild(wx);
-    else navInner.appendChild(wx);
-  }
-
-  // mobile alert item inside nav dropdown
-  if(navInner && !$("#mobileNavAlert")){
-    const mobAlert=document.createElement("a");
-    mobAlert.href="#alerts";
-    mobAlert.className="nav__alert-item";
-    mobAlert.id="mobileNavAlert";
-    mobAlert.innerHTML=`
-      <span class="nav__alert-left">${BELL} <span data-i18n="notif.h">Live Alerts</span></span>
-      <span class="badge mono" id="mobileBellBadge">0</span>
-    `;
-    mobAlert.addEventListener("click",(e)=>{
-      e.preventDefault();
-      setBurger(false);
-      notifOpen();
-    });
-    navInner.insertBefore(mobAlert, navInner.firstChild);
-  }
   // panel + scrim
   if(!$("#notif")){
     const scrim=document.createElement("div"); scrim.className="scrim"; scrim.id="scrim"; document.body.appendChild(scrim);
@@ -3788,24 +3646,32 @@ function updateWarnReopen(){
 
 function notifOpen(){const p=$("#notif"),s=$("#scrim"); if(!p)return; p.classList.add("open");s.classList.add("open");p.setAttribute("aria-hidden","false");updateNotifEnableBtn();$("#notifX").focus();}
 function notifClose(){const p=$("#notif"),s=$("#scrim"); if(!p)return; p.classList.remove("open");s.classList.remove("open");p.setAttribute("aria-hidden","true");const b=$("#bell");b&&b.focus();}
+/* The count on the header's Alerts button is what is live right now: GDACS
+   events plus today's district warnings. The September 2026 flood notices in
+   NOTIFS are history, so they sit below a heading in the drawer and are not
+   counted. */
+function liveAlertCount(){
+  const events=LIVE_ALERTS.filter(n=>!NOTIF_CLEARED.has(n.id)).length;
+  const districts=LIVE_WARN ? (LIVE_WARN.count||0)
+        : (typeof WARNINGS!=="undefined" && WARNINGS.active!==false ? (WARNINGS.count||0) : 0);
+  return events+districts;
+}
 function renderNotifs(){
-  const items=activeNotifs();
-  const list=$("#notifList"); const cnt=$("#notifCount");
-  // Both badges: the header bell (desktop) and the one inside the mobile menu.
-  // The mobile one was never being written, so it always read 0 on phones.
-  $$("#bellBadge, #mobileBellBadge").forEach(badge=>{
-    badge.textContent=items.length;
-    badge.toggleAttribute("hidden",items.length===0);
-  });
-  if(cnt) cnt.textContent=items.length;
-  if(!list) return;
-  if(!items.length){ list.innerHTML=`<div class="nrow nrow--empty">${esc(t("notif.empty"))}</div>`; return; }
-  list.innerHTML=items.map(n=>`
+  const live=LIVE_ALERTS.filter(n=>!NOTIF_CLEARED.has(n.id));
+  const earlier=NOTIFS.filter(n=>!NOTIF_CLEARED.has(n.id));
+  const total=liveAlertCount();
+  const badge=$("#bellBadge");
+  if(badge){ badge.textContent=toNepDigits(String(total)); badge.toggleAttribute("hidden",total===0); }
+  const cnt=$("#notifCount"); if(cnt) cnt.textContent=live.length;
+  const list=$("#notifList"); if(!list) return;
+  const row=n=>`
     <div class="nrow nrow--${n.sev}">
       <div class="nrow__t"><span class="nrow__tag">${esc(TL(n.tag))}</span><span class="nrow__time mono">${esc(n.time)}</span></div>
       <div class="nrow__msg">${esc(TL(n.msg))}</div>
       <div class="nrow__src">${esc(n.src)}${n.url?` · <a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" style="color:var(--crimson)">${esc(t("news.source"))}</a>`:""}</div>
-    </div>`).join("");
+    </div>`;
+  list.innerHTML=(live.length?live.map(row).join(""):`<div class="nrow nrow--empty">${esc(t("notif.empty"))}</div>`)
+    +(earlier.length?`<p class="nrow__sep">${esc(t("notif.earlier"))}</p>${earlier.map(row).join("")}`:"");
 }
 
 /* ---------- history detail (lazy Wikipedia) ---------- */
