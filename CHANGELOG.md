@@ -10,6 +10,14 @@ Notable changes to NepalDisaster.com, newest first. The format follows
   rankings (deaths by district, foreign nationals by country) show a bar for each row. Nothing was removed: every
   table, note and source is still there, inside its section. The section that is mostly a ranking (foreign nationals by country) starts open on wide screens;
   "Open all sections" and "Close all sections" buttons are above them. Printing opens every section.
+- Weather page: each district's five-day forecast is now five day tiles instead of a table. The icon is bigger and
+  coloured by the weather (sun amber, rain blue, storm red), and a small bar under it shows the rain for the day
+  (full bar is 100 mm, the point we call extreme). Same numbers as before: high and low, rain, and chance of rain,
+  with a one-line key below the tiles and a full spoken description on each tile for screen readers.
+- The Budhi Gandaki flood account no longer repeats in full on the weather and statistics pages. Once an event
+  is no longer an active warning, those pages show a short card (title, date, age, two sentences) with a
+  link to the full report. The full account, precautions and travel note stay on the flood details page,
+  and while an event is an active warning the full version still shows everywhere.
 - Home page restructured so each thing can be found at a glance. A "Find what you need" row of eight
   tiles leads to the live map, weather, roads, news, helplines and the rest. "Media reports" is now a
   collapsible section with topic chips, and stories that several outlets reported are shown once (with
