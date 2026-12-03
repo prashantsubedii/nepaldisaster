@@ -8,6 +8,7 @@
    is reporting right now. */
 
 const { cmd } = require('../lib/kv');
+const { collectOutlets, mergeNews } = require('../lib/outlets');
 
 // Two feeds merged: broad wire coverage + reliable Nepali outlets, so the list
 // always carries fresh Nepali reporting alongside the international headlines.
@@ -37,8 +38,9 @@ const FEEDS = [
   'https://news.google.com/rss/search?q=' +
     encodeURIComponent('Nepal ' + HAZARD + ' when:14d') + '&hl=en-US&gl=US&ceid=US:en'
 ];
-const CACHE_KEY = 'cache:news:v5';   // bumped: general daily hazard scope (was flood-only v4)
+const CACHE_KEY = 'cache:news:v6';   // v6: items carry img + host (outlets' own feeds merged in)
 const TTL = 600;          // serve cached for 10 minutes
+const TTL_FAST = 60;      // …but only 1 minute while an emergency is on (?fast=1, sent by the page)
 const STALE = 6 * 3600;   // keep a stale copy up to 6h for fallback
 
 function decode(s) {
@@ -82,33 +84,33 @@ async function fetchFeed(url) {
   return parse(await r.text());
 }
 
-async function fresh() {
+async function fresh(prev) {
   const results = await Promise.allSettled(FEEDS.map(fetchFeed));
-  const seen = new Set();
-  let merged = [];
-  results.forEach(r => {
-    if (r.status === 'fulfilled') r.value.forEach(it => {
-      const key = (it.title || '').toLowerCase().slice(0, 60);
-      if (key && !seen.has(key)) { seen.add(key); merged.push(it); }
-    });
-  });
+  const google = [];
+  results.forEach(r => { if (r.status === 'fulfilled') r.value.forEach(it => google.push(it)); });
+  // Outlets' own feeds: real address + picture. A story already looked up is reused from `prev`.
+  let own = [];
+  try { own = await collectOutlets(prev || [], { lookups: 8, perOutlet: 6 }); } catch (_) {}
+  const merged = mergeNews(google, own, 40);
   if (!merged.length) throw new Error('no items');
-  merged.sort((a, b) => b.ts - a.ts);
-  return { at: Date.now(), items: merged.slice(0, 30) };
+  return { at: Date.now(), items: merged };
 }
 
 module.exports = async (req, res) => {
   // One function serves both feeds (Vercel's free plan caps the site at 12 functions).
   if (req.query && req.query.feed === 'updates') return require('../lib/updates')(req, res);
   res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300');
-  // 1) serve a warm cache if it's still fresh
+  // 1) serve a warm cache if it's still fresh (1 minute in an emergency, 10 otherwise)
+  const ttl = (req.query && req.query.fast === '1') ? TTL_FAST : TTL;
+  if (ttl === TTL_FAST) res.setHeader('Cache-Control', 'public, max-age=30, s-maxage=30');
+  let prev = [];
   try {
     const c = await cmd(['GET', CACHE_KEY]);
-    if (c) { const j = JSON.parse(c); if (Date.now() - j.at < TTL * 1000) { res.status(200).json(j); return; } }
+    if (c) { const j = JSON.parse(c); prev = j.items || []; if (Date.now() - j.at < ttl * 1000) { res.status(200).json(j); return; } }
   } catch (_) { /* KV not configured — just fetch live */ }
   // 2) fetch fresh, cache it
   try {
-    const payload = await fresh();
+    const payload = await fresh(prev);
     try { await cmd(['SET', CACHE_KEY, JSON.stringify(payload), 'EX', String(STALE)]); } catch (_) {}
     res.status(200).json(payload);
   } catch (e) {

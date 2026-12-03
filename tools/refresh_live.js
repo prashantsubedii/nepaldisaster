@@ -18,6 +18,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { collectOutlets, mergeNews, saveLogos } = require('../lib/outlets');
 
 const HAZARD =
   '(flood OR flooding OR landslide OR earthquake OR "heavy rain" OR rainfall OR ' +
@@ -108,7 +109,11 @@ function writeIfChanged(file, payload) {
 (async () => {
   let changed = false;
   try {
-    const news = await collect(NEWS_FEEDS, false, 30);
+    const google = await collect(NEWS_FEEDS, false, 30);
+    let known = []; try { known = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets/news_cache.json'), 'utf8')).items; } catch (_) {}
+    let own = []; try { own = await collectOutlets(known, {}); } catch (e) { console.log('outlets failed:', e.message); }
+    const news = mergeNews(google, own, 40);
+    try { const made = await saveLogos([...new Set(news.map(n => n.host).filter(Boolean))], path.join(__dirname, '..', 'assets/logos')); if (made.length) { console.log('logos:', made.join(', ')); changed = true; } } catch (e) { console.log('logos failed:', e.message); }
     if (news.length) changed = writeIfChanged('assets/news_cache.json', { at: Date.now(), items: news }) || changed;
     else console.log('news: no items, keeping previous snapshot');
   } catch (e) { console.log('news failed:', e.message); }

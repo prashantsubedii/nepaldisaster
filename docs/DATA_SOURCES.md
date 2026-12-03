@@ -24,6 +24,19 @@ when we last heard from it. It never falls back to "all clear".
 | Google Flood Hub | 7-day river forecasts | — | API needs approval | Nepal coverage not confirmed. |
 | GloFAS (Copernicus) | Global river forecasts, used by FloodShield for 2/5/20-year flood levels | Daily | Free account | Guidance only; must be labelled "forecast guidance, not an official warning". |
 
+## Media reports with pictures (added 4 Dec 2026)
+
+| Source | What it gives | Access | Notes |
+|---|---|---|---|
+| Outlets' own RSS feeds (list in `lib/outlets.js`) | Real article address, title, date, sometimes a picture | Public RSS, no key | World outlets are kept only if the story names Nepal. Kathmandu Post gives no date; it is read from the address |
+| The article page's `og:image` / `twitter:image` | The story's preview picture | Public page `<head>`, first 250 KB only | Shown small, credited, linked to the article. Loaded from the outlet, not copied |
+| The outlet's site icon (`apple-touch-icon` or favicon) | The logo on the card | Public page `<head>` | Saved once into `assets/logos/` by the hourly job; `index.json` maps site to file |
+| Google News RSS | Headlines with no picture | Public RSS | Backfill only. Its links are redirects, so these cards show the outlet's logo instead of a picture |
+
+Tried and not used: Google's undocumented link-resolver (it would give every Google story a picture, but it
+is unofficial and can break without notice) and GDELT's article index (rate-limited to one request in five
+seconds, and its Nepal results were mostly off-topic). See ADR-0009.
+
 ## Official notices (added 3 Dec 2026)
 
 | Source | What it gives | Access | Notes |
