@@ -3585,9 +3585,9 @@ html[lang="ne"] .upd__h, .upd [lang="ne"]{ font-family: var(--f-np); }
 /* ---------- tokens added for colours that were raw hex in Option B ---------- */
 :root{
   --on-accent:#FFFFFF;          /* text on the crimson brand fill */
-  --help-bg:#C8102E;            /* helpline box: one red in both themes */
-  --help-ink:#FFF0F2;
-  --help-row:#FFFFFF; --help-row-hover:#FFF4F6; --help-row-ink:#0E1218; --help-tel:#C8102E;
+  --help-bg:var(--paper-2);     /* helpline card: neutral, numbers in the accent colour */
+  --help-ink:var(--ink-2);
+  --help-row:transparent; --help-row-hover:var(--paper-3); --help-row-ink:var(--ink); --help-tel:var(--accent);
   --nav-ink:#E3E6EB; --nav-ink-hover:#FFFFFF; --nav-ink-2:#C9CDD2;
   --pagehead-eye:#FF8CA0;       /* page-head label on the near-black band */
   --road-closed:#B42318; --road-closed-dark:#FDA29B;
@@ -3664,10 +3664,14 @@ html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ font-family: var(--f-np) !i
 /* ---------- colours that were raw hex in Option B, now tokens ---------- */
 .nav a{ color: var(--nav-ink); }
 .nav a:hover{ color: var(--nav-ink-hover); }
-.hhelp{ background: var(--help-bg); }
+.hhelp{ background: var(--help-bg); border: 1px solid var(--rule); align-self: flex-start; }
+.hhelp h2{ color: var(--ink); }
 .hhelp__p{ color: var(--help-ink); }
-.hhelp__row{ background: var(--help-row) !important; color: var(--help-row-ink) !important; }
+.hhelp__list{ gap: 0; }
+.hhelp__list li + li{ border-top: 1px solid var(--rule); }
+.hhelp__row{ background: var(--help-row) !important; color: var(--help-row-ink) !important; margin: 0 -12px; padding: 10px 12px; border-radius: var(--r-sm); }
 .hhelp__row:hover{ background: var(--help-row-hover) !important; }
+.hhelp__row:focus-visible{ outline: 2px solid var(--accent); outline-offset: 0; }
 .hhelp__tel{ color: var(--help-tel); }
 .pagehead .eyebrow, main .pagehead .eyebrow{ color: var(--pagehead-eye) !important; }
 .foot [style*="color:var(--crimson)"]{ color: var(--pagehead-eye) !important; }
