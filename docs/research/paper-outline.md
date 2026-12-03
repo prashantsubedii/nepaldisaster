@@ -46,7 +46,7 @@ Find and read before writing section 2. Add each item with a full citation once 
 ## Open items before drafting
 
 - [ ] Export analytics and confirm the reach figure with its date range.
-- [ ] Confirm the author list and CRediT roles.
+- [ ] Confirm the author list and CRediT roles with each person (Ayush's roles confirmed 2 Dec 2026).
 - [ ] Decide the licence (see [authorship-and-ip.md](authorship-and-ip.md)).
 - [ ] Collect dated screenshots or archive copies from each event.
 - [ ] Check whether any ethics approval is needed for using the analytics data (ask the advisor).
