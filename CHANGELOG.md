@@ -26,6 +26,9 @@ Notable changes to NepalDisaster.com, newest first. The format follows
   title. If NDRRMA stops answering, the card says when we last heard from it.
 - Project documentation: research record, architecture (arc42), decision records, endpoint
   reference, how-to guides, this changelog and a citation file.
+- Home page: the "Need help now?" box is now a neutral card with the numbers in the accent colour,
+  instead of a tall red panel. It is only as tall as its content, so the empty red area under the numbers
+  is gone. Same six numbers, same one-tap calling.
 
 ## 2026-12-02
 
