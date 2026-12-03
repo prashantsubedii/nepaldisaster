@@ -834,10 +834,7 @@ const I18N = {
   "hero.note":"Early, provisional figures from the 11 October Budhi Gandaki flood in Gorkha — counts vary between outlets and will change as surveys continue. Live news and highway notices below update on their own; verify with Nepal Police and the local administration.",
   "hero.help":"Emergency helplines",
   "stat.deaths":"Confirmed Deaths","stat.missing":"Reported Missing","stat.foreign":"Foreign Nationals Missing","stat.rescued":"Total Rescued",
-  "stat.bgHomes":"Homes Swept Away","stat.bgBridges":"Bridges Destroyed","stat.bgMarkets":"Market Bazaars Hit","stat.bgDeaths":"Deaths Reported",
-  "hwhome.h":"Highway & travel","hwhome.more":"Full highway status →","hwhome.load":"Loading live road notices…","hwhome.none":"No live road notices right now — confirm your route on 103 before you travel.",
-  "hwhome.note":"The flood is on the Budhi Gandaki in Gorkha, not the main highways — but Dashain traffic is heavy this week and rivers and slopes stay dangerous. Confirm your route with the traffic police (103) before you set off.",
-  "briefs.h":"Latest disaster briefs","briefs.more":"All news →","briefs.load":"Loading latest briefs…",
+  "stat.bgHomes":"Homes Swept Away","stat.bgBridges":"Bridges Destroyed","stat.bgMarkets":"Market Bazaars Hit","stat.bgDeaths":"Deaths Reported","briefs.more":"All news →","briefs.load":"Loading latest briefs…",
   "fdet.back":"Back to home","fdet.eye":"Active event · full report","fdet.facts.eye":"Verified so far · figures will change","fdet.facts.h":"Key facts","fdet.note":"Counts vary between outlets in the first hours of a disaster and will change as damage surveys continue. Verify with Nepal Police and the Gorkha district administration before acting.","fdet.src.eye":"Published reporting","fdet.src.h":"Sources",
   "stat.sub.deaths":"Nepal Police · rising","stat.sub.missing":"incl. 592 foreign","stat.sub.foreign":"tourists & NRNs","stat.sub.rescued":"NDRRMA · live count","stat.tap":"Tap for breakdown →",
   "sec.hl.eye":"Call for help · toll-free 24×7","sec.hl.h":"Emergency helplines",
@@ -875,10 +872,7 @@ const I18N = {
   "hero.note":"११ अक्टोबरको गोरखा बुढीगण्डकी बाढीका प्रारम्भिक तथ्यांक — स्रोतपिच्छे फरक छन् र आकलन जारी रहँदा परिवर्तन हुनेछन्। तलका प्रत्यक्ष समाचार र राजमार्ग सूचना आफैं अद्यावधिक हुन्छन्; नेपाल प्रहरी र स्थानीय प्रशासनसँग रुजु गर्नुहोस्।",
   "hero.help":"आपत्कालीन हेल्पलाइन",
   "stat.deaths":"पुष्टि भएका मृत्यु","stat.missing":"बेपत्ता","stat.foreign":"बेपत्ता विदेशी नागरिक","stat.rescued":"कुल उद्धार",
-  "stat.bgHomes":"बगेका घर","stat.bgBridges":"भत्किएका पुल","stat.bgMarkets":"प्रभावित बजार","stat.bgDeaths":"मृत्यु खबर",
-  "hwhome.h":"राजमार्ग र यात्रा","hwhome.more":"पूरा राजमार्ग स्थिति →","hwhome.load":"प्रत्यक्ष सडक सूचना लोड हुँदै…","hwhome.none":"अहिले कुनै प्रत्यक्ष सडक सूचना छैन — यात्रा अघि १०३ मा मार्ग पक्का गर्नुहोस्।",
-  "hwhome.note":"बाढी गोरखाको बुढीगण्डकीमा हो, मुख्य राजमार्गमा होइन — तर यस साता दशैंको भीड उच्च छ र नदी तथा भिर जोखिमपूर्ण छन्। हिँड्नुअघि ट्राफिक प्रहरी (१०३) सँग मार्ग पक्का गर्नुहोस्।",
-  "briefs.h":"पछिल्ला विपद् ब्रिफ","briefs.more":"सबै समाचार →","briefs.load":"पछिल्ला ब्रिफ लोड हुँदै…",
+  "stat.bgHomes":"बगेका घर","stat.bgBridges":"भत्किएका पुल","stat.bgMarkets":"प्रभावित बजार","stat.bgDeaths":"मृत्यु खबर","briefs.more":"सबै समाचार →","briefs.load":"पछिल्ला ब्रिफ लोड हुँदै…",
   "fdet.back":"गृहपृष्ठमा फर्कनुहोस्","fdet.eye":"सक्रिय घटना · पूर्ण विवरण","fdet.facts.eye":"अहिलेसम्म पुष्टि · तथ्यांक परिवर्तन हुनेछन्","fdet.facts.h":"मुख्य तथ्य","fdet.note":"विपद्को सुरुका घण्टामा स्रोतपिच्छे तथ्यांक फरक हुन्छन् र क्षति आकलन जारी रहँदा परिवर्तन हुनेछन्। कार्य गर्नुअघि नेपाल प्रहरी र गोरखा जिल्ला प्रशासनसँग रुजु गर्नुहोस्।","fdet.src.eye":"प्रकाशित रिपोर्टिङ","fdet.src.h":"स्रोतहरू",
   "stat.sub.deaths":"नेपाल प्रहरी · बढ्दै","stat.sub.missing":"५९२ विदेशीसहित","stat.sub.foreign":"पर्यटक र गैरआवासीय","stat.sub.rescued":"हवाई · NDRRMA","stat.tap":"विस्तृत विवरण →",
   "sec.hl.eye":"सहयोगका लागि सम्पर्क · निःशुल्क २४×७","sec.hl.h":"आपत्कालीन हेल्पलाइन",
@@ -1012,7 +1006,7 @@ async function fetchLiveNews(){
       // "new" and the popup would fire for a headline the reader never missed.
       if(firstLoad && !NEWSPOP_SEEN.size){ LIVE_NEWS.forEach(n=>{ const id=_newsId(n); if(id) NEWSPOP_SEEN.add(id); }); _saveNewsPopSeen(); }
       renderNews(document.body.dataset.newsLimit?+document.body.dataset.newsLimit:0);
-      renderBriefs();
+      renderMedia();
       renderNewsPage();
       // Offer the newest headline as a corner card. maybeNewsPopup() had been
       // written but never called from anywhere, so the card could not appear at
@@ -1114,31 +1108,87 @@ document.addEventListener("error", e=>{
   }
 }, true);
 const THUMB_PH='<div class="ph"><svg viewBox="0 0 48 48"><path d="M4 34c4-6 8-6 12 0s8 6 12 0 8-6 12 0"/><path d="M4 24c4-6 8-6 12 0s8 6 12 0 8-6 12 0" opacity=".5"/><path d="M10 14 24 6l14 8"/></svg></div>';
-/* Latest Disaster Briefs — a tight, scannable list of the newest live headlines
-   for the homepage. Live wire first (auto-updating), built-in bulletins as the
-   fallback. Deliberately one line each: the homepage is for briefs, the News and
-   details pages carry the long copy. */
-function renderBriefs(){
-  const g=$("#briefsList"); if(!g) return;
-  if(LIVE_NEWS && LIVE_NEWS.length){
-    g.innerHTML=LIVE_NEWS.slice(0,6).map(n=>`
-      <a class="brief" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">
-        <span class="brief__src mono">${esc(n.source||"News")}</span>
-        <span class="brief__t">${esc(n.title)}</span>
-        <span class="brief__d mono">${esc(newsDate(n))}</span>
-      </a>`).join("");
-    return;
+/* MEDIA REPORTS (home page). News headlines gathered from the live wire, plus road
+   headlines, shown in a collapsible section and labelled as not official. The same
+   story carried by several outlets is shown once, with the outlets listed. Topic
+   chips filter by keywords in the headline, which is a convenience, not a ruling:
+   an item with no match is still under "All". */
+let _mediaTopic="all", _mediaFull=false;
+const _MEDIA_TOPICS=[
+  ["flood","topic.flood",/\b(flood\w*|rain\w*|monsoon|river\w*|inundat\w*|glacier|glacial|glof)\b|बाढी|वर्षा|नदी/i],
+  ["landslide","topic.landslide",/\b(landslide\w*|landslip\w*|mudslide\w*)\b|पहिरो/i],
+  ["road","topic.road",/\b(roads?|highways?|traffic|bridges?|routes?|blocked)\b|सडक|राजमार्ग|यातायात/i],
+  ["quake","topic.quake",/\b(earthquakes?|quakes?|tremors?|seismic)\b|भूकम्प/i]
+];
+const _MEDIA_STOP=new Set("the and for with from after over into than that this its his her their has have had will not new says said say are was were been but you your our out off all".split(" "));
+const _MEDIA_NUMW=new Set("one two three four five six seven eight nine ten eleven twelve dozen hundred thousand".split(" "));
+const _mediaTok=s=>new Set(String(s).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(w=>w.length>2&&!_MEDIA_STOP.has(w)));
+/* The figures in a headline: digits ("3,915" -> "3915") and number words. Two headlines
+   with different figures are different stories, however alike their other words. */
+function _mediaNums(s){
+  const out=new Set();
+  (String(s).match(/\d[\d,.]*/g)||[]).forEach(x=>out.add(x.replace(/[,.]+$/,"").replace(/,/g,"")));
+  String(s).toLowerCase().split(/[^a-z]+/).forEach(w=>{ if(_MEDIA_NUMW.has(w)) out.add(w); });
+  return out;
+}
+/* Same story only when the words overlap strongly AND the figures agree. Showing a
+   duplicate is harmless; merging two different events would hide one of them. */
+function _mediaSame(a,b){
+  let shared=0; a.tk.forEach(x=>{ if(b.tk.has(x)) shared++; });
+  if(shared<4 || shared/Math.max(1,Math.min(a.tk.size,b.tk.size))<0.7) return false;
+  if(a.nums.size && b.nums.size && (a.nums.size!==b.nums.size || [...a.nums].some(x=>!b.nums.has(x)))) return false;
+  return true;
+}
+function _mediaStories(){
+  const raw=[], seen=new Set();
+  const push=(n,road)=>{ if(!n||!n.title) return; const k=(n.url||n.title); if(seen.has(k)) return; seen.add(k);
+    raw.push({title:String(n.title), source:String(n.source||""), url:n.url||"", ts:+n.ts||0, road:!!road}); };
+  if(LIVE_NEWS&&LIVE_NEWS.length) LIVE_NEWS.forEach(n=>push(n,false));
+  if(HOME_HW&&HOME_HW.length) HOME_HW.forEach(n=>push(n,true));
+  if(!raw.length && typeof NEWS!=="undefined" && NEWS.length)           // built-in bulletins when no live feed answers
+    NEWS.forEach((n,i)=>raw.push({title:TL(n.title), source:n.src||"", url:"news.html?id="+i, ts:0, road:false}));
+  raw.sort((a,b)=>b.ts-a.ts);
+  const groups=[];
+  raw.forEach(r=>{
+    const tk={tk:_mediaTok(r.title), nums:_mediaNums(r.title)};
+    const g=groups.find(x=>_mediaSame(x.tk,tk));
+    if(g){ if(r.source && !g.outlets.includes(r.source)) g.outlets.push(r.source); if(r.road) g.road=true; g.titles.push(r.title); }
+    else groups.push({tk, title:r.title, url:r.url, ts:r.ts, outlets:r.source?[r.source]:[], road:r.road, titles:[r.title]});
+  });
+  groups.forEach(g=>{ g.topics=_MEDIA_TOPICS.filter(([k,,re])=>re.test(g.titles.join(" "))||(k==="road"&&g.road)).map(x=>x[0]); });
+  return groups;
+}
+function renderMedia(){
+  const body=$("#mediaBody"); if(!body) return;
+  const n=v=>toNepDigits(String(v));
+  const all=_mediaStories();
+  const chips=$("#mediaChips"), count=$("#mediaCount");
+  if(!all.length){
+    body.innerHTML=`<p class="media__load mono">${esc(t("briefs.load"))}</p>`;
+    if(chips) chips.innerHTML=""; if(count) count.textContent=""; return;
   }
-  if(typeof NEWS!=="undefined" && NEWS.length){
-    g.innerHTML=NEWS.slice(0,6).map(n=>{const id=NEWS.indexOf(n);return `
-      <a class="brief" href="news.html?id=${id}">
-        <span class="brief__src mono">${esc(n.src||"News")}</span>
-        <span class="brief__t">${esc(TL(n.title))}</span>
-        <span class="brief__d mono">${esc(n.time||"")}</span>
-      </a>`;}).join("");
-    return;
-  }
-  g.innerHTML=`<p class="brief__load mono">${esc(t("briefs.load"))}</p>`;
+  const avail=_MEDIA_TOPICS.filter(([k])=>all.some(g=>g.topics.includes(k)));
+  if(_mediaTopic!=="all" && !avail.some(x=>x[0]===_mediaTopic)) _mediaTopic="all";
+  if(chips) chips.innerHTML=[["all","media.all"]].concat(avail.map(x=>[x[0],x[1]])).map(([k,key])=>
+    `<button type="button" class="chip" data-topic="${k}" aria-pressed="${_mediaTopic===k}">${esc(t(key))}</button>`).join("");
+  const list=_mediaTopic==="all"?all:all.filter(g=>g.topics.includes(_mediaTopic));
+  const cap=_mediaFull?12:4, shown=list.slice(0,cap);
+  if(count) count.textContent=t("media.count").replace("{n}",n(list.length));
+  const outlets=o=>o.length<=2?o.join(", "):o.slice(0,2).join(", ")+" "+t("home.more").replace("{n}",n(o.length-2));
+  body.innerHTML=shown.map(g=>{
+    const day=g.ts?_updDay(_updIsoFromMs(g.ts)):"";
+    const tag=g.url?`a class="media__row" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener"`:`div class="media__row"`;
+    return `<${tag}><span class="media__t">${esc(g.title)}</span><span class="media__m mono">${esc(outlets(g.outlets))}</span><span class="media__d mono">${esc(day)}</span></${g.url?"a":"div"}>`;
+  }).join("")
+  + (list.length?"":`<p class="media__load mono">${esc(t("media.none"))}</p>`)
+  + (list.length>4?`<button type="button" class="media__more" data-more>${esc(_mediaFull?t("media.less"):t("media.more").replace("{n}",n(Math.min(12,list.length)-4)))}</button>`:"");
+}
+function wireMedia(){
+  const acc=$("#mediaAcc"), chips=$("#mediaChips"), body=$("#mediaBody"); if(!acc) return;
+  // Open on wide screens, closed on phones. Only the first time: a reader's choice stays.
+  if(window.matchMedia && matchMedia("(min-width: 901px)").matches) acc.open=true;
+  chips.addEventListener("click",e=>{ const b=e.target.closest("[data-topic]"); if(!b) return; _mediaTopic=b.dataset.topic; _mediaFull=false; renderMedia(); });
+  body.addEventListener("click",e=>{ if(e.target.closest("[data-more]")){ _mediaFull=!_mediaFull; renderMedia(); } });
 }
 function renderNews(limit){
   const g=$("#newsGrid"); if(!g) return;
@@ -2123,8 +2173,7 @@ Object.assign(I18N.en,{
   "home.tile.rain.top":"Highest: {s}.","home.tile.rain.sub":"{w} of {n} stations had rain · {a} at alert level",
   "home.tile.eq":"Latest earthquake","home.tile.eq.note":"can't be predicted","home.tile.road":"Road closure notices","home.tile.road.none":"None","home.tile.road.more":"+{n} more","home.tile.road.sub":"From the Department of Roads, in the last {h} hours. A road can be blocked before a notice is published.",
   "home.map.h":"Live map","home.map.more":"Open full map",
-  "home.help.h":"Need help now?","home.help.p":"Call first. Say where you are, what happened, and how many people need help.",
-  "home.people.h":"Missing & rescued","home.people.p":"Search the official lists from NDRRMA and Nepal Police. To report someone missing, call Police on 100 or the Nepal Red Cross family tracing service.",
+  "home.help.h":"Need help now?","home.help.p":"Call first. Say where you are, what happened, and how many people need help.","home.people.p":"Search the official lists from NDRRMA and Nepal Police. To report someone missing, call Police on 100 or the Nepal Red Cross family tracing service.",
   "home.people.missing":"Missing persons","home.people.rescued":"Rescued list",
   "home.alerts.h":"Get alerts on this device","home.alerts.p":"Turn on notifications and we tell you when a new official flood alert comes in. Nothing else.","home.alerts.btn":"Turn on alerts",
   "home.past.h":"Past events","home.past.more":"All history",
@@ -2148,8 +2197,7 @@ Object.assign(I18N.ne,{
   "home.tile.rain.top":"सबैभन्दा बढी: {s}।","home.tile.rain.sub":"{n} केन्द्रमध्ये {w} मा वर्षा · {a} सतर्कता तहमा",
   "home.tile.eq":"पछिल्लो भूकम्प","home.tile.eq.note":"पूर्वानुमान गर्न सकिँदैन","home.tile.road":"सडक अवरोध सूचना","home.tile.road.none":"छैन","home.tile.road.more":"+{n} थप","home.tile.road.sub":"सडक विभागबाट, पछिल्लो {h} घण्टामा। सूचना प्रकाशित हुनुअघि पनि सडक अवरुद्ध हुन सक्छ।",
   "home.map.h":"प्रत्यक्ष नक्सा","home.map.more":"पूरा नक्सा",
-  "home.help.h":"अहिले सहयोग चाहियो?","home.help.p":"पहिले फोन गर्नुहोस्। तपाईं कहाँ हुनुहुन्छ, के भयो र कति जनालाई सहयोग चाहिन्छ भन्नुहोस्।",
-  "home.people.h":"बेपत्ता र उद्धार","home.people.p":"NDRRMA र नेपाल प्रहरीको आधिकारिक सूची खोज्नुहोस्। बेपत्ता व्यक्तिको खबर गर्न प्रहरी १०० वा नेपाल रेडक्रसको पारिवारिक खोज सेवामा सम्पर्क गर्नुहोस्।",
+  "home.help.h":"अहिले सहयोग चाहियो?","home.help.p":"पहिले फोन गर्नुहोस्। तपाईं कहाँ हुनुहुन्छ, के भयो र कति जनालाई सहयोग चाहिन्छ भन्नुहोस्।","home.people.p":"NDRRMA र नेपाल प्रहरीको आधिकारिक सूची खोज्नुहोस्। बेपत्ता व्यक्तिको खबर गर्न प्रहरी १०० वा नेपाल रेडक्रसको पारिवारिक खोज सेवामा सम्पर्क गर्नुहोस्।",
   "home.people.missing":"बेपत्ता व्यक्ति","home.people.rescued":"उद्धार सूची",
   "home.alerts.h":"यो उपकरणमा सूचना पाउनुहोस्","home.alerts.p":"सूचना खोल्नुहोस्, नयाँ आधिकारिक बाढी सूचना आएमा हामी जानकारी दिन्छौं। अरू केही होइन।","home.alerts.btn":"सूचना खोल्नुहोस्",
   "home.past.h":"विगतका घटना","home.past.more":"सबै इतिहास",
@@ -2623,7 +2671,7 @@ function maybeRainPopup(){
 
 function renderAll(){
   renderEvent(); renderStats(); renderHelplines(); renderRainWarn(); renderWeather(); renderSituation(); 
-  renderNews(document.body.dataset.newsLimit?+document.body.dataset.newsLimit:0); renderBriefs();
+  renderNews(document.body.dataset.newsLimit?+document.body.dataset.newsLimit:0); renderMedia();
   renderHistory(); renderRelief(); renderAlerts(); renderMissing();
   renderNotifs(); renderNewsPage(); renderStatsPage(); renderMissingSummary(); renderRescuePage(); renderReliefCollected(); renderHighways(); setSync();
   renderOfficialMissing(); renderMonitor(); renderHome(); renderUpdates();
@@ -2707,7 +2755,7 @@ function wire(){
   setupManualSync();
   fetchLiveNews();                                                // pull live headlines now…
   setInterval(fetchLiveNews, 600000);                            // …and every 10 minutes
-  if($("#hwHomeList")){ renderHomeHighways(); fetchHomeHighways(); setInterval(fetchHomeHighways, 600000); }  // homepage highway band — live road notices every 10 min
+  if($("#mediaBody")){ wireMedia(); renderMedia(); fetchHomeHighways(); setInterval(fetchHomeHighways, 600000); }  // homepage highway band — live road notices every 10 min
   // maybeNewsPopup() used to be reachable ONLY from a successful /api/news
   // response, so whenever the wire feed was down or empty the corner card never
   // appeared — including for a PINNED briefing, which is the one item that most
@@ -2753,7 +2801,7 @@ function wire(){
   // re-render bulletins every 10 minutes (refreshes relative times / fallback content)
   setInterval(()=>{
     renderNews(document.body.dataset.newsLimit?+document.body.dataset.newsLimit:0);
-    renderBriefs();
+    renderMedia();
     renderNewsPage();
   }, 600000);
   setInterval(()=>{ _eventImgs=null; },3600000); // extra images refresh hourly (stable set stays)
@@ -3646,6 +3694,22 @@ Object.assign(I18N.ne,{
   "upd.ne":"नेपालीमा मात्र",
   "upd.none":"आधिकारिक जानकारी अहिले लोड हुन सकेन। यहाँ पढ्नुहोस्","upd.long":"केही समय",
   "upd.stale":"NDRRMA को केही स्रोतबाट अन्तिम पटक {ago} जानकारी आयो। नयाँ जानकारीका लागि ndrrma.gov.np हेर्नुहोस्।"
+});
+Object.assign(I18N.en,{
+  "find.h":"Find what you need","find.map":"Map and warnings","find.map.d":"Rivers, rain, earthquakes, fires and landslide risk",
+  "find.roads":"Roads and travel","find.roads.d":"Which highways are open, one-way or closed. Confirm your route with the traffic police on 103.",
+  "find.news.d":"Headlines and bulletins from national and international outlets",
+  "media.h":"Media reports","media.hint":"Not official. Check the source.","media.note":"News reports, not official notices. Check the source before acting.",
+  "media.all":"All","topic.flood":"Floods","topic.landslide":"Landslides","topic.road":"Roads","topic.quake":"Earthquakes",
+  "media.count":"{n} stories","media.more":"Show {n} more","media.less":"Show fewer","media.none":"No reports on this topic right now."
+});
+Object.assign(I18N.ne,{
+  "find.h":"तपाईंलाई चाहिएको खोज्नुहोस्","find.map":"नक्सा र चेतावनी","find.map.d":"नदी, वर्षा, भूकम्प, आगलागी र पहिरोको जोखिम",
+  "find.roads":"सडक र यात्रा","find.roads.d":"कुन राजमार्ग खुला, एकतर्फी वा बन्द छन्। यात्रा गर्नुअघि ट्राफिक प्रहरी १०३ मा बाटो पुष्टि गर्नुहोस्।",
+  "find.news.d":"राष्ट्रिय र अन्तर्राष्ट्रिय सञ्चारमाध्यमका शीर्षक र बुलेटिन",
+  "media.h":"समाचार रिपोर्ट","media.hint":"आधिकारिक होइन। स्रोत जाँच गर्नुहोस्।","media.note":"समाचार प्रतिवेदन हुन्, आधिकारिक सूचना होइनन्। कदम चाल्नुअघि स्रोत जाँच गर्नुहोस्।",
+  "media.all":"सबै","topic.flood":"बाढी","topic.landslide":"पहिरो","topic.road":"सडक","topic.quake":"भूकम्प",
+  "media.count":"{n} समाचार","media.more":"{n} थप देखाउनुहोस्","media.less":"कम देखाउनुहोस्","media.none":"यो विषयमा अहिले कुनै रिपोर्ट छैन।"
 });
 /* =========================================================================
    LATEST OFFICIAL UPDATE (home page). One card: the newest official notice
@@ -5129,22 +5193,11 @@ async function fetchHighwayNews(){
    travellers see it straight away. Self-contained so it never disturbs the full
    Highway Updates page. ---- */
 let HOME_HW=null;
-function renderHomeHighways(){
-  const g=$("#hwHomeList"); if(!g) return;
-  if(!HOME_HW){ g.innerHTML=`<p class="hwhome__load mono">${esc(t("hwhome.load"))}</p>`; return; }
-  if(!HOME_HW.length){ g.innerHTML=`<p class="hwhome__load mono">${esc(t("hwhome.none"))}</p>`; return; }
-  g.innerHTML=HOME_HW.slice(0,6).map(n=>`
-    <a class="hwhome__row" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">
-      <span class="hwhome__src mono">${esc(n.source||"Road")}</span>
-      <span class="hwhome__t">${esc(n.title)}</span>
-    </a>`).join("");
-  renderHome();
-}
 async function fetchHomeHighways(){
-  if(!$("#hwHomeList")) return;
+  if(!$("#mediaBody")) return;
   const j=await _getFeed("/api/highways","assets/highways_cache.json");
   HOME_HW=(j&&Array.isArray(j.items))?j.items:[];
-  renderHomeHighways();
+  renderMedia(); renderHome();
 }
 const _HW_RANK={closed:0,oneway:1,caution:2,open:3};
 function _hwSevRank(s){ return _HW_RANK[s]!=null?_HW_RANK[s]:3; }
