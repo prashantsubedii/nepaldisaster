@@ -5,6 +5,10 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Highway page: a map of Nepal now draws every route in its status colour (closed thick red, one-way dashed
+  amber, caution thin amber, open thin grey), follows the filter chips, and tapping a route shows its reason.
+  The lines are schematic, placed from the named towns, and the page says so. When the route table is more than
+  two days old, the big red "closed" figure goes grey and reads "closed on <date>" instead of looking like today.
 - The Budhi Gandaki flood account no longer repeats in full on the weather and statistics pages. Once an event
   is no longer an active warning, those pages show a short card (title, date, age, two sentences) with a
   link to the full report. The full account, precautions and travel note stay on the flood details page,
