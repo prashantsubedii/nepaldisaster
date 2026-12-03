@@ -3565,6 +3565,18 @@ html[lang="ne"] .upd__h, .upd [lang="ne"]{ font-family: var(--f-np); }
 }
 
 /* =========================================================================
+   Tile previews (home page, 3 Dec 2026)
+   A small picture under each live tile's text. Decorative; tokens only.
+   ========================================================================= */
+.pv{ display: block; margin-top: 10px; }
+.pv svg{ display: block; width: 100%; height: auto; max-height: 132px; }
+.pv__land{ fill: var(--paper-3); stroke: var(--rule-2); stroke-width: .6; stroke-linejoin: round; }
+.pv__bar{ display: flex; gap: 2px; height: 8px; border-radius: var(--r-pill); overflow: hidden; background: var(--paper-3); }
+.pv__bar i{ display: block; height: 100%; min-width: 3px; }
+.tile--road .tile__v{ color: var(--ink); }
+@media (max-width: 700px){ .pv svg{ max-height: 96px; } }
+
+/* =========================================================================
    Part 28: Design rules (enforces DESIGN_RULES.md over everything above)
    67 rules. Styles: .brief, .nav, .hhelp, :root tokens, .btn, .hwsection, .hwbadge, .pagehead, .now, .panel, .mlg, elements, .verify, .foot
    ========================================================================= */
