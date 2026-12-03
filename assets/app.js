@@ -3408,7 +3408,7 @@ function renderAlertBar(){
   if(!host){
     host=document.createElement("div");
     host.id="alertBar"; host.setAttribute("role","status");
-    const anchor=$("header.hx");
+    const anchor=$(".eas")||$("header.hx");
     if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(host, anchor.nextSibling);
     else document.body.insertBefore(host, document.body.firstChild);
   }

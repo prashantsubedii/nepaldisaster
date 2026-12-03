@@ -193,7 +193,18 @@ html[lang="ne"] .nav a { text-transform: none; letter-spacing: 0; }
 
 /* ---------- EAS strip ---------- */
 .eas { color: var(--white); width: 100%; }
+.eas__inner {
+  display: flex;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.eas__sq { width: 12px; height: 12px; background: var(--white); flex: 0 0 12px; }
 .eas__label { white-space: nowrap; }
+.eas__time {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  white-space: nowrap;
+}
 
 /* ---------- hero ---------- */
 .hero { position: relative; color: var(--white); overflow: hidden; width: 100%; }
@@ -1512,10 +1523,14 @@ section{ padding: clamp(40px, 6vw, 76px) 0; }
 }
 
 /* ---------- 7. emergency band ------------------------------------------- */
+.eas__inner{ padding: 12px var(--gutter); max-width: var(--maxw); }
+.eas__sq{ display: none; }
 .eas__label{
   font-size: 0.75rem;
   border-right: 1px solid rgba(255,255,255,.3); padding-right: 15px;
 }
+.eas__msg{ border-left: 0; padding-left: 0; }
+.eas__time{ font-size: 0.75rem; }
 
 /* ---------- 8. inline alert strip --------------------------------------- */
 .abar--danger{ border-bottom-color: var(--rule); }
@@ -1832,6 +1847,10 @@ html[lang="ne"] .npop__h{ font-family: var(--f-np); }
   }
 }
 @media (max-width: 680px){
+  .eas__inner{ flex-wrap: wrap; }
+  .eas__msg{
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; order: 3; margin: 0;
+  }
   .abar__in{ flex-wrap: wrap; }
   .abar__msg{ flex-basis: 100%; order: 3; white-space: normal; }
   .grid-2{ grid-template-columns: 1fr; }
@@ -2025,14 +2044,35 @@ html[lang="ne"] .twarn__title { font-family: var(--f-np); letter-spacing: 0; }
 }
 
 /* ---------- 3. emergency band ------------------------------------------- */
+.eas__inner{ gap: 14px; }
 .eas__label{ flex: 0 0 auto; }
+.eas__msg{
+  flex: 1 1 auto; min-width: 0;
+}
+.eas__time{
+  flex: 0 0 auto; margin-left: 0;
+  border-left: 1px solid rgba(255,255,255,.3); padding-left: 14px;
+  font-variant-numeric: tabular-nums;
+}
 
 /* Below 680px the band used to hide its message outright, which left the label
    and the timer at opposite ends of an empty bar — the one part worth reading
    was the part that got dropped. Two rows instead: identity and elapsed time
    on top, the actual bulletin underneath. */
 @media (max-width: 680px){
+  .eas__inner{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "label time" "msg msg";
+    row-gap: 5px; column-gap: 10px;
+    padding: 9px var(--gutter, 14px);
+  }
   .eas__label{ grid-area: label; align-self: center; border-right: 0; padding-right: 0; font-size: 0.75rem; }
+  .eas__time{ grid-area: time; align-self: center; border-left: 0; padding-left: 0; font-size: 0.75rem; }
+  .eas__msg{
+    grid-area: msg; display: block; line-height: 1.42;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
 }
 /* Uniform surface for all four; severity lives in the rail and the dot. */
 .hero__stats{ gap: 10px; }
@@ -2336,6 +2376,7 @@ html[lang="ne"] .rfund__ttlnote{ font-family: var(--f-np); }
    trims it on small screens where 38px is a bigger share of the fold.) */
 @media (max-width: 640px){
   .ticker{ height: 32px; }
+  .eas__inner{ padding-top: 7px; padding-bottom: 7px; }
 }
 
 /* =========================================================================
@@ -2582,6 +2623,8 @@ html[lang="ne"] .nav a{ font-family: var(--f-np); }
 /* ---------- active-event band: critical red, flat ---------- */
 .eas{ border: 0; }
 .eas__label{ font-weight: 500; }
+.eas__msg{ color: var(--white); font-size: 0.875rem; font-weight: 500; }
+.eas__time{ color: rgba(255,255,255,.85); }
 
 /* ---------- inline alert strip ---------- */
 .abar{ background: var(--paper-2); border-bottom: 1px solid var(--rule); }
@@ -2706,6 +2749,8 @@ section[style*="var(--slate)"] .sec-head .more{ background: transparent; color: 
 .hwsum__eye, .histview__kind, .omrow__s, .ombar__l, .npop__eye, .rpop__badge, .hwrain__badge,
 .wx-day--hd, .mcard__st, .notif__enable{ font-family: var(--f-body); letter-spacing: 0; }
 html[lang="ne"] .rwarn__badge, html[lang="ne"] .hstat .lbl, html[lang="ne"] .omrow__s, html[lang="ne"] .ombar__l, html[lang="ne"] .npop__eye, html[lang="ne"] .rpop__badge, html[lang="ne"] .hwrain__badge, html[lang="ne"] .wx-day--hd, html[lang="ne"] .wx-card__flag, html[lang="ne"] .tagsq{ font-family: var(--f-np); letter-spacing: 0; }
+.eas__msg{ font-family: var(--f-body); }
+html[lang="ne"] .eas__msg{ font-family: var(--f-np); }
 .rpop__lead{ display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* =========================================================================
@@ -2954,6 +2999,7 @@ html[lang="ne"] .news__cover-k, html[lang="ne"] .news__cover-t{ font-family: var
 /* top band → calm green */
 :root[data-theme="dark"] .eas.eas--ok, .eas.eas--ok{ background: var(--ok-band); }
 .eas--ok .eas__label{ border-right-color: rgba(255,255,255,.3); }
+.eas--ok .eas__time{ display: none; }
 
 /* hero reassurance tiles */
 .hero__stats--ok{ grid-template-columns: repeat(4, 1fr); }
@@ -3010,6 +3056,8 @@ main > section{ padding: clamp(26px, 4vw, 46px) 0; }
    ========================================================================= */
 
 /* ---- Short EAS strip: keep it to one line, never a paragraph ---- */
+.eas__msg{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eas__inner{ align-items: center; }
 
 /* ---- Compact active-emergency card (homepage) ---- */
 .rwarn--brief{ border-left-width: 6px; }
