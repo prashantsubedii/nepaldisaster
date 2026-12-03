@@ -5,6 +5,12 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Home page restructured so each thing can be found at a glance. A "Find what you need" row of eight
+  tiles leads to the live map, weather, roads, news, helplines and the rest. "Media reports" is now a
+  collapsible section with topic chips, and stories that several outlets reported are shown once (with
+  the outlets listed) instead of repeated. "Past events" is collapsible too, and the alerts strip is one
+  line. Nothing was removed: the live tiles, helplines, map, recent-event strip and all reports are still
+  there. No other page changed (checked by comparing computed styles on 13 pages before and after).
 - Home page: the four live tiles carry a small picture of their data (a bar of river stations by status,
   a map of the stations that had rain, a map of the latest earthquake). The road tile now shows closure
   notices from the Department of Roads (via BIPAD) instead of a news headline. It says "None" only when
