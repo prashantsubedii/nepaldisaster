@@ -1,0 +1,40 @@
+{
+  "_comment": "English wording for NDRRMA notices, keyed by the id /api/updates gives each item. NDRRMA publishes in Nepali only; the English here is ours and is shown with a note saying so. Nothing is machine-translated: add a line here, in a pull request, when a notice needs English. A notice without a line is shown in Nepali, labelled as such. 'steps' lists the stages of one matter, oldest first, so a recommendation is never mistaken for a decision.",
+  "reviewed_by_nepali_speaker": false,
+  "items": {
+    "press-249": {
+      "title": "Rs 500.1 million released to district funds so families of the missing receive relief as for the deceased"
+    },
+    "press-248": {
+      "title": "Recommendation to declare the 3,915 people missing in the Rasuwa–Bhotekoshi flood dead"
+    },
+    "press-247": {
+      "title": "First technical test of the Cell Broadcast System completed"
+    },
+    "press-246": {
+      "title": "Request to submit claims about people missing in the Rasuwa–Bhotekoshi flood"
+    },
+    "press-245": {
+      "title": "Review of this year's monsoon incidents, damage and response"
+    },
+    "press-244": {
+      "title": "National conference for International Day for Disaster Risk Reduction"
+    },
+    "press-243": {
+      "title": "Local levels in six districts declared disaster-affected areas"
+    },
+    "press-242": {
+      "title": "Call for proposals from organisations that want to build temporary housing"
+    },
+    "notice-Rasuwa-Bhotekoshi_Death_Declared.pdf": {
+      "date": "2026-12-01",
+      "title": "Missing in the Rasuwa–Bhotekoshi flood declared dead (Nepali nationals)",
+      "summary": "NDRRMA has published the list of Nepali nationals declared dead after going missing in the flood. On 26 November it had announced a recommendation to declare 3,915 missing people dead.",
+      "linkLabel": "Read the official list (PDF)",
+      "steps": [
+        { "en": "Recommended", "ne": "सिफारिस", "date": "2026-11-26" },
+        { "en": "Declared", "ne": "घोषणा", "date": "2026-12-01", "now": true }
+      ]
+    }
+  }
+}
