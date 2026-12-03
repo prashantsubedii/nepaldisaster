@@ -14,6 +14,10 @@ Notable changes to NepalDisaster.com, newest first. The format follows
   plays once per visit (a still check mark if the reader prefers reduced motion). Warnings keep the full card.
 - During a warning the news feed refreshes every minute instead of every 10, and the server keeps its copy for
   one minute instead of ten.
+- Weather page: each district's five-day forecast is now five day tiles instead of a table. The icon is bigger and
+  coloured by the weather (sun amber, rain blue, storm red), and a small bar under it shows the rain for the day
+  (full bar is 100 mm, the point we call extreme). Same numbers as before: high and low, rain, and chance of rain,
+  with a one-line key below the tiles and a full spoken description on each tile for screen readers.
 - The Budhi Gandaki flood account no longer repeats in full on the weather and statistics pages. Once an event
   is no longer an active warning, those pages show a short card (title, date, age, two sentences) with a
   link to the full report. The full account, precautions and travel note stay on the flood details page,
