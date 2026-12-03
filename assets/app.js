@@ -2861,6 +2861,9 @@ Object.assign(I18N.en,{
   
   "page.hw.eye":"Roads & mobility","page.hw.h":"Highway updates","page.hw.p":"Live status of Nepal's major highways — open, closed and one-way sections by province, with the reason, expected reopening and safe detours. Verify locally before you travel.",
   "hw.updated":"Updated","hw.refresh":"Refresh","hw.all":"All",
+  "hw.stale.tag":"Out of date","hw.stale.h":"This table has not been updated recently",
+  "hw.stale.p":"It was last updated on {date}, {n} days ago, and may not match the roads today. Before you travel, check with the traffic police or the live notices below.",
+  "hw.stale.call":"Call traffic police · 103",
   "hw.st.closed":"Closed","hw.st.oneway":"One-way","hw.st.caution":"Caution","hw.st.open":"Open",
   "hw.eta":"Est. reopening","hw.detour":"Detour","hw.route":"route",
   "hw.hero":"Road command","hw.hero.closed":"highways closed","hw.hero.line":"{o} one-way · {c} on caution · {open} open · {t} routes monitored",
@@ -2908,6 +2911,9 @@ Object.assign(I18N.ne,{
   
   "page.hw.eye":"सडक तथा आवागमन","page.hw.h":"राजमार्ग अपडेट","page.hw.p":"नेपालका प्रमुख राजमार्गको प्रत्यक्ष अवस्था — प्रदेश अनुसार खुला, बन्द र एकतर्फी खण्ड, कारण, खुल्ने अनुमानित समय र सुरक्षित वैकल्पिक मार्गसहित। यात्रा गर्नुअघि स्थानीय रूपमा पुष्टि गर्नुहोस्।",
   "hw.updated":"अद्यावधिक","hw.refresh":"ताजा गर्नुहोस्","hw.all":"सबै",
+  "hw.stale.tag":"पुरानो","hw.stale.h":"यो तालिका हालसालै अद्यावधिक गरिएको छैन",
+  "hw.stale.p":"यो अन्तिम पटक {date} मा, {n} दिन अघि अद्यावधिक गरिएको थियो, र आजको सडक अवस्थासँग नमिल्न सक्छ। यात्रा गर्नुअघि ट्राफिक प्रहरी वा तलका प्रत्यक्ष सूचना हेर्नुहोस्।",
+  "hw.stale.call":"ट्राफिक प्रहरीलाई फोन · १०३",
   "hw.st.closed":"बन्द","hw.st.oneway":"एकतर्फी","hw.st.caution":"सावधानी","hw.st.open":"खुला",
   "hw.eta":"खुल्ने अनुमान","hw.detour":"वैकल्पिक मार्ग","hw.route":"मार्ग",
   "hw.hero":"सडक कमाण्ड","hw.hero.closed":"राजमार्ग बन्द","hw.hero.line":"{o} एकतर्फी · {c} सावधानी · {open} खुला · {t} मार्ग निगरानीमा",
@@ -5064,7 +5070,7 @@ const HW_STATUS=["closed","oneway","caution","open"];
 function _hwClass(s){ return HW_STATUS.indexOf(s)>=0?s:"open"; }
 function _hwUpdated(){
   if(!HW_DATA||!HW_DATA.updated_at) return "";
-  try{ return new Date(HW_DATA.updated_at).toLocaleString(LANG==="ne"?"ne-NP":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }
+  try{ return new Date(HW_DATA.updated_at).toLocaleString(LANG==="ne"?"ne-NP":"en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
   catch(_){ return HW_DATA.updated_at; }
 }
 async function fetchHighways(){
@@ -5131,6 +5137,28 @@ function _hwRouteCard(rt, prov){
   </article>`;
 }
 
+/* The route table is curated by hand. When it has not been updated for more than
+   two days it must not read as today's roads: say so, with the date and its age,
+   above the figures. */
+const _HW_STALE_H=48;
+function _hwStale(){
+  if(!HW_DATA||!HW_DATA.updated_at) return "";
+  const ts=Date.parse(HW_DATA.updated_at); if(!isFinite(ts)) return "";
+  const hrs=(Date.now()-ts)/3600000; if(hrs<=_HW_STALE_H) return "";
+  const days=Math.floor(hrs/24), loc=LANG==="ne"?"ne-NP":"en-GB";
+  // Nepali dates use the site's own month names and digits: the browser's ne-NP
+  // formatting is not available everywhere and falls back to English.
+  let date=""; try{
+    if(LANG==="ne"){ const iso=_updIsoFromMs(ts); date=_updDay(iso)+" "+toNepDigits(iso.slice(0,4)); }
+    else date=new Date(ts).toLocaleDateString(loc,{day:"numeric",month:"long",year:"numeric"});
+  }catch(_){ date=HW_DATA.updated_at; }
+  return `<div class="hwstale" role="note">
+    <span class="hwstale__tag">${esc(t("hw.stale.tag"))}</span>
+    <div class="hwstale__b"><h3 class="hwstale__h">${esc(t("hw.stale.h"))}</h3>
+      <p class="hwstale__p">${esc(t("hw.stale.p").replace("{date}",date).replace("{n}",toNepDigits(String(days))))}</p></div>
+    <a class="btn btn--sm" href="tel:103">${esc(t("hw.stale.call"))}</a>
+  </div>`;
+}
 function renderHighways(){
   const root=$("#hwRoot"); if(!root) return;
   if(!HW_DATA){ root.innerHTML=`<p class="hwloading">${esc(t("hw.loading"))}</p>`; return; }
@@ -5227,7 +5255,7 @@ function renderHighways(){
     </div>` : "";
 
   const body=(critical||sections)?(critical+sections):`<p class="hwloading">${esc(t("hw.nolive"))}</p>`;
-  root.innerHTML=hero+rainAdv+summary+chips+`<div class="hwboard">${body}</div>`+live+precau+legend;
+  root.innerHTML=_hwStale()+hero+rainAdv+summary+chips+`<div class="hwboard">${body}</div>`+live+precau+legend;
 
   root.querySelectorAll("[data-hwf]").forEach(b=>b.addEventListener("click",()=>{ const f=b.getAttribute("data-hwf"); HW_FILTER=(HW_FILTER===f&&f!=="all")?"all":f; renderHighways(); }));
   const rf=$("#hwRefresh"); if(rf) rf.addEventListener("click",()=>{ rf.disabled=true; Promise.all([fetchHighways(),fetchHighwayNews()]).finally(()=>{ toast(LANG==="ne"?"राजमार्ग अवस्था अद्यावधिक भयो।":"Highway status refreshed.","crim"); }); });
