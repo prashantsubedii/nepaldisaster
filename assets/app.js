@@ -3604,7 +3604,7 @@ Object.assign(I18N.ne,{
 /* =========================================================================
    LATEST OFFICIAL UPDATE (home page). One card: the newest official notice
    from NDRRMA, what stage it is at, and a short list of earlier ones. The
-   notices come from /api/updates untouched; English wording comes from the
+   notices come from /api/news?feed=updates untouched; English wording comes from the
    reviewed list in assets/updates_en.json. A notice with no English line is
    shown in Nepali and labelled, never machine-translated.
    ========================================================================= */
@@ -3612,7 +3612,7 @@ let LIVE_UPD=null, UPD_EN=null, UPD_TRIED=false;
 async function fetchUpdates(){
   try{
     const [r,e]=await Promise.all([
-      fetch("/api/updates",{signal:AbortSignal.timeout(15000)}),
+      fetch("/api/news?feed=updates",{signal:AbortSignal.timeout(15000)}),
       UPD_EN?null:fetch("assets/updates_en.json").catch(()=>null)
     ]);
     if(r.ok){ const j=await r.json(); if(j && Array.isArray(j.items)) LIVE_UPD=j; }
