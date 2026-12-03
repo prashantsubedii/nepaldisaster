@@ -3531,6 +3531,40 @@ html.map-full-open, html.map-full-open body{ overflow: hidden; }
 .mnote b{ color: var(--ink); font-weight: 500; }
 
 /* =========================================================================
+   Latest official update (home page, 3 Dec 2026)
+   One card: the newest official notice, its stage, and earlier notices.
+   Tokens only; type scale and radii from DESIGN_RULES.md.
+   ========================================================================= */
+.upd{ padding: 0 0 8px; }
+.upd[hidden]{ display: none; }
+.upd__card{ background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 24px; }
+.upd__top{ display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
+.upd__lab{ font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+.upd__src{ font-size: 0.75rem; color: var(--muted); }
+.upd__h{ font-family: var(--b-head); font-size: 1.5rem; font-weight: 500; line-height: 1.25; margin: 0; color: var(--ink); max-width: 36ch; }
+.upd__steps{ display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.upd__step{ display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); font-size: 0.875rem; font-weight: 500; color: var(--ink-2); }
+.upd__step--now{ background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+.upd__p{ margin: 14px 0 0; max-width: 62ch; color: var(--ink-2); line-height: 1.6; }
+.upd__p a, .upd__links a, .upd__t a{ color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
+.upd__p a:hover, .upd__links a:hover, .upd__t a:hover{ text-decoration-color: currentColor; }
+.upd__links{ display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; font-size: 0.875rem; font-weight: 500; }
+.upd__earlier{ margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.upd__earlier li{ display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.upd__d{ font-size: 0.75rem; color: var(--muted); }
+.upd__t{ color: var(--ink); }
+.upd__s{ font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+.upd__tag{ display: inline-block; margin-left: 8px; padding: 0 8px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); font-family: var(--f-body); font-size: 0.75rem; font-weight: 500; color: var(--muted); vertical-align: middle; }
+.upd__note{ margin: 14px 0 0; font-size: 0.75rem; color: var(--muted); }
+.upd__note--warn{ color: var(--ink-2); font-size: 0.875rem; }
+html[lang="ne"] .upd__h, .upd [lang="ne"]{ font-family: var(--f-np); }
+@media (max-width: 700px){
+  .upd__card{ padding: 18px; }
+  .upd__h{ font-size: 1.25rem; }
+  .upd__earlier li{ grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* =========================================================================
    Part 28: Design rules (enforces DESIGN_RULES.md over everything above)
    67 rules. Styles: .brief, .nav, .hhelp, :root tokens, .btn, .hwsection, .hwbadge, .pagehead, .now, .panel, .mlg, elements, .verify, .foot
    ========================================================================= */
