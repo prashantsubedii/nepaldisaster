@@ -24,4 +24,6 @@ the bottom.*
 | 30 Nov | Status shapes and icons, so nothing relies on colour alone | PR #13 |
 | 30 Nov | Official Nepal map; satellite rain, fire hotspots and landslide risk layers | PRs #14–#16 |
 | 30 Nov – 2 Dec | Design and code clean-up: written design rules, dead code removed, stylesheet structured | PRs #17–#20 |
-| 2 Dec | Research documentation started (this folder) | This pull request |
+| 2 Dec | Research documentation started (this folder) | PR #22 |
+| 2 Dec | About page rebuilt as "About the team" | PR #23 |
+| 2 Dec | New navigation: one bar, phone tab bar, live-only alert count | This pull request |

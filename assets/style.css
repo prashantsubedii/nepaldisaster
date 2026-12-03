@@ -35,6 +35,7 @@
      26. Home page
      27. Option B, the approved look: fonts, colour tokens, header, map and live monitoring, header and menu
      28. Design rules (enforces DESIGN_RULES.md over everything above)
+     29. Header and navigation: one bar, phone tab bar, More panel
    ========================================================================= */
 
 /* =========================================================================
@@ -49,10 +50,6 @@
 
 html {
   scroll-behavior: smooth;
-}
-
-body {
-  -webkit-font-smoothing: antialiased;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -146,12 +143,6 @@ html[lang="ne"] .ticker__tag { text-transform: none; letter-spacing: 0; font-fam
 @keyframes tk { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ---------- header ---------- */
-.hd {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  width: 100%;
-}
 .brand__mark {
   flex: 0 0 38px;
   display: grid;
@@ -177,9 +168,6 @@ html[lang="ne"] .ticker__tag { text-transform: none; letter-spacing: 0; font-fam
 }
 html[lang="ne"] .brand__sub { text-transform: none; letter-spacing: 0; font-family: var(--f-np); }
 @media (max-width: 580px) { .brand__sub { display: none; } }
-
-.hd__spacer { margin-left: auto; }
-.hd__tools { flex-shrink: 0; }
 .clock { text-align: right; line-height: 1.1; }
 .clock .l { font-family: var(--f-cond); text-transform: none; font-size: 0.75rem; font-weight: 500; }
 .clock .v { font-family: var(--f-mono); font-weight: 500; }
@@ -193,22 +181,15 @@ html[lang="ne"] .brand__sub { text-transform: none; letter-spacing: 0; font-fami
   cursor: pointer;
 }
 html[lang="ne"] .lang button { font-family: var(--f-np); }
-.hd__burger svg { width: 20px; height: 20px; margin: auto; }
 
 /* nav */
 .nav { width: 100%; }
-.nav__inner { display: flex; scrollbar-width: none; }
-.nav__inner::-webkit-scrollbar { display: none; }
 .nav a {
   text-decoration: none;
   white-space: nowrap;
 }
 html[lang="ne"] .nav a { text-transform: none; letter-spacing: 0; }
 .nav a[aria-current="page"] { border-bottom-color: var(--crimson); }
-
-@media (max-width: 820px) {
-  .hd__burger { place-items: center; }
-}
 
 /* ---------- EAS strip ---------- */
 .eas { color: var(--white); width: 100%; }
@@ -445,7 +426,7 @@ html[lang="ne"] .rbtn { text-transform: none; letter-spacing: 0; font-family: va
 
 /* ---- History: disaster picker + section-wise Wikipedia detail (2026-09-19) ---- */
 .histwrap { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start; }
-.histpick { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 88px; }
+.histpick { display: flex; flex-direction: column; gap: 6px; position: sticky; }
 .histpick__lbl { margin: 0 0 4px 2px; }
 .histpick__b {
   display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto;
@@ -626,7 +607,7 @@ html[lang="ne"] .article h1 { text-transform: none; }
 .article__lead { color: var(--ink); margin: 0 0 14px; }
 .article p { color: var(--ink-2); margin: 0 0 14px; }
 .article__src { border-left: 3px solid var(--crimson); padding: 10px 14px; background: var(--paper-2); font-family: var(--f-mono); font-size: 0.75rem; margin: 18px 0; }
-.artbar { position: sticky; top: 56px; z-index: 6; display: flex; align-items: center; gap: 8px; background: var(--paper); padding: 10px 0; margin-bottom: 8px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.artbar { position: sticky; z-index: 6; display: flex; align-items: center; gap: 8px; background: var(--paper); padding: 10px 0; margin-bottom: 8px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 
 /* ---------- page intro (subpages) ---------- */
 .pagehead { width: 100%; }
@@ -775,10 +756,6 @@ html[lang="ne"] .relief-block__h h3 { text-transform: none; }
 /* Ensure wrap is perfectly centered and symmetric */
 
 @media (max-width: 520px) {
-  .hd__row {
-    justify-content: space-between;
-    width: 100%;
-  }
   .brand {
     flex: 1 1 auto;
     overflow: visible;
@@ -804,40 +781,18 @@ html[lang="ne"] .relief-block__h h3 { text-transform: none; }
   .brand__name .dot {
     font-weight: 500;
   }
-  .hd__tools {
-    flex-shrink: 0;
-  }
   .lang button {
     padding: 5px 8px !important;
     font-size: 0.75rem;
   }
-  .bell, .hd__burger {
+  .bell {
     width: 32px !important;
     height: 32px !important;
   }
-  .bell svg, .hd__burger svg {
+  .bell svg {
     width: 17px !important;
     height: 17px !important;
   }
-}
-
-/* Burger active state when menu is open */
-.hd__burger {
-  width: 38px;
-  height: 38px;
-  cursor: pointer;
-  padding: 0;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
-}
-.hd__burger.is-active {
-  background: var(--crimson) !important;
-  border-color: var(--crimson) !important;
-  color: var(--white) !important;
-}
-.hd__burger.is-active svg {
-  stroke: var(--white) !important;
 }
 
 /* =========================================================================
@@ -987,10 +942,6 @@ html, body {
 }
 
 /* Live pulse animation on ticker & live badges */
-@keyframes liveDotPulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(0.8); opacity: 0.4; }
-}
 
 /* Card entry animation */
 @keyframes fadeInUp {
@@ -1007,14 +958,8 @@ html, body {
    ========================================================================= */
 
 /* Desktop defaults (> 820px) */
-.hd__burger {
-  display: none !important;
-}
 .bell {
   display: inline-flex !important;
-}
-.nav__alert-item {
-  display: none !important;
 }
 
 /* Mobile & Tablet view (<= 820px) */
@@ -1026,42 +971,8 @@ html, body {
   .bell {
     display: none !important;
   }
-  
-  /* Prominent Hamburger Button on mobile */
-  .hd__burger {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 38px !important;
-    height: 38px !important;
-    cursor: pointer;
-    padding: 0;
-    flex-shrink: 0;
-    z-index: 60 !important;
-  }
-  .hd__burger svg {
-    width: 20px !important;
-    height: 20px !important;
-    margin: auto;
-    display: block !important;
-  }
-  .hd__burger.is-active {
-    background: var(--crimson) !important;
-    border-color: var(--crimson) !important;
-    color: var(--white) !important;
-  }
-  .hd__burger.is-active svg {
-    stroke: var(--white) !important;
-  }
 
   /* Header row spacing */
-  .hd__row {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between;
-    gap: 8px !important;
-    width: 100%;
-  }
   .brand {
     display: inline-flex !important;
     align-items: center !important;
@@ -1078,61 +989,15 @@ html, body {
     font-size: clamp(0.92rem, 3.8vw, 1.18rem) !important;
     white-space: nowrap;
   }
-  .hd__tools {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    flex-shrink: 0 !important;
-  }
   .lang button {
     padding: 6px 9px !important;
     font-size: 0.75rem;
-  }
-
-  /* Nav inner dropdown on mobile */
-  .nav__inner.open {
-    display: flex !important;
   }
   .nav a {
     border-right: 0 !important;
   }
   
   /* Mobile Alert Item inside Nav */
-  .nav__alert-item {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between;
-    background: rgba(200, 16, 46, 0.15) !important;
-    border-left: 4px solid var(--crimson) !important;
-    color: var(--white) !important;
-    font-weight: 500 !important;
-    letter-spacing: 0 !important;
-    text-transform: none !important;
-  }
-  .nav__alert-left {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-  }
-  .nav__alert-left svg {
-    width: 18px !important;
-    height: 18px !important;
-    stroke: var(--crimson) !important;
-    fill: none !important;
-    stroke-width: 2 !important;
-  }
-  .nav__alert-item .badge {
-    background: var(--crimson);
-    color: var(--white) !important;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 5px;
-    border-radius: 2px !important;
-    font-size: 0.75rem !important;
-    font-weight: 500 !important;
-    display: inline-grid !important;
-    place-items: center;
-  }
 }
 
 /* =========================================================================
@@ -1143,65 +1008,11 @@ html, body {
   /* Collapsed state: laid out (flex) but clipped to zero height and faded out,
      so it can animate. `visibility` flips to hidden only AFTER the collapse so
      the links leave the tab order when the menu is shut. */
-  .nav__inner {
-    display: flex !important;
-    flex-direction: column;
-    max-height: 0;
-    opacity: 0;
-    transform: translateY(-8px);
-    visibility: hidden;
-    transition: max-height 200ms cubic-bezier(.16,1,.3,1),
-                opacity .22s ease,
-                transform 200ms cubic-bezier(.16,1,.3,1),
-                visibility 0s linear 200ms;
-    will-change: max-height;
-  }
-  .nav__inner.open {
-    overflow-y: auto;
-    opacity: 1;
-    transform: translateY(0);
-    visibility: visible;
-    transition: max-height 200ms cubic-bezier(.16,1,.3,1),
-                opacity .24s ease,
-                transform 200ms cubic-bezier(.16,1,.3,1),
-                visibility 0s;
-  }
 
   /* Each row eases in with a small stagger while the menu opens. */
-  .nav__inner.open > a,
-  .nav__inner.open > .nav__alert-item {
-    animation: navRowIn 200ms both ease-out;
-  }
-  .nav__inner.open > *:nth-child(1) { animation-delay: .02s; }
-  .nav__inner.open > *:nth-child(2) { animation-delay: .05s; }
-  .nav__inner.open > *:nth-child(3) { animation-delay: .08s; }
-  .nav__inner.open > *:nth-child(4) { animation-delay: .11s; }
-  .nav__inner.open > *:nth-child(5) { animation-delay: .14s; }
-  .nav__inner.open > *:nth-child(6) { animation-delay: .17s; }
-  .nav__inner.open > *:nth-child(7) { animation-delay: .20s; }
-  .nav__inner.open > *:nth-child(8) { animation-delay: .23s; }
 
   /* Row press feedback + active-page marker on mobile */
   .nav a:active { background: var(--slate-3) !important; }
-
-  /* Hamburger: animate the button and rotate the icon as it morphs to an X. */
-  .hd__burger svg {
-    transition: transform .28s cubic-bezier(.16,1,.3,1);
-  }
-  .hd__burger.is-active svg { transform: rotate(90deg); }
-  .hd__burger:active { transform: scale(.94); }
-}
-
-@keyframes navRowIn {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav__inner,
-  .nav__inner.open > a,
-  .nav__inner.open > .nav__alert-item,
-  .hd__burger svg { transition: none !important; animation: none !important; }
 }
 
 /* =========================================================================
@@ -1333,7 +1144,6 @@ html[lang="ne"] .rescue__perpage label { text-transform: none; letter-spacing: 0
    8 rules. Styles: .brand, .hd, .lang
    ========================================================================= */
 @media (max-width: 480px) {
-  .hd__tools { gap: 5px !important; }
   .lang button { padding: 5px 7px !important; font-size: 0.75rem; letter-spacing: 0 !important; }
   .brand { min-width: 0 !important; }
   .brand__name {
@@ -1346,7 +1156,6 @@ html[lang="ne"] .rescue__perpage label { text-transform: none; letter-spacing: 0
   .brand__mark { width: 28px !important; height: 28px !important; flex: 0 0 28px !important; }
   .brand__mark svg { width: 17px !important; height: 17px !important; }
   .brand__name { font-size: clamp(0.76rem, 3.1vw, 0.94rem) !important; }
-  .hd__row { gap: 6px !important; }
 }
 
 /* =========================================================================
@@ -1431,11 +1240,6 @@ html[lang="ne"] .fpop__chip { font-family: var(--f-np); letter-spacing: 0; }
 .fpop__dot {
   width: 7px; height: 7px; border-radius: 50%;
   background: var(--danger); box-shadow: 0 0 0 0 rgba(217, 48, 37, .55);
-}
-@keyframes fpopPulse {
-  0% { box-shadow: 0 0 0 0 rgba(217, 48, 37, .5); }
-  70% { box-shadow: 0 0 0 8px rgba(217, 48, 37, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(217, 48, 37, 0); }
 }
 
 .fpop__eye {
@@ -1536,7 +1340,6 @@ html[lang="ne"] .hwhero__line { font-family: var(--f-np); }
 .hwhero__upd { display: inline-flex; align-items: center; gap: 7px; font-family: var(--f-cond); text-transform: none; letter-spacing: 0; font-size: 0.75rem; font-weight: 500; color: rgba(255,255,255,.6); }
 html[lang="ne"] .hwhero__upd { font-family: var(--f-np); letter-spacing: 0; }
 .hwhero__pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--hw-open-bright); box-shadow: 0 0 0 0 rgba(85,211,138,.6); }
-@keyframes hwpulse { 0% { box-shadow: 0 0 0 0 rgba(85,211,138,.55); } 70% { box-shadow: 0 0 0 7px rgba(85,211,138,0); } 100% { box-shadow: 0 0 0 0 rgba(85,211,138,0); } }
 .hwhero__time { font-size: 0.875rem; color: var(--white); font-weight: 500; }
 .hwhero__side .btn { border-radius: 8px; border-color: rgba(255,255,255,.28); color: var(--white); }
 .hwhero__side .btn:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
@@ -1774,11 +1577,6 @@ section{ padding: clamp(40px, 6vw, 76px) 0; }
 .hstat::after{ content: none; }
 
 /* Rescue — teal/emerald left accent */
-
-@keyframes statCount{
-  from{ opacity: 0; transform: translateY(6px); }
-  to{ opacity: 1; transform: translateY(0); }
-}
 .hstat .n{ line-height: 1;
 }
 .hstat .lbl{ font-size: 0.75rem; text-transform: none; }
@@ -2042,15 +1840,11 @@ html[lang="ne"] .npop__h{ font-family: var(--f-np); }
   /* collapsed nav must occupy no space: max-height clips the links, but a
      border-box element still paints its own padding and border. */
   .nav{ border-bottom: 0; }
-  .nav__inner{ padding: 0 !important; border-top: 0; }
-  .nav__inner.open{ padding: 8px 0 12px !important; border-top: 1px solid var(--line-dark); }
   .nav a{ padding: 13px 16px !important;
     border-bottom: 0 !important;
   }
   .nav a[aria-current="page"]{ border-left: 0 !important; padding-left: 16px !important;
   }
-  .nav__alert-item{ margin: 0 8px 4px; border-radius: var(--r) !important; border-bottom: 0 !important; }
-  .hd__row{ padding: 11px 0 !important; }
 }
 @media (max-width: 680px){
   .eas__inner{ flex-wrap: wrap; }
@@ -2077,11 +1871,10 @@ html[lang="ne"] .npop__h{ font-family: var(--f-np); }
 
 /* ---------- 23. motion + print ------------------------------------------ */
 @media (prefers-reduced-motion: reduce){
-  .btn:hover, .hl:hover, .news:hover, .hstat:hover, .pcard:hover, .omrow:hover, .hwcard:hover, .theme:hover, .hd__burger:hover{ transform: none; }
+  .btn:hover, .hl:hover, .news:hover, .hstat:hover, .pcard:hover, .omrow:hover, .hwcard:hover, .theme:hover{ transform: none; }
 }
 @media print{
   .ticker, .nav, .abar, .netpill, .notif, .scrim, .toast, .bell, .theme, .lang, .npop{ display: none !important; }
-  .hd{ position: static; }
   .hero h1, .hstat .n{ color: var(--black) !important; }
   .hl, .news, .pcard, .sd, .omrow{ break-inside: avoid; }
 }
@@ -2136,10 +1929,6 @@ html[lang="ne"] .npop__h{ font-family: var(--f-np); }
   height: 6px;
   border-radius: 50%;
   background: var(--white);
-}
-@keyframes twarnPulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.5); opacity: .4; }
 }
 .twarn__source {
   font-family: var(--f-mono);
@@ -2581,51 +2370,6 @@ html[lang="ne"] .rfund__ttlnote{ font-family: var(--f-np); }
 .syncstamp:empty{ display: none; }
 .syncstamp.is-stale{ color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, var(--rule)); }
 
-/* ---------- 25. A quieter top of the page -------------------------------
-   The masthead used to hold 125px of the viewport permanently: a 69px brand
-   row (logo, sub-label, clock, language, theme, bell) stacked on a 56px nav
-   rail, both sticky, with a 38px ticker and a 45px event strip above them. On
-   a laptop that is a third of the screen gone before the reader has seen a
-   single figure, and on a phone it is worse.
-
-   So the brand row now COLLAPSES once the reader starts scrolling. Only the
-   nav rail stays pinned — which is the part that is actually navigation — and
-   the mark shrinks into it so the site never loses its identity. `.hd--min` is
-   toggled from assets/app.js. Everything animates on max-height/opacity rather
-   than display, so nothing jumps and the sticky offset stays stable.
-   ------------------------------------------------------------------------ */
-.hd{ transition: box-shadow .25s var(--ease); }
-.hd__row{
-  transition: padding .22s var(--ease), max-height .28s var(--ease), opacity .18s var(--ease);
-  max-height: 96px;
-  overflow: hidden;
-}
-/* Only above the nav breakpoint. Below 821px .nav__inner is display:none and
-   the burger is the ONLY navigation on the page — folding the brand row there
-   would take the menu away with it. */
-@media (min-width: 821px){
-  .hd--min .hd__row{
-    max-height: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .hd--min .nav__mark{ display: grid; }
-}
-/* The mark, folded into the nav rail while the brand row is away. */
-.nav__mark{
-  display: none;
-  width: 26px; height: 26px; flex: 0 0 26px;
-  place-items: center;
-  margin-right: 4px;
-  align-self: center;
-}
-.nav__mark svg{ width: 15px; height: 15px; }
-@media (prefers-reduced-motion: reduce){
-  .hd__row, .hd{ transition: none; }
-}
-
 /* The ticker is a marquee: it belongs at the top of the page, not glued to
    the reader for the whole visit. It scrolls away with the page and only the
    nav rail follows. (It was already static — this states the intent, and
@@ -2831,7 +2575,8 @@ html[lang="ne"] .rfund__ttlnote{ font-family: var(--f-np); }
 }
 
 /* ---------- page & type ---------- */
-body{ background: var(--paper); color: var(--ink); font-size: 1rem; line-height: 1.6; letter-spacing: -.006em; }
+body{
+  -webkit-font-smoothing: antialiased; background: var(--paper); color: var(--ink); font-size: 1rem; line-height: 1.6; letter-spacing: -.006em; }
 h1,h2,h3,h4{ font-family: var(--f-display); letter-spacing: -.022em; }
 .mono, code{ font-family: var(--f-mono); }
 ::selection{ background: var(--info); color: var(--white); }
@@ -2850,23 +2595,17 @@ h1,h2,h3,h4{ font-family: var(--f-display); letter-spacing: -.022em; }
 .btn--sm{ padding: 7px 13px; font-size: 0.75rem; }
 html[lang="ne"] .btn{ font-family: var(--f-np); }
 /* primary on the navy hero stays white-on-navy in both themes */
-
-/* ---------- masthead: one navy block (brand row + nav) ---------- */
-.hd{ box-shadow: none; }
-.hd--min{ box-shadow: 0 6px 20px -12px rgba(0,0,0,.5); }
-.hd__row{ padding: 12px 0; }
 .brand__mark{ border-radius: var(--r); width: 38px; height: 38px; flex-basis: 38px; }
 .brand__sub{ letter-spacing: 0; font-weight: 500; }
 @media (min-width: 821px){
   .clock{ border-radius: var(--r); }
 }
 .lang button{ font-weight: 500; }
-.theme, .hd__burger, .bell{ border-radius: var(--r) !important; box-shadow: none !important;
+.theme, .bell{ border-radius: var(--r) !important; box-shadow: none !important;
 }
-.theme:hover, .hd__burger:hover, .bell:hover{ transform: none; }
+.theme:hover, .bell:hover{ transform: none; }
 
 /* nav: underline tabs on the same navy, not pills */
-.nav__inner{ gap: 2px; padding: 0; }
 .nav a{
   position: relative; border-radius: 0; padding: 14px 14px; margin: 0;
   font-family: var(--f-body); font-weight: 500; font-size: 0.875rem; letter-spacing: 0; text-transform: none; background: transparent; border: 0;
@@ -2874,10 +2613,8 @@ html[lang="ne"] .btn{ font-family: var(--f-np); }
 .nav a:hover{ background: transparent; }
 .nav a[aria-current="page"]{ background: transparent; font-weight: 500; }
 .nav a[aria-current="page"]::after{ background: var(--nav-underline); }
-.nav__mark{ border-radius: var(--r-sm); }
 html[lang="ne"] .nav a{ font-family: var(--f-np); }
 @media (max-width: 820px){
-  .nav__inner{ background: var(--navy-2); }
   .nav a{ color: var(--on-navy-2) !important; font-size: 0.875rem !important; border-radius: var(--r) !important; }
   .nav a::after{ display: none; }
   .nav a[aria-current="page"]{ background: rgba(255,255,255,.08) !important; }
@@ -3114,70 +2851,19 @@ html[lang="ne"] .pcard p, html[lang="ne"] .rwarn__lead, html[lang="ne"] .wx-warn
    ========================================================================= */
 
 /* ---------- logo: red in header, nav rail and footer ---------- */
-.brand__mark, .nav__mark, .foot .brand__mark,
-:root[data-theme="dark"] .brand__mark{ background: var(--sev-crit) !important; box-shadow: 0 0 0 1px rgba(255,255,255,.06); }
+.brand__mark, .foot .brand__mark, :root[data-theme="dark"] .brand__mark{ background: var(--sev-crit) !important; box-shadow: 0 0 0 1px rgba(255,255,255,.06); }
 .brand__name .dot, .foot__brand .brand__name .dot{ color: var(--brand-dot) !important; }
 /* The folded nav-rail mark is an <a> inside .nav, so it inherited the nav links'
    14px padding: in a 26px border-box that left the shield 0px wide, an empty red square. */
-.nav .nav__mark{ padding: 0 !important; box-sizing: border-box; }
-.nav .nav__mark::after{ content: none; }
-.nav__mark svg{ flex: none; }
 
 /* ---------- nav: six items, two menus ---------- */
-.nav__inner{ overflow: visible; flex-wrap: nowrap; }
-.nav a::after, .navdd__t::after{
+.nav a::after{
   content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px;
   border-radius: 3px 3px 0 0; background: var(--nav-underline);
   transform: scaleX(0); transform-origin: left center; transition: transform .28s var(--ease), opacity .2s;
 }
-.nav a:hover::after, .navdd__t:hover::after{ transform: scaleX(1); opacity: .45; background: var(--nav-underline); }
-.nav a[aria-current="page"]::after, .navdd.is-current .navdd__t::after{ transform: scaleX(1); opacity: 1; }
-.navdd{ position: relative; display: flex; }
-.navdd__t{
-  position: relative; display: inline-flex; align-items: center; gap: 6px;
-  background: transparent; border: 0; cursor: pointer;
-  padding: 14px 14px; font: 500 .84rem/1.2 var(--font-ui);
-}
-.navdd__t:hover, .navdd.open .navdd__t, .navdd.is-current .navdd__t{ color: var(--white); }
-.navdd.is-current .navdd__t{ font-weight: 500; }
-html[lang="ne"] .navdd__t{ font-family: var(--f-np); }
-.navdd__car{ width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .22s var(--ease); }
-.navdd.open .navdd__car{ transform: rotate(180deg); }
-.navdd__m{
-  position: absolute; top: calc(100% - 2px); left: 4px; z-index: 60; min-width: 310px;
-  display: grid; gap: 2px; padding: 6px;
-  background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg);
-  box-shadow: 0 18px 40px -12px rgba(11,31,51,.35);
-  opacity: 0; visibility: hidden; transform: translateY(8px);
-  transition: opacity .18s var(--ease), transform .18s var(--ease), visibility 0s linear .18s;
-}
-.navdd.open .navdd__m{ opacity: 1; visibility: visible; transform: none; transition: opacity .18s var(--ease), transform .18s var(--ease); }
-.nav .navdd__m a{
-  display: grid; gap: 2px; padding: 10px 12px; margin: 0; border-radius: var(--r);
-  color: var(--ink); background: transparent; text-decoration: none; font-weight: 400;
-  transition: background-color .15s, transform .15s;
-}
-.nav .navdd__m a::after{ display: none; }
-.nav .navdd__m a:hover{ background: var(--paper-3); color: var(--ink); transform: translateX(2px); }
-.navdd__m b{ font-weight: 500; font-size: 0.875rem; }
-.navdd__m small{ font-size: 0.75rem; color: var(--muted); }
-.navdd--flood .navdd__m a:first-child{ border-bottom: 1px solid var(--rule); border-radius: var(--r) var(--r) 0 0; padding-bottom: 12px; margin-bottom: 4px; }
-@media (max-width: 820px){
-  .navdd{ display: block; }
-  .navdd__t{ display: flex; justify-content: space-between; padding: 13px 16px; border-radius: var(--r); font-size: 0.875rem; }
-  .navdd__t::after{ display: none; }
-  .navdd.is-current .navdd__t{ background: rgba(255,255,255,.06); }
-  .navdd__m{
-    position: static; min-width: 0; opacity: 1; visibility: visible; transform: none; transition: none;
-    display: none; background: transparent; border: 0; box-shadow: none; padding: 2px 8px 8px 22px;
-  }
-  .navdd.open .navdd__m{ display: grid; }
-  .nav .navdd__m a{ padding: 10px 12px !important; margin: 0 !important; color: var(--white) !important; border-left: 1px solid rgba(255,255,255,.14); border-radius: 0 var(--r) var(--r) 0 !important; }
-  .nav .navdd__m a:hover{ background: rgba(255,255,255,.06); transform: none; }
-  .navdd__m small{ color: var(--on-navy-2); }
-  .navdd--flood .navdd__m a:first-child{ border-bottom: 0; margin-bottom: 0; padding-bottom: 10px; }
-  .nav__inner.open{ max-height: none; }
-}
+.nav a:hover::after{ transform: scaleX(1); opacity: .45; background: var(--nav-underline); }
+.nav a[aria-current="page"]::after{ transform: scaleX(1); opacity: 1; }
 
 /* navy page heads so the sub-pages share the live surface */
 .pagehead{ background: var(--navy); color: var(--white); border-bottom: 1px solid rgba(255,255,255,.08); }
@@ -3186,13 +2872,11 @@ html[lang="ne"] .navdd__t{ font-family: var(--f-np); }
 
 /* ---------- live cues ---------- */
 .rwarn__badge{ position: relative; }
-@keyframes blink{ 0%,100%{ opacity: 1; } 50%{ opacity: .35; } }
 .sit--crit{ position: relative; overflow: hidden; }
 .sit--crit::after{
   content: ""; position: absolute; right: 14px; top: 14px; width: 8px; height: 8px; border-radius: 50%;
   background: var(--danger); box-shadow: 0 0 0 0 rgba(217,45,32,.5);
 }
-@keyframes ping{ 0%{ box-shadow: 0 0 0 0 rgba(217,45,32,.55); } 80%,100%{ box-shadow: 0 0 0 12px rgba(217,45,32,0); } }
 .sit, .hl, .news{ transition: transform .22s var(--ease), border-color .2s, box-shadow .22s; }
 .sit:hover, .hl:hover, .news:hover{ transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(11,31,51,.35); }
 
@@ -3290,7 +2974,6 @@ html[lang="ne"] .news__cover-k, html[lang="ne"] .news__cover-t{ font-family: var
 @media (prefers-reduced-motion: reduce){
   .sit:hover, .hl:hover, .news:hover{ transform: none; }
 }
-@media (max-width: 820px){ .navdd__t{ width: 100%; margin: 0; } .navdd__m{ padding-left: 14px; } }
 /* the News page grid (.newsindex) gets the same equal-row treatment */
 .newsindex{ grid-auto-rows: 1fr; align-items: stretch; }
 @media (max-width: 599px){ .grid-news:not(.grid-news--stack), .newsindex{ grid-auto-rows: auto; } }
@@ -3422,11 +3105,8 @@ main > section{ padding: clamp(26px, 4vw, 46px) 0; }
 .fdet-cta{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
 /* ---- Header / logo alignment hardening ---- */
-.hd__row{ display: flex; align-items: center; gap: 12px; }
 .brand{ display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
 .brand__id{ display: inline-flex; flex-direction: column; min-width: 0; }
-.hd__tools{ display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.hd__spacer{ flex: 1 1 auto; }
 
 /* =========================================================================
    Part 25: Map and live monitoring, Home page, Missing and rescue
@@ -3689,10 +3369,6 @@ html[lang="ne"] h1, html[lang="ne"] h2, html[lang="ne"] h3, html[lang="ne"] .now
 .hsec__head h2, .hhelp h2, .hcard h2, .mcard__h{ text-transform: none; letter-spacing: 0; font-weight: 500; }
 html[lang="ne"] .hsec__head h2, html[lang="ne"] .hhelp h2, html[lang="ne"] .hcard h2, html[lang="ne"] .mcard__h{ text-transform: none; }
 .now__h{ font-weight: 500; letter-spacing: -.005em; }
-
-/* header: white brand row, near-black menu bar */
-.hd{ background: var(--hd-bg); color: var(--hd-ink); border-bottom: 0; }
-.hd__row{ border-bottom: 1px solid var(--hd-ctl-line); }
 .brand, .brand__name{ color: var(--hd-ink) !important; }
 .brand__name{ letter-spacing: 0 !important; }
 .brand__name .dot{ color: var(--crimson) !important; }
@@ -3704,18 +3380,16 @@ html[lang="ne"] .hsec__head h2, html[lang="ne"] .hhelp h2, html[lang="ne"] .hcar
 .lang{ background: var(--hd-ctl); border: 1px solid var(--hd-ctl-line); border-radius: var(--r-pill); }
 .lang button{ color: var(--hd-ink-2) !important; border-radius: var(--r-pill) !important; }
 .lang button[aria-pressed="true"]{ background: var(--paper-2) !important; color: var(--hd-ink) !important; }
-.theme, .hd__burger, .bell{ background: var(--hd-ctl) !important; border: 1px solid var(--hd-ctl-line) !important; color: var(--hd-ink) !important; }
-.theme:hover, .hd__burger:hover, .bell:hover{ background: var(--rule) !important; }
-.hd__burger svg, .bell svg, .theme svg{ stroke: var(--hd-ink) !important; }
+.theme, .bell{ background: var(--hd-ctl) !important; border: 1px solid var(--hd-ctl-line) !important; color: var(--hd-ink) !important; }
+.theme:hover, .bell:hover{ background: var(--rule) !important; }
+.bell svg, .theme svg{ stroke: var(--hd-ink) !important; }
 .bell .badge{ background: var(--crimson); }
 .nav{ background: var(--navy) !important; border-top: 0; }
 @media (min-width: 821px){
-  .nav__inner{ padding: 8px 0 !important; gap: 4px; }
-  .nav a, .navdd__t{ padding: 8px 14px !important; border-radius: var(--r-pill) !important; font-weight: 500 !important; }
-  .nav a::after, .navdd__t::after{ display: none !important; }
-  .nav a[aria-current="page"], .navdd.is-current .navdd__t{ background: var(--crimson) !important; }
+  .nav a{ padding: 8px 14px !important; border-radius: var(--r-pill) !important; font-weight: 500 !important; }
+  .nav a::after{ display: none !important; }
+  .nav a[aria-current="page"]{ background: var(--crimson) !important; }
 }
-.nav .navdd__m a[aria-current="page"]{ background: var(--crimson-soft) !important; }
 
 /* buttons: crimson pills */
 .btn{ border-radius: var(--r-pill); font-weight: 500; }
@@ -3748,16 +3422,6 @@ a:focus-visible, button:focus-visible{ outline-color: var(--accent); }
 .now__icon{ flex: none; display: flex; }
 .now__icon svg{ display: block; }
 @media (max-width: 640px){ .now__head{ align-items: flex-start; gap: 10px; } .now__icon svg{ width: 30px; height: 30px; } .now--danger .now__icon svg{ width: 40px; height: 40px; } .now--warning .now__icon svg{ width: 36px; height: 36px; } }
-
-/* Fix: the current item inside a dropdown menu kept the white text of a
-   current top-level tab on a pale pink background (unreadable). */
-.nav .navdd__m a[aria-current="page"], .nav .navdd__m a[aria-current="page"] b{ color: var(--ink) !important; }
-.nav .navdd__m a[aria-current="page"] small{ color: var(--ink-2) !important; }
-@media (max-width: 820px){
-  .nav .navdd__m a[aria-current="page"], .nav .navdd__m a[aria-current="page"] b{ color: var(--white) !important; }
-  .nav .navdd__m a[aria-current="page"]{ background: rgba(255,255,255,.10) !important; }
-  .nav .navdd__m a[aria-current="page"] small{ color: var(--nav-ink-2) !important; }
-}
 /* Brand red used as TEXT is too dim on dark backgrounds (3.8:1). In dark mode
    these 22 text uses switch to the lighter accent red; buttons keep
    the deeper red as their background. */
@@ -3909,20 +3573,14 @@ html[lang="ne"] .hhelp h2, html[lang="ne"] .hcard h2, html[lang="ne"] .histview_
 .brand__name{ text-transform: uppercase !important; font-weight: 700 !important; }
 /* Labels read as text, not as stamped code: sentence case in the text face.
    Monospace stays for times, sources and figures only. */
-.now__eye, .tile__l, .eyebrow, .eas__label, .ntf-lbl, .nrow__tag, .news__cover-k, .tagsq,
-.hwcard__prov, .hwbadge, .person__tag, .person__role, .wstat__l, .omrow__s, .ombar__l,
-.histpick__k, .hfact__l, .fdet-fact__l, .msum__ttl, .rfund__ttl, .alist__h, .about-head__eyebrow,
-.hwhero__eye, .hwsum__eye, .twarn__badge, .wx-card__flag, .foot h4, .notif__h h3{
+.now__eye, .tile__l, .eyebrow, .eas__label, .ntf-lbl, .nrow__tag, .news__cover-k, .tagsq, .hwcard__prov, .hwbadge, .wstat__l, .omrow__s, .ombar__l, .histpick__k, .hfact__l, .fdet-fact__l, .msum__ttl, .rfund__ttl, .alist__h, .hwhero__eye, .hwsum__eye, .twarn__badge, .wx-card__flag, .foot h4, .notif__h h3{
   font-family: var(--b-text) !important; text-transform: none !important; letter-spacing: 0 !important;
 }
 html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ font-family: var(--f-np) !important; }
 .now__eye, .tile__l{ font-size: 0.875rem !important; }
 
 /* ---------- surfaces: shadows only on things that float ---------- */
-.btn, button, .brand__mark, .news, .pcard, .hwcard, .hwnews__row, .mcard, .person, .person__photo,
-.wx-card, .fund, .hl, .hwhero, .hwlive, .hwprecau, .hwsum, .mh-card, .msum, .ombar, .rfund, .rwarn,
-.twarn__card, .twarn__badge, .wx-warn, .panel, .omrow, .sd, .rwarn__today, .lg, .chip, .histpick__b,
-.lang button[aria-pressed="true"]{ box-shadow: none !important; }
+.btn, button, .brand__mark, .news, .pcard, .hwcard, .hwnews__row, .mcard, .person, .wx-card, .fund, .hl, .hwhero, .hwlive, .hwprecau, .hwsum, .mh-card, .msum, .ombar, .rfund, .rwarn, .twarn__card, .twarn__badge, .wx-warn, .panel, .omrow, .sd, .rwarn__today, .lg, .chip, .histpick__b, .lang button[aria-pressed="true"]{ box-shadow: none !important; }
 .mk svg{ filter: none; }
 
 /* ---------- no coloured stripes down the left edge ---------- */
@@ -3930,7 +3588,6 @@ html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ font-family: var(--f-np) !i
 .rwarn__hwynote, .mrow{ border-left-width: 1px !important; border-left-color: var(--rule) !important; }
 .verify, .msum__note, .rfund__note{ border-left: 0; padding-left: 0; }
 /* The current menu item is marked by its fill, not by a bar. */
-.nav a[aria-current="page"], .nav .navdd__m a[aria-current="page"]{ box-shadow: none !important; }
 /* Panel headings were near-black bands inside white cards: now plain headings. */
 .panel__h, .fund__h, .relief-block__h{
   background: transparent; color: var(--ink); border-left: 0;
@@ -3958,8 +3615,8 @@ html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ font-family: var(--f-np) !i
 :focus-visible{ transition: none !important; }
 
 /* ---------- colours that were raw hex in Option B, now tokens ---------- */
-.nav a, .navdd__t{ color: var(--nav-ink); }
-.nav a:hover, .navdd__t:hover{ color: var(--nav-ink-hover); }
+.nav a{ color: var(--nav-ink); }
+.nav a:hover{ color: var(--nav-ink-hover); }
 .hhelp{ background: var(--help-bg); }
 .hhelp__p{ color: var(--help-ink); }
 .hhelp__row{ background: var(--help-row) !important; color: var(--help-row-ink) !important; }
@@ -3973,7 +3630,7 @@ html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ font-family: var(--f-np) !i
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hwsection__t{ color: var(--road-closed-dark) !important; } }
 .btn--primary, :root[data-theme="dark"] .btn--primary,
 .btn--primary:hover, :root[data-theme="dark"] .btn--primary:hover{ color: var(--on-accent) !important; }
-.nav a[aria-current="page"], .navdd.is-current .navdd__t{ color: var(--on-accent) !important; }
+.nav a[aria-current="page"]{ box-shadow: none !important; color: var(--on-accent) !important; }
 
 /* ---------- map layer legend swatches: flat, from tokens ---------- */
 .mlg--sat{ background: var(--layer-sat); border-radius: 2px; }
@@ -3998,7 +3655,6 @@ div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px;
 /* Stripes drawn with ::before, a gradient strip, and a pulsing dot: removed. */
 .hwcard::before, .hstat::before, .twarn__card::before{ display: none; }
 .sit--crit::after{ display: none !important; }
-.nav__alert-item{ border-left-width: 1px !important; border-left-color: var(--line-dark-strong) !important; }
 /* Alert card: the three figures and the advice sit flat on the card, divided by rules. */
 .wstat{ background: transparent; border: 0; border-left: 1px solid var(--rule); border-radius: 0; }
 .wstat:first-child{ border-left: 0; padding-left: 0; }
@@ -4006,7 +3662,6 @@ div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px;
 /* Road status badges: readable text on every fill (WCAG AA 4.5:1). */
 .hwbadge--oneway{ background: var(--st-oneway-bg) !important; color: var(--st-oneway-ink) !important; border-color: var(--st-oneway-bg); }
 .hwbadge--caution{ background: var(--st-caution-bg) !important; color: var(--st-caution-ink) !important; border-color: var(--st-caution-bg); }
-:root{ --st-oneway-bg:#B54708; --st-oneway-ink:#FFFFFF; --st-caution-bg:#FEF0C7; --st-caution-ink:#7A2E0E; --st-closed-bg:#B42318; --st-open-bg:#067647; --st-on:#FFFFFF; }
 .hwbadge--closed{ background: var(--st-closed-bg) !important; color: var(--st-on) !important; border-color: var(--st-closed-bg); }
 .hwbadge--open{ background: var(--st-open-bg) !important; color: var(--st-on) !important; border-color: var(--st-open-bg); }
 
@@ -4016,3 +3671,119 @@ div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px;
    the dot or ring stays, it just does not pulse. */
 .ticker__tag .sq, .livechip i, .fpop__dot, .hwhero__pulse, .twarn__badge-dot,
 .rwarn__badge svg, .sit--crit::after, .wpulse i{ animation: none !important; }
+
+
+/* =========================================================================
+   Part 29: Header and navigation (2 Dec 2026)
+   One bar on desktop. On phones a slim top bar plus a bottom tab bar. A
+   "More" panel holds the sections that are not in the main bar. Replaces the
+   three-bar masthead, its dropdowns and the burger menu. Tokens only.
+   ========================================================================= */
+:root{ --st-oneway-bg:#B54708; --st-oneway-ink:#FFFFFF; --st-caution-bg:#FEF0C7; --st-caution-ink:#7A2E0E; --st-closed-bg:#B42318; --st-open-bg:#067647; --st-on:#FFFFFF; --hx-h: 64px; --tabbar-h: 0px; }
+@media (max-width: 900px){ :root{ --hx-h: 56px; --tabbar-h: 64px; } }
+
+.hx{ position: sticky; top: 0; z-index: 50; background: var(--paper-2); border-bottom: 1px solid var(--rule); }
+.hx__row{ display: flex; align-items: center; gap: 28px; min-height: var(--hx-h); }
+.hx__brand{ flex: none; }
+
+.hx__nav{ display: flex; align-items: stretch; gap: 4px; align-self: stretch; }
+.hx__nav a, .hx__morebtn{
+  position: relative; display: flex; align-items: center; gap: 4px; padding: 0 12px;
+  border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 0.875rem; font-weight: 500;
+  text-decoration: none; cursor: pointer; transition: color 150ms var(--ease);
+}
+.hx__nav a:hover, .hx__morebtn:hover{ color: var(--ink); }
+.hx__nav a[aria-current="page"], .hx__morebtn[data-current], .hx__morebtn[aria-expanded="true"]{ color: var(--ink); }
+.hx__nav a[aria-current="page"]::after, .hx__morebtn[data-current]::after{
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: var(--crimson);
+}
+.hx__chev{ transition: transform 150ms var(--ease); }
+.hx__morebtn[aria-expanded="true"] .hx__chev{ transform: rotate(180deg); }
+
+.hx__tools{ margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.hx__time{ font-size: 0.75rem; color: var(--muted); margin-right: 4px; white-space: nowrap; }
+.hx__lang{
+  height: 36px; padding: 0 14px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: none;
+  color: var(--ink); font: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+.hx__lang:hover{ background: var(--paper-3); }
+.hx__icon{
+  width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: var(--r-sm);
+  background: none; color: var(--ink-2); cursor: pointer; transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+.hx__icon:hover{ background: var(--paper-3); color: var(--ink); }
+.hx__icon svg, .hx__alerts svg{ width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* The button shows what a click switches to: a moon in light mode, a sun in dark. */
+.hx__icon .ico-sun{ display: none; }
+.hx__icon[data-mode="dark"] .ico-sun{ display: block; }
+.hx__icon[data-mode="dark"] .ico-moon{ display: none; }
+
+.hx__alerts{
+  position: relative; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px;
+  border: 0; border-radius: var(--r-pill); background: var(--paper-3); color: var(--ink);
+  font: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 150ms var(--ease);
+}
+.hx__alerts:hover{ background: var(--rule); }
+.hx__count{
+  min-width: 20px; padding: 0 6px; border-radius: var(--r-pill); background: var(--ink); color: var(--paper-2);
+  font-size: 0.75rem; font-weight: 500; line-height: 20px; text-align: center;
+}
+.hx__count[hidden]{ display: none; }
+
+.hx a:focus-visible, .hx button:focus-visible, .hx__tabs a:focus-visible, .hx__tabs button:focus-visible{
+  outline: 2px solid var(--accent); outline-offset: 2px; transition: none;
+}
+
+/* "More" panel: a full-width sheet under the bar on desktop, a bottom sheet on phones. */
+.hx__menu{
+  position: absolute; left: 0; right: 0; top: 100%; background: var(--paper-2);
+  border-bottom: 1px solid var(--rule); box-shadow: var(--sh-3);
+}
+.hx__menu[hidden]{ display: none; }
+.hx__menu-in{ display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; padding-top: 24px; padding-bottom: 28px; }
+.hx__h{ margin: 0 0 8px; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+.hx__col ul{ list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.hx__col:first-child ul{ grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.hx__col a{ display: block; padding: 8px 12px; margin: 0 -12px; border-radius: var(--r-sm); color: var(--ink); text-decoration: none; transition: background-color 150ms var(--ease); }
+.hx__col a:hover{ background: var(--paper-3); }
+.hx__col b{ display: block; font-size: 1rem; font-weight: 500; }
+.hx__col small{ display: block; margin-top: 2px; font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
+.hx__ph-only{ display: none; }
+
+.hx__tabs{ display: none; }
+
+@media (max-width: 900px){
+  .hx__nav, .hx__time, .hx .brand__sub, .hx__alerts-l{ display: none; }
+  .hx__row{ gap: 12px; }
+  .hx__alerts{ width: 36px; padding: 0; justify-content: center; }
+  .hx__count{ position: absolute; top: -6px; right: -6px; min-width: 18px; line-height: 18px; padding: 0 5px; }
+  .hx__tabs{
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: var(--paper-2); border-top: 1px solid var(--rule); padding-bottom: env(safe-area-inset-bottom);
+  }
+  .hx__tabs a, .hx__tabs button{
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; padding: 6px 0;
+    border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.75rem; font-weight: 500; text-decoration: none; cursor: pointer;
+  }
+  .hx__tabs svg{ fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .hx__tabs a[aria-current="page"], .hx__tabs button[data-current], .hx__tabs button[aria-expanded="true"]{ color: var(--crimson); }
+  /* the panel becomes a sheet that sits on top of the tab bar */
+  .hx__menu{ position: fixed; left: 0; right: 0; top: auto; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); max-height: calc(100dvh - var(--hx-h) - var(--tabbar-h) - 24px); overflow-y: auto; border-top: 1px solid var(--rule); border-bottom: 0; }
+  .hx__menu-in{ grid-template-columns: 1fr; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
+  .hx__col:first-child ul{ grid-template-columns: 1fr; }
+  .hx__ph-only{ display: list-item; }
+  /* keep content and corner cards clear of the tab bar */
+  body{ padding-bottom: var(--tabbar-h); }
+  .toast{ bottom: calc(24px + var(--tabbar-h)); }
+  .npop, .rpop{ bottom: calc(12px + var(--tabbar-h)); }
+}
+
+/* Sticky page furniture sits under the new header height. */
+.artbar{ top: var(--hx-h); }
+.histpick{ top: calc(var(--hx-h) + 24px); }
+
+/* Alerts drawer: the heading above the September 2026 notices. */
+.nrow__sep{ margin: 16px 16px 0; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+
+@media print{ .hx, .hx__tabs{ display: none !important; } }
