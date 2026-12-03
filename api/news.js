@@ -98,6 +98,8 @@ async function fresh() {
 }
 
 module.exports = async (req, res) => {
+  // One function serves both feeds (Vercel's free plan caps the site at 12 functions).
+  if (req.query && req.query.feed === 'updates') return require('../lib/updates')(req, res);
   res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300');
   // 1) serve a warm cache if it's still fresh
   try {

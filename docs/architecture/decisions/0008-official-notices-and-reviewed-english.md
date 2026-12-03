@@ -18,7 +18,7 @@ exact date, the source named on every item, and an explicit state when there is 
 ## Decision
 
 - The home page shows one "Latest official update" card, read automatically from NDRRMA's public feeds
-  (`/api/updates`). Media reports stay on the News page and are labelled as media.
+  (`/api/news?feed=updates`). Media reports stay on the News page and are labelled as media.
 - Titles are NDRRMA's own. The server never rewrites or translates them.
 - Nepali mode shows the official Nepali title. English mode shows English from `assets/updates_en.json`,
   written by us and reviewed in a pull request. A notice with no English line is shown in Nepali with a
@@ -29,10 +29,14 @@ exact date, the source named on every item, and an explicit state when there is 
 
 ## Consequences
 
+- **The site is at Vercel's free-plan limit of 12 serverless functions** (`api/*.js`). A first version of
+  this feature added `api/updates.js` as a 13th and the deployment failed. The logic now lives in
+  `lib/updates.js` and is served by the existing news function as `/api/news?feed=updates`. A new feed
+  goes into an existing function the same way, or the plan has to change.
 - Someone has to add an English line when a new notice matters. Until then it shows in Nepali, which is
   honest but less useful. The line is a one-minute pull request.
 - `reviewed_by_nepali_speaker` in the file is `false`: a Nepali speaker should read the English before it is
   relied on.
-- NDRRMA's homepage notice has no date or id, so its English entry is found by a phrase from its title (`match`) and its date is set by hand in the same file. It was re-uploaded under a new file name on 3 Dec, which is why entries do not use the file name.
+- NDRRMA's homepage notice has no date or id, so its English entry is found by a phrase from its title (`match`) and its date is set by hand in the same file. On 3 Dec NDRRMA re-uploaded it under a new file name and then edited its title (the date "मंसिर १५" was dropped). That is why entries use neither the file name nor the date. **The trade-off:** a later list with a similar title would inherit this entry's 1 Dec date and summary until the entry is edited, so someone should check the card whenever NDRRMA posts a new list.
 - The feed shapes are NDRRMA's and undocumented. A change on their side shows up as an empty card with the
   "could not be loaded" message, not a wrong one.
