@@ -5,8 +5,8 @@
 
 ## Context
 
-The header was three stacked bars (white brand row, dark menu bar, dark "Recent event" strip) with
-dropdown menus and, on phones, a hamburger menu. On a phone most of the first screen was chrome. The
+The header was two stacked bars (white brand row, dark menu bar) with the dark "Recent event" strip
+below them, dropdown menus and, on phones, a hamburger menu. On a phone most of the first screen was chrome. The
 bell showed "13", the count of hard-coded September 2026 notices, while the homepage said "No active
 disaster warnings".
 
@@ -24,7 +24,7 @@ Research:
 - One white bar on desktop with five sections (Now, Map, Weather, Roads, News) and a More button.
 - On phones, a slim top bar and a bottom tab bar (Now, Map, Roads, News, More). Weather moves into More.
 - Floods, History and About the team live in a More panel opened on click or tap.
-- The "Recent event" strip is removed. A live warning uses the existing alert bar.
+- The "Recent event" strip is not part of this decision and is kept under the header as before. A live warning uses the existing alert bar.
 - The Alerts count is what is live now. Old notices are listed separately in the drawer.
 
 ## Consequences

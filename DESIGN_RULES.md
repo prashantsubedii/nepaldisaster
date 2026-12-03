@@ -26,7 +26,6 @@ to the last part that already styles that component.
 - **Positive letter-spacing.** Tight negative tracking on large headings is allowed.
 - **Icons inside tinted rounded boxes or circles.** This includes a check mark inside a filled circle.
 - **Emoji or decorative symbols (⚠ 📰 📍) in headings, labels or buttons.**
-- **More than one bar above the content.** No strips, tickers or banners stacked over or under the header. A live warning gets the alert bar, and only while it is live.
 - **Looping or decorative animation.** This means animated backgrounds, radar sweeps, rain, pulsing dots, count-up numbers and staggered scroll reveals.
 - **Motion of 300 ms or longer, and overshoot ("spring", bounce) easing.**
 - **Monospace for sentences.** Mono is for times, dates, sources and figures only.
