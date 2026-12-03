@@ -51,13 +51,13 @@ Use these names. Light values are listed, and dark values are defined beside the
 | Brand accent | `--crimson` (fills), `--accent` (text on dark) | `#C8102E` |
 | Text on accent | `--on-accent` | `#FFFFFF` |
 | Dark bands (page heads, footer) | `--navy` | `#0E1218` |
-| Helpline box | `--help-bg`, `--help-ink`, `--help-row`, `--help-tel` | one red in both themes |
+| Helpline card | `--help-bg`, `--help-ink`, `--help-row`, `--help-tel` | a neutral card (`--paper-2`); only the numbers use `--accent` |
 | Road status | `--st-closed-bg`, `--st-oneway-bg`, `--st-caution-bg`/`--st-caution-ink`, `--st-open-bg`, `--st-on` | AA in both themes |
 | Severity | `--sev-crit`, `--sev-warn`, `--sev-adv`, `--sev-safe` | meaning only |
 | Map layers | `--layer-sat`, `--layer-fire`, `--layer-ls`, `--layer-ls-2` | legend swatches |
 
 - Component colours that predate this file (stat stripes, earthquake purple, map backgrounds, popup text) are tokens too, in the design rules part's token block, with the same value in both themes. Reuse one before adding a new one.
-- Surfaces stay neutral. The crimson accent appears only on the brand mark, primary buttons, the current menu item, links and the helpline box.
+- Surfaces stay neutral. The crimson accent appears only on the brand mark, primary buttons, the current menu item, links and the helpline numbers.
 - Severity colours mark meaning (danger, warning, advisory, calm) and always come with a word or a shape, never colour alone.
 
 ### Type
