@@ -127,59 +127,52 @@
     </div>
   </section>
 
-  <!-- 4. NEWS + ROADS (live feeds) -->
-  <section class="mh-briefs" aria-label="Latest news and road notices">
-    <div class="wrap mh-cols">
-      <div class="mh-card">
-        <div class="mh-card__head">
-          <h2 data-i18n="briefs.h">Latest bulletins</h2>
-          <a class="mh-more" href="news.html" data-i18n="briefs.more">All news →</a>
-        </div>
-        <div class="briefs__list mh-list" id="briefsList"></div>
-      </div>
-      <div class="mh-card">
-        <div class="mh-card__head">
-          <h2 data-i18n="hwhome.h">Highway updates</h2>
-          <a class="mh-more" href="highway-updates.html" data-i18n="hwhome.more">Full highway status →</a>
-        </div>
-        <p class="mh-card__note" data-i18n="hwhome.note"></p>
-        <div class="hwhome__list mh-list" id="hwHomeList"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. PEOPLE + ALERTS -->
-  <section class="hduo" aria-label="Missing people and alerts">
-    <div class="wrap hduo__grid">
-      <div class="hcard">
-        <h2 data-i18n="home.people.h">Missing &amp; rescued</h2>
-        <p data-i18n="home.people.p">Search the official lists from NDRRMA and Nepal Police. To report someone missing, call Police on 100 or the Nepal Red Cross family tracing service.</p>
-        <div class="hcard__cta">
-          <a class="btn btn--primary btn--sm" href="missing.html" data-i18n="home.people.missing">Missing persons</a>
-          <a class="btn btn--sm" href="rescue.html" data-i18n="home.people.rescued">Rescued list</a>
-        </div>
-      </div>
-      <div class="hcard">
-        <h2 data-i18n="home.alerts.h">Get alerts on this device</h2>
-        <p data-i18n="home.alerts.p">Turn on notifications and we tell you when a new official flood alert comes in. Nothing else.</p>
-        <div class="hcard__cta">
-          <button type="button" class="btn btn--primary btn--sm" id="homeAlertsBtn" data-i18n="home.alerts.btn">Turn on alerts</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. PAST EVENTS (the old flood pages live here now) -->
-  <section class="hpast" aria-labelledby="hpastH">
+  <!-- 4. FIND WHAT YOU NEED -->
+  <section class="find" aria-labelledby="findH">
     <div class="wrap">
-      <div class="hsec__head">
-        <h2 id="hpastH" data-i18n="home.past.h">Past events</h2>
-        <a class="hsec__more" href="history.html" data-i18n="home.past.more">All history</a>
-      </div>
-      <div class="hpast__grid">
-        <a class="hpast__item" href="flood-details.html"><span class="hpast__when" data-i18n="home.past.bg.w">11 Oct 2026 · Gorkha</span><span class="hpast__t" data-i18n="home.past.bg.t">Budhi Gandaki flash flood</span></a>
-        <a class="hpast__item" href="nepal-floods.html"><span class="hpast__when" data-i18n="home.past.bk.w">26 Aug 2026 · Rasuwa to Nawalparasi</span><span class="hpast__t" data-i18n="home.past.bk.t">Bhote Koshi–Trishuli glacier flood</span></a>
-        <a class="hpast__item" href="stats.html"><span class="hpast__when" data-i18n="home.past.st.w">Official figures</span><span class="hpast__t" data-i18n="home.past.st.t">Deaths, missing and rescued, 2026 floods</span></a>
+      <div class="hsec__head"><h2 id="findH" data-i18n="find.h">Find what you need</h2></div>
+      <ul class="find__grid">
+        <li><a class="find__t" href="alerts.html"><svg class="find__i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span class="find__n"><span data-i18n="find.map">Map and warnings</span><svg class="find__go" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span class="find__d" data-i18n="find.map.d">Rivers, rain, earthquakes, fires and landslide risk</span></a></li>
+        <li><a class="find__t" href="weather.html"><svg class="find__i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg><span class="find__n"><span data-i18n="hx.weather.full">Weather and rain warning</span><svg class="find__go" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span class="find__d" data-i18n="nav.wx.fc.s">5-day forecast · DHM warning · live wind</span></a></li>
+        <li><a class="find__t" href="highway-updates.html"><svg class="find__i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span class="find__n"><span data-i18n="find.roads">Roads and travel</span><svg class="find__go" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span class="find__d" data-i18n="find.roads.d">Which highways are open, one-way or closed. Confirm your route with the traffic police on 103.</span></a></li>
+        <li><a class="find__t" href="news.html"><svg class="find__i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span class="find__n"><span data-i18n="hx.news">News</span><svg class="find__go" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span class="find__d" data-i18n="find.news.d">Headlines and bulletins from national and international outlets</span></a></li>
+        <li><a class="find__t" href="missing.html"><svg class="find__i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="find__n"><span data-i18n="home.people.missing">Missing persons</span><svg class="find__go" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span class="find__d" data-i18n="home.people.p">Search the official lists from NDRRMA and Nepal Police. To report someone missing, call Police on 100 or the Nepal Red Cross family tracing service.</span></a></li>
+        <li><a class="find__t" href="rescue.html"><svg class="find__i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg><span class="find__n"><span data-i18n="home.people.rescued">Rescued list</span><svg class="find__go" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span class="find__d" data-i18n="nav.rescue.s">Named NDRRMA rescue registry</span></a></li>
+        <li><a class="find__t" href="relief.html"><svg class="find__i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></svg><span class="find__n"><span data-i18n="nav.relief">Relief fund</span><svg class="find__go" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span class="find__d" data-i18n="nav.relief.s">Donate to the PM Disaster Relief Fund</span></a></li>
+        <li><a class="find__t" href="history.html"><svg class="find__i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span class="find__n"><span data-i18n="nav.history">History</span><svg class="find__go" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span class="find__d" data-i18n="hx.hist.s">Past floods, landslides and earthquakes</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. MEDIA REPORTS, PAST EVENTS, ALERTS (collapsible; media reports are not official) -->
+  <section class="hacc" aria-label="More">
+    <div class="wrap">
+      <details class="acc" id="mediaAcc">
+        <summary><h2 class="acc__t" data-i18n="media.h">Media reports</h2><span class="acc__c mono" id="mediaCount"></span><span class="acc__hint" data-i18n="media.hint">Not official. Check the source.</span><svg class="acc__chev" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></summary>
+        <div class="acc__body">
+          <p class="acc__note" data-i18n="media.note">News reports, not official notices. Check the source before acting.</p>
+          <div class="media__chips" id="mediaChips" role="group" aria-label="Topic"></div>
+          <div class="media__list" id="mediaBody"><p class="media__load mono" data-i18n="briefs.load">Loading latest briefs…</p></div>
+          <a class="media__all" href="news.html" data-i18n="briefs.more">All news →</a>
+        </div>
+      </details>
+
+      <details class="acc" id="pastAcc">
+        <summary><h2 class="acc__t" id="hpastH" data-i18n="home.past.h">Past events</h2><span class="acc__c mono">3</span><svg class="acc__chev" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></summary>
+        <div class="acc__body">
+          <ul class="past__list">
+            <li><a class="past__row" href="flood-details.html"><span class="past__t" data-i18n="home.past.bg.t">Budhi Gandaki flash flood</span><span class="past__w mono" data-i18n="home.past.bg.w">11 Oct 2026 · Gorkha</span></a></li>
+            <li><a class="past__row" href="nepal-floods.html"><span class="past__t" data-i18n="home.past.bk.t">Bhote Koshi–Trishuli glacier flood</span><span class="past__w mono" data-i18n="home.past.bk.w">26 Aug 2026 · Rasuwa to Nawalparasi</span></a></li>
+            <li><a class="past__row" href="stats.html"><span class="past__t" data-i18n="home.past.st.t">Deaths, missing and rescued, 2026 floods</span><span class="past__w mono" data-i18n="home.past.st.w">Official figures</span></a></li>
+          </ul>
+          <a class="media__all" href="history.html" data-i18n="home.past.more">All history</a>
+        </div>
+      </details>
+
+      <div class="slim">
+        <span class="slim__t" data-i18n="home.alerts.h">Get alerts on this device</span>
+        <span class="slim__d" data-i18n="home.alerts.p">Turn on notifications and we tell you when a new official flood alert comes in. Nothing else.</span>
+        <button type="button" class="btn btn--primary btn--sm slim__b" id="homeAlertsBtn" data-i18n="home.alerts.btn">Turn on alerts</button>
       </div>
     </div>
   </section>

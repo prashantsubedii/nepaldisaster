@@ -3039,16 +3039,6 @@ main > section{ padding: clamp(26px, 4vw, 46px) 0; }
 
 /* ---------- Homepage Highway & Travel band ---------- */
 .hwhome{ background: var(--paper-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.hwhome__list{ display: grid; grid-template-columns: 1fr 1fr; }
-@media (max-width: 760px){ .hwhome__list{ grid-template-columns: 1fr; } }
-.hwhome__row{
-  display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 10px;
-  padding: 12px 14px; text-decoration: none; color: var(--ink);
-}
-.hwhome__row:hover{ text-decoration: none; }
-.hwhome__src{ font-weight: 500; letter-spacing: 0; color: var(--muted); white-space: nowrap; }
-.hwhome__t{ font-size: 0.875rem; line-height: 1.4; font-weight: 500; }
-.hwhome__load{ grid-column: 1 / -1; margin: 0; padding: 12px 2px; font-size: 0.875rem; color: var(--muted); }
 
 /* =========================================================================
    Part 24: Statistics and history, Home page, Header and menu and more
@@ -3070,19 +3060,12 @@ main > section{ padding: clamp(26px, 4vw, 46px) 0; }
 
 /* ---- Latest Disaster Briefs band ---- */
 .briefs{ background: var(--paper); }
-.briefs__list{ display: grid; grid-template-columns: 1fr 1fr; }
-@media (max-width: 760px){ .briefs__list{ grid-template-columns: 1fr; } }
 .brief{
   display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 10px;
   padding: 11px 14px; text-decoration: none; color: var(--ink); transition: border-color .15s, background .15s;
 }
 .brief:hover{ text-decoration: none; }
-.brief__src{ font-weight: 500; letter-spacing: 0; color: var(--muted); white-space: nowrap; }
-.brief__t{ font-size: 0.875rem; line-height: 1.4; font-weight: 500;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.brief__d{ font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
-.brief__load{ grid-column: 1 / -1; margin: 0; padding: 12px 2px; font-size: 0.875rem; color: var(--muted); }
-@media (max-width: 420px){ .brief{ grid-template-columns: auto 1fr; } .brief__d{ display: none; } }
+@media (max-width: 420px){ .brief{ grid-template-columns: auto 1fr; } }
 
 /* ---- Flood details page ---- */
 .fdet-head{ background: var(--paper-3); border-bottom: 1px solid var(--rule); }
@@ -3114,35 +3097,10 @@ main > section{ padding: clamp(26px, 4vw, 46px) 0; }
    ========================================================================= */
 
 /* --- brief highlights: two cards --- */
-.mh-briefs{ padding:14px 0 10px; }
-.mh-cols{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-.mh-card{
-  background:var(--paper-2); border:1px solid var(--line);
-  border-radius:20px; padding:22px 22px 10px;
-}
-.mh-card__head{
-  display:flex; align-items:baseline; justify-content:space-between;
-  gap:12px; padding-bottom:10px;
-}
-.mh-card__head h2{ font-size:1.125rem; font-weight:500;
-  letter-spacing:-.02em; color:var(--ink);
-}
-.mh-more{
-  font-size:0.875rem; font-weight:500; color:var(--crimson);
-  text-decoration:none; white-space:nowrap; letter-spacing:0;
-}
-.mh-more:hover{ color:var(--crimson-ink); text-decoration:underline; }
-.mh-card__note{ margin:0 0 6px; font-size:0.875rem; line-height:1.55; color:var(--muted); }
 
 /* rows inside the cards (.brief + .hwhome__row rendered by app.js) */
-.mh-list{ display:flex; flex-direction:column; }
 
 /* --- helplines --- */
-
-@media (max-width:760px){
-  .mh-cols{ grid-template-columns:1fr; }
-  .mh-card{ border-radius:16px; padding:18px 18px 6px; }
-}
 
 /* ---------- Live monitoring (alerts page): layer switches + panels ---------- */
 .mlayers{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0 0 12px; padding: 10px 14px; border-radius: var(--r); }
@@ -3280,21 +3238,67 @@ a.tile:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 .hhelp__name{ font-size: 1rem; }
 .hhelp__tel{ font-size: 1.25rem; font-weight: 500; }
 
-.hduo__grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-.hcard{ background: var(--paper-2); border: 1px solid var(--rule); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-.hcard h2{ margin: 0; font-size: 1.25rem; }
-.hcard p{ margin: 0; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
-.hcard__cta{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
-
-.hpast__grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-.hpast__item{ background: var(--paper-2); border: 1px solid var(--rule); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
-.hpast__item:hover{ border-color: var(--rule-2); }
-.hpast__item:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
-.hpast__when{ font-size: 0.75rem; color: var(--muted); }
-.hpast__t{ font-size: 1rem; font-weight: 500; }
+/* =========================================================================
+   Home page: find what you need, collapsible sections, one-line alerts
+   (3 Dec 2026). Tokens only; type scale, radii and motion from DESIGN_RULES.md.
+   ========================================================================= */
+.find{ padding: 8px 0 16px; }
+.find__grid{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.find__t{ display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 18px 20px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); color: var(--ink); text-decoration: none; transition: border-color 150ms var(--ease); }
+.find__t:hover{ border-color: var(--ink); text-decoration: none; }
+.find__t:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; transition: none; }
+.find__i{ flex: none; width: 24px; height: 24px; margin-bottom: 6px; fill: none; stroke: var(--ink-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.find__n{ display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 1rem; font-weight: 500; }
+.find__go{ flex: none; width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.find__d{ font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+.hacc{ padding: 8px 0 24px; }
+.acc{ background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); margin: 0 0 12px; }
+.acc > summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 14px 20px; border-radius: var(--r-lg); }
+.acc > summary::-webkit-details-marker{ display: none; }
+.acc > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; transition: none; }
+.acc__t{ margin: 0; font-size: 1.25rem; }
+.acc__c{ font-size: 0.75rem; color: var(--muted); }
+.acc__hint{ margin-left: auto; font-size: 0.875rem; color: var(--muted); }
+.acc[open] > summary .acc__chev{ transform: rotate(90deg); }
+.acc__chev{ flex: none; width: 20px; height: 20px; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 150ms var(--ease); margin-left: auto; }
+.acc__hint + .acc__chev{ margin-left: 0; }
+.acc__body{ padding: 0 20px 12px; }
+.acc__note{ margin: 0 0 12px; font-size: 0.875rem; color: var(--ink-2); }
+.media__chips{ display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.media__list{ display: block; }
+.media__row{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 0; border-top: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.media__row:hover .media__t{ text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
+.media__row:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; transition: none; }
+.media__t{ grid-column: 1; font-weight: 500; line-height: 1.4; }
+.media__m{ grid-column: 1; font-size: 0.75rem; color: var(--muted); }
+.media__d{ grid-column: 2; grid-row: 1; font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+.media__load{ margin: 0; padding: 14px 0; border-top: 1px solid var(--rule); font-size: 0.875rem; color: var(--muted); }
+.media__more, .media__all{ display: block; width: 100%; padding: 14px 0 12px; border: 0; border-top: 1px solid var(--rule); background: none; text-align: left; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; cursor: pointer; }
+.media__more:hover, .media__all:hover{ text-decoration-color: currentColor; }
+.past__list{ list-style: none; margin: 0; padding: 0; }
+.past__row{ display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.past__row:hover .past__t{ text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
+.past__t{ font-weight: 500; }
+.past__w{ font-size: 0.75rem; color: var(--muted); text-align: right; }
+.slim{ display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 14px 20px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); }
+.slim__t{ font-weight: 500; color: var(--ink); }
+.slim__d{ flex: 1 1 280px; font-size: 0.875rem; color: var(--muted); }
+html[lang="ne"] .acc__t, html[lang="ne"] .find__n{ line-height: 1.5; }
+@media (max-width: 900px){ .find__grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } .acc__hint{ display: none; } .acc__hint + .acc__chev{ margin-left: auto; } }
+@media (max-width: 560px){
+  .find__grid{ grid-template-columns: 1fr; gap: 8px; }
+  .find__t{ display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 14px; padding: 14px 16px; }
+  .find__i{ grid-row: 1 / span 2; margin: 2px 0 0; }
+  .find__d{ grid-column: 2; }
+  .acc > summary{ padding: 12px 16px; }
+  .acc__body{ padding: 0 16px 8px; }
+  .past__row{ flex-direction: column; gap: 2px; }
+  .past__w{ text-align: left; }
+  .slim{ padding: 14px 16px; }
+}
 @media (max-width: 640px){
   .now__card{ padding: 20px 18px; }
-  .hmap__map, .hhelp, .hcard{ padding: 16px; }
+  .hmap__map, .hhelp{ padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce){ .now--changed{ animation: none; } .tile{ transition: none; } }
 
@@ -3366,8 +3370,8 @@ html[lang="ne"] h1, html[lang="ne"] h2, html[lang="ne"] h3, html[lang="ne"] .now
    stops English readers downloading the Nepali font files for one word. */
 .lang button{ font-family: system-ui,-apple-system,"Segoe UI",sans-serif !important; }
 /* Short titles in capitals, like the August site; the status line and warnings stay in sentence case. */
-.hsec__head h2, .hhelp h2, .hcard h2, .mcard__h{ text-transform: none; letter-spacing: 0; font-weight: 500; }
-html[lang="ne"] .hsec__head h2, html[lang="ne"] .hhelp h2, html[lang="ne"] .hcard h2, html[lang="ne"] .mcard__h{ text-transform: none; }
+.hsec__head h2, .hhelp h2, .mcard__h{ text-transform: none; letter-spacing: 0; font-weight: 500; }
+html[lang="ne"] .hsec__head h2, html[lang="ne"] .hhelp h2, html[lang="ne"] .mcard__h{ text-transform: none; }
 .now__h{ font-weight: 500; letter-spacing: -.005em; }
 .brand, .brand__name{ color: var(--hd-ink) !important; }
 .brand__name{ letter-spacing: 0 !important; }
@@ -3402,7 +3406,7 @@ a:focus-visible, button:focus-visible{ outline-color: var(--accent); }
 
 /* homepage pieces in Option B */
 .hhelp__tel{ font-family: var(--b-head); }
-.now__card, .tile, .hcard, .hpast__item, .hmap__map, .mcard{ border-radius: 18px; }
+.now__card, .tile, .hmap__map, .mcard{ border-radius: 18px; }
 .now__card{ border-left-width: 1px; border-top: 5px solid var(--rule-2); }
 .now--calm{ border-top-color: var(--sev-safe); }
 .now--warning{ border-top-color: var(--sev-warn); }
@@ -3433,7 +3437,6 @@ a:focus-visible, button:focus-visible{ outline-color: var(--accent); }
 :root[data-theme="dark"] .hl__tel:hover,
 :root[data-theme="dark"] .hwcard__call,
 :root[data-theme="dark"] .hwsum__eye,
-:root[data-theme="dark"] .mh-more,
 :root[data-theme="dark"] .news--live .news__read,
 :root[data-theme="dark"] .news--live:hover h3,
 :root[data-theme="dark"] .news__read,
@@ -3451,7 +3454,6 @@ a:focus-visible, button:focus-visible{ outline-color: var(--accent); }
   :root:not([data-theme="light"]) .hl__tel:hover,
   :root:not([data-theme="light"]) .hwcard__call,
   :root:not([data-theme="light"]) .hwsum__eye,
-  :root:not([data-theme="light"]) .mh-more,
   :root:not([data-theme="light"]) .news--live .news__read,
   :root:not([data-theme="light"]) .news--live:hover h3,
   :root:not([data-theme="light"]) .news__read,
@@ -3598,11 +3600,10 @@ b, strong, th, dt, legend, optgroup, h1, h2, h3, h4, h5, h6{ font-weight: 500; }
 .leaflet-control-zoom a{ font-weight: 400 !important; }
 /* Exception (agreed with the owner): Option B page titles and section titles
    stay bold capitals, in English only. Nothing else is capitalised. */
-.pagehead h1, .sec-head h2, .hsec__head h2, .hhelp h2, .hcard h2, .histview__t{
+.pagehead h1, .sec-head h2, .hsec__head h2, .hhelp h2, .histview__t, .acc__t{
   text-transform: uppercase !important; font-weight: 700 !important; letter-spacing: .01em !important;
 }
-html[lang="ne"] .pagehead h1, html[lang="ne"] .sec-head h2, html[lang="ne"] .hsec__head h2,
-html[lang="ne"] .hhelp h2, html[lang="ne"] .hcard h2, html[lang="ne"] .histview__t{ text-transform: none !important; letter-spacing: 0 !important; }
+html[lang="ne"] .pagehead h1, html[lang="ne"] .sec-head h2, html[lang="ne"] .hsec__head h2, html[lang="ne"] .hhelp h2, html[lang="ne"] .histview__t, html[lang="ne"] .acc__t{ text-transform: none !important; letter-spacing: 0 !important; }
 /* The wordmark is the logo, not a heading: it keeps its capitals. */
 .brand__name{ text-transform: uppercase !important; font-weight: 700 !important; }
 /* Labels read as text, not as stamped code: sentence case in the text face.
@@ -3614,12 +3615,11 @@ html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ font-family: var(--f-np) !i
 .now__eye, .tile__l{ font-size: 0.875rem !important; }
 
 /* ---------- surfaces: shadows only on things that float ---------- */
-.btn, button, .brand__mark, .news, .pcard, .hwcard, .hwnews__row, .mcard, .person, .wx-card, .fund, .hl, .hwhero, .hwlive, .hwprecau, .hwsum, .mh-card, .msum, .ombar, .rfund, .rwarn, .twarn__card, .twarn__badge, .wx-warn, .panel, .omrow, .sd, .rwarn__today, .lg, .chip, .histpick__b, .lang button[aria-pressed="true"]{ box-shadow: none !important; }
+.btn, button, .brand__mark, .news, .pcard, .hwcard, .hwnews__row, .mcard, .person, .wx-card, .fund, .hl, .hwhero, .hwlive, .hwprecau, .hwsum, .msum, .ombar, .rfund, .rwarn, .twarn__card, .twarn__badge, .wx-warn, .panel, .omrow, .sd, .rwarn__today, .lg, .chip, .histpick__b, .lang button[aria-pressed="true"]{ box-shadow: none !important; }
 .mk svg{ filter: none; }
 
 /* ---------- no coloured stripes down the left edge ---------- */
-.brief, .hwhome__row, .msum2, .sit, .wx-warn, .wx-card, .news, .hwrain, .hwsum, .msum, .rfund, .rwarn,
-.rwarn__hwynote, .mrow{ border-left-width: 1px !important; border-left-color: var(--rule) !important; }
+.brief, .msum2, .sit, .wx-warn, .wx-card, .news, .hwrain, .hwsum, .msum, .rfund, .rwarn, .rwarn__hwynote, .mrow{ border-left-width: 1px !important; border-left-color: var(--rule) !important; }
 .verify, .msum__note, .rfund__note{ border-left: 0; padding-left: 0; }
 /* The current menu item is marked by its fill, not by a bar. */
 /* Panel headings were near-black bands inside white cards: now plain headings. */
@@ -3630,14 +3630,13 @@ html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ font-family: var(--f-np) !i
 .panel__h *, .fund__h *, .relief-block__h *{ color: inherit !important; }
 .panel__h p, .fund__h p, .relief-block__h p, .panel__h small, .fund__h small, .relief-block__h small{ color: var(--ink-2) !important; }
 /* Rows inside the home cards are list rows divided by rules, not boxed cards. */
-.briefs__list, .hwhome__list{ gap: 0; }
-.brief, .hwhome__row{
+.brief{
   background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--rule) !important;
   border-radius: 0 !important; padding-left: 0 !important; padding-right: 0 !important;
 }
-.brief:last-child, .hwhome__row:last-child{ border-bottom: 0 !important; }
-.brief:hover, .hwhome__row:hover{ background: transparent !important; }
-.brief:hover h3, .brief:hover .brief__t, .hwhome__row:hover .hwhome__t{ text-decoration: underline; text-underline-offset: 3px; }
+.brief:last-child{ border-bottom: 0 !important; }
+.brief:hover{ background: transparent !important; }
+.brief:hover h3{ text-decoration: underline; text-underline-offset: 3px; }
 /* Notes inside warning cards are text, not boxes. */
 .rwarn__hwynote, .wx-warn__hwy{ background: transparent; border: 0 !important; padding-left: 0; padding-right: 0; }
 /* Map switches sit flat inside the map card. */
@@ -3674,7 +3673,6 @@ html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ font-family: var(--f-np) !i
 /* ---------- status marks: no check inside a filled circle ---------- */
 .hwallclear__ic{ width: auto; height: auto; border-radius: 0; background: none; color: var(--relief) !important; }
 /* Source names: shown as written, long ones end in an ellipsis instead of a mid-word cut. */
-.brief__src, .hwhome__src{ max-width: 12em; overflow: hidden; text-overflow: ellipsis; font-size: 0.75rem !important; }
 .foot .brand__name{ font-weight: 700 !important; }
 /* Cards that hold content directly (no .news__body) keep their inner padding. */
 div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px; }
