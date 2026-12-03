@@ -5,6 +5,11 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Home page: the four live tiles carry a small picture of their data (a bar of river stations by status,
+  a map of the stations that had rain, a map of the latest earthquake). The road tile now shows closure
+  notices from the Department of Roads (via BIPAD) instead of a news headline. It says "None" only when
+  the notice feed answered, says the source can't be reached otherwise, and reminds readers that a road
+  can be blocked before a notice is published.
 - Nepali text is no longer cut off: the logo tagline and a heading on the missing-persons page were being
   clipped because their line height was too tight for Devanagari.
 - New header: one bar on desktop, and a slim top bar plus a bottom tab bar on phones. The five main
