@@ -5,7 +5,7 @@ HTML, CSS or the markup that `assets/app.js` renders. If a change breaks a rule,
 change the rule here first and say why in the pull request.
 
 The look is **Option B, red and white** (approved 1 Dec 2026): white header,
-near-black menu bar, crimson for the brand. Tokens live at the top of the
+one white bar for navigation, crimson for the brand. Tokens live at the top of the
 Option B part of `assets/style.css`. The **design rules** part at the end of
 that file enforces this document over the earlier parts. The table of contents
 at the top of the stylesheet lists every part; order matters, so add a change
@@ -50,7 +50,7 @@ Use these names. Light values are listed, and dark values are defined beside the
 | Border | `--rule` / `--rule-2` | `#E3E6EB` / `#CBD1DA` |
 | Brand accent | `--crimson` (fills), `--accent` (text on dark) | `#C8102E` |
 | Text on accent | `--on-accent` | `#FFFFFF` |
-| Menu bar | `--navy` | `#0E1218` |
+| Dark bands (page heads, footer) | `--navy` | `#0E1218` |
 | Helpline box | `--help-bg`, `--help-ink`, `--help-row`, `--help-tel` | one red in both themes |
 | Road status | `--st-closed-bg`, `--st-oneway-bg`, `--st-caution-bg`/`--st-caution-ink`, `--st-open-bg`, `--st-on` | AA in both themes |
 | Severity | `--sev-crit`, `--sev-warn`, `--sev-adv`, `--sev-safe` | meaning only |
@@ -68,6 +68,18 @@ Use these names. Light values are listed, and dark values are defined beside the
 - **Weights:** 400 for text, 500 for headings, labels, buttons, `<b>` and `<strong>`.
 - **Heading exception (agreed with the owner):** Option B page titles and section titles are bold capitals: `.pagehead h1`, `.sec-head h2`, `.hsec__head h2`, `.hhelp h2`, `.hcard h2`, `.histview__t`. They use weight 700, `text-transform: uppercase` and letter-spacing .01em, in English only. In Nepali they are not transformed. Everything below them (card titles, footer columns, drawer titles) is sentence case at 500.
 - **Wordmark:** "NEPALDISASTER.com" is the logo. It keeps its capitals and weight 700.
+
+### Navigation
+
+- **Main sections:** Now, Map, Weather, Roads, News, then More. Five at most on phones. Everything else lives in the More panel.
+- **Desktop:** one bar with the brand, the sections, the Nepal time, the language button, the theme button and Alerts.
+- **Phones:** a slim top bar (brand, language, theme, Alerts) and a bottom tab bar (Now, Map, Roads, News, More). No hamburger menu: hidden navigation is found less often and slows tasks (Nielsen Norman Group). Weather moves into More on phones.
+- **Current section:** a 2 px crimson underline on desktop, a crimson icon and label on the tab bar. Never a filled pill.
+- **Alerts count:** what is live now (GDACS events plus today's district warnings). Hidden at zero. Old notices are listed in the drawer under their own heading and are not counted.
+- **Language button:** shows the other language ("नेपाली" or "English"), not both.
+- **More panel:** opens on click or tap, never on hover. Esc, a click outside, a link, or moving focus out closes it. Opened from the keyboard, it takes focus.
+- **Icons:** Lucide (ISC), 1.8 px stroke, 18 px in the bar and 22 px in the tab bar. Brand icons are the exception (see Copy).
+- **Fixed things on phones** (toasts, corner cards) sit above the tab bar, using `--tabbar-h`.
 
 ### Shape
 

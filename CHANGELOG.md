@@ -5,6 +5,14 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- New header: one bar on desktop, and a slim top bar plus a bottom tab bar on phones. The five main
+  sections are Now, Map, Weather, Roads and News, with everything else under More. The
+  "Recent event" strip is kept under the header, as before. The Alerts count shows only what is live now (it used to show the 13
+  September flood notices), and those notices sit under their own heading in the drawer.
+  The tagline now reads "Independent disaster information for Nepal". The language button shows
+  the other language.
+- About page rebuilt as "About the team": team with roles and what each person built, how the
+  site works, data sources and citation; Ashish Gaire added, Codyza removed (#23).
 - Home page: a "Latest official update" card under the status banner. It shows the newest official
   notice from NDRRMA (its homepage notice, press notes and daily bulletin), read automatically, with
   its source, date and stage, for example Recommended, then Declared, so a recommendation is never
