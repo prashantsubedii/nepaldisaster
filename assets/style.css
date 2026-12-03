@@ -1447,6 +1447,19 @@ html[lang="ne"] .hwprov__n { letter-spacing: 0; }
 .hwlegendnote { font-family: var(--f-mono); font-size: 0.75rem; color: var(--muted); margin: 4px 0 0; }
 html[lang="ne"] .hwlegendnote, html[lang="ne"] .hwprecau li { font-family: var(--f-np); }
 
+/* =========================================================================
+   Highway table out-of-date notice (3 Dec 2026)
+   Shown above the road figures when the hand-curated table is more than two
+   days old. Neutral card, word label, tokens only.
+   ========================================================================= */
+.hwstale{ display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 14px; padding: 16px 20px; background: var(--paper-2); border: 1px solid var(--rule-2); border-radius: var(--r-lg); }
+.hwstale__tag{ flex: none; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: var(--r-pill); background: var(--ink); color: var(--paper-2); font-size: 0.875rem; font-weight: 500; }
+.hwstale__b{ flex: 1 1 320px; min-width: 0; }
+.hwstale__h{ margin: 0; font-family: var(--b-head); font-size: 1.125rem; font-weight: 500; color: var(--ink); text-transform: none; letter-spacing: 0; }
+.hwstale__p{ margin: 4px 0 0; color: var(--ink-2); line-height: 1.5; max-width: 62ch; }
+html[lang="ne"] .hwstale__h{ font-family: var(--f-np); line-height: 1.5; }
+@media (max-width: 700px){ .hwstale{ padding: 14px 16px; } }
+
 @media (max-width: 640px) {
   .hwhero { padding: 20px 20px 18px 24px; }
   .hwhero__n { font-size: 3rem; }
@@ -3563,19 +3576,6 @@ html[lang="ne"] .upd__h, .upd [lang="ne"]{ font-family: var(--f-np); }
   .upd__h{ font-size: 1.25rem; }
   .upd__earlier li{ grid-template-columns: 1fr; gap: 2px; }
 }
-
-/* =========================================================================
-   Highway table out-of-date notice (3 Dec 2026)
-   Shown above the road figures when the hand-curated table is more than two
-   days old. Neutral card, word label, tokens only.
-   ========================================================================= */
-.hwstale{ display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 14px; padding: 16px 20px; background: var(--paper-2); border: 1px solid var(--rule-2); border-radius: var(--r-lg); }
-.hwstale__tag{ flex: none; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: var(--r-pill); background: var(--ink); color: var(--paper-2); font-size: 0.875rem; font-weight: 500; }
-.hwstale__b{ flex: 1 1 320px; min-width: 0; }
-.hwstale__h{ margin: 0; font-family: var(--b-head); font-size: 1.125rem; font-weight: 500; color: var(--ink); text-transform: none; letter-spacing: 0; }
-.hwstale__p{ margin: 4px 0 0; color: var(--ink-2); line-height: 1.5; max-width: 62ch; }
-html[lang="ne"] .hwstale__h{ font-family: var(--f-np); line-height: 1.5; }
-@media (max-width: 700px){ .hwstale{ padding: 14px 16px; } }
 
 /* =========================================================================
    Part 28: Design rules (enforces DESIGN_RULES.md over everything above)
