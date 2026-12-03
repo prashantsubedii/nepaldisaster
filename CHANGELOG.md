@@ -5,6 +5,11 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Statistics page: six big numbers (confirmed dead, missing, rescued, injured, foreign nationals missing,
+  personnel deployed) now come first, each linking to its section. The detailed sections are collapsible, and
+  rankings (deaths by district, foreign nationals by country) show a bar for each row. Nothing was removed: every
+  table, note and source is still there, inside its section. The section that is mostly a ranking (foreign nationals by country) starts open on wide screens;
+  "Open all sections" and "Close all sections" buttons are above them. Printing opens every section.
 - Home page restructured so each thing can be found at a glance. A "Find what you need" row of eight
   tiles leads to the live map, weather, roads, news, helplines and the rest. "Media reports" is now a
   collapsible section with topic chips, and stories that several outlets reported are shown once (with
