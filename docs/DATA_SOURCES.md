@@ -30,7 +30,7 @@ when we last heard from it. It never falls back to "all clear".
 |---|---|---|---|
 | NDRRMA `/api/v1/pressnotenews/newsinfo/` | Press notes with date, Nepali title and summary | Public JSON, no key | Nepali only. Page for each note: `/np/news/<id>` |
 | NDRRMA `/api/v1/bulletin/bulletins/` | The daily disaster bulletin: English and Nepali title, date, PDF | Public JSON, no key | One a day |
-| NDRRMA `/api/v1/website/popup/` | The notice pinned on NDRRMA's homepage (title, PDF) | Public JSON, no key | **No date and no id.** We remember when we first saw it; the date shown comes from `assets/updates_en.json` |
+| NDRRMA `/api/v1/website/popup/` | The notice pinned on NDRRMA's homepage (title, PDF) | Public JSON, no key | **No date and no id**, and the same notice has been re-uploaded under a new file name. We identify it by its title, remember when we first saw it, and take its date from `assets/updates_en.json` |
 
 Used by `/api/updates` and the "Latest official update" card on the home page. NDRRMA's browser pages call
 the same endpoints. Reuse terms are not published, so this is covered by the data-reuse request already listed below.

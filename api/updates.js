@@ -13,6 +13,7 @@
    A failing source falls back to its last good copy with its original time, so
    the page can say "last heard from NDRRMA X ago" instead of showing a gap. */
 
+const crypto = require('crypto');
 const { cmd } = require('../lib/kv');
 
 const BASE = 'https://ndrrma.gov.np/api/v1/';
@@ -65,7 +66,9 @@ function notice(j) {
   const r = Array.isArray(j) ? j[0] : (j && j.results ? j.results[0] : j);
   if (!r || !(r.title_ne || r.title)) return [];
   const pdf = ndrrmaUrl(r.pdf);
-  const key = (pdf || clean(r.title_ne || r.title, 60)).split('/').pop();
+  // Keyed on the title, not the file: NDRRMA has re-uploaded this notice under a new
+  // PDF name with the same title, and that must not look like a new notice.
+  const key = crypto.createHash('sha1').update(clean(r.title_ne || r.title, 300)).digest('hex').slice(0, 10);
   return [{ id: 'notice-' + key, kind: 'notice', date: '', title_ne: clean(r.title_ne || r.title), url: pdf || ndrrmaUrl(r.link) }];
 }
 const PARSE = { press, bulletin, notice };
