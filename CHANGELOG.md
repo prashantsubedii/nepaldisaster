@@ -13,6 +13,11 @@ Notable changes to NepalDisaster.com, newest first. The format follows
   the other language.
 - About page rebuilt as "About the team": team with roles and what each person built, how the
   site works, data sources and citation; Ashish Gaire added, Codyza removed (#23).
+- Home page: a "Latest official update" card under the status banner. It shows the newest official
+  notice from NDRRMA (its homepage notice, press notes and daily bulletin), read automatically, with
+  its source, date and stage, for example Recommended, then Declared, so a recommendation is never
+  mistaken for a decision. English wording comes from a reviewed list; Nepali mode shows NDRRMA's own
+  title. If NDRRMA stops answering, the card says when we last heard from it.
 - Project documentation: research record, architecture (arc42), decision records, endpoint
   reference, how-to guides, this changelog and a citation file.
 

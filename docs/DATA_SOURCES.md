@@ -24,6 +24,17 @@ when we last heard from it. It never falls back to "all clear".
 | Google Flood Hub | 7-day river forecasts | — | API needs approval | Nepal coverage not confirmed. |
 | GloFAS (Copernicus) | Global river forecasts, used by FloodShield for 2/5/20-year flood levels | Daily | Free account | Guidance only; must be labelled "forecast guidance, not an official warning". |
 
+## Official notices (added 3 Dec 2026)
+
+| Source | What it gives | Access | Notes |
+|---|---|---|---|
+| NDRRMA `/api/v1/pressnotenews/newsinfo/` | Press notes with date, Nepali title and summary | Public JSON, no key | Nepali only. Page for each note: `/np/news/<id>` |
+| NDRRMA `/api/v1/bulletin/bulletins/` | The daily disaster bulletin: English and Nepali title, date, PDF | Public JSON, no key | One a day |
+| NDRRMA `/api/v1/website/popup/` | The notice pinned on NDRRMA's homepage (title, PDF) | Public JSON, no key | **No date and no id**, and NDRRMA has changed both its file name and its title since 1 Dec. We identify it by a phrase from its title, remember when we first saw it, and take its date from `assets/updates_en.json` |
+
+Used by `/api/news?feed=updates` and the "Latest official update" card on the home page. NDRRMA's browser pages call
+the same endpoints. Reuse terms are not published, so this is covered by the data-reuse request already listed below.
+
 ## Places
 
 | Source | What it gives | Licence | Use |

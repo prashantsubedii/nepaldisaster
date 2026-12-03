@@ -2586,7 +2586,7 @@ function renderAll(){
   renderNews(document.body.dataset.newsLimit?+document.body.dataset.newsLimit:0); renderBriefs();
   renderHistory(); renderRelief(); renderAlerts(); renderMissing();
   renderNotifs(); renderNewsPage(); renderStatsPage(); renderMissingSummary(); renderRescuePage(); renderReliefCollected(); renderHighways(); setSync();
-  renderOfficialMissing(); renderMonitor(); renderHome();
+  renderOfficialMissing(); renderMonitor(); renderHome(); renderUpdates();
   updateThemeBtn();
 }
 
@@ -2696,6 +2696,10 @@ function wire(){
     renderMonitor(); fetchMonitor();
     whileVisible(fetchMonitor, 60000);
     document.addEventListener("visibilitychange",()=>{ if(!document.hidden) fetchMonitor(); });
+  }
+  if($("#updRoot")){                                              // homepage — latest official notice from NDRRMA
+    fetchUpdates();
+    whileVisible(fetchUpdates, 600000);
   }
   if($("#officialMissing")){ renderOfficialMissing(); loadOfficialMissing(2); }   // NDRRMA missing-persons registry
   if($("#hwRoot")){                                              // Highway Updates page — curated table + live road bulletins
@@ -3580,6 +3584,117 @@ async function fetchWiki(title){
   return r.json();
 }
 
+
+Object.assign(I18N.en,{
+  "upd.label":"Latest official update","upd.src":"NDRRMA","upd.read":"Read the notice","upd.all":"All official updates",
+  "upd.k.press":"press note","upd.k.bulletin":"daily bulletin","upd.k.notice":"homepage notice",
+  "upd.today":"today","upd.yday":"yesterday","upd.earlier":"Earlier official notices","upd.stage":"Stage",
+  "upd.ne":"Nepali only","upd.tr":"Official notices are in Nepali. The English here is our translation.",
+  "upd.none":"Official updates could not be loaded right now. Read them at","upd.long":"a while",
+  "upd.stale":"Last heard from part of NDRRMA's feed {ago}. Check ndrrma.gov.np for anything newer."
+});
+Object.assign(I18N.ne,{
+  "upd.label":"पछिल्लो आधिकारिक जानकारी","upd.src":"NDRRMA","upd.read":"सूचना पढ्नुहोस्","upd.all":"सबै आधिकारिक जानकारी",
+  "upd.k.press":"प्रेस विज्ञप्ति","upd.k.bulletin":"दैनिक बुलेटिन","upd.k.notice":"मुख्य पृष्ठको सूचना",
+  "upd.today":"आज","upd.yday":"हिजो","upd.earlier":"अघिल्ला आधिकारिक सूचना","upd.stage":"चरण",
+  "upd.ne":"नेपालीमा मात्र",
+  "upd.none":"आधिकारिक जानकारी अहिले लोड हुन सकेन। यहाँ पढ्नुहोस्","upd.long":"केही समय",
+  "upd.stale":"NDRRMA को केही स्रोतबाट अन्तिम पटक {ago} जानकारी आयो। नयाँ जानकारीका लागि ndrrma.gov.np हेर्नुहोस्।"
+});
+/* =========================================================================
+   LATEST OFFICIAL UPDATE (home page). One card: the newest official notice
+   from NDRRMA, what stage it is at, and a short list of earlier ones. The
+   notices come from /api/news?feed=updates untouched; English wording comes from the
+   reviewed list in assets/updates_en.json. A notice with no English line is
+   shown in Nepali and labelled, never machine-translated.
+   ========================================================================= */
+let LIVE_UPD=null, UPD_EN=null, UPD_TRIED=false;
+async function fetchUpdates(){
+  try{
+    const [r,e]=await Promise.all([
+      fetch("/api/news?feed=updates",{signal:AbortSignal.timeout(15000)}),
+      UPD_EN?null:fetch("assets/updates_en.json").catch(()=>null)
+    ]);
+    if(r.ok){ const j=await r.json(); if(j && Array.isArray(j.items)) LIVE_UPD=j; }
+    if(e && e.ok){ try{ UPD_EN=(await e.json()).items||{}; }catch(_){ UPD_EN={}; } }
+  }catch(_){ /* offline: keep the last copy, its dates show its age */ }
+  UPD_TRIED=true;
+  renderUpdates();
+}
+const _UPD_MON={
+  en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  ne:["जनवरी","फेब्रुअरी","मार्च","अप्रिल","मे","जुन","जुलाई","अगस्ट","सेप्टेम्बर","अक्टोबर","नोभेम्बर","डिसेम्बर"]
+};
+function _updDay(iso){                       // "2026-12-01" -> "1 Dec" / "१ डिसेम्बर"
+  const m=String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})$/); if(!m) return "";
+  return toNepDigits(String(+m[3]))+" "+_UPD_MON[LANG==="ne"?"ne":"en"][+m[2]-1];
+}
+function _updDaysAgo(iso){
+  const m=String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})$/); if(!m) return "";
+  const now=nptNow(), a=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()), b=Date.UTC(+m[1],+m[2]-1,+m[3]);
+  const d=Math.round((a-b)/86400000);
+  if(d<=0) return t("upd.today"); if(d===1) return t("upd.yday");
+  return t("mon.ago.day").replace("{n}",toNepDigits(String(d)));
+}
+function _updIsoFromMs(ms){                  // a date in Nepal time
+  const d=new Date(ms+(5*60+45)*60000), p=n=>String(n).padStart(2,"0");
+  return d.getUTCFullYear()+"-"+p(d.getUTCMonth()+1)+"-"+p(d.getUTCDate());
+}
+/* Everything the card shows about one item, in the reader's language. */
+function _updView(it){
+  // An entry is found by id, or by a phrase from the Nepali title ("match"). Notices
+  // on NDRRMA's homepage have no stable id: the same notice has come back under a new file name.
+  const en=(UPD_EN&&(UPD_EN[it.id]||Object.values(UPD_EN).find(e=>e&&e.match&&String(it.title_ne||"").includes(e.match))))||null, ne=LANG==="ne";
+  const date=it.date||(en&&en.date)||(it.seen?_updIsoFromMs(it.seen):"");
+  let title, nepaliOnly=false;
+  if(ne) title=it.title_ne;
+  else if(en&&en.title) title=en.title;
+  else if(it.title_en) title=it.title_en;
+  else { title=it.title_ne; nepaliOnly=true; }
+  return {it, en, date, title, nepaliOnly, translated:!ne&&!!(en&&en.title)&&!it.title_en,
+          kindLabel:t("upd.k."+it.kind), seenOnly:!it.date&&!(en&&en.date)};
+}
+function renderUpdates(){
+  const root=$("#updRoot"); if(!root) return;
+  const items=(LIVE_UPD&&LIVE_UPD.items)||[];
+  if(!items.length){
+    if(!UPD_TRIED){ root.hidden=true; return; }
+    root.hidden=false;
+    root.innerHTML=`<div class="wrap"><div class="upd__card"><div class="upd__top"><span class="upd__lab">${esc(t("upd.label"))}</span></div>
+      <p class="upd__p">${esc(t("upd.none"))} <a href="https://ndrrma.gov.np" target="_blank" rel="noopener">ndrrma.gov.np</a></p></div></div>`;
+    return;
+  }
+  const views=items.map(_updView).filter(v=>v.date);
+  views.sort((a,b)=>b.date.localeCompare(a.date));
+  const lead=views.find(v=>v.it.kind!=="bulletin")||views[0];
+  // Earlier notices: the newest bulletin once, not every day's.
+  const bul=views.find(v=>v.it.kind==="bulletin");
+  const rest=views.filter(v=>v!==lead && (v.it.kind!=="bulletin"||v===bul)).slice(0,4);
+  const ne=LANG==="ne", L=lead, en=L.en;
+  const src=t("upd.src");
+  const srcLine=`${esc(src)} · ${esc(L.kindLabel)} · ${esc(_updDay(L.date))} ${esc(toNepDigits(L.date.slice(0,4)))} · ${esc(_updDaysAgo(L.date))}`;
+  const steps=(en&&en.steps)?`<ul class="upd__steps" aria-label="${esc(t("upd.stage"))}">${en.steps.map(s=>
+      `<li class="upd__step${s.now?" upd__step--now":""}">${esc(ne?s.ne:s.en)} · ${esc(_updDay(s.date))}</li>`).join("")}</ul>`:"";
+  const summary=(!ne&&en&&en.summary)?`<p class="upd__p">${esc(en.summary)}</p>`:"";
+  const linkLabel=(!ne&&en&&en.linkLabel)||t("upd.read");
+  const links=`<p class="upd__links">${L.it.url?`<a href="${esc(safeUrl(L.it.url))}" target="_blank" rel="noopener">${esc(linkLabel)}</a>`:""}<a href="https://ndrrma.gov.np/np/news" target="_blank" rel="noopener">${esc(t("upd.all"))}</a></p>`;
+  const nepaliTag=v=>v.nepaliOnly?` <span class="upd__tag">${esc(t("upd.ne"))}</span>`:"";
+  const earlier=rest.length?`<ul class="upd__earlier" aria-label="${esc(t("upd.earlier"))}">${rest.map(v=>
+      `<li><span class="upd__d mono">${esc(_updDay(v.date))}</span>
+        <span class="upd__t"${v.nepaliOnly?' lang="ne"':""}>${v.it.url?`<a href="${esc(safeUrl(v.it.url))}" target="_blank" rel="noopener">${esc(v.title)}</a>`:esc(v.title)}${nepaliTag(v)}</span>
+        <span class="upd__s mono">${esc(src)} · ${esc(v.kindLabel)}</span></li>`).join("")}</ul>`:"";
+  // Honest freshness: say so when a source has stopped answering.
+  const bad=Object.entries((LIVE_UPD&&LIVE_UPD.sources)||{}).filter(([,s])=>!s.ok);
+  const stale=bad.length?`<p class="upd__note upd__note--warn">${esc(t("upd.stale").replace("{ago}",_monAgo(Math.min(...bad.map(([,s])=>s.at||0)))||t("upd.long")))}</p>`:"";
+  const needsNote=views.some(v=>v.translated)||L.translated;
+  const note=(!ne&&needsNote)?`<p class="upd__note">${esc(t("upd.tr"))}</p>`:"";
+  root.hidden=false;
+  root.innerHTML=`<div class="wrap"><div class="upd__card">
+    <div class="upd__top"><span class="upd__lab">${esc(t("upd.label"))}</span><span class="upd__src mono">${srcLine}</span></div>
+    <h2 class="upd__h"${L.nepaliOnly?' lang="ne"':""}>${esc(L.title)}${nepaliTag(L)}</h2>
+    ${steps}${summary}${links}${earlier}${stale}${note}
+  </div></div>`;
+}
 
 /* ---------- notifications ---------- */
 /* inline bell that inherits its button's text colour (white on crimson, ink on ghost) */

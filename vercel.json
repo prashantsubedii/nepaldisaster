@@ -5,7 +5,8 @@
     "api/monitor.js": { "maxDuration": 30 },
     "api/history.js": { "maxDuration": 30 },
     "api/satrain.js": { "maxDuration": 30 },
-    "api/fires.js": { "maxDuration": 30 }
+    "api/fires.js": { "maxDuration": 30 },
+    "api/news.js": { "maxDuration": 15 }
   },
   "redirects": [
     { "source": "/lib/:path*", "destination": "/404", "permanent": false }
