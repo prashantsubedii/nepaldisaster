@@ -5,6 +5,15 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- News stories now show a picture first, then the headline, then who reported it (the outlet's logo and
+  name). Stories come straight from the outlets' own feeds (Kathmandu Post, Himalayan Times, Onlinekhabar,
+  BBC, Al Jazeera, CNN and others), with the picture from the story's own page, so each has its real link.
+  Stories with a picture lead the News page. A story with no picture, or a picture that fails to load,
+  shows the outlet's logo. The home list has the same picture and citation row.
+- "Nepal right now" is about half as tall when there are no warnings, with a small check-mark animation that
+  plays once per visit (a still check mark if the reader prefers reduced motion). Warnings keep the full card.
+- During a warning the news feed refreshes every minute instead of every 10, and the server keeps its copy for
+  one minute instead of ten.
 - Home page restructured so each thing can be found at a glance. A "Find what you need" row of eight
   tiles leads to the live map, weather, roads, news, helplines and the rest. "Media reports" is now a
   collapsible section with topic chips, and stories that several outlets reported are shown once (with

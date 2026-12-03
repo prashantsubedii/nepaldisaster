@@ -12,8 +12,11 @@ Each endpoint is described in [../reference/api.md](../reference/api.md).*
 - **International sources as context.** GDACS events, NASA GPM IMERG satellite rain
   (through NASA GIBS), NASA FIRMS fire hotspots, and a landslide susceptibility layer
   built from Kincey et al. (2023), CC BY 4.0.
-- **News for roads and events.** Hazard-related headlines from Google News RSS, scoped to
-  Nepal natural hazards, weather and emergencies.
+- **News for roads and events.** Hazard-related stories from the outlets' own public RSS feeds
+  (Kathmandu Post, Himalayan Times, Onlinekhabar English, Ratopati English, Nepali Times, Rising Nepal,
+  BBC, Al Jazeera, CNN, DW, CNA, The Hindu, UN News), kept only when the title or summary names a
+  natural hazard (and Nepal, for world outlets). Google News RSS fills in headlines the outlets' feeds
+  miss. Each story shows the picture its own page offers as a social-preview image, credited and linked.
 - **Polite access.** Server functions read each source at most once a minute and cache the
   result in Redis (Upstash), so readers never hit a government server directly.
 - **Scheduled snapshots.** A GitHub Actions workflow runs hourly. It refreshes the news and
