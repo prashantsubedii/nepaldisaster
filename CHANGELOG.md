@@ -13,6 +13,10 @@ Notable changes to NepalDisaster.com, newest first. The format follows
   September flood notices), and those notices sit under their own heading in the drawer.
   The tagline now reads "Independent disaster information for Nepal". The language button shows
   the other language.
+- Highway updates: a notice above the road figures says when the table was last updated, and how many
+  days ago, once it is more than two days old. It had been showing a 27 September table as "Live status",
+  with "14 highways closed" and an update time that did not show the year. The notice has a one-tap call
+  to the traffic police (103), and the update time now shows its year.
 - About page rebuilt as "About the team": team with roles and what each person built, how the
   site works, data sources and citation; Ashish Gaire added, Codyza removed (#23).
 - Home page: a "Latest official update" card under the status banner. It shows the newest official
