@@ -3642,7 +3642,9 @@ function _updIsoFromMs(ms){                  // a date in Nepal time
 }
 /* Everything the card shows about one item, in the reader's language. */
 function _updView(it){
-  const en=(UPD_EN&&UPD_EN[it.id])||null, ne=LANG==="ne";
+  // An entry is found by id, or by a phrase from the Nepali title ("match"). Notices
+  // on NDRRMA's homepage have no stable id: the same notice has come back under a new file name.
+  const en=(UPD_EN&&(UPD_EN[it.id]||Object.values(UPD_EN).find(e=>e&&e.match&&String(it.title_ne||"").includes(e.match))))||null, ne=LANG==="ne";
   const date=it.date||(en&&en.date)||(it.seen?_updIsoFromMs(it.seen):"");
   let title, nepaliOnly=false;
   if(ne) title=it.title_ne;

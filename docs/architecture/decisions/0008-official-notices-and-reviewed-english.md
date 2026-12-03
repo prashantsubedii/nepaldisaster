@@ -33,6 +33,6 @@ exact date, the source named on every item, and an explicit state when there is 
   honest but less useful. The line is a one-minute pull request.
 - `reviewed_by_nepali_speaker` in the file is `false`: a Nepali speaker should read the English before it is
   relied on.
-- NDRRMA's homepage notice has no date, so its date is set by hand in the same file.
+- NDRRMA's homepage notice has no date or id, so its English entry is found by a phrase from its title (`match`) and its date is set by hand in the same file. It was re-uploaded under a new file name on 3 Dec, which is why entries do not use the file name.
 - The feed shapes are NDRRMA's and undocumented. A change on their side shows up as an empty card with the
   "could not be loaded" message, not a wrong one.
