@@ -11,8 +11,12 @@ const assert = require('assert');
 
 process.env.KV_REST_API_URL = 'https://kv.test';
 process.env.KV_REST_API_TOKEN = 'test';
+process.env.TELEGRAM_BOT_TOKEN = 'tok';
+process.env.TELEGRAM_WEBHOOK_SECRET = 'hook-secret';
+process.env.TELEGRAM_BOT_USERNAME = 'nd_test_bot';
 
 const SAFE = require('../lib/safe');
+const SAFETG = require('../lib/safetg');
 const signup = require('../api/signup');
 
 let passed = 0;
@@ -178,6 +182,134 @@ test('wrong PINs lock the number for an hour; a missing PIN does not count', asy
   for (let i = 0; i < 10; i++) assert.strictEqual((await call({ action: 'read', phone: '9841234567', pin: String(1000 + i) })).body.error, 'pin wrong');
   const r = await call({ action: 'read', phone: '9841234567', pin: '4821' });
   assert.strictEqual(r.code, 429); assert.strictEqual(r.body.error, 'pin locked');
+});
+
+/* ---------- verified through Telegram ---------- */
+let upd = 0;
+function tg(message, opt) {
+  opt = opt || {};
+  return new Promise((resolve, reject) => {
+    const res = {
+      code: 200, body: undefined, headers: {},
+      setHeader(k, v) { this.headers[k] = v; },
+      status(c) { this.code = c; return this; },
+      json(o) { this.body = o; resolve(this); return this; },
+      end() { resolve(this); return this; }
+    };
+    const req = { method: 'POST', query: { fn: 'telegram' },
+      headers: { 'x-telegram-bot-api-secret-token': opt.secret || 'hook-secret' },
+      body: { update_id: ++upd, message } };
+    Promise.resolve(signup(req, res)).catch(reject);
+  });
+}
+const ME = 555001, OTHER = 555002;
+const dm = (extra, from) => Object.assign({ message_id: upd, chat: { id: from || ME, type: 'private' }, from: { id: from || ME } }, extra);
+const say = text => tg(dm({ text }));
+const share = (phone, userId) => tg(dm({ contact: { phone_number: phone, user_id: userId == null ? ME : userId, first_name: 'A' } }));
+const btns = r => (r.body.reply_markup && r.body.reply_markup.keyboard || []).map(row => row[0]);
+
+test('Telegram: /safe asks for the number with a share button', async () => {
+  reset();
+  const r = await say('/safe');
+  assert.strictEqual(r.body.method, 'sendMessage');
+  assert.strictEqual(btns(r)[0].request_contact, true);
+});
+test('Telegram: a contact that is not the sender\'s own is refused and nothing is stored', async () => {
+  reset();
+  const r = await share('9779841234567', OTHER);
+  assert.ok(/own number/.test(r.body.text));
+  assert.ok(![...kv.keys()].some(k => k.startsWith('safe')));
+  const r2 = await tg(dm({ contact: { phone_number: '9779841234567', first_name: 'A' } }));   // no user_id: a typed contact
+  assert.ok(/own number/.test(r2.body.text));
+});
+test('Telegram: own number → status buttons → a verified message the website shows as verified', async () => {
+  reset();
+  let r = await share('+977 984-1234567');
+  assert.deepStrictEqual(btns(r).map(b => b.text), ['I\'m safe', 'I\'m safe, staying somewhere else', 'I need help']);
+  const dump = JSON.stringify([...kv.entries()]);
+  assert.ok(!/9841234567|984123/.test(dump), 'number stored: ' + dump);
+  r = await say('I\'m safe, staying somewhere else');
+  assert.ok(/verified/.test(r.body.text)); assert.strictEqual(r.body.reply_markup.remove_keyboard, true);
+  await call({ action: 'post', phone: '9841234567', status: 'help', note: 'fake' });
+  r = await call({ action: 'read', phone: '9841234567' });
+  assert.strictEqual(r.body.owner, true);
+  assert.deepStrictEqual(r.body.msgs.map(m => [m.status, m.verified]), [['help', false], ['safe_away', true]]);
+});
+test('Telegram: "I need help" also gives the hotline numbers', async () => {
+  reset();
+  await share('9779841234567');
+  const r = await say('I need help');
+  assert.ok(/1234/.test(r.body.text) && /100/.test(r.body.text));
+});
+test('Telegram: a status tap before sharing a number asks for the number', async () => {
+  reset();
+  const r = await say('I\'m safe');
+  assert.strictEqual(btns(r)[0].request_contact, true);
+  assert.ok(![...kv.keys()].some(k => k.startsWith('safe:')));
+});
+test('a squatter\'s website PIN is dropped when the owner proves the number', async () => {
+  reset();
+  await call({ action: 'post', phone: '9841234567', status: 'safe', pin: '1111' });   // someone else got there first
+  assert.strictEqual((await call({ action: 'read', phone: '9841234567' })).body.error, 'pin needed');
+  const r = await share('9779841234567');
+  assert.ok(/PIN had been set/.test(r.body.text));
+  await say('I\'m safe');
+  const read = await call({ action: 'read', phone: '9841234567' });
+  assert.strictEqual(read.code, 200); assert.strictEqual(read.body.msgs.length, 2);
+  // and the website still can't put a PIN back on
+  assert.strictEqual((await call({ action: 'post', phone: '9841234567', status: 'safe', pin: '2222' })).body.pin, false);
+  assert.strictEqual((await call({ action: 'delete', phone: '9841234567', pin: '1111' })).body.error, 'no pin');
+});
+test('Telegram: only the owner sets or removes a PIN; /safe_clear deletes everything', async () => {
+  reset();
+  await share('9779841234567');
+  await say('I\'m safe');
+  assert.ok(/PIN set/.test((await say('/safe_pin 4821')).body.text));
+  assert.ok(![...kv.values()].join(' ').includes('4821'), 'PIN stored in clear');
+  assert.strictEqual((await call({ action: 'read', phone: '9841234567' })).body.error, 'pin needed');
+  assert.strictEqual((await call({ action: 'read', phone: '9841234567', pin: '4821' })).body.msgs.length, 1);
+  assert.ok(/4 to 6 digits/.test((await say('/safe_pin 12')).body.text));
+  assert.ok(/removed/.test((await say('/safe_pin off')).body.text));
+  assert.strictEqual((await call({ action: 'read', phone: '9841234567' })).code, 200);
+  assert.ok(/deleted/.test((await say('/safe_clear')).body.text));
+  assert.strictEqual((await call({ action: 'read', phone: '9841234567' })).body.found, false);
+});
+test('Telegram: /note goes on the newest verified message, never on a website one', async () => {
+  reset();
+  await share('9779841234567');
+  assert.ok(/status first/.test((await say('/note At school')).body.text));
+  await say('I\'m safe');
+  await call({ action: 'post', phone: '9841234567', status: 'help' });
+  assert.ok(/Note added/.test((await say('/note At the school in Dhunche https://x.example')).body.text));
+  const m = (await call({ action: 'read', phone: '9841234567' })).body.msgs;
+  assert.strictEqual(m[0].note, ''); assert.strictEqual(m[1].note, 'At the school in Dhunche');
+});
+test('Telegram: commands that need a proven number ask for it first, and /safe_forget unlinks', async () => {
+  reset();
+  for (const c of ['/note hi', '/safe_pin 4821', '/safe_clear']) assert.strictEqual(btns(await say(c))[0].request_contact, true, c);
+  await share('9779841234567');
+  assert.strictEqual(btns(await say('/safe'))[0].text, 'I\'m safe');
+  assert.ok(/no longer knows/.test((await say('/safe_forget')).body.text));
+  assert.strictEqual(btns(await say('/safe'))[0].request_contact, true);
+});
+test('Telegram: the site\'s Nepali link sets Nepali, and groups are told to use a private chat', async () => {
+  reset();
+  let r = await say('/start safe_ne');
+  assert.strictEqual(btns(r)[0].text, 'मेरो फोन नम्बर साझा गर्नुहोस्');
+  r = await share('9779841234567');
+  assert.strictEqual(btns(r)[0].text, 'म सुरक्षित छु');
+  r = await tg({ message_id: 1, chat: { id: -100, type: 'group' }, from: { id: ME }, text: '/safe' });
+  assert.ok(/private chat/.test(r.body.text));
+  assert.ok(![...kv.keys()].some(k => k.startsWith('safetg:t_-100')));
+});
+test('Telegram: alert commands and stray text still go where they did', async () => {
+  reset();
+  assert.ok(/warnings/.test((await say('/help')).body.text));
+  assert.deepStrictEqual((await say('hello')).body, { ok: true });
+  assert.strictEqual(SAFETG.wants({ chat: { type: 'private' }, text: 'I\'m safe' }), true);
+  assert.strictEqual(SAFETG.wants({ chat: { type: 'group' }, text: 'I\'m safe' }), false);
+  assert.strictEqual(SAFETG.wants({ chat: { type: 'group' }, contact: {} }), false);
+  assert.strictEqual((await tg(dm({ text: '/safe' }), { secret: 'wrong' })).code, 401);
 });
 
 /* ---------- limits ---------- */
