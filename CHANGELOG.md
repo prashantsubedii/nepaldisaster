@@ -5,6 +5,12 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- New page, Safety guides (/prepare), linked from More: what to do in an earthquake (drop, cover, hold on, with
+  pictures, and what to do in bed, outdoors, in a vehicle or a wheelchair), the warning signs of a landslide, how to
+  stay safe in a flood, a go-bag checklist that remembers ticks on the phone, and the national emergency numbers. In
+  English and Nepali, printable, and kept for offline use with the rest of the site. Every step comes from IFRC key
+  messages, NSET's go-bag list or WHO flood advice, listed on the page; the drawings are made for the site. The Nepali
+  text needs a Nepali speaker's check before it is promoted.
 - The Rescued persons page now opens in about a third of a second instead of waiting 6 seconds or more. The official
   NDRRMA list is 2 MB and takes around 8 seconds to arrive, and the page used to wait for it before showing the saved
   copy. It now shows the saved copy at once and swaps in the live list (and redraws) when it arrives.
