@@ -25,10 +25,16 @@
       note: 'Short note (optional)', notePh: 'For example: At the school in Dhunche with Ama.',
       left: function (n) { return n + ' characters left'; },
       pin: 'PIN (optional, 4 to 6 digits)',
-      pinHint: 'With a PIN, only people you tell it to can read or add messages. Without one, anyone who knows your number can. Set it with your first message; it can\'t be added later.',
+      pinHint: 'With a PIN, only people you tell it to can read or add messages. Without one, anyone who knows your number can. Set it with your first message; after that, only the number\'s confirmed owner can change it, on Telegram.',
       send: 'Leave message',
-      saved: 'Saved. Anyone who knows your number can now read it. Tell your family to look it up on nepaldisaster.com/safe.',
-      savedPin: 'Saved. Anyone who knows your number and PIN can now read it. Tell your family to look it up on nepaldisaster.com/safe.',
+      saved: 'Saved. Anyone who knows your number can now read it. Tell your family to look it up on nepaldisaster.com/safe. It shows as not verified, because this website can\'t confirm the number is yours.',
+      savedPin: 'Saved. Anyone who knows your number and PIN can now read it. Tell your family to look it up on nepaldisaster.com/safe. It shows as not verified, because this website can\'t confirm the number is yours.',
+      tgH: 'Leave a verified message with Telegram',
+      tgP: 'Share your number with our Telegram bot and Telegram confirms it is yours. Your message then shows as verified, and nobody else can lock your number with a PIN.',
+      tgBtn: 'Open in Telegram',
+      ver: 'Verified: sent from this number\'s Telegram',
+      unver: 'Not verified: anyone who knows this number could have written this',
+      ownerNote: 'This number\'s owner has confirmed it on Telegram. Trust the verified messages; the others were left on this website and could be from anyone.',
       pinSkipped: 'Saved. This number already had messages without a PIN, so no PIN was set.',
       smsH: 'No internet? Send a text instead',
       smsP: 'This opens your text messages with the same words, ready for you to choose who gets it.',
@@ -49,6 +55,7 @@
         'Messages are kept for 30 days, then deleted. Each number keeps its 10 newest messages.',
         'We don\'t keep the phone number itself, only a coded form of it. There is no list and no search: a message can be found only with the exact number.',
         'Without a PIN, write only what you are happy for anyone who knows your number to read.',
+        'The website can\'t check who owns a number, so messages left here show as not verified. Messages sent through our Telegram bot show as verified, because Telegram confirms the number belongs to the sender. If a message matters, call them too when the lines come back.',
         'This is not the official missing persons list. To report someone missing, call Police on 100 or the Nepal Red Cross family tracing service.',
         'The idea comes from Japan\'s disaster message board (171), used after every big earthquake there.'
       ]
@@ -65,10 +72,16 @@
       note: 'छोटो टिप्पणी (ऐच्छिक)', notePh: 'जस्तै: धुन्चेको स्कूलमा आमासँग छु।',
       left: function (n) { return n + ' अक्षर बाँकी'; },
       pin: 'पिन (ऐच्छिक, ४ देखि ६ अङ्क)',
-      pinHint: 'पिन राखे, तपाईंले भनेका मानिसले मात्र सन्देश पढ्न वा थप्न सक्छन्। पिन नराखे तपाईंको नम्बर थाहा भएजो कोहीले पढ्न सक्छ। पिन पहिलो सन्देशसँगै राख्नुपर्छ, पछि थप्न मिल्दैन।',
+      pinHint: 'पिन राखे, तपाईंले भनेका मानिसले मात्र सन्देश पढ्न वा थप्न सक्छन्। पिन नराखे तपाईंको नम्बर थाहा भएजो कोहीले पढ्न सक्छ। पिन पहिलो सन्देशसँगै राख्नुपर्छ, त्यसपछि नम्बरको पुष्टि भएको धनीले मात्र टेलिग्राममा बदल्न सक्छ।',
       send: 'सन्देश छोड्नुहोस्',
-      saved: 'सुरक्षित भयो। तपाईंको नम्बर थाहा भएजो कोहीले अब पढ्न सक्छ। परिवारलाई nepaldisaster.com/safe मा हेर्न भन्नुहोस्।',
-      savedPin: 'सुरक्षित भयो। तपाईंको नम्बर र पिन थाहा भएकाले अब पढ्न सक्छन्। परिवारलाई nepaldisaster.com/safe मा हेर्न भन्नुहोस्।',
+      saved: 'सुरक्षित भयो। तपाईंको नम्बर थाहा भएजो कोहीले अब पढ्न सक्छ। परिवारलाई nepaldisaster.com/safe मा हेर्न भन्नुहोस्। यो वेबसाइटले नम्बर तपाईंकै हो भनी पुष्टि गर्न नसक्ने भएकाले सन्देश "पुष्टि नभएको" देखिन्छ।',
+      savedPin: 'सुरक्षित भयो। तपाईंको नम्बर र पिन थाहा भएकाले अब पढ्न सक्छन्। परिवारलाई nepaldisaster.com/safe मा हेर्न भन्नुहोस्। यो वेबसाइटले नम्बर तपाईंकै हो भनी पुष्टि गर्न नसक्ने भएकाले सन्देश "पुष्टि नभएको" देखिन्छ।',
+      tgH: 'टेलिग्रामबाट पुष्टि भएको सन्देश छोड्नुहोस्',
+      tgP: 'हाम्रो टेलिग्राम बटसँग आफ्नो नम्बर साझा गर्नुहोस्, टेलिग्रामले त्यो तपाईंकै हो भनी पुष्टि गर्छ। त्यसपछि तपाईंको सन्देश पुष्टि भएको देखिन्छ, र अरू कसैले तपाईंको नम्बरमा पिन लगाएर रोक्न सक्दैन।',
+      tgBtn: 'टेलिग्राममा खोल्नुहोस्',
+      ver: 'पुष्टि भएको: यही नम्बरको टेलिग्रामबाट पठाइएको',
+      unver: 'पुष्टि नभएको: यो नम्बर थाहा भएजो कोहीले लेखेको हुन सक्छ',
+      ownerNote: 'यो नम्बरको धनीले टेलिग्राममा नम्बर पुष्टि गर्नुभएको छ। पुष्टि भएका सन्देशमा भरोसा गर्नुहोस्; अरू यो वेबसाइटमा छोडिएका हुन् र जो कोहीका हुन सक्छन्।',
       pinSkipped: 'सुरक्षित भयो। यो नम्बरमा पहिल्यै पिनबिनाका सन्देश थिए, त्यसैले पिन राखिएन।',
       smsH: 'इन्टरनेट छैन? एसएमएस पठाउनुहोस्',
       smsP: 'यसले उही शब्दसहित तपाईंको एसएमएस खोल्छ, कसलाई पठाउने तपाईं आफैं छान्नुहोस्।',
@@ -89,6 +102,7 @@
         'सन्देश ३० दिनसम्म रहन्छन्, त्यसपछि मेटिन्छन्। हरेक नम्बरमा पछिल्ला १० सन्देश रहन्छन्।',
         'हामी फोन नम्बर आफैं राख्दैनौं, त्यसको सङ्केत मात्र राख्छौं। कुनै सूची वा खोज छैन: ठ्याक्कै नम्बर थाहा भएमा मात्र सन्देश भेटिन्छ।',
         'पिन नराखे, तपाईंको नम्बर थाहा भएजो कोहीले पढे पनि हुने कुरा मात्र लेख्नुहोस्।',
+        'वेबसाइटले नम्बर कसको हो भनी जाँच्न सक्दैन, त्यसैले यहाँ छोडिएका सन्देश "पुष्टि नभएको" देखिन्छन्। हाम्रो टेलिग्राम बटबाट पठाइएका सन्देश "पुष्टि भएको" देखिन्छन्, किनकि टेलिग्रामले नम्बर पठाउनेकै हो भनी पुष्टि गर्छ। सन्देश महत्त्वपूर्ण भए लाइन खुलेपछि फोन पनि गर्नुहोस्।',
         'यो बेपत्ता व्यक्तिको आधिकारिक सूची होइन। कोही बेपत्ता भएको खबर गर्न प्रहरी १०० वा नेपाल रेडक्रसको पारिवारिक खोज सेवामा सम्पर्क गर्नुहोस्।',
         'यो विचार जापानको विपद् सन्देश बोर्ड (१७१) बाट लिइएको हो, जुन त्यहाँ हरेक ठूलो भूकम्पपछि चल्छ।'
       ]
@@ -112,6 +126,7 @@
   var asciiDigits = function (s) { return String(s || '').replace(/[०-९]/g, function (d) { return String('०१२३४५६७८९'.indexOf(d)); }); };
 
   var districts = [];
+  var tgBot = '';   // the Telegram bot's @name, from /api/subscribe when the bot is set up
   // Form state survives a language switch (render() rebuilds the page).
   var S = {
     phone: '', status: 'safe', district: '', note: '', pin: '',
@@ -164,7 +179,7 @@
     api({ action: 'read', phone: asciiDigits(S.qPhone), pin: pin || undefined })
       .then(function (j) {
         if (j.ok) {
-          S.result = { phone: S.qPhone.trim(), msgs: j.msgs || [] };
+          S.result = { phone: S.qPhone.trim(), msgs: j.msgs || [], owner: !!j.owner };
           S.canDelete = !!(j.pin && pin && j.msgs && j.msgs.length);
           S.qMsg = j.found ? '' : t('none'); S.qKind = '';
         } else { S.qMsg = errText(j); S.qKind = 'warn'; }
@@ -233,6 +248,10 @@
         field('safePin', t('pin'), pin, t('pinHint')),
         el('div', { class: 'asu__inline' }, [send]),
         S.msg ? el('p', { class: 'asu__msg' + (S.msgKind ? ' asu__msg--' + S.msgKind : ''), role: 'status', text: S.msg }) : null,
+        tgBot ? el('h3', { class: 'asu__h', text: t('tgH') }) : null,
+        tgBot ? el('p', { class: 'asu__note', text: t('tgP') }) : null,
+        tgBot ? el('div', { class: 'asu__inline' }, [el('a', { class: 'btn btn--ghost', rel: 'noopener', target: '_blank',
+          href: 'https://t.me/' + tgBot + '?start=safe_' + L, text: t('tgBtn') })]) : null,
         el('h3', { class: 'asu__h', text: t('smsH') }),
         el('p', { class: 'asu__note', text: t('smsP') }),
         el('div', { class: 'asu__inline' }, [sms])
@@ -254,9 +273,11 @@
         return el('li', { class: 'safe__m safe__m--' + (m.status === 'help' ? 'help' : 'ok') }, [
           el('p', { class: 'safe__mst', text: st }),
           el('p', { class: 'safe__mmeta', text: [when(m.t), m.district ? dName(m.district) : ''].filter(Boolean).join(' · ') }),
-          m.note ? el('p', { class: 'safe__mnote', text: m.note }) : null
+          m.note ? el('p', { class: 'safe__mnote', text: m.note }) : null,
+          el('p', { class: 'safe__mv vbadge' + (m.verified ? '' : ' un'), text: m.verified ? t('ver') : t('unver') })
         ]);
       })));
+      if (S.result.owner && S.result.msgs.some(function (m) { return !m.verified; })) out.push(el('p', { class: 'asu__note', role: 'note', text: t('ownerNote') }));
       if (S.canDelete) {
         var d = el('button', { type: 'button', class: 'btn btn--ghost btn--sm', text: t('del'), on: { click: del } });
         d.disabled = S.qBusy;
@@ -284,6 +305,8 @@
   render();
   fetch('/api/subscribe').then(function (r) { return r.json(); }).then(function (j) {
     districts = (j && j.districts) || [];
+    var b = j && j.telegram && j.telegram.bot;
+    tgBot = typeof b === 'string' && /^[A-Za-z0-9_]{5,32}$/.test(b) ? b : '';
     render();
   }).catch(function () {});
   new MutationObserver(function () { if (!S.busy && !S.qBusy) render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

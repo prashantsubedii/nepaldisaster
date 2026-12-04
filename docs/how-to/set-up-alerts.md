@@ -30,7 +30,7 @@ Keep the same pair for good: changing it drops every browser that already signed
 1. In Telegram, open @BotFather, send `/newbot`, and pick a name and a username ending in `bot`.
    BotFather replies with a token.
 2. Optional: `/setcommands` with
-   `district - Follow a district`, `river - Follow a river station`, `list - What you follow`,
+   `safe - Leave a verified I'm safe message`, `district - Follow a district`, `river - Follow a river station`, `list - What you follow`,
    `remove - Stop one`, `stop - Stop all and delete`, `nepali - नेपाली`, `english - English`.
 3. Add the variables:
 
