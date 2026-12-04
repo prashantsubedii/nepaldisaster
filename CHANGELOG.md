@@ -5,6 +5,11 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Home page: a "Top story" card now sits under the status card, so the page opens on a photo. It shows the newest
+  story from the last seven days that has a real picture, with the headline first and then the outlet's logo and
+  name; it links to the outlet's own page. If no story has a picture, nothing is shown. Pictures that are an
+  outlet's placeholder or logo are no longer used anywhere on the site. The short Recent event card also has a slot
+  for one credited photo, shown only when the event record carries a picture and its credit (none does yet).
 - Highway page: a map of Nepal now draws every route in its status colour (closed thick red, one-way dashed
   amber, caution thin amber, open thin grey), follows the filter chips, and tapping a route shows its reason.
   The lines are schematic, placed from the named towns, and the page says so. When the route table is more than

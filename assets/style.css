@@ -3874,6 +3874,23 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
 @media (max-width: 400px){ .wx-day{ padding: 8px 2px 6px; font-size: 0.6875rem; } .wx-day__ic svg{ width: 26px; height: 26px; } .wx-card__days{ gap: 4px; } }
 
 /* =========================================================================
+   Home: top story with a picture, and the event card photo slot (4 Dec 2026)
+   ========================================================================= */
+.tstory{ display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 16px; padding: 12px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 18px; color: var(--ink); text-decoration: none; transition: border-color 160ms var(--ease); }
+.tstory:hover{ border-color: var(--rule-2); }
+.tstory:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; transition: none; }
+.pic--story{ aspect-ratio: 16 / 9; width: 100%; }
+.tstory__b{ display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tstory__eye{ font-size: 0.75rem; font-weight: 500; color: var(--crimson); }
+.tstory__t{ font-size: clamp(1.0625rem, 2.2vw, 1.375rem); font-weight: 500; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tstory__m{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.8125rem; color: var(--muted); }
+@media (max-width: 640px){ .tstory{ grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 10px; } .tstory__t{ font-size: 0.9375rem; -webkit-line-clamp: 4; } }
+.rwarn__fig{ margin: 10px 0 12px; max-width: 420px; }
+.rwarn__fig img{ display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-md); background: var(--paper-3); }
+.rwarn__fig figcaption{ margin-top: 4px; font-size: 0.75rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce){ .tstory{ transition: none; } }
+
+/* =========================================================================
    Part 29: Header and navigation (2 Dec 2026)
    One bar on desktop. On phones a slim top bar plus a bottom tab bar. A
    "More" panel holds the sections that are not in the main bar. Replaces the
