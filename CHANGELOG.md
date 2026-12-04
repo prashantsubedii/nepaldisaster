@@ -5,6 +5,9 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Phone tap targets: "Read at original source", "Open full map", "Back to home", the bank-detail "Copy" buttons and the
+  "Leaflet" map credit link are now at least 24 px tall (32 px for the first four where there is room), so they are
+  easier to hit with a thumb. Nothing else about them changes.
 - Story pictures: a story now always shows a picture. If the outlet's own picture is missing, blocked, or fails to
   load, a small drawing for the topic (flood, landslide, road, earthquake, or a news page) is shown with the outlet's
   logo in the corner, instead of a plain grey letter. The drawings are part of the page, so they cannot fail to load.

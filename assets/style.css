@@ -3910,6 +3910,14 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
 .pic__art--road{ color: var(--watch); }
 
 /* =========================================================================
+   Tap targets: the small links and buttons are at least 24 px tall (4 Dec 2026)
+   ========================================================================= */
+.fdet-back, .hsec__more{ display: inline-flex; align-items: center; min-height: 32px; }
+.news__read{ display: inline-flex; align-items: center; min-height: 24px; }
+.copybtn{ min-height: 32px; min-width: 44px; padding: 3px 12px; }
+.leaflet-control-attribution a{ display: inline-block; padding: 6px 3px; margin: -6px -3px; }
+
+/* =========================================================================
    Part 29: Header and navigation (2 Dec 2026)
    One bar on desktop. On phones a slim top bar plus a bottom tab bar. A
    "More" panel holds the sections that are not in the main bar. Replaces the
