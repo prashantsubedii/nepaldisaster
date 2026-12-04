@@ -26,6 +26,9 @@ const CACHE_KEY = 'cache:warnings:v2';   // v2: stations + districts carry lat/l
 const DIST_KEY = 'cache:bipad:districts:v1';
 const TTL = 30;             // re-check BIPAD at most every 30 s (was 15 min)
 const STALE = 12 * 3600;    // keep a stale copy up to 12h for fallback
+// BIPAD takes 2-5 s to answer. A normal request returns a copy under 15 minutes old at once (it carries its
+// own time, shown as "N min ago"); the page then asks with ?refresh=1, which waits for BIPAD and renews it.
+const FAST = 15 * 60 * 1000;
 
 const UA = { 'User-Agent': 'nepaldisaster.com/1.0', Accept: 'application/json' };
 
@@ -56,10 +59,11 @@ module.exports = async (req, res) => {
   // Browsers never keep a copy; the CDN keeps one for 15 s and keeps serving it
   // while it fetches a fresh one in the background, so nobody waits on BIPAD's
   // ~3 s response and nothing shown is more than about a minute old.
-  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15, stale-while-revalidate=60');
+  const refresh = req.query && req.query.refresh === '1';
+  res.setHeader('Cache-Control', refresh ? 'no-store' : 'public, max-age=0, s-maxage=15, stale-while-revalidate=900');
   try {
     const c = await cmd(['GET', CACHE_KEY]);
-    if (c) { const j = JSON.parse(c); if (Date.now() - j.at < TTL * 1000) { res.status(200).json(j); return; } }
+    if (c) { const j = JSON.parse(c); const age = Date.now() - j.at; if (age < TTL * 1000 || (!refresh && age < FAST && !j.error)) { res.status(200).json(j); return; } }
   } catch (_) { /* KV not configured — just fetch live */ }
   try {
     const payload = await fresh();

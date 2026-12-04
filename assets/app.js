@@ -1429,10 +1429,17 @@ async function _warnDirect(){
 }
 async function fetchDistrictWarnings(){
   let j=null;
+  // The server answers at once with the copy it has (its time shown as "N min ago"); if that copy is over
+  // 45 s old, a second request asks it to re-read BIPAD, which takes a few seconds that nothing here waits for.
   try{
     const r=await fetch("/api/warnings",{signal:AbortSignal.timeout(9000)});
     if(r.ok) j=await r.json();
   }catch(_){ /* offline or endpoint unavailable */ }
+  if(j && Array.isArray(j.districts) && !j.error && j.at && Date.now()-j.at>45000){
+    fetch("/api/warnings?refresh=1",{signal:AbortSignal.timeout(20000)}).then(r=>r.ok?r.json():null).then(x=>{
+      if(x && Array.isArray(x.districts) && !x.error){ LIVE_WARN=x; renderTodayWarningsSection(); renderSituation(); renderWarnMap(); renderHome(); }
+    }).catch(()=>{});
+  }
   // A working feed with no alerts is a real answer ("no district warnings"),
   // not an outage. Only a missing payload or an explicit error is a failure.
   const usable=x=>x && Array.isArray(x.districts) && !x.error;
@@ -1947,12 +1954,16 @@ async function _monMountCharts(){
 }
 const MON_SOURCE_OLD=30*60000;   // a source silent for 30 min gets a visible note
 async function fetchMonitor(){
-  try{
-    const r=await fetch("/api/monitor",{signal:AbortSignal.timeout(30000)});
-    if(r.ok){ const j=await r.json(); if(j && j.rivers) LIVE_MON=j; }
-  }catch(_){ /* offline: keep the last copy, its times show its age */ }
+  const get=async u=>{ const r=await fetch(u,{signal:AbortSignal.timeout(30000)}); if(!r.ok) throw 0; const j=await r.json(); if(!(j&&j.rivers)) throw 0; return j; };
+  // 1. what the server has now: answers at once, with the time it was read, shown as "N min ago"
+  try{ LIVE_MON=await get("/api/monitor"); }catch(_){ /* offline: keep the last copy, its times show its age */ }
   LIVE_MON_TRIED=true;
   renderMonitor(); renderHome();
+  // 2. if that copy is over a minute old, ask the server to re-read the sources. It waits for them
+  //    (about 5 s); nothing on the page does, and the figures update when it answers.
+  if(!LIVE_MON || !LIVE_MON.rivers.at || Date.now()-LIVE_MON.rivers.at>60000){
+    try{ LIVE_MON=await get("/api/monitor?refresh=1"); renderMonitor(); renderHome(); }catch(_){}
+  }
 }
 function _monAgo(ts){
   if(!ts) return "";
@@ -2131,7 +2142,14 @@ let _homeLast=null, _calmPlayed=false;
 /* LAST CONFIRMED STATUS. When no live feed answers (no signal), the card still says it cannot confirm
    the situation, and adds what this device last confirmed and how long ago, so nobody reads an old
    "calm" as today's. Saved only from a status worked out from live feeds. */
-function _saveOk(h){ try{ localStorage.setItem("nd.lastok",JSON.stringify({t:Math.max(LIVE_MON?LIVE_MON.at:0,LIVE_WARN?LIVE_WARN.at:0)||Date.now(),h:String(h)})); }catch(_){} }
+/* When the figures behind the home card were read: the OLDER of the river reading and the district alerts.
+   (The envelope time of /api/monitor is "now", so it is not used: a copy served from the server's store
+   keeps its own time, and the card must show that.) */
+function _homeAt(){
+  const a=[LIVE_MON&&LIVE_MON.rivers&&LIVE_MON.rivers.at, LIVE_WARN&&LIVE_WARN.at].filter(Boolean);
+  return a.length?Math.min.apply(null,a):0;
+}
+function _saveOk(h){ try{ localStorage.setItem("nd.lastok",JSON.stringify({t:_homeAt()||Date.now(),h:String(h)})); }catch(_){} }
 function _lastOk(){ try{ const o=JSON.parse(localStorage.getItem("nd.lastok")||"null"); return o&&o.t&&o.h?o:null; }catch(_){ return null; } }
 /* One icon per level, different shape AND size, so the level reads without
    colour: ✓ calm (circle), ▲ warning (triangle), ◆ danger (diamond, largest),
@@ -2189,7 +2207,7 @@ function renderHome(){
   } else if(S.level!=="loading"){
     acts=`<div class="now__cta"><a class="btn" href="alerts.html">${esc(t("home.cta.map"))}</a><a class="btn" href="#helplines">${esc(t("home.cta.help"))}</a></div>`;
   }
-  const at=Math.max(LIVE_MON?LIVE_MON.at:0, LIVE_WARN?LIVE_WARN.at:0);
+  const at=_homeAt();
   const changed=_homeLast!==null && _homeLast!==S.level && S.level!=="loading"; _homeLast=S.level;
   const play=S.level==="calm" && !_calmPlayed; if(play) _calmPlayed=true;
   root.innerHTML=`<div class="wrap"><div class="now__card now--${S.level}${changed?" now--changed":""}${play?" now--play":""}">

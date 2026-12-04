@@ -14,6 +14,10 @@ const M = require('../lib/monitor');
 
 const TTL = 60;            // re-check each source at most once a minute
 const KEEP = 24 * 3600;    // keep the last good copy for a day
+// BIPAD itself takes about 5 s to answer, so a page must never wait for it. A normal request returns the
+// last good copy at once if it is under 15 minutes old (its own time travels with it, and the page shows
+// "N min ago"). The page then asks again with ?refresh=1, which does wait for the sources and renews the copy.
+const FAST = 15 * 60 * 1000;
 
 const JSON_UA = { 'User-Agent': 'nepaldisaster.com/1.0', Accept: 'application/json' };
 // The NSC site rejects requests that don't look like a browser.
@@ -53,11 +57,12 @@ const SOURCES = {
   }
 };
 
-async function getSource(id, now) {
+async function getSource(id, now, refresh) {
   const s = SOURCES[id];
   let cached = null;
   try { const c = await cmd(['GET', s.key]); if (c) cached = JSON.parse(c); } catch (_) { /* KV not configured */ }
   if (cached && now - cached.at < TTL * 1000) return cached;
+  if (cached && !refresh && now - cached.at < FAST) return cached;
   try {
     const items = await s.load(now);
     // An empty result from a source that normally has rows is a fault, not an all-clear.
@@ -72,8 +77,9 @@ async function getSource(id, now) {
 }
 
 module.exports = async (req, res) => {
-  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=60');
+  const refresh = req.query && req.query.refresh === '1';
+  res.setHeader('Cache-Control', refresh ? 'no-store' : 'public, max-age=0, s-maxage=30, stale-while-revalidate=900');
   const now = Date.now();
-  const [rivers, rain, quakes] = await Promise.all(Object.keys(SOURCES).map(id => getSource(id, now)));
+  const [rivers, rain, quakes] = await Promise.all(Object.keys(SOURCES).map(id => getSource(id, now, refresh)));
   res.status(200).json({ at: now, rivers, rain, quakes });
 };
