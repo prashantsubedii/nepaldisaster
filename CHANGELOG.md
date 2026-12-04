@@ -12,6 +12,14 @@ Notable changes to NepalDisaster.com, newest first. The format follows
   renewed since" once it has lapsed), one action line with an arrow up and away from the river, the census population
   of the alert area (labelled as not a count of people affected) and the source. Nothing is forecast. The warnings
   cache key moved to v3 because the data now carries start time, expiry and population.
+- Home page tiles on phones: the rain and earthquake maps now fill the card's width instead of sitting small on
+  the left with an empty right half. Past 184 px tall (wide phones, tablets) a map stops growing and sits centred.
+  The earthquake ring near the western border is no longer clipped. All four tiles share one spacing rhythm (14 px
+  above a picture, 12 px above the source line), and the detail line wraps between facts, never inside "24 Nov",
+  "10 days ago" or "0 at alert level", and never starts a line with "·". The map page panels are unchanged.
+- The Rescued persons page now opens in about a third of a second instead of waiting 6 seconds or more. The official
+  NDRRMA list is 2 MB and takes around 8 seconds to arrive, and the page used to wait for it before showing the saved
+  copy. It now shows the saved copy at once and swaps in the live list (and redraws) when it arrives.
 - Map page, "Rivers, rain and earthquakes now": each panel now has pictures, not only lists. Rivers show every
   station on the outline of Nepal (round = below warning, triangle = above warning, diamond = above danger, hollow =
   no recent reading) and each station row has a stage meter: a bar of green, amber and red zones with a marker
