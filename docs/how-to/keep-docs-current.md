@@ -5,7 +5,7 @@ documents it affects are updated in the same pull request.
 
 | If the pull request… | Update |
 |---|---|
-| Changes anything a reader or maintainer would notice | `CHANGELOG.md` → *Unreleased*: one plain sentence |
+| Changes anything a reader or maintainer would notice | A new file `changes/<branch-name>.md`: one plain sentence (not `CHANGELOG.md` itself, see `changes/README.md`) |
 | Adds, removes or changes an `api/` endpoint | `docs/reference/api.md` |
 | Adds a data source, or finds a source stale or changed | `docs/DATA_SOURCES.md` |
 | Changes how the site looks | `DESIGN_RULES.md` if a rule changes |
