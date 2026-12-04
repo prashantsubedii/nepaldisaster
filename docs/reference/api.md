@@ -34,6 +34,8 @@ Functions that wait on slow sources (`monitor`, `history`, `satrain`, `fires`) m
 ## Flood alert sign-up
 
 See `docs/how-to/set-up-alerts.md` and ADR-0011. Each endpoint answers "not switched on" until its keys are set.
+The three paths are one function, `api/alert.js`, reached through rewrites in `vercel.json`, because the free
+Vercel plan allows 12 functions per deployment. For the same reason `/api/logout` is served by `api/login.js`.
 
 | Endpoint | Purpose | Protection |
 |---|---|---|

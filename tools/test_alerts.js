@@ -230,11 +230,20 @@ process.env.TELEGRAM_BOT_TOKEN = '000:TEST';
 process.env.TELEGRAM_WEBHOOK_SECRET = 'webhook-secret-for-tests';
 process.env.TELEGRAM_BOT_USERNAME = 'TestAlertsBot';
 process.env.CRON_SECRET = 'cron-secret-for-tests';
-const subscribe = require('../api/subscribe');
-const telegram = require('../api/telegram');
-const notify = require('../api/notify');
+const alert = require('../api/alert');
+const via = fn => (req, res) => alert(Object.assign(req, { query: Object.assign({ fn }, req.query) }), res);
+const subscribe = via('subscribe'), telegram = via('telegram'), notify = via('notify');
 const SITE = { origin: 'https://www.nepaldisaster.com', 'x-forwarded-for': '203.0.113.9' };
 
+test('vercel.json routes the three public paths to the one alert function', async () => {
+  const v = require('../vercel.json');
+  ['subscribe', 'telegram', 'notify'].forEach(n => assert.ok(v.rewrites.some(r => r.source === '/api/' + n && r.destination === '/api/alert?fn=' + n), n));
+  assert.ok(v.functions['api/alert.js']);
+  const fs = require('fs');
+  assert.ok(fs.readdirSync(require('path').join(__dirname, '../api')).filter(f => f.endsWith('.js')).length <= 12, 'Vercel Hobby allows 12 functions');
+  const r = await call(alert, { method: 'GET', query: { fn: 'constructor' } });
+  assert.strictEqual(r.code, 404);
+});
 test('GET /api/subscribe reports what is switched on', async () => {
   resetWorld();
   const r = await call(subscribe, { method: 'GET' });

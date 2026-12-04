@@ -2,8 +2,8 @@
    get-alerts.html: choose districts or river stations, then get official
    warnings as browser notifications or from the Telegram bot.
 
-   Talks to /api/subscribe (see api/subscribe.js). Nothing here decides when
-   a warning goes out: that is api/notify.js and lib/alertrules.js, from DHM
+   Talks to /api/subscribe (see lib/alert-subscribe.js). Nothing here decides when
+   a warning goes out: that is lib/alert-notify.js and lib/alertrules.js, from DHM
    levels only. The page follows the site's language (the <html lang>
    attribute assets/app.js sets) and re-renders when it changes.
    ========================================================================= */
