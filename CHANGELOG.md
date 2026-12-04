@@ -5,13 +5,12 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
-- New warning screen. When a river is above its warning or danger mark, the home page and the alerts page show one
-  short card per district, built from what flood-warning research finds people want (where, how high, how long, what
-  to do): an outline map with the district marked, the station's gauge meter against its warning and danger marks with
-  a rising or falling arrow, a bar showing how long the feed's current reading lasts (about 25 minutes, or "not
-  renewed since" once it has lapsed), one action line with an arrow up and away from the river, the census population
-  of the alert area (labelled as not a count of people affected) and the source. Nothing is forecast. The warnings
-  cache key moved to v3 because the data now carries start time, expiry and population.
+- New page, Safety guides (/prepare), linked from More: what to do in an earthquake (drop, cover, hold on, with
+  pictures, and what to do in bed, outdoors, in a vehicle or a wheelchair), the warning signs of a landslide, how to
+  stay safe in a flood, a go-bag checklist that remembers ticks on the phone, and the national emergency numbers. In
+  English and Nepali, printable, and kept for offline use with the rest of the site. Every step comes from IFRC key
+  messages, NSET's go-bag list or WHO flood advice, listed on the page; the drawings are made for the site. The Nepali
+  text needs a Nepali speaker's check before it is promoted.
 - Home page tiles on phones: the rain and earthquake maps now fill the card's width instead of sitting small on
   the left with an empty right half. Past 184 px tall (wide phones, tablets) a map stops growing and sits centred.
   The earthquake ring near the western border is no longer clipped. All four tiles share one spacing rhythm (14 px
