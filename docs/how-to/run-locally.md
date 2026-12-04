@@ -30,5 +30,6 @@ loading or "last heard" states. That is enough for layout, text and translation 
 - `node tools/test_alerts.js`: alert sign-up tests. Every outside service is faked, so nothing is sent.
 - `node tools/test_relay.js`: relay kit texts. Checks every SMS fits (one in English, two in Nepali) and names the level, district, time and 1234.
 - `node tools/test_safe.js`: "I'm safe" message board tests (phone numbers, PINs, limits), with the KV store faked.
+- `node tools/test_travel.js`: Travel tonight. Checks every road's districts, night hours in Nepal time, and that a feed that did not answer never reads as "no warnings".
 - Look at every page you changed in light and dark at 1280 px, and in light at 375 px, in English
   and Nepali (see `DESIGN_RULES.md`, "How to check a change").

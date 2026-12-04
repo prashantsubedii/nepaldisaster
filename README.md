@@ -68,7 +68,7 @@ nepaldisaster/
 └── .github/workflows/          # Scheduled data refresh and deploy
 ```
 
-**Tests:** `node tools/test_monitor.js` checks the river, rain and earthquake parsers; `node tools/test_lite.js` checks the lite page; `node tools/test_alerts.js` checks alert sign-up with every outside service faked; `node tools/test_relay.js` checks the relay kit's SMS, read-aloud and notice texts; `node tools/test_safe.js` checks the "I'm safe" message board; `node tools/check_functions.js` checks that `api/` stays within Vercel Hobby's 12 functions.
+**Tests:** `node tools/test_monitor.js` checks the river, rain and earthquake parsers; `node tools/test_lite.js` checks the lite page; `node tools/test_alerts.js` checks alert sign-up with every outside service faked; `node tools/test_relay.js` checks the relay kit's SMS, read-aloud and notice texts; `node tools/test_safe.js` checks the "I'm safe" message board; `node tools/test_travel.js` checks the Travel tonight road check; `node tools/check_functions.js` checks that `api/` stays within Vercel Hobby's 12 functions.
 
 ---
 
