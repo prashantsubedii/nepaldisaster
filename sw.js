@@ -100,3 +100,52 @@ self.addEventListener('fetch', e => {
   if (/^\/(assets\/fonts|favicon)\//.test(url.pathname)) { e.respondWith(cacheFirst(req, RUN)); return; }
   if (/\.(js|css|json|png|jpg|jpeg|webp|svg|ico|woff2?)$/.test(url.pathname)) e.respondWith(networkFirst(req, RUN));
 });
+
+/* ---- Alert notifications (web push) ----
+   /api/notify sends an encrypted message only when an official DHM warning or danger level is crossed for a
+   district or river station this browser follows (see get-alerts.html). The browser decrypts it and hands it
+   here. Nothing is kept: the notification is shown and a tap opens the site. */
+self.addEventListener('push', e => {
+  let m = {};
+  try { m = e.data ? e.data.json() : {}; } catch (_) { m = {}; }
+  const title = String(m.title || 'Nepal disaster warning').slice(0, 120);
+  e.waitUntil(self.registration.showNotification(title, {
+    body: String(m.body || '').slice(0, 500),
+    tag: String(m.tag || 'nd-alert').slice(0, 64),
+    renotify: true,
+    requireInteraction: m.level === 2,
+    icon: '/favicon/favicon-192.png',
+    badge: '/favicon/favicon-96.png',
+    lang: /[\u0900-\u097F]/.test(title) ? 'ne' : 'en',
+    data: { url: typeof m.url === 'string' && m.url.charAt(0) === '/' && m.url.charAt(1) !== '/' ? m.url : '/alerts' }
+  }));
+});
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || '/alerts', self.location.origin).href;
+  e.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const w of wins) if (w.url === url && 'focus' in w) return w.focus();
+    return self.clients.openWindow(url);
+  })());
+});
+
+/* The browser renewed or dropped this subscription: re-send the topics under the new one, or forget it. */
+self.addEventListener('pushsubscriptionchange', e => {
+  e.waitUntil((async () => {
+    const old = e.oldSubscription;
+    if (!old) return;
+    const st = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'status', endpoint: old.endpoint }) }).then(r => r.json()).catch(() => null);
+    const topics = (st && st.topics) || [];
+    await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'remove', endpoint: old.endpoint }) }).catch(() => {});
+    if (!topics.length) return;
+    const cfg = await fetch('/api/subscribe').then(r => r.json()).catch(() => null);
+    if (!cfg || !cfg.push) return;
+    const b = cfg.push.publicKey.replace(/-/g, '+').replace(/_/g, '/');
+    const key = Uint8Array.from(atob(b + '='.repeat((4 - b.length % 4) % 4)), c => c.charCodeAt(0));
+    const sub = e.newSubscription || await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    const lang = st.lang === 'ne' ? 'ne' : 'en';
+    await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'save', subscription: sub.toJSON(), topics, lang }) });
+  })());
+});

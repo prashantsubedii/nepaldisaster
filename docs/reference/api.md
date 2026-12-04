@@ -31,6 +31,17 @@ Functions that wait on slow sources (`monitor`, `history`, `satrain`, `fires`) m
 | `POST /api/login` `{ email, password }` | Admin sign-in | Rate-limited; fails closed if the limiter is unreachable; generic errors |
 | `POST /api/logout` | Clears the session cookie | None needed |
 
+## Flood alert sign-up
+
+See `docs/how-to/set-up-alerts.md` and ADR-0011. Each endpoint answers "not switched on" until its keys are set.
+
+| Endpoint | Purpose | Protection |
+|---|---|---|
+| `GET /api/subscribe` | The push public key, the Telegram bot's name and the 77 districts | None needed; cached 5 min |
+| `POST /api/subscribe` `{ action: "save" \| "status" \| "remove", ... }` | Follow up to 5 districts or river stations by browser push, see them, or delete the sign-up | Same-site check; 10 requests a minute per IP; endpoint must be a known push service |
+| `POST /api/telegram` | Telegram bot webhook: `/district`, `/river`, `/list`, `/remove`, `/stop` | `X-Telegram-Bot-Api-Secret-Token` must match; 20 commands a minute per chat |
+| `GET /api/notify[?dry=1]` | Sends alerts for topics whose official level rose. `dry=1` only reports | `Authorization: Bearer CRON_SECRET`; 55 s lock; 10 messages a day per subscriber |
+
 ## Scheduled jobs
 
 `.github/workflows/refresh.yml` runs every hour at :07:

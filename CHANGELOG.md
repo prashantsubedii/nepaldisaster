@@ -16,6 +16,12 @@ Notable changes to NepalDisaster.com, newest first. The format follows
   The earthquake ring near the western border is no longer clipped. All four tiles share one spacing rhythm (14 px
   above a picture, 12 px above the source line), and the detail line wraps between facts, never inside "24 Nov",
   "10 days ago" or "0 at alert level", and never starts a line with "·". The map page panels are unchanged.
+- Flood alert sign-up (`/get-alerts`), switched off until the owner adds its keys
+  (`docs/how-to/set-up-alerts.md`). Visitors follow up to five districts or DHM river stations and get a
+  browser notification, or follow them through a Telegram bot. A message goes out only when an official
+  DHM warning or danger level is passed (BIPAD), only when the level rises, never as an "all clear", at
+  most once per run and 10 times a day per subscriber. Only the push endpoint or Telegram chat id, the
+  topics and the language are stored; turning alerts off deletes them.
 - The Rescued persons page now opens in about a third of a second instead of waiting 6 seconds or more. The official
   NDRRMA list is 2 MB and takes around 8 seconds to arrive, and the page used to wait for it before showing the saved
   copy. It now shows the saved copy at once and swaps in the live list (and redraws) when it arrives.
