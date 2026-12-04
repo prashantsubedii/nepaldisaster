@@ -3735,6 +3735,32 @@ div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px;
 
 
 /* =========================================================================
+   Highway page: route map, and a grey hero when the table is old (4 Dec 2026)
+   ========================================================================= */
+.hwhero--stale::before{ background: var(--muted); }
+.hwhero--stale .hwhero__n{ color: rgba(255,255,255,.55); }
+.hwm{ margin: 0 0 20px; padding: 14px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); }
+.hwm svg{ display: block; width: 100%; height: auto; max-height: 460px; }
+.hwm__land{ fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.4; }
+.hwm__prov{ fill: none; stroke: var(--rule-2); stroke-width: .8; }
+.hwm__r{ cursor: pointer; outline: none; }
+.hwm__hit{ fill: none; stroke: transparent; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+.hwm__l{ fill: none; stroke-linecap: round; stroke-linejoin: round; transition: opacity 160ms var(--ease); }
+.hwm__r--closed .hwm__l{ stroke: var(--danger); stroke-width: 5; }
+.hwm__r--oneway .hwm__l{ stroke: var(--watch); stroke-width: 4; stroke-dasharray: 9 6; stroke-linecap: butt; }
+.hwm__r--caution .hwm__l{ stroke: var(--watch); stroke-width: 2.2; }
+.hwm__r--open .hwm__l{ stroke: var(--muted); stroke-width: 2; opacity: .8; }
+.hwm__r.is-dim .hwm__l{ opacity: .15; }
+.hwm__r.is-sel .hwm__l, .hwm__r:focus-visible .hwm__l{ stroke-width: 8; }
+.hwm__cap{ margin: 10px 0 0; min-height: 3em; font-size: 0.875rem; color: var(--ink-2); }
+.hwm__key{ display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.8125rem; }
+.hwm__key li{ display: inline-flex; align-items: center; gap: 8px; }
+.hwm__key li::before{ content: ""; width: 26px; height: 0; border-top: 3px solid var(--muted); }
+.hwm__k--closed::before{ border-top: 5px solid var(--danger) !important; }
+.hwm__k--oneway::before{ border-top: 4px dashed var(--watch) !important; }
+.hwm__k--caution::before{ border-top: 2px solid var(--watch) !important; }
+.hwm__note{ margin: 8px 0 0; font-size: 0.75rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce){ .hwm__l{ transition: none; } }
    News pictures and outlet marks (3 Dec 2026)
    Picture first, then the headline, then who reported it (logo + name).
    A story with no picture, or one that fails to load, gets a quiet tile with
