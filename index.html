@@ -94,6 +94,15 @@
   </section>
   <section class="upd" id="updRoot" aria-label="Latest official update" hidden></section>
 
+  <!-- 1b. YOUR DISTRICT: pick a district (or use this device's location, optional, never stored or sent) and get
+       what is coming upstream, what to do, where to go and who to call (renderDistrictCard in app.js) -->
+  <section class="dcard" id="district" aria-labelledby="dcH">
+    <div class="wrap" id="districtRoot">
+      <div class="hsec__head"><h2 id="dcH" data-i18n="dc.h">Your district</h2></div>
+      <p class="dcard__intro" data-i18n="dc.intro">Choose your district to see the rivers upstream, what to do now and who to call.</p>
+    </div>
+  </section>
+
   <!-- 2. FOUR LIVE READINGS -->
   <section class="tiles" aria-label="Live readings">
     <div class="wrap tiles__grid" id="homeTiles"></div>
