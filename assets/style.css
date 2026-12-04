@@ -4075,3 +4075,16 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
    (the logo tagline was cut at the top and bottom in Nepali). */
 html[lang="ne"] .brand__sub{ line-height: 1.6; }
 html[lang="ne"] .news h3{ line-height: 1.5; }
+
+/* =========================================================================
+   Home tiles on phones: even spacing, pictures that fill the card (4 Dec 2026)
+   The map picture fills the card's content width; past 184 px tall (wide
+   phones, tablets) it stops growing and sits centred, never pushed to the
+   left with an empty right half. Every tile keeps the same rhythm: 6 px
+   between title, figure and detail, 14 px above a picture, 12 px above the
+   source line, so the four tiles line up with each other.
+   ========================================================================= */
+.tile .pv{ margin-top: 8px; }
+.tile .pv--tile svg{ max-height: 184px; overflow: visible; }
+.tile__src{ padding-top: 6px; }
+.tile__s{ text-wrap: pretty; }
