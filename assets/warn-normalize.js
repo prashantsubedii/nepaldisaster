@@ -70,6 +70,13 @@
     return null;
   }
 
+  function demog(a) {
+    try {
+      var o = typeof a.affectedDemography === 'string' ? JSON.parse(a.affectedDemography) : (a.affectedDemography || {});
+      return { pop: (+o.maleCount || 0) + (+o.femaleCount || 0), hh: +o.householdCount || 0 };
+    } catch (_) { return { pop: 0, hh: 0 }; }
+  }
+
   function normalize(rows, dIdx, now) {
     rows = rows || []; dIdx = dIdx || {}; now = now || Date.now();
     var within = function (h) {
@@ -90,7 +97,13 @@
       var f = fields(a), ts = Date.parse(a.createdOn || a.startedOn || '') || 0;
       var sev = sevOf(kind), crit = isCrit(f.status), p = pt(a);
 
-      var d = districts[sp.district] || { name: sp.district, sev: 'watch', crit: 0, river: 0, rain: 0, road: 0, ts: 0, _pts: [] };
+      var d = districts[sp.district] || { name: sp.district, sev: 'watch', crit: 0, river: 0, rain: 0, road: 0, ts: 0, from: 0, exp: 0, pop: 0, hh: 0, _pts: [] };
+      // When it began, when the feed says it lapses unless renewed (about 25 minutes after each reading),
+      // and how many people live in the area the alert covers (census figures carried on the alert).
+      var st = Date.parse(a.startedOn || a.createdOn || '') || 0, ex = Date.parse(a.expireOn || '') || 0, dm = demog(a);
+      if (st && (!d.from || st < d.from)) d.from = st;
+      if (ex > d.exp) d.exp = ex;
+      if (dm.pop > d.pop) { d.pop = dm.pop; d.hh = dm.hh; }
       d[kind] += 1;
       if (sev === 'danger') d.sev = 'danger';
       if (crit) d.crit += 1;
