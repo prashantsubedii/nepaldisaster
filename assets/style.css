@@ -3918,6 +3918,13 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
 .leaflet-control-attribution a{ display: inline-block; padding: 6px 3px; margin: -6px -3px; }
 
 /* =========================================================================
+   File photos on stories that have no picture of their own (4 Dec 2026)
+   ========================================================================= */
+.pic__file{ position: absolute; left: 0; bottom: 0; padding: 1px 6px; font-size: 0.625rem; line-height: 1.5; color: #fff; background: rgba(0,0,0,0.62); border-top-right-radius: 4px; }
+.pic--row .pic__file{ font-size: 0.5625rem; padding: 0 4px; }
+.stock-credits{ grid-column: 1 / -1; margin: 10px 0 0; font-size: 0.75rem; color: var(--muted); }
+
+/* =========================================================================
    Part 29: Header and navigation (2 Dec 2026)
    One bar on desktop. On phones a slim top bar plus a bottom tab bar. A
    "More" panel holds the sections that are not in the main bar. Replaces the

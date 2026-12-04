@@ -1108,7 +1108,7 @@ document.addEventListener("error", e=>{
     case "hl": if(img.parentNode) img.parentNode.innerHTML=window.__hlfallback(img); break;
     case "avatar": { img.style.display="none"; const ph=img.parentNode&&img.parentNode.querySelector(".person__ph"); if(ph){ ph.hidden=false; ph.style.display="grid"; } break; }
     case "qr": { img.style.display="none"; const fb=document.getElementById("qrFallback"); if(fb) fb.style.display="block"; break; }
-    case "newsimg": { const box=img.closest(".pic"); if(box){ box.classList.add("pic--tile"); img.remove(); box.insertAdjacentHTML("beforeend", _picTile(box.dataset.topic,box.dataset.host,box.dataset.name)); } break; }
+    case "newsimg": { const box=img.closest(".pic"); if(box){ box.classList.add("pic--tile"); img.remove(); box.insertAdjacentHTML("beforeend", _picTile(box.dataset.topic,box.dataset.host,box.dataset.name)); const c=box.closest("#mediaBody,#newsGrid"); if(c&&_TOPIC_PHOTO[box.dataset.topic]&&!c.querySelector(".stock-credits")) c.insertAdjacentHTML("beforeend",_stockCredits()); } break; }
     case "srclogo": { const l=img.closest(".src__logo"); if(l) l.textContent=img.dataset.letter||"?"; break; }
     case "htlthumb": img.style.display="none"; break;
     case "npopthumb": { const box=img.closest(".npop__thumb"); if(box) box.remove(); break; }
@@ -1143,8 +1143,25 @@ function _topicOf(title){
   const m=_MEDIA_TOPICS.find(([,,re])=>re.test(String(title||"")));
   return m?m[0]:"news";
 }
+/* FILE PHOTOS. A story with no picture of its own gets a real, openly licensed photo for its topic,
+   saved in assets/topic/ (from Wikimedia Commons) and always marked "File photo" so it is never read
+   as the story's own picture. Credits are printed under the list. Headlines on no topic keep a drawing. */
+const _TOPIC_PHOTO={
+  flood:{cap:"File photo: Nepal glacier flood, Aug 2026 (satellite)", by:"ESA, CC BY-SA 3.0 IGO"},
+  landslide:{cap:"File photo: landslide, Tuinkhola, Nepal", by:"Gunjan Raj Giri, CC BY 3.0"},
+  road:{cap:"File photo: Prithvi Highway, Nepal", by:"Anup Sadi, CC BY-SA 4.0"},
+  quake:{cap:"File photo: Nepal earthquake, 2015", by:"Punya, CC BY-SA 4.0"}
+};
+function _stockCredits(){
+  return `<p class="stock-credits">${esc(t("pic.credits"))} ${Object.keys(_TOPIC_PHOTO).map(k=>`${esc(t("topic."+k))}: ${esc(_TOPIC_PHOTO[k].by)}`).join(" · ")}. Wikimedia Commons.</p>`;
+}
 function _picTile(topic,host,name){
   const f=LOGO_MAP&&host&&LOGO_MAP[host];
+  const ph=_TOPIC_PHOTO[topic];
+  if(ph){
+    const mark=f?`<img class="pic__logo" src="assets/logos/${esc(f)}" alt="">`:"";
+    return `<img class="pic__stock" src="assets/topic/${esc(topic)}.jpg" alt="" title="${esc(ph.cap)}" loading="lazy" decoding="async"><span class="pic__file" aria-hidden="true">${esc(t("pic.file"))}</span>${mark}`;
+  }
   const d=_TOPIC_ART[topic]||_TOPIC_ART.news;
   const mark=f?`<img class="pic__logo" src="assets/logos/${esc(f)}" alt="">`
     :`<span class="pic__letter" aria-hidden="true">${esc(String(name||"?").replace(/^the\s+/i,"").charAt(0).toUpperCase())}</span>`;
@@ -1247,6 +1264,7 @@ function renderMedia(){
     return `<${tag}>${_pic(g.img,g.host,lead,"pic--row",g.title)}<span class="media__t">${esc(g.title)}</span><span class="media__m">${_outletMark(g.host,lead)}${more}<span class="media__d mono">${esc(day)}</span></span></${g.url?"a":"div"}>`;
   }).join("")
   + (list.length?"":`<p class="media__load mono">${esc(t("media.none"))}</p>`)
+  + (shown.some(g=>!_okImg(g.img)&&_TOPIC_PHOTO[_topicOf(g.title)])?_stockCredits():"")
   + (list.length>4?`<button type="button" class="media__more" data-more>${esc(_mediaFull?t("media.less"):t("media.more").replace("{n}",n(Math.min(12,list.length)-4)))}</button>`:"");
 }
 function wireMedia(){
@@ -1271,7 +1289,7 @@ function renderNews(limit){
           <div class="news__meta">${_outletMark(n.host,n.source)}<span class="news__time mono">${esc(newsDate(n))}</span></div>
           <div class="news__read">${esc(t("news.source"))}</div>
         </div>
-      </a>`).join("");
+      </a>`).join("")+(live.some(n=>!_okImg(n.img)&&_TOPIC_PHOTO[_topicOf(n.title)])?_stockCredits():"");
     return;
   }
   const list = limit?NEWS.slice(0,limit):NEWS;
@@ -2265,7 +2283,7 @@ function _renderHomeHelp(){
       <span class="hhelp__name">${esc(TL(h.name))}</span><span class="hhelp__tel mono">${esc(toNepDigits(h.tel))}</span></a></li>`).join("");
 }
 Object.assign(I18N.en,{
-  "home.eye":"Nepal right now","home.top":"Top story","home.loading":"Checking the live feeds…","home.more":"and {n} more",
+  "home.eye":"Nepal right now","pic.file":"File photo","pic.credits":"File photos are not from the stories; they show the topic. Credits:","home.top":"Top story","home.loading":"Checking the live feeds…","home.more":"and {n} more",
   "home.danger.riv":"{n} rivers above danger level","home.danger.riv.one":"1 river above danger level",
   "home.danger.dist":"Critical alerts in {n} districts","home.danger.dist.one":"Critical alert in 1 district",
   "home.danger.do":"If you are near these rivers, move to higher ground now and follow local authorities.",
@@ -2291,7 +2309,7 @@ Object.assign(I18N.en,{
   "home.past.st.w":"Official figures","home.past.st.t":"Deaths, missing and rescued, 2026 floods"
 });
 Object.assign(I18N.ne,{
-  "home.eye":"अहिलेको नेपाल","home.top":"मुख्य समाचार","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
+  "home.eye":"अहिलेको नेपाल","pic.file":"संग्रह तस्बिर","pic.credits":"संग्रह तस्बिरहरू समाचारका होइनन्, विषय देखाउन मात्र हुन्। श्रेय:","home.top":"मुख्य समाचार","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
   "home.danger.riv":"{n} नदी खतरा तहमाथि","home.danger.dist":"{n} जिल्लामा गम्भीर सूचना",
   "home.danger.do":"यी नदी नजिक हुनुहुन्छ भने तुरुन्त अग्लो स्थानमा जानुहोस् र स्थानीय निकायको निर्देशन मान्नुहोस्।",
   "home.warn.riv":"{n} नदी चेतावनी तहमाथि","home.warn.dist":"{n} जिल्लामा सूचना",
