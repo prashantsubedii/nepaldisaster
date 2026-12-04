@@ -5,6 +5,13 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Offline mode: after a first visit with signal, the site opens with no signal. The pages, styles, scripts, fonts,
+  logos and the map outline are kept on the phone, and the map pictures you have viewed are kept too (a new version
+  of the site always loads first when there is a signal). Live figures are never kept: without signal the home card
+  says it cannot confirm the situation, and adds what this phone last confirmed and how long ago, so an old "calm"
+  is never read as today's. The offline notice reads "Offline: live figures are not updating", and it now actually
+  shows (it was sitting unstyled at the bottom of the page). Nepali wording for the notice and the "last confirmed"
+  line needs a Nepali speaker's check. See ADR-0010.
 - Source logos: every outlet shown on a story now has its logo. Google News headlines carry the publisher's site
   address, which the hourly refresh now reads, so the logo of each publisher is saved with the others in
   assets/logos/ (16 new ones today, so no source in the list shows a bare letter). The logo lookup also tries the
