@@ -17,5 +17,6 @@ the code and history. Their dates are when each decision took effect.
 | [0006](0006-written-design-rules.md) | Binding design rules in DESIGN_RULES.md | Accepted |
 | [0007](0007-one-bar-navigation-and-phone-tab-bar.md) | One navigation bar, and a bottom tab bar on phones | Accepted |
 | [0008](0008-official-notices-and-reviewed-english.md) | Official notices read automatically; reviewed English, never machine translation | Accepted |
+| [0009](0009-news-pictures-from-outlet-feeds.md) | News pictures come from the outlets' own feeds | Accepted |
 
 New records use [template.md](template.md).

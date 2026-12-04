@@ -996,10 +996,14 @@ async function _getFeed(apiPath, cachePath){
   }catch(_){}
   return null;
 }
+/* An emergency is any active warning on the home card. The news feed then asks the server for
+   a 1-minute-old copy (?fast=1) and re-checks every minute instead of every 10. */
+function _emergency(){ try{ const l=_homeState().level; return l==="danger"||l==="warning"; }catch(_){ return false; } }
 async function fetchLiveNews(){
   try{
-    const j=await _getFeed("/api/news","assets/news_cache.json");
+    const j=await _getFeed(_emergency()?"/api/news?fast=1":"/api/news","assets/news_cache.json");
     if(j && Array.isArray(j.items) && j.items.length){
+      await _loadLogos();
       const firstLoad = !LIVE_NEWS;
       LIVE_NEWS=j.items;
       // Prime silently on a browser's very first visit — otherwise every item is
@@ -1104,11 +1108,33 @@ document.addEventListener("error", e=>{
     case "hl": if(img.parentNode) img.parentNode.innerHTML=window.__hlfallback(img); break;
     case "avatar": { img.style.display="none"; const ph=img.parentNode&&img.parentNode.querySelector(".person__ph"); if(ph){ ph.hidden=false; ph.style.display="grid"; } break; }
     case "qr": { img.style.display="none"; const fb=document.getElementById("qrFallback"); if(fb) fb.style.display="block"; break; }
+    case "newsimg": { const box=img.closest(".pic"); if(box){ box.classList.add("pic--tile"); img.remove(); const b=box.dataset.host&&LOGO_MAP&&LOGO_MAP[box.dataset.host]; box.insertAdjacentHTML("beforeend", b?`<img class="pic__logo" src="assets/logos/${b}" alt="">`:`<span class="pic__letter" aria-hidden="true">${box.dataset.letter||"?"}</span>`); } break; }
+    case "srclogo": { const l=img.closest(".src__logo"); if(l) l.textContent=img.dataset.letter||"?"; break; }
     case "htlthumb": img.style.display="none"; break;
     case "npopthumb": { const box=img.closest(".npop__thumb"); if(box) box.remove(); break; }
   }
 }, true);
 const THUMB_PH='<div class="ph"><svg viewBox="0 0 48 48"><path d="M4 34c4-6 8-6 12 0s8 6 12 0 8-6 12 0"/><path d="M4 24c4-6 8-6 12 0s8 6 12 0 8-6 12 0" opacity=".5"/><path d="M10 14 24 6l14 8"/></svg></div>';
+/* NEWS PICTURES + OUTLET MARKS. A story's picture is its own page's social-preview image,
+   loaded straight from the outlet (no-referrer, lazy), credited and linked to the article.
+   No picture, or one that fails to load: a quiet tile with the outlet's logo. The logo files
+   are saved in assets/logos/ by the refresh job (index.json maps site -> file), so readers
+   never call a third party for them. */
+let LOGO_MAP=null;
+async function _loadLogos(){
+  if(LOGO_MAP) return;
+  try{ const r=await fetch("assets/logos/index.json",{signal:AbortSignal.timeout(6000)}); LOGO_MAP=r.ok?await r.json():{}; }catch(_){ LOGO_MAP={}; }
+}
+function _outletMark(host,name){
+  const f=LOGO_MAP&&host&&LOGO_MAP[host];
+  const letter=esc(String(name||"?").replace(/^the\s+/i,"").charAt(0).toUpperCase());
+  return `<span class="src"><span class="src__logo" aria-hidden="true">${f?`<img src="assets/logos/${esc(f)}" alt="" width="20" height="20" loading="lazy" data-fallback="srclogo" data-letter="${letter}">`:letter}</span><span class="src__n">${esc(name||"")}</span></span>`;
+}
+function _pic(img,host,name,cls){
+  const f=LOGO_MAP&&host&&LOGO_MAP[host];
+  const tile=f?`<img class="pic__logo" src="assets/logos/${esc(f)}" alt="" loading="lazy">`:`<span class="pic__letter" aria-hidden="true">${esc(String(name||"?").replace(/^the\s+/i,"").charAt(0).toUpperCase())}</span>`;
+  return `<span class="pic ${cls||""}${img?"":" pic--tile"}">${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback="newsimg">`:tile}</span>`;
+}
 /* MEDIA REPORTS (home page). News headlines gathered from the live wire, plus road
    headlines, shown in a collapsible section and labelled as not official. The same
    story carried by several outlets is shown once, with the outlets listed. Topic
@@ -1143,7 +1169,7 @@ function _mediaSame(a,b){
 function _mediaStories(){
   const raw=[], seen=new Set();
   const push=(n,road)=>{ if(!n||!n.title) return; const k=(n.url||n.title); if(seen.has(k)) return; seen.add(k);
-    raw.push({title:String(n.title), source:String(n.source||""), url:n.url||"", ts:+n.ts||0, road:!!road}); };
+    raw.push({title:String(n.title), source:String(n.source||""), url:n.url||"", ts:+n.ts||0, road:!!road, img:n.img||"", host:n.host||""}); };
   if(LIVE_NEWS&&LIVE_NEWS.length) LIVE_NEWS.forEach(n=>push(n,false));
   if(HOME_HW&&HOME_HW.length) HOME_HW.forEach(n=>push(n,true));
   if(!raw.length && typeof NEWS!=="undefined" && NEWS.length)           // built-in bulletins when no live feed answers
@@ -1153,8 +1179,10 @@ function _mediaStories(){
   raw.forEach(r=>{
     const tk={tk:_mediaTok(r.title), nums:_mediaNums(r.title)};
     const g=groups.find(x=>_mediaSame(x.tk,tk));
-    if(g){ if(r.source && !g.outlets.includes(r.source)) g.outlets.push(r.source); if(r.road) g.road=true; g.titles.push(r.title); }
-    else groups.push({tk, title:r.title, url:r.url, ts:r.ts, outlets:r.source?[r.source]:[], road:r.road, titles:[r.title]});
+    if(g){ if(r.source && !g.outlets.includes(r.source)) g.outlets.push(r.source); if(r.road) g.road=true; g.titles.push(r.title);
+      // the group shows the first picture any outlet gave it, with that outlet's address and name
+      if(!g.img && r.img){ g.img=r.img; g.url=r.url||g.url; g.host=r.host; g.lead=r.source; } }
+    else groups.push({tk, title:r.title, url:r.url, ts:r.ts, outlets:r.source?[r.source]:[], road:r.road, titles:[r.title], img:r.img, host:r.host, lead:r.source});
   });
   groups.forEach(g=>{ g.topics=_MEDIA_TOPICS.filter(([k,,re])=>re.test(g.titles.join(" "))||(k==="road"&&g.road)).map(x=>x[0]); });
   return groups;
@@ -1179,7 +1207,9 @@ function renderMedia(){
   body.innerHTML=shown.map(g=>{
     const day=g.ts?_updDay(_updIsoFromMs(g.ts)):"";
     const tag=g.url?`a class="media__row" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener"`:`div class="media__row"`;
-    return `<${tag}><span class="media__t">${esc(g.title)}</span><span class="media__m mono">${esc(outlets(g.outlets))}</span><span class="media__d mono">${esc(day)}</span></${g.url?"a":"div"}>`;
+    const lead=g.lead||g.outlets[0]||"";
+    const more=g.outlets.length>1?`<span class="src__more">${esc(t("home.more").replace("{n}",n(g.outlets.length-1)))}</span>`:"";
+    return `<${tag}>${_pic(g.img,g.host,lead,"pic--row").replace('class="pic ','data-host="'+esc(g.host||"")+'" data-letter="'+esc(String(lead).replace(/^the\s+/i,"").charAt(0).toUpperCase())+'" class="pic ')}<span class="media__t">${esc(g.title)}</span><span class="media__m">${_outletMark(g.host,lead)}${more}<span class="media__d mono">${esc(day)}</span></span></${g.url?"a":"div"}>`;
   }).join("")
   + (list.length?"":`<p class="media__load mono">${esc(t("media.none"))}</p>`)
   + (list.length>4?`<button type="button" class="media__more" data-more>${esc(_mediaFull?t("media.less"):t("media.more").replace("{n}",n(Math.min(12,list.length)-4)))}</button>`:"");
@@ -1195,12 +1225,15 @@ function renderNews(limit){
   const g=$("#newsGrid"); if(!g) return;
   // Live headlines take priority — real, dated, auto-updating.
   if(LIVE_NEWS && LIVE_NEWS.length){
-    const live = limit?LIVE_NEWS.slice(0,limit):LIVE_NEWS;
+    // Stories with a picture lead (people look at the picture first); each group stays newest-first.
+    const ordered=LIVE_NEWS.slice().sort((a,b)=>(b.img?1:0)-(a.img?1:0)||(b.ts||0)-(a.ts||0));
+    const live = limit?ordered.slice(0,limit):ordered;
     g.innerHTML=live.map(n=>`
       <a class="news news--watch news--live" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" aria-label="${esc(n.title)}">
+        ${_pic(n.img,n.host,n.source,"pic--card").replace('class="pic ','data-host="'+esc(n.host||"")+'" data-letter="'+esc(String(n.source||"?").replace(/^the\s+/i,"").charAt(0).toUpperCase())+'" class="pic ')}
         <div class="news__body">
-          <div class="news__meta"><span class="news__time mono">${esc(n.source||"")}${n.source?" · ":""}${esc(newsDate(n))}</span></div>
           <h3>${esc(n.title)}</h3>
+          <div class="news__meta">${_outletMark(n.host,n.source)}<span class="news__time mono">${esc(newsDate(n))}</span></div>
           <div class="news__read">${esc(t("news.source"))}</div>
         </div>
       </a>`).join("");
@@ -2035,13 +2068,13 @@ function _homeState(){
   else level="unknown";
   return {level, rv, dRiv, wRiv, manual, dCrit, dCount, hours:W?(W.window_hours||24):72};
 }
-let _homeLast=null;
+let _homeLast=null, _calmPlayed=false;
 /* One icon per level, different shape AND size, so the level reads without
    colour: ✓ calm (circle), ▲ warning (triangle), ◆ danger (diamond, largest),
    ? can't confirm. The words beside it say the same thing. */
 function _nowIcon(level){
   const ic={
-    calm:`<svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="#15803D"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    calm:`<svg class="nc" viewBox="0 0 32 32" width="40" height="40"><circle class="nc__c" cx="16" cy="16" r="11" fill="#15803D"/><path class="nc__k" pathLength="1" d="M10.8 16.6l3.6 3.6 6.8-7.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g class="nc__s" stroke="#15803D" stroke-width="2" stroke-linecap="round"><path d="M16 1.5v2.6"/><path d="M27.2 5l-1.8 1.9"/><path d="M4.8 5l1.8 1.9"/></g></svg>`,
     warning:`<svg viewBox="0 0 24 24" width="42" height="42"><path d="M12 1.8 23 21.5H1Z" fill="#F79009" stroke-linejoin="round"/><path d="M12 9v5.5M12 17.6v.1" stroke="#1A1200" stroke-width="2.4" stroke-linecap="round"/></svg>`,
     danger:`<svg viewBox="0 0 24 24" width="50" height="50"><path d="M12 .8 23.2 12 12 23.2.8 12Z" fill="#D92D20"/><path d="M12 6.5v7M12 16.8v.1" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`,
     unknown:`<svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#8A9199" stroke-width="2.4"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.7 2.5c-.7.3-1.1.9-1.1 1.6v.6M12 17v.1" fill="none" stroke="#8A9199" stroke-width="2.2" stroke-linecap="round"/></svg>`
@@ -2079,7 +2112,8 @@ function renderHome(){
   }
   const at=Math.max(LIVE_MON?LIVE_MON.at:0, LIVE_WARN?LIVE_WARN.at:0);
   const changed=_homeLast!==null && _homeLast!==S.level && S.level!=="loading"; _homeLast=S.level;
-  root.innerHTML=`<div class="wrap"><div class="now__card now--${S.level}${changed?" now--changed":""}">
+  const play=S.level==="calm" && !_calmPlayed; if(play) _calmPlayed=true;
+  root.innerHTML=`<div class="wrap"><div class="now__card now--${S.level}${changed?" now--changed":""}${play?" now--play":""}">
     <p class="now__eye"><span>${esc(t("home.eye"))}</span>${at?`<span class="now__ago">· ${esc(_monAgo(at))}</span>`:""}</p>
     <div class="now__head">${_nowIcon(S.level)}<h1 id="nowH" class="now__h">${esc(h)}</h1></div>
     ${p?`<p class="now__p">${esc(p)}</p>`:""}
@@ -2806,7 +2840,7 @@ function wire(){
   Promise.resolve(liveRefresh()).then(scheduleLiveRefresh, scheduleLiveRefresh);
   setupManualSync();
   fetchLiveNews();                                                // pull live headlines now…
-  setInterval(fetchLiveNews, 600000);                            // …and every 10 minutes
+  (function newsLoop(){ setTimeout(()=>{ if(!document.hidden) fetchLiveNews(); newsLoop(); }, _emergency()?60000:600000); })();  // …every 10 minutes, every minute in an emergency
   if($("#mediaBody")){ wireMedia(); renderMedia(); fetchHomeHighways(); setInterval(fetchHomeHighways, 600000); }  // homepage highway band — live road notices every 10 min
   // maybeNewsPopup() used to be reachable ONLY from a successful /api/news
   // response, so whenever the wire feed was down or empty the corner card never
