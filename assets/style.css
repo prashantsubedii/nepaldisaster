@@ -3925,6 +3925,14 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
 .stock-credits{ grid-column: 1 / -1; margin: 10px 0 0; font-size: 0.75rem; color: var(--muted); }
 
 /* =========================================================================
+   Offline notice: fixed above the phone tab bar, shown only when offline (4 Dec 2026)
+   ========================================================================= */
+.netpill{ position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 60; max-width: calc(100vw - 32px); padding: 8px 14px; text-align: center; background: var(--ink); color: var(--paper); box-shadow: none; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 160ms var(--ease), visibility 160ms; }
+.netpill.is-on{ opacity: 1; visibility: visible; }
+@media (min-width: 901px){ .netpill{ bottom: 16px; } }
+@media (prefers-reduced-motion: reduce){ .netpill{ transition: none; } }
+
+/* =========================================================================
    Part 29: Header and navigation (2 Dec 2026)
    One bar on desktop. On phones a slim top bar plus a bottom tab bar. A
    "More" panel holds the sections that are not in the main bar. Replaces the
