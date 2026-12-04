@@ -11,7 +11,7 @@
 const VERSION = 'nd-v1';
 const SHELL = VERSION + '-shell', RUN = VERSION + '-run', TILES = VERSION + '-tiles';
 const PAGES = ['/', '/alerts', '/news', '/weather', '/highway-updates', '/relief', '/missing', '/rescue', '/history', '/stats', '/flood-details', '/prepare'];
-const CORE = ['/assets/style.css', '/assets/app.js', '/assets/chart.js', '/assets/warn-normalize.js', '/assets/relay.js', '/assets/prepare.css', '/assets/prepare.js', '/assets/logos/index.json',
+const CORE = ['/assets/style.css', '/assets/app.js', '/assets/chart.js', '/assets/warn-normalize.js', '/assets/relay.js', '/assets/travel.js', '/assets/prepare.css', '/assets/prepare.js', '/assets/logos/index.json',
   '/assets/geo/nepal-map.json', '/favicon/favicon.svg', '/favicon/site.webmanifest'];
 const LEAFLET = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 const NEVER = /^\/(api\/|assets\/live_data\.json|lite$)/;   // /lite is built from live figures
