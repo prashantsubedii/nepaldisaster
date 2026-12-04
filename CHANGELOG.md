@@ -5,6 +5,9 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- The home page has a district card. Pick your district, or let the page find it from your location (checked on
+  the device, never stored or sent), and it shows the river stations in and upstream of the district, rain, official
+  alerts, what to do now, where to go and who to call, including the 1234 disaster hotline.
 - The Rescued persons page now opens in about a third of a second instead of waiting 6 seconds or more. The official
   NDRRMA list is 2 MB and takes around 8 seconds to arrive, and the page used to wait for it before showing the saved
   copy. It now shows the saved copy at once and swaps in the live list (and redraws) when it arrives.
