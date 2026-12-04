@@ -5,6 +5,12 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- New page, Safety guides (/prepare), linked from More: what to do in an earthquake (drop, cover, hold on, with
+  pictures, and what to do in bed, outdoors, in a vehicle or a wheelchair), the warning signs of a landslide, how to
+  stay safe in a flood, a go-bag checklist that remembers ticks on the phone, and the national emergency numbers. In
+  English and Nepali, printable, and kept for offline use with the rest of the site. Every step comes from IFRC key
+  messages, NSET's go-bag list or WHO flood advice, listed on the page; the drawings are made for the site. The Nepali
+  text needs a Nepali speaker's check before it is promoted.
 - Home page tiles on phones: the rain and earthquake maps now fill the card's width instead of sitting small on
   the left with an empty right half. Past 184 px tall (wide phones, tablets) a map stops growing and sits centred.
   The earthquake ring near the western border is no longer clipped. All four tiles share one spacing rhythm (14 px
