@@ -5,6 +5,13 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- River and district-alert feeds no longer make the page wait. The government source (BIPAD) takes 2 to 5 seconds
+  to answer, and the home card used to wait for it. Now the server answers at once with the last copy it holds, if
+  that copy is under 15 minutes old, and the page then asks it to re-read the sources and updates when they answer.
+  The home card now shows the true age of what it is showing: the older of the river reading and the district
+  alerts ("6 min ago"), not the time of the request, so a copy from the server's store is never presented as
+  "0 min ago". Measured locally with the server's store holding 5-minute-old copies: the status card appeared
+  after 0.3 s instead of 4.4 s, then moved to "0 min ago" once the sources answered.
 - Home page speed: the Top story card used to appear only after the slowest feed (the river stations, 5 to 14
   seconds on a cold server) had answered. News now shows from the saved hourly snapshot at once, the live news
   replaces it when it arrives, and the home page redraws as soon as news is in. With the river feed held back 6 s
