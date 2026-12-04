@@ -3761,6 +3761,31 @@ div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px;
 .hwm__k--caution::before{ border-top: 2px solid var(--watch) !important; }
 .hwm__note{ margin: 8px 0 0; font-size: 0.75rem; color: var(--muted); }
 @media (prefers-reduced-motion: reduce){ .hwm__l{ transition: none; } }
+   Statistics page: big numbers first, collapsible sections, ranked bars (4 Dec 2026)
+   ========================================================================= */
+.sg__h{ margin: 24px 0 12px; font-size: 1.25rem; }
+.sg{ display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.sg__tile{ display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); color: var(--ink); text-decoration: none; transition: border-color 200ms var(--ease); }
+.sg__tile:hover{ border-color: var(--rule-2); }
+.sg__tile:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; transition: none; }
+.sg__n{ font-size: clamp(1.7rem, 3.6vw, 2.3rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.05; }
+.sg__t{ font-weight: 500; line-height: 1.25; }
+.sg__u{ font-size: 0.75rem; color: var(--muted); }
+.sg__tile.sd--danger .sg__n{ color: var(--danger); } .sg__tile.sd--relief .sg__n{ color: var(--relief); } .sg__tile.sd--watch .sg__n{ color: var(--watch); }
+.sd__bar{ display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+.sd-grid{ align-items: start; }
+details.sd > summary{ list-style: none; cursor: pointer; align-items: center; }
+details.sd > summary::-webkit-details-marker{ display: none; }
+details.sd > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; transition: none; }
+.sd__tt{ flex: 1 1 auto; min-width: 0; }
+.sd__chev{ flex: none; width: 20px; height: 20px; margin-left: auto; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms var(--ease); }
+details.sd[open] > summary .sd__chev{ transform: rotate(90deg); }
+.sd--tiled .sd__n{ display: none; }   /* the same number is in the tile above */
+.sd__table td:first-child{ position: relative; }
+.sd__rk td:first-child::after{ content: ""; position: absolute; left: 24px; bottom: 4px; height: 4px; width: calc((100% - 24px) * var(--w) / 100); max-width: calc(100% - 24px); background: var(--ink-2); border-radius: 2px; opacity: .55; }
+.sd__rk td:first-child{ padding-bottom: 16px; }
+@media (max-width: 599px){ .sg{ grid-template-columns: 1fr 1fr; } .sd__rk td:first-child::after{ left: 16px; } }
+@media (prefers-reduced-motion: reduce){ .sd__chev, .sg__tile{ transition: none; } }
    History page: timeline strip with a picture per disaster (4 Dec 2026)
    ========================================================================= */
 .htl{ margin: 0 0 24px; }

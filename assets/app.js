@@ -4082,7 +4082,7 @@ Object.assign(I18N.en,{
   "about.code.p1":"The code and its documentation are on","about.code.p2":". To cite the project, use \"Cite this repository\" there.",
   "about.code.issue":"Spotted a problem? Open an issue on GitHub, or contact us through the links above.",
   "page.stats.h":"Detailed situation figures","page.stats.p":"Category-wise breakdown from NDRRMA and Nepal Police, compiled from published situation reports. All figures are provisional and being revised.",
-  "stats.src":"Source","stats.na":"Awaiting official figures — see the NDRRMA situation report.","stats.official":"NDRRMA situation report ↗","stats.fb":"NDRRMA updates (Facebook) ↗","stats.field":"Field updates · mirvictor ↗",
+  "stats.glance":"At a glance","stats.expand":"Open all sections","stats.collapse":"Close all sections","stats.src":"Source","stats.na":"Awaiting official figures — see the NDRRMA situation report.","stats.official":"NDRRMA situation report ↗","stats.fb":"NDRRMA updates (Facebook) ↗","stats.field":"Field updates · mirvictor ↗",
   "stats.disclaimer":"Provisional figures as of {date}. Headline numbers refresh automatically every 10 minutes from the NDRRMA rescue API, this site’s curated official feed and the Wikipedia article, in that order of authority. Totals differ between sources and are revised often. This page does not replace official NDRRMA / Nepal Police bulletins — verify before republishing.",
   "om.eye":"Official registry · NDRRMA · live","om.h":"Missing persons named by NDRRMA",
   "om.p":"Read-only mirror of the missing-persons list on the NDRRMA National Disaster Portal, refreshed automatically. These are entries the authority has published for family tracing — separate from the community reports above. The official portal remains authoritative.",
@@ -4106,7 +4106,7 @@ Object.assign(I18N.ne,{
   "about.code.p1":"कोड र यसको कागजात","about.code.p2":" मा छन्। परियोजनाको सन्दर्भ दिन त्यहाँ \"Cite this repository\" प्रयोग गर्नुहोस्।",
   "about.code.issue":"कुनै समस्या देख्नुभयो? GitHub मा issue खोल्नुहोस्, वा माथिका लिङ्कमार्फत सम्पर्क गर्नुहोस्।",
   "page.stats.h":"विस्तृत अवस्था तथ्यांक","page.stats.p":"NDRRMA र नेपाल प्रहरीका प्रकाशित प्रतिवेदनबाट वर्गअनुसार विवरण। सबै तथ्यांक प्रारम्भिक र संशोधन हुँदै।",
-  "stats.src":"स्रोत","stats.na":"आधिकारिक तथ्यांक प्रतीक्षामा — NDRRMA प्रतिवेदन हेर्नुहोस्।","stats.official":"NDRRMA प्रतिवेदन ↗","stats.fb":"NDRRMA अपडेट (फेसबुक) ↗","stats.field":"स्थलगत अपडेट · mirvictor ↗",
+  "stats.glance":"एक नजरमा","stats.expand":"सबै खण्ड खोल्नुहोस्","stats.collapse":"सबै खण्ड बन्द गर्नुहोस्","stats.src":"स्रोत","stats.na":"आधिकारिक तथ्यांक प्रतीक्षामा — NDRRMA प्रतिवेदन हेर्नुहोस्।","stats.official":"NDRRMA प्रतिवेदन ↗","stats.fb":"NDRRMA अपडेट (फेसबुक) ↗","stats.field":"स्थलगत अपडेट · mirvictor ↗",
   "stats.disclaimer":"{date} सम्मको प्रारम्भिक तथ्यांक। मुख्य संख्या हरेक १० मिनेटमा NDRRMA उद्धार API, यस साइटको आधिकारिक फिड र विकिपिडिया लेखबाट — सोही प्राथमिकता क्रममा — स्वतः अद्यावधिक हुन्छ। स्रोत अनुसार फरक पर्छ र बारम्बार संशोधन हुन्छ। आधिकारिक NDRRMA / नेपाल प्रहरी विवरणसँग रुजु गर्नुहोस्।",
   "om.eye":"आधिकारिक अभिलेख · NDRRMA · प्रत्यक्ष","om.h":"NDRRMA ले नाम सार्वजनिक गरेका बेपत्ता व्यक्ति",
   "om.p":"NDRRMA राष्ट्रिय विपद् पोर्टलको बेपत्ता व्यक्ति सूचीको पढ्न मात्र मिल्ने प्रतिलिपि, स्वतः अद्यावधिक। यी प्राधिकरणले परिवार खोजीका लागि प्रकाशित गरेका विवरण हुन् — माथिका सामुदायिक रिपोर्टभन्दा फरक। आधिकारिक पोर्टल नै प्रामाणिक।",
@@ -4161,6 +4161,20 @@ const STATS_DETAIL=[
  {id:"heli", sev:"relief", big:"", title:{en:"Helicopter and Ground Operations",ne:"हेलिकप्टर र स्थलगत उद्धार"}, unit:{en:"Timure · Dhunche · Mailung · Syafrubesi · Trishuli",ne:"तिमुरे · धुन्चे · माइलुङ · स्याफ्रुबेसी · त्रिशूली"}, src:"Nepal Army / NDRRMA",
   note:{en:"Nepali Army helicopters and joint security squads have flown over 411 rescue sorties, evacuating cut-off residents, transporting critical medical patients, and deploying bailey bridge materials.",ne:"नेपाली सेनाका हेलिकप्टर र संयुक्त टोलीहरूले ४११ भन्दा बढी उडान गरी प्रभावित क्षेत्रबाट नागरिक उद्धार तथा राहत सामग्री ढुवानी गरेका छन्।"}}
 ];
+/* STATISTICS PAGE. Six big numbers first, then the detailed sections, each collapsible.
+   Rows that are a ranking (districts, countries) get a bar; other tables stay plain,
+   because their rows mix units and a bar would compare things that cannot be compared.
+   Open sections are remembered across the 10-minute refresh. */
+const _SD_TILES=["deaths","missing","rescued","injured","foreign","security"];
+const _sdOpen=new Set(); let _sdInit=false;
+function _sdBarRows(rows){
+  const ok=r=>String(r[0]).length<=24 && !/^[—–-]/.test(String(r[0])) && /^\d[\d,]*$/.test(String(r[1]).trim());
+  const vals=rows.map(r=>ok(r)?parseInt(String(r[1]).replace(/,/g,""),10):null);
+  const real=vals.filter(v=>v!==null);
+  if(real.length<4) return null;
+  const max=Math.max(...real);
+  return vals.map(v=>v===null?null:Math.max(2,Math.round(100*v/max)));
+}
 function renderStatsPage(){
   const root=$("#statsRoot"); if(!root) return;
   root.innerHTML=`
@@ -4178,17 +4192,38 @@ function renderStatsPage(){
         <a href="https://nepalarmy.mil.np" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">Nepal Army ↗</a>
         <a href="https://www.facebook.com/mirvictor" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">${esc(t("stats.field"))}</a>
       </span></p>
-    <div class="sd-grid">${STATS_DETAIL.map(s=>`
-      <section class="sd" id="${s.id}">
-        <div class="sd__head sd--${s.sev}">
+    <h2 class="sg__h">${esc(t("stats.glance"))}</h2>
+    <div class="sg">${_SD_TILES.map(id=>STATS_DETAIL.find(x=>x.id===id)).filter(x=>x&&x.big).map(x=>`
+      <a class="sg__tile sd--${x.sev}" href="#${x.id}" data-sd-go="${x.id}">
+        <span class="sg__n mono">${esc(toNepDigits(x.big))}</span>
+        <span class="sg__t">${esc(TL(x.title))}</span>
+        ${x.unit?`<span class="sg__u mono">${esc(TL(x.unit).replace(/\{n\}/g, toNepDigits(x.big||"")))}</span>`:""}
+      </a>`).join("")}</div>
+    <div class="sd__bar"><button type="button" class="btn btn--ghost btn--sm" data-sd-all="1">${esc(t("stats.expand"))}</button><button type="button" class="btn btn--ghost btn--sm" data-sd-all="0">${esc(t("stats.collapse"))}</button></div>
+    <div class="sd-grid">${STATS_DETAIL.map(s=>{
+      const bars=s.rows?_sdBarRows(s.rows):null;
+      if(!_sdInit && bars && bars.filter(x=>x!==null).length>=0.7*bars.length && window.matchMedia && matchMedia("(min-width: 901px)").matches) _sdOpen.add(s.id);   // sections that are mostly a ranking start open on wide screens
+      return `
+      <details class="sd${_SD_TILES.includes(s.id)&&s.big?" sd--tiled":""}" id="${s.id}"${_sdOpen.has(s.id)?" open":""}>
+        <summary class="sd__head sd--${s.sev}">
           ${s.big?`<div class="sd__n mono">${esc(toNepDigits(s.big))}</div>`:""}
-          <div><div class="sd__t">${esc(TL(s.title))}</div>${s.unit?`<div class="sd__u mono">${esc(TL(s.unit).replace(/\{n\}/g, toNepDigits(s.big||"")))}</div>`:""}</div>
-        </div>
-        ${s.rows?`<table class="sd__table">${s.rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="mono">${esc(toNepDigits(r[1]))}</td></tr>`).join("")}</table>`:""}
+          <div class="sd__tt"><div class="sd__t">${esc(TL(s.title))}</div>${s.unit?`<div class="sd__u mono">${esc(TL(s.unit).replace(/\{n\}/g, toNepDigits(s.big||"")))}</div>`:""}</div>
+          <svg class="sd__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </summary>
+        ${s.rows?`<table class="sd__table">${s.rows.map((r,i)=>`<tr${bars&&bars[i]!==null?` class="sd__rk" style="--w:${bars[i]}"`:""}><td>${esc(r[0])}</td><td class="mono">${esc(toNepDigits(r[1]))}</td></tr>`).join("")}</table>`:""}
         ${s.note?`<p class="sd__note">${esc(TL(s.note).replace(/\{n\}/g, toNepDigits(s.big||"")))}</p>`:(!s.rows?`<p class="sd__note">${esc(t("stats.na"))}</p>`:"")}
         <div class="sd__src">${esc(t("stats.src"))} · ${esc(s.src)}</div>
-      </section>`).join("")}</div>`;
-  if(location.hash){ const el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),120); }
+      </details>`;}).join("")}</div>`;
+  _sdInit=true;
+  const grid=$(".sd-grid",root);
+  grid.addEventListener("toggle",e=>{ const d=e.target; if(d.matches&&d.matches("details.sd")){ d.open?_sdOpen.add(d.id):_sdOpen.delete(d.id); } },true);
+  root.addEventListener("click",e=>{
+    const all=e.target.closest("[data-sd-all]");
+    if(all){ const on=all.dataset.sdAll==="1"; $$("details.sd",root).forEach(d=>{ d.open=on; }); return; }
+    const go=e.target.closest("[data-sd-go]"); if(go){ const d=document.getElementById(go.dataset.sdGo); if(d) d.open=true; }
+  });
+  if(!window.__sdPrint){ window.__sdPrint=true; addEventListener("beforeprint",()=>$$("details.sd").forEach(d=>{ d.open=true; })); }
+  if(location.hash){ const el=document.getElementById(location.hash.slice(1)); if(el){ if(el.matches("details.sd")) el.open=true; setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),120); } }
 }
 
 /* =========================================================================
