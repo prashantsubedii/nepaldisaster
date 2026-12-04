@@ -39,7 +39,7 @@
       w2: 'No "all clear" is ever sent. No message does not mean it is safe.',
       w3: 'At most one message every few minutes and 10 a day.',
       w4: 'We keep only this device\'s notification address or your Telegram chat number, and what you follow. No name, phone number or location.',
-      w5: 'Messages can arrive late. Always follow local authorities. Emergency: Police 100.'
+      w5: 'Each message starts with what to do. Messages can arrive late, so always follow local authorities. Disaster hotline 1234, Police 100.'
     },
     ne: {
       eye: 'आधिकारिक चेतावनी · जल तथा मौसम विज्ञान विभाग, बिपद पोर्टल', h: 'चेतावनी पाउनुहोस्',
@@ -67,7 +67,7 @@
       w2: '"सबै ठीक छ" भन्ने सन्देश कहिल्यै पठाइँदैन। सन्देश नआउनुको अर्थ सुरक्षित छ भन्ने होइन।',
       w3: 'केही मिनेटमा बढीमा एक र दिनमा बढीमा १० सन्देश।',
       w4: 'हामी यो उपकरणको सूचना ठेगाना वा तपाईंको टेलिग्राम च्याट नम्बर र तपाईंले पछ्याएका ठाउँ मात्र राख्छौं। नाम, फोन नम्बर वा स्थान राखिँदैन।',
-      w5: 'सन्देश ढिलो आउन सक्छ। सधैं स्थानीय प्रशासनको निर्देशन मान्नुहोस्। आपत्काल: प्रहरी १००।'
+      w5: 'हरेक सन्देश के गर्ने भन्ने कुराबाट सुरु हुन्छ। सन्देश ढिलो आउन सक्छ, त्यसैले सधैं स्थानीय प्रशासनको निर्देशन मान्नुहोस्। विपद् हटलाइन १२३४, प्रहरी १००।'
     }
   };
   var MAX = 5;
