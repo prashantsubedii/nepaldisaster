@@ -16,7 +16,7 @@ original time, never an empty "all clear".
 | `GET /api/satrain` | Time of the newest available NASA GPM IMERG half-hour rain image | NASA GIBS (WMTS) | 10 min |
 | `GET /api/fires` | Satellite heat spots near Nepal in the last 24 hours | NASA FIRMS (VIIRS NOAA-20, NOAA-21, MODIS) | 30 min |
 | `GET /api/news?feed=updates` | The newest official notices from NDRRMA: its homepage notice, press notes and the daily bulletin. Titles are NDRRMA's own; nothing is translated here. Each source is cached separately and falls back to its last good copy | NDRRMA public API (`pressnotenews`, `bulletin`, `website/popup`) | 10 min |
-| `GET /api/news` | Nepal natural-hazard news headlines | Google News RSS | 10 min |
+| `GET /api/news` | Nepal natural-hazard stories with `url`, `source`, `host`, `img`, `ts` | Outlets' own RSS feeds + Google News RSS | 10 min; 1 min with `?fast=1` (sent by the page during a warning) |
 | `GET /api/highways` | Headlines that read as road-status updates | Google News RSS | 10 min |
 
 Functions that wait on slow sources (`monitor`, `history`, `satrain`, `fires`) may run for up to
