@@ -36,7 +36,14 @@ const DRY = process.argv.includes('--dry');
 const SITE = 'https://www.nepaldisaster.com';
 
 // Pages that are not public content and must never be listed.
-const EXCLUDE = new Set(['adminprashant.html']);
+// 404.html is the not-found page, not content.
+const EXCLUDE = new Set(['adminprashant.html', '404.html']);
+
+// Public pages that are routes, not *.html files in the root (see vercel.json).
+// [path, files whose last commit dates the entry, changefreq, priority]
+const ROUTES = [
+  ['/lite', ['api/news.js', 'assets/live_data.json', 'assets/news_cache.json'], 'hourly', '0.6'],
+];
 
 // changefreq / priority per page, carried over from the hand-written sitemap.
 // Pages not listed here get DEFAULT.
@@ -53,6 +60,7 @@ const META = {
   'rescue.html':          ['daily',   '0.8'],
   'relief.html':          ['weekly',  '0.7'],
   'prepare.html':         ['monthly', '0.7'],
+  'get-alerts.html':      ['monthly', '0.7'],
   'nepal-disaster.html':  ['weekly',  '0.7'],
   'history.html':         ['monthly', '0.6'],
   'about-developer.html': ['monthly', '0.3'],
@@ -174,6 +182,16 @@ function writeSitemap() {
       '  </url>',
     ].join('\n');
   });
+  for (const [loc, deps, freq, prio] of ROUTES) {
+    urls.push([
+      '  <url>',
+      `    <loc>${SITE}${loc}</loc>`,
+      `    <lastmod>${lastCommit(deps) || today}</lastmod>`,
+      `    <changefreq>${freq}</changefreq>`,
+      `    <priority>${prio}</priority>`,
+      '  </url>',
+    ].join('\n'));
+  }
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -186,7 +204,7 @@ function writeSitemap() {
 
   if (xml !== read('sitemap.xml')) {
     if (!DRY) fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml, 'utf8');
-    console.log(`${DRY ? 'would write' : 'wrote'} sitemap.xml (${pages.length} pages)`);
+    console.log(`${DRY ? 'would write' : 'wrote'} sitemap.xml (${urls.length} pages)`);
   } else {
     console.log('sitemap.xml unchanged');
   }
