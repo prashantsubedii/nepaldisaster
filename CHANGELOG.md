@@ -5,6 +5,10 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Home page speed: the Top story card used to appear only after the slowest feed (the river stations, 5 to 14
+  seconds on a cold server) had answered. News now shows from the saved hourly snapshot at once, the live news
+  replaces it when it arrives, and the home page redraws as soon as news is in. With the river feed held back 6 s
+  and the live news 4 s, the Top story appeared after 0.9 s instead of 11.5 s.
 - Offline mode: after a first visit with signal, the site opens with no signal. The pages, styles, scripts, fonts,
   logos and the map outline are kept on the phone, and the map pictures you have viewed are kept too (a new version
   of the site always loads first when there is a signal). Live figures are never kept: without signal the home card
