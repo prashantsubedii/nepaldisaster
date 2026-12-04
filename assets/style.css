@@ -3646,6 +3646,7 @@ html[lang="ne"] .upd__h, .upd [lang="ne"]{ font-family: var(--f-np); }
 .dccall__n{ font-weight: 500; }
 .dccall__d{ font-size: 0.75rem; color: var(--muted); }
 .dccall__tel{ font-family: var(--b-head); font-size: 1.25rem; font-weight: 500; white-space: nowrap; }
+.dcard__links{ display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .dcard__foot{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 0.875rem; font-weight: 500; }
 html[lang="ne"] .dcard, html[lang="ne"] .dcard__h, html[lang="ne"] .dctag{ font-family: var(--f-np); }
 @media (max-width: 700px){
