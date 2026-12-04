@@ -7,6 +7,7 @@
    whatever the wire is reporting right now. Falls back to stale cache, then []. */
 
 const { cmd } = require('../lib/kv');
+const { isNepalStory } = require('../lib/outlets');
 
 const FEEDS = [
   'https://news.google.com/rss/search?q=' +
@@ -48,7 +49,7 @@ function parse(xml) {
     let host = ''; try { host = new URL((b.match(/<source[^>]*\burl="([^"]+)"/) || [])[1] || '').hostname.replace(/^www\./, ''); } catch (_) {}
     const ts = date ? Date.parse(date) : 0;
     return { title, source: source || 'News', host, url: link, date, ts: isNaN(ts) ? 0 : ts };
-  }).filter(x => x.title && x.url && ROADY.test(x.title))
+  }).filter(x => x.title && x.url && ROADY.test(x.title) && isNepalStory(x))
     .sort((a, b) => b.ts - a.ts)
     .slice(0, 16);
 }
