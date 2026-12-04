@@ -2485,7 +2485,7 @@ Object.assign(I18N.ne,{
 });
 
 /* ---------------------------------------------------------------------------
-   EXTRA MAP LAYERS — off by default, loaded only when switched on.
+   EXTRA MAP LAYERS — on by default (4 Dec 2026), each loaded when its switch is on.
    satrain    NASA GPM IMERG satellite rain estimate (half-hourly, a few hours late)
    fires      NASA FIRMS heat spots, last 24 h (VIIRS + MODIS)
    landslide  Rainfall-triggered landslide susceptibility, Kincey et al. 2023 (CC BY 4.0)
