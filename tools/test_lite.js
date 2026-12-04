@@ -72,14 +72,18 @@ assert.ok(render(calm, 'ne', now).includes('<input type="hidden" name="lang" val
 // One district: its own stations and the ones upstream, its alerts and roads, and the rest of Nepal in one line.
 const kaski = JSON.parse(JSON.stringify(calm));
 kaski.monitor.rivers.items = [
-  { id: 1, name: 'Seti at Pokhara', basin: 'Gandaki', lat: 28.21, lng: 83.99, status: 'normal', level: 2, warning: 5, danger: 7, t: ago(20), old: false },
-  { id: 2, name: 'Seti upstream', basin: 'Gandaki', lat: 28.70, lng: 84.0, status: 'warning', level: 5.5, warning: 5, danger: 7, t: ago(20), old: false },
+  { id: 1, name: 'Mardi Khola at Lahachowk', basin: 'Narayani', lat: 28.301, lng: 83.918, status: 'normal', level: 2, warning: 5, danger: 7, t: ago(20), old: false },
+  { id: 2, name: 'Mardi Khola at Upstream', basin: 'Narayani', lat: 28.70, lng: 84.0, status: 'warning', level: 5.5, warning: 5, danger: 7, t: ago(20), old: false },
+  // Same BIPAD basin, north, within 120 km, but the Marsyangdi never reaches Kaski's rivers.
+  { id: 4, name: 'Marsyangdi River at Dharapani', basin: 'Narayani', lat: 28.5162, lng: 84.3588, status: 'warning', level: 5, warning: 4.5, danger: 6, t: ago(20), old: false },
+  { id: 5, name: 'Kali Gandaki at Jomsom', basin: 'Narayani', lat: 28.7684, lng: 83.7064, status: 'warning', level: 5, warning: 4.5, danger: 5.5, t: ago(20), old: false },
   { id: 3, name: 'Far away', basin: 'Koshi', lat: 27.0, lng: 87.5, status: 'danger', level: 9, warning: 5, danger: 7, t: ago(20), old: false }];
 kaski.warnings.roads = [{ place: 'Lumle', district: 'Kaski', reason: 'Landslide' }, { place: 'Elsewhere', district: 'Jhapa', reason: 'x' }];
 html = render(kaski, 'en', now, 'kaski');
 assert.ok(html.includes('<option value="kaski" selected>'));
 assert.ok(html.includes('Warning for Kaski'), 'district level from its own and upstream stations');
-assert.ok(html.indexOf('Seti upstream') < html.indexOf('Seti at Pokhara'), 'worst first');
+assert.ok(html.indexOf('Mardi Khola at Upstream') < html.indexOf('Mardi Khola at Lahachowk'), 'worst first');
+assert.ok(!html.includes('Dharapani') && !html.includes('Jomsom'), 'Kaski does not list rivers that never reach it as upstream');
 assert.ok(html.includes('upstream') && html.includes('It is an estimate.'));
 assert.ok(!html.includes('Far away'), 'only this district and upstream');
 assert.ok(html.includes('Lumle') && !html.includes('Elsewhere'));
