@@ -34,6 +34,13 @@
       tgBtn: 'Open in Telegram',
       ver: 'Verified: sent from this number\'s Telegram',
       unver: 'Not verified: anyone who knows this number could have written this',
+      watchH: 'Tell me when they post',
+      watchP: 'We\'ll let you know when a new message is left under this number, for the next 30 days. The notice says the status and whether it is verified.',
+      watchPush: 'Notify this browser', watchTg: 'Notify me on Telegram',
+      watchOn: 'Done. This browser will show a notice when a new message is left under this number.',
+      watchTgGo: 'Open Telegram to finish', watchTgP: 'Tap Start in Telegram. This link works for 15 minutes.',
+      watchDenied: 'Notifications are blocked for this site. Allow them in your browser settings, or use Telegram.',
+      watchFull: 'Too many people already follow this number. Check back here instead.',
       ownerNote: 'This number\'s owner has confirmed it on Telegram. Trust the verified messages; the others were left on this website and could be from anyone.',
       pinSkipped: 'Saved. This number already had messages without a PIN, so no PIN was set.',
       smsH: 'No internet? Send a text instead',
@@ -81,6 +88,13 @@
       tgBtn: 'टेलिग्राममा खोल्नुहोस्',
       ver: 'पुष्टि भएको: यही नम्बरको टेलिग्रामबाट पठाइएको',
       unver: 'पुष्टि नभएको: यो नम्बर थाहा भएजो कोहीले लेखेको हुन सक्छ',
+      watchH: 'सन्देश आएपछि मलाई खबर गर्नुहोस्',
+      watchP: 'आउँदो ३० दिनभित्र यो नम्बरमा नयाँ सन्देश छोडिए हामी खबर गर्छौं। खबरमा अवस्था र सन्देश पुष्टि भएको हो कि होइन भन्ने हुन्छ।',
+      watchPush: 'यो ब्राउजरमा खबर गर्नुहोस्', watchTg: 'टेलिग्राममा खबर गर्नुहोस्',
+      watchOn: 'भयो। यो नम्बरमा नयाँ सन्देश आएपछि यो ब्राउजरमा सूचना देखिनेछ।',
+      watchTgGo: 'टेलिग्राम खोलेर पूरा गर्नुहोस्', watchTgP: 'टेलिग्राममा Start थिच्नुहोस्। यो लिङ्क १५ मिनेटसम्म चल्छ।',
+      watchDenied: 'यो साइटका सूचना ब्राउजरमा बन्द छन्। ब्राउजर सेटिङमा खोल्नुहोस्, वा टेलिग्राम प्रयोग गर्नुहोस्।',
+      watchFull: 'यो नम्बर धेरै जनाले पहिल्यै पछ्याइरहेका छन्। यहीँ फेरि हेर्नुहोस्।',
       ownerNote: 'यो नम्बरको धनीले टेलिग्राममा नम्बर पुष्टि गर्नुभएको छ। पुष्टि भएका सन्देशमा भरोसा गर्नुहोस्; अरू यो वेबसाइटमा छोडिएका हुन् र जो कोहीका हुन सक्छन्।',
       pinSkipped: 'सुरक्षित भयो। यो नम्बरमा पहिल्यै पिनबिनाका सन्देश थिए, त्यसैले पिन राखिएन।',
       smsH: 'इन्टरनेट छैन? एसएमएस पठाउनुहोस्',
@@ -127,6 +141,9 @@
 
   var districts = [];
   var tgBot = '';   // the Telegram bot's @name, from /api/subscribe when the bot is set up
+  var pushKey = '';   // the site's web push key, from /api/subscribe when push is set up
+  var canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  var W = { looked: null, msg: '', kind: '', busy: false, tgLink: '' };   // "tell me when they post"
   // Form state survives a language switch (render() rebuilds the page).
   var S = {
     phone: '', status: 'safe', district: '', note: '', pin: '',
@@ -180,6 +197,7 @@
       .then(function (j) {
         if (j.ok) {
           S.result = { phone: S.qPhone.trim(), msgs: j.msgs || [], owner: !!j.owner };
+          W.looked = { phone: asciiDigits(S.qPhone), pin: pin || undefined }; W.msg = ''; W.tgLink = '';
           S.canDelete = !!(j.pin && pin && j.msgs && j.msgs.length);
           S.qMsg = j.found ? '' : t('none'); S.qKind = '';
         } else { S.qMsg = errText(j); S.qKind = 'warn'; }
@@ -197,6 +215,47 @@
       })
       .catch(function () { S.qMsg = t('failed'); S.qKind = 'warn'; })
       .then(function () { S.qBusy = false; render(); });
+  }
+
+  function keyBytes(b64) {
+    var b = b64.replace(/-/g, '+').replace(/_/g, '/'); b += '='.repeat((4 - b.length % 4) % 4);
+    return Uint8Array.from(atob(b), function (c) { return c.charCodeAt(0); });
+  }
+  function watchDone(j) {
+    if (j.ok) return;
+    throw new Error(j.error === 'full' ? 'full' : (j.error || 'failed'));
+  }
+  function watchErr(e) {
+    var m = e && e.message;
+    W.msg = m === 'denied' ? t('watchDenied') : m === 'full' ? t('watchFull') : t('failed'); W.kind = 'warn';
+  }
+  function watchPush() {
+    if (!W.looked) return;
+    W.busy = true; W.msg = t('working'); W.kind = ''; render();
+    Notification.requestPermission().then(function (perm) {
+      if (perm !== 'granted') throw new Error('denied');
+      return navigator.serviceWorker.register('/sw.js').then(function () { return navigator.serviceWorker.ready; });
+    }).then(function (r) {
+      return r.pushManager.getSubscription().then(function (s) {
+        return s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(pushKey) });
+      });
+    }).then(function (sub) {
+      return api({ action: 'watch', via: 'push', phone: W.looked.phone, pin: W.looked.pin, subscription: sub.toJSON(), lang: lang() });
+    }).then(function (j) { watchDone(j); W.msg = t('watchOn'); W.kind = 'ok'; })
+      .catch(watchErr)
+      .then(function () { W.busy = false; render(); });
+  }
+  function watchTg() {
+    if (!W.looked) return;
+    W.busy = true; W.msg = t('working'); W.kind = ''; render();
+    api({ action: 'watch', via: 'telegram', phone: W.looked.phone, pin: W.looked.pin, lang: lang() })
+      .then(function (j) {
+        watchDone(j);
+        if (!/^[0-9a-f]{24}$/.test(j.token || '')) throw new Error('failed');
+        W.tgLink = 'https://t.me/' + tgBot + '?start=w_' + j.token; W.msg = t('watchTgP'); W.kind = '';
+      })
+      .catch(watchErr)
+      .then(function () { W.busy = false; render(); });
   }
 
   function smsHref() {
@@ -285,6 +344,17 @@
       }
     }
     if (S.qMsg) out.push(el('p', { class: 'asu__msg' + (S.qKind ? ' asu__msg--' + S.qKind : ''), role: 'status', text: S.qMsg }));
+    var offerPush = canPush && !!pushKey, offerTg = !!tgBot;
+    if (S.result && (offerPush || offerTg)) {
+      var wb = [];
+      if (offerPush) { var bp = el('button', { type: 'button', class: 'btn btn--ghost', text: t('watchPush'), on: { click: watchPush } }); bp.disabled = W.busy; wb.push(bp); }
+      if (offerTg) { var bt = el('button', { type: 'button', class: 'btn btn--ghost', text: t('watchTg'), on: { click: watchTg } }); bt.disabled = W.busy; wb.push(bt); }
+      out.push(el('h3', { class: 'asu__h', text: t('watchH') }));
+      out.push(el('p', { class: 'asu__note', text: t('watchP') }));
+      out.push(el('div', { class: 'asu__inline' }, wb));
+      if (W.tgLink) out.push(el('div', { class: 'asu__inline' }, [el('a', { class: 'btn btn--primary', href: W.tgLink, rel: 'noopener', target: '_blank', text: t('watchTgGo') })]));
+      if (W.msg) out.push(el('p', { class: 'asu__msg' + (W.kind ? ' asu__msg--' + W.kind : ''), role: 'status', text: W.msg }));
+    }
 
     root.appendChild(el('section', { class: 'panel asu__panel' }, [
       el('div', { class: 'panel__h' }, [el('h2', { text: t('findH') })]),
@@ -307,7 +377,9 @@
     districts = (j && j.districts) || [];
     var b = j && j.telegram && j.telegram.bot;
     tgBot = typeof b === 'string' && /^[A-Za-z0-9_]{5,32}$/.test(b) ? b : '';
+    var pk = j && j.push && j.push.publicKey;
+    pushKey = typeof pk === 'string' && /^[A-Za-z0-9_-]{80,100}$/.test(pk) ? pk : '';
     render();
   }).catch(function () {});
-  new MutationObserver(function () { if (!S.busy && !S.qBusy) render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  new MutationObserver(function () { if (!S.busy && !S.qBusy && !W.busy) render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
