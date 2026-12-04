@@ -2496,9 +2496,10 @@ Object.assign(I18N.ne,{
    - Data: the feeds the home page already reads. LIVE_MON (/api/monitor: DHM river and rain stations
      via BIPAD) and LIVE_WARN (/api/warnings: BIPAD district alerts). Outlines: assets/geo/nepal-map.json.
      Nothing new is fetched.
-   - "Upstream" is an approximation and the card says so: stations in the same river basin (BIPAD's
-     basin field) as the district's own stations, north of them, within 120 km. Most rivers in Nepal
-     flow south. A district with no station of its own gets its nearest stations instead, labelled
+   - "Upstream" is an approximation and the card says so: stations on the same river as one of the
+     district's own stations, or on a river that flows into it (assets/river-net.js), north of them,
+     within 120 km. Most rivers in Nepal flow south. BIPAD's basin field was too coarse for this (it
+     put Dharapani on the Marsyangdi upstream of Kaski). A district with no station of its own gets its nearest stations instead, labelled
      as nearest, not upstream.
    - Location: navigator.geolocation once, on a tap. The position is matched to a district in this
      browser and dropped. It is never stored and never sent. Only the district name is kept
@@ -2548,10 +2549,11 @@ function _dcData(f){
   const rivers=rivOk?(mon.rivers.items||[]).filter(r=>isFinite(r.lat)&&isFinite(r.lng)):[];
   const own=rivers.filter(r=>_dcIn(f,r.lat,r.lng));
   const ownIds=new Set(own.map(r=>r.id));
-  const basins=new Set(own.map(r=>_dcKey(r.basin)).filter(Boolean));
+  /* No river network loaded (another page): no upstream list rather than a wrong one. */
+  const onRiver=(typeof NDRiver!=="undefined")?NDRiver.upstreamOf(own):()=>false;
   const south=own.length?Math.min.apply(null,own.map(r=>r.lat)):lp[0];
   const dist=r=>_dcKm(lp[0],lp[1],r.lat,r.lng);
-  const up=basins.size ? rivers.filter(r=>!ownIds.has(r.id) && basins.has(_dcKey(r.basin)) && r.lat>south && dist(r)<=DC_UP_KM) : [];
+  const up=own.length ? rivers.filter(r=>!ownIds.has(r.id) && onRiver(r) && r.lat>south && dist(r)<=DC_UP_KM) : [];
   const near=own.length ? [] : rivers.filter(r=>dist(r)<=DC_NEAR_KM);
   const rk=r=>r.old?0:_monRank(r.status);
   const bySev=(a,b)=>rk(b)-rk(a) || dist(a)-dist(b);
@@ -2897,7 +2899,7 @@ Object.assign(I18N.en,{
   "dc.r.rainW":"Rain at {n} stations in {d} is at warning level","dc.r.rainW.one":"Rain at a station in {d} is at warning level",
   "dc.s.coming":"What's coming","dc.s.do":"What to do now","dc.s.go":"Where to go","dc.s.call":"Who to call",
   "dc.g.own":"River stations in {d}","dc.g.up":"Upstream",
-  "dc.g.up.note":"Same river system, further north. Rivers in Nepal mostly flow south, so water here can reach {d} later. A rough guide, not a forecast.",
+  "dc.g.up.note":"The same river, or a river that flows into it, further north. Water here can reach {d} later. A rough guide, not a forecast.",
   "dc.g.near":"Nearest river stations",
   "dc.g.near.note":"{d} has no river station of its own in the feed. These are within 40 km and may be on other rivers.",
   "dc.g.none":"No river station reports from in or near {d}.","dc.g.off":"River readings can't be reached right now.",
@@ -2949,7 +2951,7 @@ Object.assign(I18N.ne,{
   "dc.r.rainW":"{d}का {n} केन्द्रमा वर्षा चेतावनी तहमा छ","dc.r.rainW.one":"{d}को एउटा केन्द्रमा वर्षा चेतावनी तहमा छ",
   "dc.s.coming":"के आउँदैछ","dc.s.do":"अहिले के गर्ने","dc.s.go":"कहाँ जाने","dc.s.call":"कसलाई फोन गर्ने",
   "dc.g.own":"{d}का नदी मापन केन्द्र","dc.g.up":"माथिल्लो भेग",
-  "dc.g.up.note":"उही नदी प्रणाली, अझ उत्तरमा। नेपालका नदी प्रायः दक्षिणतिर बग्छन्, त्यसैले यहाँको पानी पछि {d} पुग्न सक्छ। यो मोटो अनुमान हो, पूर्वानुमान होइन।",
+  "dc.g.up.note":"उही नदी, वा त्यसमा मिसिने नदी, अझ उत्तरमा। यहाँको पानी पछि {d} पुग्न सक्छ। यो मोटो अनुमान हो, पूर्वानुमान होइन।",
   "dc.g.near":"नजिकका नदी मापन केन्द्र",
   "dc.g.near.note":"स्रोतमा {d}को आफ्नै नदी मापन केन्द्र छैन। यी ४० किलोमिटरभित्रका हुन्, र अर्कै नदीमा पनि हुन सक्छन्।",
   "dc.g.none":"{d}भित्र वा नजिकका कुनै नदी मापन केन्द्रको रिपोर्ट छैन।","dc.g.off":"नदीको मापन अहिले पाउन सकिएन।",
