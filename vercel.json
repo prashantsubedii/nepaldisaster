@@ -17,7 +17,8 @@
     { "source": "/api/logout", "destination": "/api/login?action=logout" },
     { "source": "/api/subscribe", "destination": "/api/alert?fn=subscribe" },
     { "source": "/api/telegram", "destination": "/api/alert?fn=telegram" },
-    { "source": "/api/notify", "destination": "/api/alert?fn=notify" }
+    { "source": "/api/notify", "destination": "/api/alert?fn=notify" },
+    { "source": "/lite", "destination": "/api/news?feed=lite" }
   ],
   "headers": [
     {

@@ -34,7 +34,7 @@ The layout follows three conventions that established projects use:
 
 A pull request that changes what the site does also updates, in the same pull request:
 
-1. `CHANGELOG.md`: one plain line under *Unreleased*.
+1. A changelog entry: a new file `changes/<branch-name>.md` holding one plain line (see [../changes/README.md](../changes/README.md)). Don't edit `CHANGELOG.md` in the pull request.
 2. The reference page it affects (`reference/api.md`, `DATA_SOURCES.md`, `DESIGN_RULES.md`).
 3. A new ADR in `architecture/decisions/` if it makes or reverses a significant decision.
 4. `research/timeline.md` if it is a milestone worth citing in the paper.

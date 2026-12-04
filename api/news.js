@@ -99,8 +99,10 @@ async function fresh(prev) {
 }
 
 module.exports = async (req, res) => {
-  // One function serves both feeds (Vercel's free plan caps the site at 12 functions).
+  // One function serves these feeds (Vercel's free plan caps the site at 12 functions).
   if (req.query && req.query.feed === 'updates') return require('../lib/updates')(req, res);
+  // /lite is rewritten here (vercel.json): the plain, script-free page for weak signal. See lib/lite.js.
+  if (req.query && req.query.feed === 'lite') return require('../lib/lite')(req, res);
   res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300');
   // 1) serve a warm cache if it's still fresh (1 minute in an emergency, 10 otherwise)
   const ttl = (req.query && req.query.fast === '1') ? TTL_FAST : TTL;

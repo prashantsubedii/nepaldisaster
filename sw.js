@@ -14,7 +14,7 @@ const PAGES = ['/', '/alerts', '/news', '/weather', '/highway-updates', '/relief
 const CORE = ['/assets/style.css', '/assets/app.js', '/assets/chart.js', '/assets/warn-normalize.js', '/assets/prepare.css', '/assets/prepare.js', '/assets/logos/index.json',
   '/assets/geo/nepal-map.json', '/favicon/favicon.svg', '/favicon/site.webmanifest'];
 const LEAFLET = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
-const NEVER = /^\/(api\/|assets\/live_data\.json)/;
+const NEVER = /^\/(api\/|assets\/live_data\.json|lite$)/;   // /lite is built from live figures
 const TILE_HOST = /(^|\.)arcgisonline\.com$/;
 const MAX_TILES = 300;
 
