@@ -3761,6 +3761,7 @@ div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px;
 .hwm__k--caution::before{ border-top: 2px solid var(--watch) !important; }
 .hwm__note{ margin: 8px 0 0; font-size: 0.75rem; color: var(--muted); }
 @media (prefers-reduced-motion: reduce){ .hwm__l{ transition: none; } }
+/* =========================================================================
    News pictures and outlet marks (3 Dec 2026)
    Picture first, then the headline, then who reported it (logo + name).
    A story with no picture, or one that fails to load, gets a quiet tile with
@@ -3814,6 +3815,7 @@ div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px;
   .now--calm .now__cta .btn{ justify-content: center; padding-inline: 10px; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce){ .now--play .nc__c, .now--play .nc__k, .now--play .nc__s{ animation: none; } .now--play .nc__k{ stroke-dashoffset: 0; } .now--play .nc__s{ opacity: 0; } }
+/* =========================================================================
    Statistics page: big numbers first, collapsible sections, ranked bars (4 Dec 2026)
    ========================================================================= */
 .sg__h{ margin: 24px 0 12px; font-size: 1.25rem; }
@@ -3839,6 +3841,7 @@ details.sd[open] > summary .sd__chev{ transform: rotate(90deg); }
 .sd__rk td:first-child{ padding-bottom: 16px; }
 @media (max-width: 599px){ .sg{ grid-template-columns: 1fr 1fr; } .sd__rk td:first-child::after{ left: 16px; } }
 @media (prefers-reduced-motion: reduce){ .sd__chev, .sg__tile{ transition: none; } }
+/* =========================================================================
    History page: timeline strip with a picture per disaster (4 Dec 2026)
    ========================================================================= */
 .htl{ margin: 0 0 24px; }
@@ -3856,6 +3859,7 @@ details.sd[open] > summary .sd__chev{ transform: rotate(90deg); }
 .htl__s{ padding: 0 12px; font-size: 0.75rem; color: var(--muted); }
 html[lang="ne"] .htl__t{ font-family: var(--f-np); }
 @media (prefers-reduced-motion: reduce){ .htl__b{ transition: none; } .htl__l{ scroll-behavior: auto; } }
+/* =========================================================================
    Weather page: five day tiles with coloured icons and a rain bar (4 Dec 2026)
    ========================================================================= */
 .wx-card__days{ grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
