@@ -68,8 +68,10 @@ function parse(xml) {
       if (!source) source = tail;
       if (title.endsWith(' - ' + source)) title = title.slice(0, dash);
     }
+    // Google names the publisher's site in <source url="...">; that is what lets us show its logo.
+    let host = ''; try { host = new URL((b.match(/<source[^>]*\burl="([^"]+)"/) || [])[1] || '').hostname.replace(/^www\./, ''); } catch (_) {}
     const ts = date ? Date.parse(date) : 0;
-    return { title, source: source || 'News', url: link, date, ts: isNaN(ts) ? 0 : ts };
+    return { title, source: source || 'News', host, url: link, date, ts: isNaN(ts) ? 0 : ts };
   }).filter(x => x.title && x.url)
     .sort((a, b) => b.ts - a.ts)
     .slice(0, 24);

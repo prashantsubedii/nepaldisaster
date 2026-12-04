@@ -5,6 +5,11 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Source logos: every outlet shown on a story now has its logo. Google News headlines carry the publisher's site
+  address, which the hourly refresh now reads, so the logo of each publisher is saved with the others in
+  assets/logos/ (16 new ones today, so no source in the list shows a bare letter). The logo lookup also tries the
+  site's touch icon and plain favicon when the page names no icon. A source whose icon cannot be fetched at all still
+  shows its first letter.
 - Stories with no picture of their own (headline-only items) now show a real file photo for their topic (flood,
   landslide, road, earthquake) instead of a drawing. Each is marked "File photo" on the picture, and the credits
   are printed under the list: ESA (flood, a satellite view of the August 2026 glacier flood), Gunjan Raj Giri
