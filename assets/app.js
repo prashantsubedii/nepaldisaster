@@ -2001,10 +2001,67 @@ function _monRiverRow(r){
   return `<li class="mrow mrow--${st}">
     <div class="mrow__top"><button type="button" class="mrow__btn" data-open="river:${r.id}" aria-expanded="${!!(_monOpen&&_monOpen.kind==="river"&&_monOpen.id===r.id)}"><strong class="mrow__n">${esc(r.name)}</strong></button><span class="mrow__tag">${_shape(st,11)} ${esc(r.old?t("mon.st.old"):_monStatus(r.status))}</span></div>
     <div class="mrow__meta mono">${esc(_monNum(r.level,2))} m${marks?" · "+esc(marks):""}${r.trend?" · "+esc(_warnTrend(r.trend)):""} · ${esc(_monAgo(r.t))}</div>
+    ${_monMeter(r)}
     ${gap!=null&&!r.old?`<div class="mrow__gap">${esc(t(st==="normal"?"mon.gap.warn":"mon.gap.dngr").replace("{m}",_monNum(gap,2)))}</div>`:""}
     ${_monChartBlock("river",r.id)}
   </li>`;
 }
+/* PICTURES FOR THE THREE PANELS. Each is decoration (aria-hidden): the list under it states every figure in
+   words. Shapes differ as well as colours, so nothing depends on colour alone.
+   River: every station on the Nepal outline, plus a stage meter on each row. The meter is drawn in the
+   gauge's own units (distance from the warning mark, in steps of the warning-to-danger gap), because some
+   gauges read height above sea level and a percentage would mislead. */
+function _monMeter(r){
+  if(r.old||r.level==null||r.warning==null||r.danger==null) return "";
+  const gap=r.danger-r.warning; if(!(gap>0)) return "";
+  const lo=r.warning-3*gap, span=5*gap, pc=v=>Math.max(0,Math.min(100,(v-lo)/span*100));
+  const w=pc(r.warning), d=pc(r.danger), m=pc(r.level);
+  return `<span class="gmeter" aria-hidden="true"><i class="gmeter__s" style="width:${w.toFixed(1)}%"></i><i class="gmeter__w" style="left:${w.toFixed(1)}%;width:${(d-w).toFixed(1)}%"></i><i class="gmeter__d" style="left:${d.toFixed(1)}%"></i><b class="gmeter__m" style="left:${m.toFixed(1)}%"></b></span>`;
+}
+function _monRiverMap(rv){
+  return _pvMap(g=>{
+    const rank={unknown:0,normal:1,warning:2,danger:3};
+    return rv.filter(r=>isFinite(r.lat)&&isFinite(r.lng)).map(r=>({r,st:r.old?"unknown":r.status}))
+      .sort((a,b)=>(rank[a.st]||0)-(rank[b.st]||0)).map(({r,st})=>{
+        const [x,y]=g.px(r.lng,r.lat);
+        if(st==="danger") return `<path d="M${x} ${y-5.5}L${x+5.5} ${y}L${x} ${y+5.5}L${x-5.5} ${y}Z" fill="var(--sev-crit)" stroke="var(--paper)" stroke-width="1"/>`;
+        if(st==="warning") return `<path d="M${x} ${y-5.5}L${x+5.5} ${y+4.5}L${x-5.5} ${y+4.5}Z" fill="var(--sev-warn)" stroke="var(--paper)" stroke-width="1"/>`;
+        if(st==="unknown") return `<circle cx="${x}" cy="${y}" r="1.9" fill="none" stroke="var(--muted)" stroke-width=".8"/>`;
+        return `<circle cx="${x}" cy="${y}" r="1.7" fill="var(--sev-safe)" fill-opacity=".8"/>`;
+      }).join("");
+  },"pv--card");
+}
+/* Rain: wet stations as circles sized by the 24 h total; each row gets a bar on a 0 to 100 mm scale
+   (100 mm in a day is the point this site calls extreme). */
+const _RAIN_MAX=100;
+function _monRainMap(wet){
+  return _pvMap(g=>wet.filter(r=>isFinite(r.lat)&&isFinite(r.lng)).map(r=>{
+    const [x,y]=g.px(r.lng,r.lat), hot=r.status==="danger"||r.status==="warning";
+    return `<circle cx="${x}" cy="${y}" r="${Math.min(9,1.8+Math.sqrt(r.h24)*1.5).toFixed(1)}" fill="var(--sev-adv)" fill-opacity="${hot?".6":".35"}" stroke="var(--sev-adv)" stroke-width="${hot?1.4:.6}"/>`;
+  }).join(""),"pv--card");
+}
+function _monRainBar(h24){
+  return `<span class="rbar" aria-hidden="true"><i style="width:${Math.max(2,Math.min(100,h24/_RAIN_MAX*100)).toFixed(1)}%"></i></span>`;
+}
+/* Earthquakes: every recorded quake on the outline (size = magnitude, filled = the last 24 hours), and a
+   time strip so the gaps between quakes can be seen. */
+function _monQuakeMap(qk){
+  const day=Date.now()-86400000;
+  return _pvMap(g=>qk.filter(q=>isFinite(q.lat)&&isFinite(q.lng)).slice().sort((a,b)=>b.mag-a.mag).map(q=>{
+    const [x,y]=g.px(q.lng,q.lat), recent=q.t&&q.t>day;
+    return `<circle cx="${x}" cy="${y}" r="${(2+q.mag*1.7).toFixed(1)}" fill="var(--eq)" fill-opacity="${recent?.5:.15}" stroke="var(--eq)" stroke-width="${recent?1.4:.8}"/>`;
+  }).join(""),"pv--card");
+}
+function _monQuakeStrip(qk){
+  const ts=qk.map(q=>q.t).filter(Boolean); if(ts.length<2) return "";
+  const now=Date.now(), t0=Math.min.apply(null,ts), W=300, H=46, pad=12;
+  const X=v=>pad+(v-t0)/Math.max(1,now-t0)*(W-2*pad);
+  const days=Math.max(1,Math.round((now-t0)/864e5));
+  return `<div class="eqtl" aria-hidden="true"><svg viewBox="0 0 ${W} ${H}" focusable="false"><line x1="${pad}" y1="${H-12}" x2="${W-pad}" y2="${H-12}" class="eqtl__ax"/>${
+    qk.filter(q=>q.t).map(q=>`<circle cx="${X(q.t).toFixed(1)}" cy="${H-12}" r="${(1.6+q.mag*1.5).toFixed(1)}" fill="var(--eq)" fill-opacity=".3" stroke="var(--eq)" stroke-width="1"/>`).join("")}</svg>
+    <span class="eqtl__l mono"><span>${esc(toNepDigits(String(days)))} ${esc(t("mon.eq.days"))}</span><span>${esc(t("mon.eq.now"))}</span></span></div>`;
+}
+function _monMagClass(m){ return m>=5.5?"h":m>=4.5?"m":"l"; }
 function renderMonitor(){
   renderMonitorMap();
   const root=$("#monitorRoot"); if(!root) return;
@@ -2037,7 +2094,7 @@ function renderMonitor(){
           <span class="mchip mchip--normal">${_shape("normal",11)}<b>${n(cnt.normal)}</b> ${esc(t("mon.riv.normal"))}</span>
           ${cnt.unknown?`<span class="mchip mchip--unknown">${_shape("unknown",11)}<b>${n(cnt.unknown)}</b> ${esc(t("mon.riv.unknown"))}</span>`:""}
         </div>
-        ${rv.length?`<ul class="mlist">${shown.map(_monRiverRow).join("")}</ul>
+        ${rv.length?_monRiverMap(rv)+`<ul class="mlist">${shown.map(_monRiverRow).join("")}</ul>
         ${rivers.length>8?`<button type="button" class="btn btn--ghost btn--sm mon__more" id="monRivMore">${esc(_monShowAll?t("mon.less"):t("mon.all").replace("{n}",n(rivers.length)))}</button>`:""}`
         :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
       </article>
@@ -2048,9 +2105,9 @@ function renderMonitor(){
           <span class="mchip mchip--${rainHot?"warning":"normal"}"><b>${n(rainHot)}</b> ${esc(t("mon.rain.alert"))}</span>
           <span class="mchip mchip--unknown"><b>${n(wet.length)}</b> ${esc(t("mon.rain.wet").replace("{n}",n(rn.length)))}</span>
         </div>
-        ${rn.length?(wet.length?`<ul class="mlist">${wet.slice(0,8).map(r=>`<li class="mrow mrow--${r.status}">
+        ${rn.length?(wet.length?_monRainMap(wet)+`<ul class="mlist">${wet.slice(0,8).map(r=>`<li class="mrow mrow--${r.status}">
             <div class="mrow__top"><button type="button" class="mrow__btn" data-open="rain:${r.id}" aria-expanded="${!!(_monOpen&&_monOpen.kind==="rain"&&_monOpen.id===r.id)}"><strong class="mrow__n">${esc(r.name)}</strong></button><span class="mrow__tag mono">${esc(_monNum(r.h24,1))} mm</span></div>
-            <div class="mrow__meta mono">${esc(t("mon.rain.1h"))} ${esc(_monNum(r.h1,1))} mm · ${esc(t("mon.rain.3h"))} ${esc(_monNum(r.h3,1))} mm · ${esc(_monAgo(r.t))}</div>${_monChartBlock("rain",r.id)}</li>`).join("")}</ul>`
+            <div class="mrow__meta mono">${esc(t("mon.rain.1h"))} ${esc(_monNum(r.h1,1))} mm · ${esc(t("mon.rain.3h"))} ${esc(_monNum(r.h3,1))} mm · ${esc(_monAgo(r.t))}</div>${_monRainBar(r.h24)}${_monChartBlock("rain",r.id)}</li>`).join("")}</ul>`
           :`<p class="mon__empty">${esc(t("mon.rain.none").replace("{n}",n(rn.length)))}</p>`)
         :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
       </article>
@@ -2058,8 +2115,8 @@ function renderMonitor(){
         <h3 id="monEqH" class="mcard__h">${esc(t("mon.eq.h"))}</h3>
         ${_monSrcLine(M.quakes)}
         <p class="mon__note">${esc(t("mon.eq.note"))}</p>
-        ${qk.length?`<ul class="mlist">${qk.map(q=>`<li class="mrow mrow--eq${q.t&&Date.now()-q.t<86400000?" mrow--recent":""}">
-            <div class="mrow__top"><span class="meq__mag mono">${esc(_monNum(q.mag,1))}</span><strong class="mrow__n">${esc(q.place)}</strong></div>
+        ${qk.length?_monQuakeMap(qk)+_monQuakeStrip(qk)+`<ul class="mlist">${qk.map(q=>`<li class="mrow mrow--eq${q.t&&Date.now()-q.t<86400000?" mrow--recent":""}">
+            <div class="mrow__top"><span class="meq__mag meq__mag--${_monMagClass(q.mag)} mono">${esc(_monNum(q.mag,1))}</span><strong class="mrow__n">${esc(q.place)}</strong></div>
             <div class="mrow__meta mono">${esc(_monDate(q.t))} · ${esc(_monAgo(q.t))}${q.feel?` · <a href="${esc(safeUrl(q.feel))}" target="_blank" rel="noopener">${esc(t("mon.eq.feel"))}</a>`:""}</div></li>`).join("")}</ul>`
         :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
         <p class="mon__tip"><strong>${esc(t("mon.eq.tip.h"))}</strong> ${esc(t("mon.eq.tip"))}</p>
@@ -2227,7 +2284,7 @@ let _pvShape=null, _pvAsked=false;
 function _pvGeo(){
   if(_pvShape) return _pvShape;
   if(!_geo||!_geo.outline){
-    if(!_pvAsked){ _pvAsked=true; _loadGeo().then(()=>{ if(_geo&&_geo.outline) renderHome(); }); }
+    if(!_pvAsked){ _pvAsked=true; _loadGeo().then(()=>{ if(_geo&&_geo.outline){ renderHome(); renderMonitor(); } }); }
     return null;
   }
   const rings=[];
@@ -2244,9 +2301,9 @@ function _pvGeo(){
   const d=rings.map(r=>"M"+r.map(([x,y])=>px(x,y).join(",")).join("L")+"Z").join("");
   return (_pvShape={W,H,d,px});
 }
-function _pvMap(draw){
+function _pvMap(draw,cls){
   const g=_pvGeo(); if(!g) return "";
-  return `<span class="pv" aria-hidden="true"><svg viewBox="0 0 ${g.W} ${g.H}" preserveAspectRatio="xMinYMid meet" focusable="false"><path class="pv__land" d="${g.d}"/>${draw(g)}</svg></span>`;
+  return `<span class="pv${cls?" "+cls:""}" aria-hidden="true"><svg viewBox="0 0 ${g.W} ${g.H}" preserveAspectRatio="xMinYMid meet" focusable="false"><path class="pv__land" d="${g.d}"/>${draw(g)}</svg></span>`;
 }
 function _pvBar(parts){
   const total=parts.reduce((a,x)=>a+x.n,0)||1;
@@ -2314,7 +2371,7 @@ function _renderHomeHelp(){
       <span class="hhelp__name">${esc(TL(h.name))}</span><span class="hhelp__tel mono">${esc(toNepDigits(h.tel))}</span></a></li>`).join("");
 }
 Object.assign(I18N.en,{
-  "home.eye":"Nepal right now","pic.file":"File photo","pic.credits":"File photos are not from the stories; they show the topic. Credits:","home.top":"Top story","home.loading":"Checking the live feeds…","home.more":"and {n} more",
+  "home.eye":"Nepal right now","mon.eq.days":"days ago","mon.eq.now":"now","pic.file":"File photo","pic.credits":"File photos are not from the stories; they show the topic. Credits:","home.top":"Top story","home.loading":"Checking the live feeds…","home.more":"and {n} more",
   "home.danger.riv":"{n} rivers above danger level","home.danger.riv.one":"1 river above danger level",
   "home.danger.dist":"Critical alerts in {n} districts","home.danger.dist.one":"Critical alert in 1 district",
   "home.danger.do":"If you are near these rivers, move to higher ground now and follow local authorities.",
@@ -2340,7 +2397,7 @@ Object.assign(I18N.en,{
   "home.past.st.w":"Official figures","home.past.st.t":"Deaths, missing and rescued, 2026 floods"
 });
 Object.assign(I18N.ne,{
-  "home.eye":"अहिलेको नेपाल","pic.file":"संग्रह तस्बिर","pic.credits":"संग्रह तस्बिरहरू समाचारका होइनन्, विषय देखाउन मात्र हुन्। श्रेय:","home.top":"मुख्य समाचार","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
+  "home.eye":"अहिलेको नेपाल","mon.eq.days":"दिन अघि","mon.eq.now":"अहिले","pic.file":"संग्रह तस्बिर","pic.credits":"संग्रह तस्बिरहरू समाचारका होइनन्, विषय देखाउन मात्र हुन्। श्रेय:","home.top":"मुख्य समाचार","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
   "home.danger.riv":"{n} नदी खतरा तहमाथि","home.danger.dist":"{n} जिल्लामा गम्भीर सूचना",
   "home.danger.do":"यी नदी नजिक हुनुहुन्छ भने तुरुन्त अग्लो स्थानमा जानुहोस् र स्थानीय निकायको निर्देशन मान्नुहोस्।",
   "home.warn.riv":"{n} नदी चेतावनी तहमाथि","home.warn.dist":"{n} जिल्लामा सूचना",
