@@ -16,6 +16,7 @@
     { "source": "/api/subscribe", "destination": "/api/signup?fn=subscribe" },
     { "source": "/api/telegram", "destination": "/api/signup?fn=telegram" },
     { "source": "/api/notify", "destination": "/api/signup?fn=notify" },
+    { "source": "/api/safe", "destination": "/api/signup?fn=safe" },
     { "source": "/api/logout", "destination": "/api/login?logout=1" },
     { "source": "/adminprashant", "destination": "/adminprashant.html" },
     { "source": "/lite", "destination": "/api/news?feed=lite" }
