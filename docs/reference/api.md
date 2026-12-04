@@ -43,6 +43,11 @@ See `docs/how-to/set-up-alerts.md` and ADR-0011. Each endpoint answers "not swit
 | `POST /api/telegram` | Telegram bot webhook: `/district`, `/river`, `/list`, `/remove`, `/stop` | `X-Telegram-Bot-Api-Secret-Token` must match; 20 commands a minute per chat |
 | `GET /api/notify[?dry=1]` | Sends alerts for topics whose official level rose. `dry=1` only reports | `Authorization: Bearer CRON_SECRET`; 55 s lock; 10 messages a day per subscriber |
 
+`/api/subscribe`, `/api/telegram` and `/api/notify` all run in one function, `api/signup.js` (handlers in
+`lib/alerts/`), and `/api/logout` runs in `api/login.js`: `vercel.json` rewrites each address. The Hobby plan
+builds at most 12 functions and a 13th stops every deployment, production included. `node tools/check_functions.js`
+checks the count; add a new endpoint the same way rather than as a new file in `api/`.
+
 ## Scheduled jobs
 
 `.github/workflows/refresh.yml` runs every hour at :07:
