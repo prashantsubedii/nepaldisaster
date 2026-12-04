@@ -89,7 +89,7 @@ applyTheme();
     if(!el){
       el=document.createElement("div");
       el.id="netPill"; el.className="netpill"; el.setAttribute("role","status");
-      el.innerHTML='<span class="netpill__dot"></span><span class="netpill__t">Offline — showing the last synced figures</span>';
+      el.innerHTML='<span class="netpill__dot"></span><span class="netpill__t">Offline: live figures are not updating</span>';
       (document.body||document.documentElement).appendChild(el);
     }
     return el;
@@ -101,7 +101,7 @@ applyTheme();
     el.classList.toggle("is-on", off);
     const txt=el.querySelector(".netpill__t");
     if(txt) txt.textContent = off
-      ? (document.documentElement.lang==="ne" ? "अफलाइन — पछिल्लो सिंक भएको तथ्यांक देखाइँदै" : "Offline — showing the last synced figures")
+      ? (document.documentElement.lang==="ne" ? "अफलाइन: प्रत्यक्ष तथ्यांक अद्यावधिक भइरहेको छैन" : "Offline: live figures are not updating")
       : (document.documentElement.lang==="ne" ? "पुनः जोडियो" : "Back online");
     if(!off) setTimeout(()=>{ el.classList.remove("is-on"); }, 2600);
   }
@@ -2122,6 +2122,11 @@ function _homeState(){
   return {level, rv, dRiv, wRiv, manual, dCrit, dCount, hours:W?(W.window_hours||24):72};
 }
 let _homeLast=null, _calmPlayed=false;
+/* LAST CONFIRMED STATUS. When no live feed answers (no signal), the card still says it cannot confirm
+   the situation, and adds what this device last confirmed and how long ago, so nobody reads an old
+   "calm" as today's. Saved only from a status worked out from live feeds. */
+function _saveOk(h){ try{ localStorage.setItem("nd.lastok",JSON.stringify({t:Math.max(LIVE_MON?LIVE_MON.at:0,LIVE_WARN?LIVE_WARN.at:0)||Date.now(),h:String(h)})); }catch(_){} }
+function _lastOk(){ try{ const o=JSON.parse(localStorage.getItem("nd.lastok")||"null"); return o&&o.t&&o.h?o:null; }catch(_){ return null; } }
 /* One icon per level, different shape AND size, so the level reads without
    colour: ✓ calm (circle), ▲ warning (triangle), ◆ danger (diamond, largest),
    ? can't confirm. The words beside it say the same thing. */
@@ -2167,7 +2172,9 @@ function renderHome(){
     p = t("home.calm.p").replace("{n}",n(S.rv.length)).replace("{h}",n(S.hours));
   } else if(S.level==="unknown"){
     h = t("home.unknown.h"); p = t("home.unknown.p");
+    const lk=_lastOk(); if(lk) p += " "+t("home.last").replace("{h}",lk.h).replace("{ago}",_monAgo(lk.t));
   } else { h = t("home.loading"); }
+  if(S.level==="calm"||S.level==="warning"||S.level==="danger") _saveOk(h);
   if(S.level==="danger"||S.level==="warning"){
     acts=`<div class="now__cta">
       ${S.manual?`<a class="btn btn--primary" href="flood-details.html">${esc(t("home.cta.report"))}</a>`:""}
@@ -2292,7 +2299,7 @@ Object.assign(I18N.en,{
   "home.warn.do":"Stay away from riverbanks and check the live map for your area.",
   "home.calm.h":"No active disaster warnings",
   "home.calm.p":"All {n} reporting river stations are below their warning level, and DHM has issued no district alerts in the last {h} hours. Roads in the hills can still close for landslide work.",
-  "home.unknown.h":"We can't confirm the situation right now",
+  "home.unknown.h":"We can't confirm the situation right now","home.last":"Last confirmed on this device: {h} ({ago}).",
   "home.unknown.p":"Our live feeds can't be reached. This does not mean all is clear. Check bipadportal.gov.np, or call 100 in an emergency.",
   "home.cta.report":"Full report","home.cta.map":"Open live map","home.cta.help":"Emergency numbers",
   "home.tile.load":"Loading…","home.tile.off":"Source not reachable right now",
@@ -2316,7 +2323,7 @@ Object.assign(I18N.ne,{
   "home.warn.do":"नदी किनारबाट टाढा रहनुहोस् र आफ्नो क्षेत्रका लागि प्रत्यक्ष नक्सा हेर्नुहोस्।",
   "home.calm.h":"कुनै सक्रिय विपद् चेतावनी छैन",
   "home.calm.p":"मापन गरिरहेका सबै {n} नदी केन्द्र चेतावनी तहमुनि छन्, र पछिल्लो {h} घण्टामा DHM ले कुनै जिल्ला सूचना जारी गरेको छैन। पहाडी सडक पहिरो हटाउने कामका लागि अझै बन्द हुन सक्छन्।",
-  "home.unknown.h":"अहिले अवस्था पुष्टि गर्न सकिएन",
+  "home.unknown.h":"अहिले अवस्था पुष्टि गर्न सकिएन","home.last":"यो उपकरणमा पछिल्लो पटक पुष्टि भएको: {h} ({ago})।",
   "home.unknown.p":"हाम्रा प्रत्यक्ष स्रोतमा पुग्न सकिएन। यसको अर्थ सबै ठीक छ भन्ने होइन। bipadportal.gov.np हेर्नुहोस्, वा आपत्कालमा १०० मा फोन गर्नुहोस्।",
   "home.cta.report":"पूरा विवरण","home.cta.map":"प्रत्यक्ष नक्सा","home.cta.help":"आपत्कालीन नम्बर",
   "home.tile.load":"लोड हुँदै…","home.tile.off":"स्रोतमा अहिले पुग्न सकिएन",
@@ -5582,3 +5589,9 @@ function renderHighways(){
 
 
 if(document.readyState!=="loading") wire(); else document.addEventListener("DOMContentLoaded",wire);
+
+/* OFFLINE. sw.js keeps the pages and scripts on the device so the site opens with no signal; it never keeps
+   live figures (see the note at the top of that file). Needs https, or localhost for testing. */
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
+  window.addEventListener("load",()=>{ navigator.serviceWorker.register("/sw.js").catch(()=>{}); });
+}
