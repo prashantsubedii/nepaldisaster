@@ -2,10 +2,14 @@
 /* POST /api/login  { email, password }
    Server-side credential check. Rate-limited against brute force. On success,
    sets an HttpOnly signed session cookie. Generic errors prevent user
-   enumeration. There is NO client-side password — it can't be bypassed. */
+   enumeration. There is NO client-side password — it can't be bypassed.
+
+   POST /api/logout is rewritten here with ?logout=1 (vercel.json) and only clears
+   the session cookie: one function instead of two, to stay inside the Hobby
+   plan's 12-function limit. */
 
 const {
-  verifyPassword, verifyEmail, signSession, sessionCookie, clientIp, isConfigured
+  verifyPassword, verifyEmail, signSession, sessionCookie, clientIp, isConfigured, clearCookie
 } = require('../lib/auth');
 const { cmd, pipeline } = require('../lib/kv');
 
@@ -34,6 +38,12 @@ async function checkLimit(ip) {
 }
 
 module.exports = async (req, res) => {
+  if (req.query && req.query.logout) {   // POST /api/logout
+    res.setHeader('Set-Cookie', clearCookie());
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(200).json({ ok: true });
+    return;
+  }
   if (req.method !== 'POST') { res.status(405).json({ error: 'Method not allowed' }); return; }
   if (!isConfigured()) {
     res.status(503).json({ error: 'Admin panel not configured. Set env vars in Vercel.' });

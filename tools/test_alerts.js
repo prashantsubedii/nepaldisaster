@@ -230,9 +230,9 @@ process.env.TELEGRAM_BOT_TOKEN = '000:TEST';
 process.env.TELEGRAM_WEBHOOK_SECRET = 'webhook-secret-for-tests';
 process.env.TELEGRAM_BOT_USERNAME = 'TestAlertsBot';
 process.env.CRON_SECRET = 'cron-secret-for-tests';
-const subscribe = require('../api/subscribe');
-const telegram = require('../api/telegram');
-const notify = require('../api/notify');
+const subscribe = require('../lib/alerts/subscribe');
+const telegram = require('../lib/alerts/telegram');
+const notify = require('../lib/alerts/notify');
 const SITE = { origin: 'https://www.nepaldisaster.com', 'x-forwarded-for': '203.0.113.9' };
 
 test('GET /api/subscribe reports what is switched on', async () => {
