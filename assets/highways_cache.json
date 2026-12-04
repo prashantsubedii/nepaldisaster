@@ -1,9 +1,18 @@
 {
-  "at": 1796296624921,
+  "at": 1796351193436,
   "items": [
+    {
+      "title": "UC Santa Barbara Model Maps a Landslide’s Path",
+      "source": "The Santa Barbara Independent",
+      "host": "independent.com",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQekw1Y2QyOTNoRzRmVHVoc2dEVzlHSE5iMmFLQW54b0pLRFB5WnFEZ3U5eURGeEUtZjhZRVV1bVBxYWluMVc1eV9pemF1UHU2Nnd0dFlTYVNvN2lkNTZleDdZQ0Z2X3RIejR2dlVvZDc2QmtxcTZPOC1nMjF4NGp3SGJCN3Z5aVBjSUVxeTJ3?oc=5",
+      "date": "Fri, 04 Dec 2026 00:03:34 GMT",
+      "ts": 1796342614000
+    },
     {
       "title": "Nepal declares 3,915 missing presumed dead after August glacial flood, toll reaches 5,366",
       "source": "The Online Citizen",
+      "host": "news.theonlinecitizen.com",
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxONFhBMWlWclBOS19NU1RKbEs1WlZydlhZMlRuZnV4RFRvUUEzZjN4V3lfNFNfM3BzMEFHd3hyVnoySnNicGNKRzJKT2dqQmFCSEIzX0ZCZ1JEdkFiVFdmZkVQUnZSZWozQkNyYTg3YXNMU25oZFIyLTdkb24tVFRORU41N3M5M3RaX0pPMVIzS2xsckpsRXc1Y1NMT3lfTzh4XzhYX1YtQzhURDR3QTE4WEhOTVlINDRPcVlaTGVHbllueTNzRzVXaWtWcWNZdw?oc=5",
       "date": "Thu, 03 Dec 2026 05:55:59 GMT",
       "ts": 1796277359000
@@ -11,6 +20,7 @@
     {
       "title": "Landslide closes major road section in Eastern Samar",
       "source": "Inquirer.net",
+      "host": "newsinfo.inquirer.net",
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQ3UxdGxSdTJZTnF5M1cwOUF5ZTdIQXJtUnM4aERVY0lpVDBRMUQ0OU90LWVpYkY5dDVCMTdZTDk4dkVjbC1mVklEdEVTRHg1cUJ3bUhocWNiVlA4UG1WdGVvWkp1eGs1RXhMUnppTWZiaWd1UDI0R0c3VThHaU95RlVaWnhjeGZoSDBndGpadUhHXzl30gGaAUFVX3lxTFAwVkxUS0hRbzR1dk1vWVd4NTY5SUhMYVJRd1BaMUV6a2I5dmQxbU56TXN3aEVkSmIxbjZyWXVZbE5FNkdjaEFtYjMzRzZuUFk3djlWRml4WURjOWlwZnEtRUxCaG4yaFBMQXVOdjVSNG9OQl96N2N0ZzE3em51WFVPa0dlUkcyTnYyMS02OHRia3daZi1MX1Q2R0E?oc=5",
       "date": "Thu, 03 Dec 2026 02:04:00 GMT",
       "ts": 1796263440000
@@ -18,6 +28,7 @@
     {
       "title": "Bhimmadatta Highway Section in Kailali Remains Unpaved After Three Years",
       "source": "Ratopati",
+      "host": "english.ratopati.com",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNY3pSTDJRM2xKYU1QODA0Q0ZIX3FWN2RmMDM0c3FkdEg4ZjBNeFlNS3ZsSFN2QWJja2tZcmd6aHdjRFNEQ3U4QlVOS0J3dzVwTGxuYlE3MFFhT2hSYjZDSEJ1aWIwZUhDaGFHWl9KZDlVZF9heVpFMzVadGRWZDFreEE3UUp6WDJfZTF2clRmc1N0OGNHLWVsc3c4SlVITjB3TFZBekJiSWNfejg3bC1hbmNaNlUyVVItc3c?oc=5",
       "date": "Wed, 02 Dec 2026 01:17:03 GMT",
       "ts": 1796174223000
@@ -25,6 +36,7 @@
     {
       "title": "Landslide-affected residents of Chumnubri to be relocated",
       "source": "Nepalnews.com",
+      "host": "english.nepalnews.com",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOT3dFelFUZTJUekJjcDJTSnB3QkF6bERkdlpFZlF1SUt2cmQxeGstSm5aVFE5Y0dndm56ZjlXOWlTdVVWTjVHS1BReFItNnEwcVcxN0MtZk12OF9zdWVZSzdyOWVUbE1ibzRaZmlqWERWVmo2eXY4YmYzUXdyNkpaSnBkUEFUUXZ5cGtLNldoUkg3dzhtVE5mcFZ1OW9rQQ?oc=5",
       "date": "Tue, 01 Dec 2026 07:23:58 GMT",
       "ts": 1796109838000
@@ -32,6 +44,7 @@
     {
       "title": "#SHOWBIZ: 'May God grant you strength': Nabila Razali prays for Nepal landslide victims",
       "source": "NST Online",
+      "host": "nst.com.my",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNYmlvNmpfOUdrX2tSbHBhREdXdThyRGFEX2tIc3dhV1Z0UHdVakxLWGRwczVBX0k0T01aLXBrdllDUzJybzJZcHVHNkwySWFMcnRQcEtBQmRia2RROUZ1SERUS3NYSHFpOC1mRHBsbUR0Wjk3eXh6RkxaRVU5TElQVEtYSHZETGFXLS1WSGFINEl0b2xLc3pDcV9OUTktWmZLdzI5d0NUSHBKWUlCUWJpcE9NZnZCSms2bHZwTGFHQmkwbl9CbjVQdFhB0gG8AUFVX3lxTFBjUHhEVjJHeUstZnpLZWtyTzhVNTVETDBGSS1SVkF1X2liQWhITjlTcHVkWTBRc182aklEQ2RiQnh6VUlieGROakJlMVlDbFU5SGNKZ3hfdFI4bU12MlhxQUFRNF8yaGRLcGhBcGhoQnRudk1lMVdqNHY2UkNTRVNuUGl0YjBxeXFXczlodDE0V3VDMF83YndpUGgtaDd2MnpQUTNTMGUtblJvbUZITEN1b2x1MDRqdnZaSXZo?oc=5",
       "date": "Tue, 01 Dec 2026 03:34:20 GMT",
       "ts": 1796096060000
@@ -39,20 +52,15 @@
     {
       "title": "Five years on, Nagdhunga-Muglin road upgrade remains unfinished",
       "source": "The Kathmandu Post",
+      "host": "kathmandupost.com",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPX2VCNFJGaC1GZGFaRERGNjhkYlVXVUhFTGRVaUk4S1dSVTdhNmcxdmhrdEIyMzg5WjgzWnFQRUhXMkV2S3ZnZ1BISFVCWW5ONUQ5V0pRQ2ZrR0xuLUxLN2RZUDVQOFB4ME51eExxQ3pWRnFONjBnS2IwYVhxS25yOF9CVHdPMm5MVjRXNHhQQkJ3emd4eFEyVHk2Rnd5ampfYk54VGF2LTU2cHpH?oc=5",
       "date": "Mon, 30 Nov 2026 08:53:44 GMT",
       "ts": 1796028824000
     },
     {
-      "title": "Govt prioritizes Bhandara–Malekhu road construction",
-      "source": "Nepalnews.com",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQNGZWcURzOVl0WVBYN19iVnd4ZWVtMkYtNU1TXzRQWmUwbnZtWjFfc09MYW02MUVvZEMxTDlLVXZsT2lRVUlKWFVxX0tHR3RwUkVKSkw5OWpVM29uYldoZmc4UmRvdjlQMTF0Y1hfY0I2N1Z1VVVHZjZOWi1zV0syd1U5R2NaM2hpTjQtRmxQWU5SaHk5NGc?oc=5",
-      "date": "Mon, 30 Nov 2026 07:13:59 GMT",
-      "ts": 1796022839000
-    },
-    {
       "title": "Narayangadh–Muglin road closed for five hours daily to clear landslide",
       "source": "Nepalnews.com",
+      "host": "english.nepalnews.com",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcmxWZk5qalZqdXRRYTVCRDcxTTM5eU45N1ltWlhhR1ZBdERlWERBdnZ5eVVyVW1PMVRkb3p2VkNWUHNDVktmM0tjdnowMzh3Zmc1cjFEc2FQbncxX3NmSTNTQW1rQWN2UzV0bmo5STl5YlJhZjdSOVh1UHN4MEMxc3BwQlVSdG5mRUJHcEJNWDJYZ1VGclNwc0Z5SlBWcG1Ic3pENVhMSktnaGxzdTJV?oc=5",
       "date": "Sun, 29 Nov 2026 10:32:28 GMT",
       "ts": 1795948348000
@@ -60,20 +68,23 @@
     {
       "title": "Narayangadh-Mugling road to close for five hours daily from today",
       "source": "The Kathmandu Post",
+      "host": "kathmandupost.com",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNkxaMEVLS0kxcVRYSnBtU0pyaDVFU2NvTFlXX1pqcjhRcTRnNUY4cTY4cXJjMlg3NngxNHhxbll2QXhZcjA0bm1FYTZyRV9sVkFzZFhNR2xxaG9VS21oRUtHcFJKbUVIZjB5dUtWcHdQeHJ4TFI0WkFLdE5HOVZ6N2tvWjMwSkhUQkVEZV82WXFLbFNYQTlLSFpxNmxqN09ucmtiTlZtMFNyalhXNlEwbg?oc=5",
       "date": "Sun, 29 Nov 2026 03:17:54 GMT",
       "ts": 1795922274000
     },
     {
-      "title": "Narayangadh–Muglin road to remain closed five hours daily from today",
-      "source": "OnlineKhabar English News",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1ucXV6Ti1xaW44T3BMYkRGZmlKUUtHcDF3TWJZVFJRb1dnN0RaeGV6ZFF1cEE2cVFrRHJZTUlvMjBuRzM2WFpLWC1tVFBDQjdpVlNpeEJaWW8wR0szQ0JTMGVBNG9YVmtxRXYzR24xU3BFQktydGFHbVVVdw?oc=5",
-      "date": "Sun, 29 Nov 2026 02:54:47 GMT",
-      "ts": 1795920887000
+      "title": "Energy Minister Visits Sunachhap Landslide Site in Parbat",
+      "source": "Ratopati",
+      "host": "english.ratopati.com",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcXhfM2h1TVpTNHotajc4VUg5bGFHTU5kYXpBakkxalN3LU9UbEROc1dSRl9pNVpETUpSMjZ3N255Rk9tQ19rMnJ2SGJRQnZLLTk1VGhPazFicUxnTmRDLUdYRXRWeFhnZlVrSXRONkx5ckVEWnZtdGZFOEhLNDlTc0NnVUVRUjR3QVdSR21Ebk5XUEhScTNpTE9Hd1laVENMWHp4bl9relFPeVU?oc=5",
+      "date": "Sat, 28 Nov 2026 06:31:33 GMT",
+      "ts": 1795847493000
     },
     {
       "title": "When Is the Narayanghat to Mugling Road Closed From Nov. 29?",
       "source": "https://deeparrival.com/",
+      "host": "deeparrival.com",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPLURGTGNOM1hfWlNJNFNqeEpSQ2hYbkkzT2c5ME44X2FNTVdHTFBrdFNxWXBQTk5Jbmk1Y1pMYUpWa0VtX3pSdktGQ3N4elA0OEFDaDVqTDh6NHRYMXdNT3BNNDhaVlBYbkN4bndrR3k0S0pHQ0Y2d0E1YlN1SlBDRlpmd3h4Vks0ZkNNNldiMVFWcXZudGJ1Mm9SUQ?oc=5",
       "date": "Fri, 27 Nov 2026 18:17:46 GMT",
       "ts": 1795803466000
@@ -81,16 +92,10 @@
     {
       "title": "Nyalu road reopens after two months",
       "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE11dnM0UEEtOWpmMndrOXNqMV9zTVgwaWNYS1F2cnBGWFNFWnM0QkZjSDNsVGh4czZ3M2xtby1WWXRJTVlpQXJSUXNNRWIyNkVU?oc=5",
       "date": "Fri, 27 Nov 2026 03:02:41 GMT",
       "ts": 1795748561000
-    },
-    {
-      "title": "Roads Connecting Kathmandu Face High Landslide Risk",
-      "source": "Ratopati",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPOEZqMUl1VkxUakRMc1lxVE5LakJ5a0lzal9OeV9yWk53UUZEUWk1VlR1dmNzZHFqa09oOVZoVE5ISjFGbHRiLUI2ZG80bDlBSmZKTHJ6WEVZejZMb0dPMWRRN29VR0RKRXNHZmtxaXZ6R21iRTJmeDVaX2NUcUdUV1lFc0FfYnFDSTVzenY1UzVwc1F6SFJTclJkRjIzRk8xdWlPYUNxdDRLdGFRZkUw?oc=5",
-      "date": "Thu, 26 Nov 2026 12:51:31 GMT",
-      "ts": 1795697491000
     }
   ]
 }
