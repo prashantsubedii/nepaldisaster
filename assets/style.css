@@ -36,6 +36,7 @@
      27. Option B, the approved look: fonts, colour tokens, header, map and live monitoring, header and menu
      28. Design rules (enforces DESIGN_RULES.md over everything above)
      29. Header and navigation: one bar, phone tab bar, More panel
+     30. Alert sign-up page (get-alerts.html)
    ========================================================================= */
 
 /* =========================================================================
@@ -4088,3 +4089,31 @@ html[lang="ne"] .news h3{ line-height: 1.5; }
 .tile .pv--tile svg{ max-height: 184px; overflow: visible; }
 .tile__src{ padding-top: 6px; }
 .tile__s{ text-wrap: pretty; }
+   Part 30: Alert sign-up page (get-alerts.html, assets/subscribe.js)
+   Built from the existing .panel, .field and .btn parts; only layout,
+   rows and the status word are new.
+   ========================================================================= */
+.asu{ display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 900px){ .asu{ grid-template-columns: 1fr 1fr; } .asu__panel--wide{ grid-column: 1 / -1; } }
+.asu__panel{ border-radius: var(--r-lg); }
+.asu__panel .panel__h h2{ font-size: 1.125rem; font-weight: 500; margin: 0; }
+.asu__h{ font-size: 1rem; font-weight: 500; margin: 16px 0 8px; color: var(--ink); }
+.asu__h:first-child{ margin-top: 0; }
+.asu__note{ font-size: 0.875rem; color: var(--ink-2); margin: 0 0 12px; }
+.asu__inline{ display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.asu__inline select{ flex: 1 1 200px; }
+.asu__matches{ margin-top: 8px; }
+.asu__list, .asu__matches{ display: grid; }
+.asu__row{ display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.asu__row:first-child{ border-top: 0; }
+.asu__name{ flex: 1; font-size: 0.875rem; color: var(--ink); overflow-wrap: anywhere; }
+.asu__st{ display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--ink-2); white-space: nowrap; }
+.asu__st::before{ content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--muted); }
+.asu__st--danger::before{ background: var(--sev-crit); }
+.asu__st--warning::before{ background: var(--sev-warn); }
+.asu__st--normal::before{ background: var(--sev-safe); border-radius: 999px; }
+.asu__msg{ font-size: 0.875rem; margin: 12px 0 0; color: var(--ink); }
+.asu__msg--warn{ color: var(--accent); }
+.asu__tg{ display: block; font-size: 0.875rem; padding: 6px 0; color: var(--accent); }
+.asu__rules{ margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 0.875rem; color: var(--ink-2); }
+html[lang="ne"] .asu__note, html[lang="ne"] .asu__rules, html[lang="ne"] .asu__name{ line-height: 1.6; }

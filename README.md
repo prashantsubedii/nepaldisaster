@@ -66,7 +66,7 @@ nepaldisaster/
 └── .github/workflows/          # Scheduled data refresh and deploy
 ```
 
-**Tests:** `node tools/test_monitor.js` checks the river, rain and earthquake parsers.
+**Tests:** `node tools/test_monitor.js` checks the river, rain and earthquake parsers. `node tools/test_alerts.js` checks alert sign-up with every outside service faked.
 
 ---
 
