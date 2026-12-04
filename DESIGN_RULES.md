@@ -92,6 +92,7 @@ Use these names. Light values are listed, and dark values are defined beside the
 - Interface transitions take 100–200 ms. Exits are faster than entries. Easing is `--ease` (`cubic-bezier(.22,.61,.36,1)`), never overshoot.
 - Buttons press down to `scale(.97)` in 100 ms.
 - Focus rings and keyboard highlights appear instantly (`transition: none`). Only the mouse gets a glide.
+- A one-shot sequence (the calm check mark: circle, tick, sparkle) is allowed if every step is 200 ms or less and it plays once per visit. It is a still image under reduced motion.
 - No animation loops. A live state is shown by text ("Live", "updated 2 min ago"), not by a pulse.
 - `prefers-reduced-motion: reduce` turns all transitions off. That rule is in the base layer, so keep it there.
 

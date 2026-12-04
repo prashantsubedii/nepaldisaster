@@ -40,8 +40,8 @@ jobs:
         run: |
           git config user.name  "nepaldisaster-bot"
           git config user.email "actions@users.noreply.github.com"
-          if [ -n "$(git status --porcelain assets/news_cache.json assets/highways_cache.json sitemap.xml '*.html')" ]; then
-            git add assets/news_cache.json assets/highways_cache.json sitemap.xml '*.html'
+          if [ -n "$(git status --porcelain assets/news_cache.json assets/highways_cache.json assets/logos sitemap.xml '*.html')" ]; then
+            git add assets/news_cache.json assets/highways_cache.json assets/logos sitemap.xml '*.html'
             git commit -m "chore: auto-refresh live news, highway snapshots & sitemap [skip ci]"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"

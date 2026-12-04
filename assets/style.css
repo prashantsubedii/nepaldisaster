@@ -3761,6 +3761,59 @@ div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px;
 .hwm__k--caution::before{ border-top: 2px solid var(--watch) !important; }
 .hwm__note{ margin: 8px 0 0; font-size: 0.75rem; color: var(--muted); }
 @media (prefers-reduced-motion: reduce){ .hwm__l{ transition: none; } }
+   News pictures and outlet marks (3 Dec 2026)
+   Picture first, then the headline, then who reported it (logo + name).
+   A story with no picture, or one that fails to load, gets a quiet tile with
+   the outlet's logo. Tokens only; no gradients or shadows.
+   ========================================================================= */
+.pic{ position: relative; display: block; overflow: hidden; background: var(--paper-3); border-radius: var(--r-md); }
+.pic > img:not(.pic__logo){ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pic--tile{ display: grid; place-items: center; border: 1px solid var(--rule); }
+.pic__logo{ width: 32px; height: 32px; object-fit: contain; border-radius: 6px; }
+.pic__letter{ font-family: var(--b-head); font-size: 1.5rem; font-weight: 500; color: var(--muted); }
+.pic--card{ aspect-ratio: 16 / 9; border-radius: 0; }
+.pic--card.pic--tile{ aspect-ratio: auto; height: 64px; border: 0; border-bottom: 1px solid var(--rule); }
+.pic--row{ grid-column: 1; grid-row: 1 / span 2; width: 96px; height: 64px; align-self: start; }
+.src{ display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--ink-2); font-size: 0.875rem; font-weight: 500; }
+.src__logo{ flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; overflow: hidden; background: var(--paper-3); border: 1px solid var(--rule); font-size: 0.75rem; color: var(--muted); }
+.src__logo img{ width: 100%; height: 100%; object-fit: contain; }
+.src__n{ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.src__more{ color: var(--muted); font-size: 0.75rem; }
+.news--live .news__meta{ margin-top: auto; justify-content: space-between; flex-wrap: nowrap; }
+/* home list rows: picture left, headline, then outlet + date */
+.media__row{ grid-template-columns: 96px minmax(0, 1fr); gap: 4px 16px; }
+.media__row .media__t{ grid-column: 2; grid-row: 1; }
+.media__row .media__m{ grid-column: 2; grid-row: 2; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.875rem; }
+.media__row .media__d{ margin-left: auto; font-size: 0.75rem; color: var(--muted); }
+@media (max-width: 599px){ .media__row{ grid-template-columns: 76px minmax(0, 1fr); gap: 4px 12px; } .pic--row{ width: 76px; height: 56px; } }
+
+/* =========================================================================
+   Calm "Nepal right now" card (3 Dec 2026)
+   With nothing to report, the card shrinks to one slim row instead of a tall
+   panel. Warnings and danger keep the full-size card. A small check-mark
+   animation plays once per visit (each step 200 ms or less), then stays still.
+   ========================================================================= */
+.now__card.now--calm{ display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; row-gap: 2px; align-items: center; padding: 14px 24px; }
+.now--calm .now__eye{ grid-column: 1; }
+.now--calm .now__head{ grid-column: 1; }
+.now--calm .now__h{ font-size: clamp(1.25rem, 2.4vw, 1.625rem); }
+.now--calm .now__p{ grid-column: 1; font-size: 0.9375rem; }
+.now--calm .now__cta{ grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; flex-wrap: nowrap; }
+.now--calm .nc{ display: block; overflow: visible; }
+.now--play .nc__c{ transform-origin: 16px 16px; animation: ncPop 200ms var(--ease, ease-out) both; }
+.now--play .nc__k{ stroke-dasharray: 1; stroke-dashoffset: 1; animation: ncDraw 200ms var(--ease, ease-out) 140ms forwards; }
+.now--play .nc__s{ opacity: 0; animation: ncSpark 200ms ease-out 300ms both; }
+.nc__k{ stroke-dasharray: 1; stroke-dashoffset: 0; }
+@keyframes ncPop{ from{ transform: scale(.6); opacity: 0; } to{ transform: scale(1); opacity: 1; } }
+@keyframes ncDraw{ to{ stroke-dashoffset: 0; } }
+@keyframes ncSpark{ 0%{ opacity: 0; transform: scale(.8); } 50%{ opacity: 1; } 100%{ opacity: 0; transform: scale(1.1); } }
+.nc__s{ transform-origin: 16px 16px; }
+@media (max-width: 700px){
+  .now__card.now--calm{ grid-template-columns: 1fr; padding: 14px 16px; }
+  .now--calm .now__cta{ grid-column: 1; grid-row: auto; margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .now--calm .now__cta .btn{ justify-content: center; padding-inline: 10px; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce){ .now--play .nc__c, .now--play .nc__k, .now--play .nc__s{ animation: none; } .now--play .nc__k{ stroke-dashoffset: 0; } .now--play .nc__s{ opacity: 0; } }
    Statistics page: big numbers first, collapsible sections, ranked bars (4 Dec 2026)
    ========================================================================= */
 .sg__h{ margin: 24px 0 12px; font-size: 1.25rem; }
