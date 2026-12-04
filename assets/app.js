@@ -89,7 +89,7 @@ applyTheme();
     if(!el){
       el=document.createElement("div");
       el.id="netPill"; el.className="netpill"; el.setAttribute("role","status");
-      el.innerHTML='<span class="netpill__dot"></span><span class="netpill__t">Offline — showing the last synced figures</span>';
+      el.innerHTML='<span class="netpill__dot"></span><span class="netpill__t">Offline: live figures are not updating</span>';
       (document.body||document.documentElement).appendChild(el);
     }
     return el;
@@ -101,7 +101,7 @@ applyTheme();
     el.classList.toggle("is-on", off);
     const txt=el.querySelector(".netpill__t");
     if(txt) txt.textContent = off
-      ? (document.documentElement.lang==="ne" ? "अफलाइन — पछिल्लो सिंक भएको तथ्यांक देखाइँदै" : "Offline — showing the last synced figures")
+      ? (document.documentElement.lang==="ne" ? "अफलाइन: प्रत्यक्ष तथ्यांक अद्यावधिक भइरहेको छैन" : "Offline: live figures are not updating")
       : (document.documentElement.lang==="ne" ? "पुनः जोडियो" : "Back online");
     if(!off) setTimeout(()=>{ el.classList.remove("is-on"); }, 2600);
   }
@@ -999,26 +999,32 @@ async function _getFeed(apiPath, cachePath){
 /* An emergency is any active warning on the home card. The news feed then asks the server for
    a 1-minute-old copy (?fast=1) and re-checks every minute instead of every 10. */
 function _emergency(){ try{ const l=_homeState().level; return l==="danger"||l==="warning"; }catch(_){ return false; } }
+/* Put a list of stories on the page: home top story, news grid, media list, news page. */
+async function _applyNews(items){
+  await _loadLogos();
+  const firstLoad = !LIVE_NEWS;
+  LIVE_NEWS=items;
+  // Prime silently on a browser's very first visit — otherwise every item is
+  // "new" and the popup would fire for a headline the reader never missed.
+  if(firstLoad && !NEWSPOP_SEEN.size){ LIVE_NEWS.forEach(n=>{ const id=_newsId(n); if(id) NEWSPOP_SEEN.add(id); }); _saveNewsPopSeen(); }
+  renderNews(document.body.dataset.newsLimit?+document.body.dataset.newsLimit:0);
+  renderMedia();
+  renderNewsPage();
+  renderHome();      // the top story sits on the home page; it must not wait for the slower river feed
+  // Offer the newest headline as a corner card, after the priming pass above.
+  if(!firstLoad || NEWSPOP_SEEN.size) maybeNewsPopup();
+}
 async function fetchLiveNews(){
   try{
-    const j=await _getFeed(_emergency()?"/api/news?fast=1":"/api/news","assets/news_cache.json");
-    if(j && Array.isArray(j.items) && j.items.length){
-      await _loadLogos();
-      const firstLoad = !LIVE_NEWS;
-      LIVE_NEWS=j.items;
-      // Prime silently on a browser's very first visit — otherwise every item is
-      // "new" and the popup would fire for a headline the reader never missed.
-      if(firstLoad && !NEWSPOP_SEEN.size){ LIVE_NEWS.forEach(n=>{ const id=_newsId(n); if(id) NEWSPOP_SEEN.add(id); }); _saveNewsPopSeen(); }
-      renderNews(document.body.dataset.newsLimit?+document.body.dataset.newsLimit:0);
-      renderMedia();
-      renderNewsPage();
-      // Offer the newest headline as a corner card. maybeNewsPopup() had been
-      // written but never called from anywhere, so the card could not appear at
-      // all; it now runs on every refresh AFTER the priming pass above, and
-      // takes the session popup budget only if a district warning has not
-      // already used it.
-      if(!firstLoad || NEWSPOP_SEEN.size) maybeNewsPopup();
+    // First paint: the hourly snapshot is a plain file and answers at once. The live endpoint can be slow
+    // when its cache is cold, so it replaces the snapshot when it arrives instead of being waited for.
+    if(!LIVE_NEWS){
+      fetch("assets/news_cache.json",{signal:AbortSignal.timeout(9000)}).then(r=>r.ok?r.json():null).then(j=>{
+        if(!LIVE_NEWS && j && Array.isArray(j.items) && j.items.length) return _applyNews(j.items);
+      }).catch(()=>{});
     }
+    const j=await _getFeed(_emergency()?"/api/news?fast=1":"/api/news","assets/news_cache.json");
+    if(j && Array.isArray(j.items) && j.items.length) await _applyNews(j.items);
   }catch(_){ /* keep built-in bulletins */ }
 }
 const OKICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -1423,10 +1429,17 @@ async function _warnDirect(){
 }
 async function fetchDistrictWarnings(){
   let j=null;
+  // The server answers at once with the copy it has (its time shown as "N min ago"); if that copy is over
+  // 45 s old, a second request asks it to re-read BIPAD, which takes a few seconds that nothing here waits for.
   try{
     const r=await fetch("/api/warnings",{signal:AbortSignal.timeout(9000)});
     if(r.ok) j=await r.json();
   }catch(_){ /* offline or endpoint unavailable */ }
+  if(j && Array.isArray(j.districts) && !j.error && j.at && Date.now()-j.at>45000){
+    fetch("/api/warnings?refresh=1",{signal:AbortSignal.timeout(20000)}).then(r=>r.ok?r.json():null).then(x=>{
+      if(x && Array.isArray(x.districts) && !x.error){ LIVE_WARN=x; renderTodayWarningsSection(); renderSituation(); renderWarnMap(); renderHome(); }
+    }).catch(()=>{});
+  }
   // A working feed with no alerts is a real answer ("no district warnings"),
   // not an outage. Only a missing payload or an explicit error is a failure.
   const usable=x=>x && Array.isArray(x.districts) && !x.error;
@@ -1941,12 +1954,16 @@ async function _monMountCharts(){
 }
 const MON_SOURCE_OLD=30*60000;   // a source silent for 30 min gets a visible note
 async function fetchMonitor(){
-  try{
-    const r=await fetch("/api/monitor",{signal:AbortSignal.timeout(30000)});
-    if(r.ok){ const j=await r.json(); if(j && j.rivers) LIVE_MON=j; }
-  }catch(_){ /* offline: keep the last copy, its times show its age */ }
+  const get=async u=>{ const r=await fetch(u,{signal:AbortSignal.timeout(30000)}); if(!r.ok) throw 0; const j=await r.json(); if(!(j&&j.rivers)) throw 0; return j; };
+  // 1. what the server has now: answers at once, with the time it was read, shown as "N min ago"
+  try{ LIVE_MON=await get("/api/monitor"); }catch(_){ /* offline: keep the last copy, its times show its age */ }
   LIVE_MON_TRIED=true;
   renderMonitor(); renderHome();
+  // 2. if that copy is over a minute old, ask the server to re-read the sources. It waits for them
+  //    (about 5 s); nothing on the page does, and the figures update when it answers.
+  if(!LIVE_MON || !LIVE_MON.rivers.at || Date.now()-LIVE_MON.rivers.at>60000){
+    try{ LIVE_MON=await get("/api/monitor?refresh=1"); renderMonitor(); renderHome(); }catch(_){}
+  }
 }
 function _monAgo(ts){
   if(!ts) return "";
@@ -1984,10 +2001,67 @@ function _monRiverRow(r){
   return `<li class="mrow mrow--${st}">
     <div class="mrow__top"><button type="button" class="mrow__btn" data-open="river:${r.id}" aria-expanded="${!!(_monOpen&&_monOpen.kind==="river"&&_monOpen.id===r.id)}"><strong class="mrow__n">${esc(r.name)}</strong></button><span class="mrow__tag">${_shape(st,11)} ${esc(r.old?t("mon.st.old"):_monStatus(r.status))}</span></div>
     <div class="mrow__meta mono">${esc(_monNum(r.level,2))} m${marks?" · "+esc(marks):""}${r.trend?" · "+esc(_warnTrend(r.trend)):""} · ${esc(_monAgo(r.t))}</div>
+    ${_monMeter(r)}
     ${gap!=null&&!r.old?`<div class="mrow__gap">${esc(t(st==="normal"?"mon.gap.warn":"mon.gap.dngr").replace("{m}",_monNum(gap,2)))}</div>`:""}
     ${_monChartBlock("river",r.id)}
   </li>`;
 }
+/* PICTURES FOR THE THREE PANELS. Each is decoration (aria-hidden): the list under it states every figure in
+   words. Shapes differ as well as colours, so nothing depends on colour alone.
+   River: every station on the Nepal outline, plus a stage meter on each row. The meter is drawn in the
+   gauge's own units (distance from the warning mark, in steps of the warning-to-danger gap), because some
+   gauges read height above sea level and a percentage would mislead. */
+function _monMeter(r){
+  if(r.old||r.level==null||r.warning==null||r.danger==null) return "";
+  const gap=r.danger-r.warning; if(!(gap>0)) return "";
+  const lo=r.warning-3*gap, span=5*gap, pc=v=>Math.max(0,Math.min(100,(v-lo)/span*100));
+  const w=pc(r.warning), d=pc(r.danger), m=pc(r.level);
+  return `<span class="gmeter" aria-hidden="true"><i class="gmeter__s" style="width:${w.toFixed(1)}%"></i><i class="gmeter__w" style="left:${w.toFixed(1)}%;width:${(d-w).toFixed(1)}%"></i><i class="gmeter__d" style="left:${d.toFixed(1)}%"></i><b class="gmeter__m" style="left:${m.toFixed(1)}%"></b></span>`;
+}
+function _monRiverMap(rv){
+  return _pvMap(g=>{
+    const rank={unknown:0,normal:1,warning:2,danger:3};
+    return rv.filter(r=>isFinite(r.lat)&&isFinite(r.lng)).map(r=>({r,st:r.old?"unknown":r.status}))
+      .sort((a,b)=>(rank[a.st]||0)-(rank[b.st]||0)).map(({r,st})=>{
+        const [x,y]=g.px(r.lng,r.lat);
+        if(st==="danger") return `<path d="M${x} ${y-5.5}L${x+5.5} ${y}L${x} ${y+5.5}L${x-5.5} ${y}Z" fill="var(--sev-crit)" stroke="var(--paper)" stroke-width="1"/>`;
+        if(st==="warning") return `<path d="M${x} ${y-5.5}L${x+5.5} ${y+4.5}L${x-5.5} ${y+4.5}Z" fill="var(--sev-warn)" stroke="var(--paper)" stroke-width="1"/>`;
+        if(st==="unknown") return `<circle cx="${x}" cy="${y}" r="1.9" fill="none" stroke="var(--muted)" stroke-width=".8"/>`;
+        return `<circle cx="${x}" cy="${y}" r="1.7" fill="var(--sev-safe)" fill-opacity=".8"/>`;
+      }).join("");
+  },"pv--card");
+}
+/* Rain: wet stations as circles sized by the 24 h total; each row gets a bar on a 0 to 100 mm scale
+   (100 mm in a day is the point this site calls extreme). */
+const _RAIN_MAX=100;
+function _monRainMap(wet){
+  return _pvMap(g=>wet.filter(r=>isFinite(r.lat)&&isFinite(r.lng)).map(r=>{
+    const [x,y]=g.px(r.lng,r.lat), hot=r.status==="danger"||r.status==="warning";
+    return `<circle cx="${x}" cy="${y}" r="${Math.min(9,1.8+Math.sqrt(r.h24)*1.5).toFixed(1)}" fill="var(--sev-adv)" fill-opacity="${hot?".6":".35"}" stroke="var(--sev-adv)" stroke-width="${hot?1.4:.6}"/>`;
+  }).join(""),"pv--card");
+}
+function _monRainBar(h24){
+  return `<span class="rbar" aria-hidden="true"><i style="width:${Math.max(2,Math.min(100,h24/_RAIN_MAX*100)).toFixed(1)}%"></i></span>`;
+}
+/* Earthquakes: every recorded quake on the outline (size = magnitude, filled = the last 24 hours), and a
+   time strip so the gaps between quakes can be seen. */
+function _monQuakeMap(qk){
+  const day=Date.now()-86400000;
+  return _pvMap(g=>qk.filter(q=>isFinite(q.lat)&&isFinite(q.lng)).slice().sort((a,b)=>b.mag-a.mag).map(q=>{
+    const [x,y]=g.px(q.lng,q.lat), recent=q.t&&q.t>day;
+    return `<circle cx="${x}" cy="${y}" r="${(2+q.mag*1.7).toFixed(1)}" fill="var(--eq)" fill-opacity="${recent?.5:.15}" stroke="var(--eq)" stroke-width="${recent?1.4:.8}"/>`;
+  }).join(""),"pv--card");
+}
+function _monQuakeStrip(qk){
+  const ts=qk.map(q=>q.t).filter(Boolean); if(ts.length<2) return "";
+  const now=Date.now(), t0=Math.min.apply(null,ts), W=300, H=46, pad=12;
+  const X=v=>pad+(v-t0)/Math.max(1,now-t0)*(W-2*pad);
+  const days=Math.max(1,Math.round((now-t0)/864e5));
+  return `<div class="eqtl" aria-hidden="true"><svg viewBox="0 0 ${W} ${H}" focusable="false"><line x1="${pad}" y1="${H-12}" x2="${W-pad}" y2="${H-12}" class="eqtl__ax"/>${
+    qk.filter(q=>q.t).map(q=>`<circle cx="${X(q.t).toFixed(1)}" cy="${H-12}" r="${(1.6+q.mag*1.5).toFixed(1)}" fill="var(--eq)" fill-opacity=".3" stroke="var(--eq)" stroke-width="1"/>`).join("")}</svg>
+    <span class="eqtl__l mono"><span>${esc(toNepDigits(String(days)))} ${esc(t("mon.eq.days"))}</span><span>${esc(t("mon.eq.now"))}</span></span></div>`;
+}
+function _monMagClass(m){ return m>=5.5?"h":m>=4.5?"m":"l"; }
 function renderMonitor(){
   renderMonitorMap();
   const root=$("#monitorRoot"); if(!root) return;
@@ -2020,7 +2094,7 @@ function renderMonitor(){
           <span class="mchip mchip--normal">${_shape("normal",11)}<b>${n(cnt.normal)}</b> ${esc(t("mon.riv.normal"))}</span>
           ${cnt.unknown?`<span class="mchip mchip--unknown">${_shape("unknown",11)}<b>${n(cnt.unknown)}</b> ${esc(t("mon.riv.unknown"))}</span>`:""}
         </div>
-        ${rv.length?`<ul class="mlist">${shown.map(_monRiverRow).join("")}</ul>
+        ${rv.length?_monRiverMap(rv)+`<ul class="mlist">${shown.map(_monRiverRow).join("")}</ul>
         ${rivers.length>8?`<button type="button" class="btn btn--ghost btn--sm mon__more" id="monRivMore">${esc(_monShowAll?t("mon.less"):t("mon.all").replace("{n}",n(rivers.length)))}</button>`:""}`
         :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
       </article>
@@ -2031,9 +2105,9 @@ function renderMonitor(){
           <span class="mchip mchip--${rainHot?"warning":"normal"}"><b>${n(rainHot)}</b> ${esc(t("mon.rain.alert"))}</span>
           <span class="mchip mchip--unknown"><b>${n(wet.length)}</b> ${esc(t("mon.rain.wet").replace("{n}",n(rn.length)))}</span>
         </div>
-        ${rn.length?(wet.length?`<ul class="mlist">${wet.slice(0,8).map(r=>`<li class="mrow mrow--${r.status}">
+        ${rn.length?(wet.length?_monRainMap(wet)+`<ul class="mlist">${wet.slice(0,8).map(r=>`<li class="mrow mrow--${r.status}">
             <div class="mrow__top"><button type="button" class="mrow__btn" data-open="rain:${r.id}" aria-expanded="${!!(_monOpen&&_monOpen.kind==="rain"&&_monOpen.id===r.id)}"><strong class="mrow__n">${esc(r.name)}</strong></button><span class="mrow__tag mono">${esc(_monNum(r.h24,1))} mm</span></div>
-            <div class="mrow__meta mono">${esc(t("mon.rain.1h"))} ${esc(_monNum(r.h1,1))} mm · ${esc(t("mon.rain.3h"))} ${esc(_monNum(r.h3,1))} mm · ${esc(_monAgo(r.t))}</div>${_monChartBlock("rain",r.id)}</li>`).join("")}</ul>`
+            <div class="mrow__meta mono">${esc(t("mon.rain.1h"))} ${esc(_monNum(r.h1,1))} mm · ${esc(t("mon.rain.3h"))} ${esc(_monNum(r.h3,1))} mm · ${esc(_monAgo(r.t))}</div>${_monRainBar(r.h24)}${_monChartBlock("rain",r.id)}</li>`).join("")}</ul>`
           :`<p class="mon__empty">${esc(t("mon.rain.none").replace("{n}",n(rn.length)))}</p>`)
         :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
       </article>
@@ -2041,8 +2115,8 @@ function renderMonitor(){
         <h3 id="monEqH" class="mcard__h">${esc(t("mon.eq.h"))}</h3>
         ${_monSrcLine(M.quakes)}
         <p class="mon__note">${esc(t("mon.eq.note"))}</p>
-        ${qk.length?`<ul class="mlist">${qk.map(q=>`<li class="mrow mrow--eq${q.t&&Date.now()-q.t<86400000?" mrow--recent":""}">
-            <div class="mrow__top"><span class="meq__mag mono">${esc(_monNum(q.mag,1))}</span><strong class="mrow__n">${esc(q.place)}</strong></div>
+        ${qk.length?_monQuakeMap(qk)+_monQuakeStrip(qk)+`<ul class="mlist">${qk.map(q=>`<li class="mrow mrow--eq${q.t&&Date.now()-q.t<86400000?" mrow--recent":""}">
+            <div class="mrow__top"><span class="meq__mag meq__mag--${_monMagClass(q.mag)} mono">${esc(_monNum(q.mag,1))}</span><strong class="mrow__n">${esc(q.place)}</strong></div>
             <div class="mrow__meta mono">${esc(_monDate(q.t))} · ${esc(_monAgo(q.t))}${q.feel?` · <a href="${esc(safeUrl(q.feel))}" target="_blank" rel="noopener">${esc(t("mon.eq.feel"))}</a>`:""}</div></li>`).join("")}</ul>`
         :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
         <p class="mon__tip"><strong>${esc(t("mon.eq.tip.h"))}</strong> ${esc(t("mon.eq.tip"))}</p>
@@ -2122,6 +2196,18 @@ function _homeState(){
   return {level, rv, dRiv, wRiv, manual, dCrit, dCount, hours:W?(W.window_hours||24):72};
 }
 let _homeLast=null, _calmPlayed=false;
+/* LAST CONFIRMED STATUS. When no live feed answers (no signal), the card still says it cannot confirm
+   the situation, and adds what this device last confirmed and how long ago, so nobody reads an old
+   "calm" as today's. Saved only from a status worked out from live feeds. */
+/* When the figures behind the home card were read: the OLDER of the river reading and the district alerts.
+   (The envelope time of /api/monitor is "now", so it is not used: a copy served from the server's store
+   keeps its own time, and the card must show that.) */
+function _homeAt(){
+  const a=[LIVE_MON&&LIVE_MON.rivers&&LIVE_MON.rivers.at, LIVE_WARN&&LIVE_WARN.at].filter(Boolean);
+  return a.length?Math.min.apply(null,a):0;
+}
+function _saveOk(h){ try{ localStorage.setItem("nd.lastok",JSON.stringify({t:_homeAt()||Date.now(),h:String(h)})); }catch(_){} }
+function _lastOk(){ try{ const o=JSON.parse(localStorage.getItem("nd.lastok")||"null"); return o&&o.t&&o.h?o:null; }catch(_){ return null; } }
 /* One icon per level, different shape AND size, so the level reads without
    colour: ✓ calm (circle), ▲ warning (triangle), ◆ danger (diamond, largest),
    ? can't confirm. The words beside it say the same thing. */
@@ -2167,7 +2253,9 @@ function renderHome(){
     p = t("home.calm.p").replace("{n}",n(S.rv.length)).replace("{h}",n(S.hours));
   } else if(S.level==="unknown"){
     h = t("home.unknown.h"); p = t("home.unknown.p");
+    const lk=_lastOk(); if(lk) p += " "+t("home.last").replace("{h}",lk.h).replace("{ago}",_monAgo(lk.t));
   } else { h = t("home.loading"); }
+  if(S.level==="calm"||S.level==="warning"||S.level==="danger") _saveOk(h);
   if(S.level==="danger"||S.level==="warning"){
     acts=`<div class="now__cta">
       ${S.manual?`<a class="btn btn--primary" href="flood-details.html">${esc(t("home.cta.report"))}</a>`:""}
@@ -2176,7 +2264,7 @@ function renderHome(){
   } else if(S.level!=="loading"){
     acts=`<div class="now__cta"><a class="btn" href="alerts.html">${esc(t("home.cta.map"))}</a><a class="btn" href="#helplines">${esc(t("home.cta.help"))}</a></div>`;
   }
-  const at=Math.max(LIVE_MON?LIVE_MON.at:0, LIVE_WARN?LIVE_WARN.at:0);
+  const at=_homeAt();
   const changed=_homeLast!==null && _homeLast!==S.level && S.level!=="loading"; _homeLast=S.level;
   const play=S.level==="calm" && !_calmPlayed; if(play) _calmPlayed=true;
   root.innerHTML=`<div class="wrap"><div class="now__card now--${S.level}${changed?" now--changed":""}${play?" now--play":""}">
@@ -2196,7 +2284,7 @@ let _pvShape=null, _pvAsked=false;
 function _pvGeo(){
   if(_pvShape) return _pvShape;
   if(!_geo||!_geo.outline){
-    if(!_pvAsked){ _pvAsked=true; _loadGeo().then(()=>{ if(_geo&&_geo.outline) renderHome(); }); }
+    if(!_pvAsked){ _pvAsked=true; _loadGeo().then(()=>{ if(_geo&&_geo.outline){ renderHome(); renderMonitor(); } }); }
     return null;
   }
   const rings=[];
@@ -2213,13 +2301,18 @@ function _pvGeo(){
   const d=rings.map(r=>"M"+r.map(([x,y])=>px(x,y).join(",")).join("L")+"Z").join("");
   return (_pvShape={W,H,d,px});
 }
-function _pvMap(draw){
+function _pvMap(draw,cls,align){
   const g=_pvGeo(); if(!g) return "";
-  return `<span class="pv" aria-hidden="true"><svg viewBox="0 0 ${g.W} ${g.H}" preserveAspectRatio="xMinYMid meet" focusable="false"><path class="pv__land" d="${g.d}"/>${draw(g)}</svg></span>`;
+  return `<span class="pv${cls?" "+cls:""}" aria-hidden="true"><svg viewBox="0 0 ${g.W} ${g.H}" preserveAspectRatio="${align||"xMinYMid"} meet" focusable="false"><path class="pv__land" d="${g.d}"/>${draw(g)}</svg></span>`;
 }
 function _pvBar(parts){
   const total=parts.reduce((a,x)=>a+x.n,0)||1;
   return `<span class="pv" aria-hidden="true"><span class="pv__bar">${parts.filter(x=>x.n).map(x=>`<i style="width:${(x.n/total*100).toFixed(2)}%;background:${x.c}"></i>`).join("")}</span></span>`;
+}
+/* A tile's detail line is short facts joined by " · ". On a phone it wraps, so keep each short fact
+   ("24 Nov", "10 days ago", "0 at alert level") on one line and never start a line with the dot. */
+function _tileSub(sub){
+  return String(sub).split(" · ").map(p=>{ const e=esc(p); return p.length<=18?e.replace(/ /g,"&nbsp;"):e; }).join("&nbsp;· ");
 }
 function _renderHomeTiles(S){
   const g=$("#homeTiles"); if(!g) return;
@@ -2227,7 +2320,7 @@ function _renderHomeTiles(S){
   const tile=(href,label,big,cls,sub,src,pv)=>`<a class="tile tile--${cls}" href="${href}">
       <span class="tile__l">${esc(label)}</span>
       <span class="tile__v">${big}</span>
-      <span class="tile__s">${esc(sub)}</span>${pv||""}
+      <span class="tile__s">${_tileSub(sub)}</span>${pv||""}
       <span class="tile__src">${esc(src)}</span></a>`;
   const wait=label=>`<div class="tile tile--wait"><span class="tile__l">${esc(label)}</span><span class="tile__s">${esc(LIVE_MON_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></div>`;
   let html="";
@@ -2251,7 +2344,7 @@ function _renderHomeTiles(S){
       `${n((top?top.h24:0).toFixed(1))} <small>mm</small>`, hot?"warning":"rain",
       (top?t("home.tile.rain.top").replace("{s}",top.name)+" ":"")+t("home.tile.rain.sub").replace("{w}",n(wet.length)).replace("{n}",n(it.length)).replace("{a}",n(hot)),
       "DHM · "+_monAgo(M.rain.at),
-      _pvMap(g=>wet.filter(r=>isFinite(r.lat)&&isFinite(r.lng)).map(r=>{ const [x,y]=g.px(r.lng,r.lat); return `<circle cx="${x}" cy="${y}" r="${Math.min(7,1.6+Math.sqrt(r.h24)*1.4).toFixed(1)}" fill="var(--sev-adv)" fill-opacity=".55"/>`; }).join("")));
+      _pvMap(g=>wet.filter(r=>isFinite(r.lat)&&isFinite(r.lng)).map(r=>{ const [x,y]=g.px(r.lng,r.lat); return `<circle cx="${x}" cy="${y}" r="${Math.min(7,1.6+Math.sqrt(r.h24)*1.4).toFixed(1)}" fill="var(--sev-adv)" fill-opacity=".55"/>`; }).join(""),"pv--tile","xMidYMid"));
   } else html+=wait(t("mon.rain.h"));
   // Earthquake
   if(M && M.quakes && M.quakes.items && M.quakes.items.length){
@@ -2261,7 +2354,7 @@ function _renderHomeTiles(S){
       q.place+" · "+_monDate(q.t)+" · "+_monAgo(q.t),
       "NSC · "+t("home.tile.eq.note"),
       isFinite(q.lat)&&isFinite(q.lng)?_pvMap(g=>{ const [x,y]=g.px(q.lng,q.lat), r=(4+q.mag*2.2).toFixed(1);
-        return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--eq)" fill-opacity=".18" stroke="var(--eq)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--eq)"/>`; }):"");
+        return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--eq)" fill-opacity=".18" stroke="var(--eq)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--eq)"/>`; },"pv--tile","xMidYMid"):"");
   } else html+=wait(t("home.tile.eq"));
   // Roads: closure notices from the Department of Roads (via BIPAD), never a news headline.
   // No notice is not "all clear" (a road can close before one is published), and a feed
@@ -2283,7 +2376,7 @@ function _renderHomeHelp(){
       <span class="hhelp__name">${esc(TL(h.name))}</span><span class="hhelp__tel mono">${esc(toNepDigits(h.tel))}</span></a></li>`).join("");
 }
 Object.assign(I18N.en,{
-  "home.eye":"Nepal right now","pic.file":"File photo","pic.credits":"File photos are not from the stories; they show the topic. Credits:","home.top":"Top story","home.loading":"Checking the live feeds…","home.more":"and {n} more",
+  "home.eye":"Nepal right now","mon.eq.days":"days ago","mon.eq.now":"now","pic.file":"File photo","pic.credits":"File photos are not from the stories; they show the topic. Credits:","home.top":"Top story","home.loading":"Checking the live feeds…","home.more":"and {n} more",
   "home.danger.riv":"{n} rivers above danger level","home.danger.riv.one":"1 river above danger level",
   "home.danger.dist":"Critical alerts in {n} districts","home.danger.dist.one":"Critical alert in 1 district",
   "home.danger.do":"If you are near these rivers, move to higher ground now and follow local authorities.",
@@ -2292,7 +2385,7 @@ Object.assign(I18N.en,{
   "home.warn.do":"Stay away from riverbanks and check the live map for your area.",
   "home.calm.h":"No active disaster warnings",
   "home.calm.p":"All {n} reporting river stations are below their warning level, and DHM has issued no district alerts in the last {h} hours. Roads in the hills can still close for landslide work.",
-  "home.unknown.h":"We can't confirm the situation right now",
+  "home.unknown.h":"We can't confirm the situation right now","home.last":"Last confirmed on this device: {h} ({ago}).",
   "home.unknown.p":"Our live feeds can't be reached. This does not mean all is clear. Check bipadportal.gov.np, or call 100 in an emergency.",
   "home.cta.report":"Full report","home.cta.map":"Open live map","home.cta.help":"Emergency numbers",
   "home.tile.load":"Loading…","home.tile.off":"Source not reachable right now",
@@ -2309,14 +2402,14 @@ Object.assign(I18N.en,{
   "home.past.st.w":"Official figures","home.past.st.t":"Deaths, missing and rescued, 2026 floods"
 });
 Object.assign(I18N.ne,{
-  "home.eye":"अहिलेको नेपाल","pic.file":"संग्रह तस्बिर","pic.credits":"संग्रह तस्बिरहरू समाचारका होइनन्, विषय देखाउन मात्र हुन्। श्रेय:","home.top":"मुख्य समाचार","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
+  "home.eye":"अहिलेको नेपाल","mon.eq.days":"दिन अघि","mon.eq.now":"अहिले","pic.file":"संग्रह तस्बिर","pic.credits":"संग्रह तस्बिरहरू समाचारका होइनन्, विषय देखाउन मात्र हुन्। श्रेय:","home.top":"मुख्य समाचार","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
   "home.danger.riv":"{n} नदी खतरा तहमाथि","home.danger.dist":"{n} जिल्लामा गम्भीर सूचना",
   "home.danger.do":"यी नदी नजिक हुनुहुन्छ भने तुरुन्त अग्लो स्थानमा जानुहोस् र स्थानीय निकायको निर्देशन मान्नुहोस्।",
   "home.warn.riv":"{n} नदी चेतावनी तहमाथि","home.warn.dist":"{n} जिल्लामा सूचना",
   "home.warn.do":"नदी किनारबाट टाढा रहनुहोस् र आफ्नो क्षेत्रका लागि प्रत्यक्ष नक्सा हेर्नुहोस्।",
   "home.calm.h":"कुनै सक्रिय विपद् चेतावनी छैन",
   "home.calm.p":"मापन गरिरहेका सबै {n} नदी केन्द्र चेतावनी तहमुनि छन्, र पछिल्लो {h} घण्टामा DHM ले कुनै जिल्ला सूचना जारी गरेको छैन। पहाडी सडक पहिरो हटाउने कामका लागि अझै बन्द हुन सक्छन्।",
-  "home.unknown.h":"अहिले अवस्था पुष्टि गर्न सकिएन",
+  "home.unknown.h":"अहिले अवस्था पुष्टि गर्न सकिएन","home.last":"यो उपकरणमा पछिल्लो पटक पुष्टि भएको: {h} ({ago})।",
   "home.unknown.p":"हाम्रा प्रत्यक्ष स्रोतमा पुग्न सकिएन। यसको अर्थ सबै ठीक छ भन्ने होइन। bipadportal.gov.np हेर्नुहोस्, वा आपत्कालमा १०० मा फोन गर्नुहोस्।",
   "home.cta.report":"पूरा विवरण","home.cta.map":"प्रत्यक्ष नक्सा","home.cta.help":"आपत्कालीन नम्बर",
   "home.tile.load":"लोड हुँदै…","home.tile.off":"स्रोतमा अहिले पुग्न सकिएन",
@@ -4473,13 +4566,15 @@ function rescueLoc(p){
 function rescueStatus(p){ return (LANG==="ne" && p.status_ne) ? p.status_ne : (p.status||""); }
 function capWord(s){ s=String(s||""); return s ? s.charAt(0).toUpperCase()+s.slice(1) : ""; }
 
-async function loadRescue(){
-  if(RESCUE) return RESCUE;
-  // 1) live pull straight from the official NDRRMA API (it sends CORS headers,
+/* The official feed is about 2 MB and takes around 8 seconds, so the page opens on the saved copy at once and the
+   live list replaces it when it arrives (the page redraws). Without a saved copy it waits for the live one. */
+let _rescueLiveRun=null;
+async function _rescueLive(){
+  // live pull straight from the official NDRRMA API (it sends CORS headers,
   //    so this works in the browser and gives the freshest named registry)
   try{
     const [pr, cr] = await Promise.all([
-      fetch("https://ndrrma.gov.np/api/v1/rescues/rescued-persons/?limit=-1",{signal:AbortSignal.timeout(6000)}),
+      fetch("https://ndrrma.gov.np/api/v1/rescues/rescued-persons/?limit=-1",{signal:AbortSignal.timeout(25000)}),
       fetch("https://ndrrma.gov.np/api/v1/rescues/status-counts/?limit=-1",{signal:AbortSignal.timeout(6000)}).catch(()=>null)
     ]);
     if(pr && pr.ok){
@@ -4504,10 +4599,17 @@ async function loadRescue(){
       }
     }
   }catch(e){}
-  // 2) same-origin snapshot fallback (assets/rescues.json via tools/fetch_rescues.js)
-  if(!RESCUE){
-    try{ const r=await fetch("assets/rescues.json",{cache:"no-store"}); if(r.ok) RESCUE=await r.json(); }catch(e){}
+  return RESCUE;
+}
+async function loadRescue(){
+  if(RESCUE) return RESCUE;
+  // saved copy first (assets/rescues.json via tools/fetch_rescues.js): same site, shows in a moment
+  try{ const r=await fetch("assets/rescues.json"); if(r.ok) RESCUE=await r.json(); }catch(e){}
+  if(!_rescueLiveRun){
+    _rescueLiveRun=_rescueLive().catch(()=>{});
+    if(RESCUE) _rescueLiveRun.then(()=>{ if(RESCUE&&RESCUE.live&&document.querySelector("#rescueRoot .rescue")) renderRescuePage(); });
   }
+  if(!RESCUE) await _rescueLiveRun;
   return RESCUE;
 }
 
@@ -5582,3 +5684,9 @@ function renderHighways(){
 
 
 if(document.readyState!=="loading") wire(); else document.addEventListener("DOMContentLoaded",wire);
+
+/* OFFLINE. sw.js keeps the pages and scripts on the device so the site opens with no signal; it never keeps
+   live figures (see the note at the top of that file). Needs https, or localhost for testing. */
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
+  window.addEventListener("load",()=>{ navigator.serviceWorker.register("/sw.js").catch(()=>{}); });
+}

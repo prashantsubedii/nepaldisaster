@@ -3925,6 +3925,37 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
 .stock-credits{ grid-column: 1 / -1; margin: 10px 0 0; font-size: 0.75rem; color: var(--muted); }
 
 /* =========================================================================
+   Offline notice: fixed above the phone tab bar, shown only when offline (4 Dec 2026)
+   ========================================================================= */
+.netpill{ position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 60; max-width: calc(100vw - 32px); padding: 8px 14px; text-align: center; background: var(--ink); color: var(--paper); box-shadow: none; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 160ms var(--ease), visibility 160ms; }
+.netpill.is-on{ opacity: 1; visibility: visible; }
+@media (min-width: 901px){ .netpill{ bottom: 16px; } }
+@media (prefers-reduced-motion: reduce){ .netpill{ transition: none; } }
+
+/* =========================================================================
+   Alerts page panels: pictures for rivers, rain and earthquakes (4 Dec 2026)
+   ========================================================================= */
+.pv--card{ margin: 2px 0 8px; }
+.pv--card svg{ max-height: 210px; overflow: visible; }
+.gmeter{ position: relative; display: block; height: 8px; margin: 8px 6px 4px; border-radius: 4px; background: var(--paper-3); }
+.gmeter i{ position: absolute; top: 0; height: 100%; }
+.gmeter__s{ left: 0; background: color-mix(in srgb, var(--sev-safe) 40%, transparent); border-radius: 4px 0 0 4px; }
+.gmeter__w{ background: color-mix(in srgb, var(--sev-warn) 55%, transparent); }
+.gmeter__d{ right: 0; width: auto; background: color-mix(in srgb, var(--sev-crit) 55%, transparent); border-radius: 0 4px 4px 0; }
+.gmeter__m{ position: absolute; top: -3px; width: 4px; height: 14px; margin-left: -2px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--paper); }
+.rbar{ display: block; height: 6px; margin: 6px 0 2px; border-radius: 3px; background: var(--paper-3); overflow: hidden; }
+.rbar i{ display: block; height: 100%; border-radius: 3px; background: var(--sev-adv); }
+.mrow--warning .rbar i, .mrow--danger .rbar i{ background: var(--sev-warn); }
+.eqtl{ margin: 0 0 8px; }
+.eqtl svg{ display: block; width: 100%; height: auto; }
+.eqtl__ax{ stroke: var(--rule-2); stroke-width: 1; }
+.eqtl__l{ display: flex; justify-content: space-between; padding: 0 12px; font-size: 0.6875rem; color: var(--muted); }
+.mrow .meq__mag--l{ background: var(--paper-3); color: var(--ink); }
+.mrow .meq__mag--m{ background: color-mix(in srgb, var(--eq) 28%, var(--paper-3)); color: var(--ink); }
+.mrow .meq__mag--h{ background: var(--eq); color: var(--white); }
+.mrow--recent .meq__mag{ box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--eq); }
+
+/* =========================================================================
    Part 29: Header and navigation (2 Dec 2026)
    One bar on desktop. On phones a slim top bar plus a bottom tab bar. A
    "More" panel holds the sections that are not in the main bar. Replaces the
@@ -4044,3 +4075,16 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
    (the logo tagline was cut at the top and bottom in Nepali). */
 html[lang="ne"] .brand__sub{ line-height: 1.6; }
 html[lang="ne"] .news h3{ line-height: 1.5; }
+
+/* =========================================================================
+   Home tiles on phones: even spacing, pictures that fill the card (4 Dec 2026)
+   The map picture fills the card's content width; past 184 px tall (wide
+   phones, tablets) it stops growing and sits centred, never pushed to the
+   left with an empty right half. Every tile keeps the same rhythm: 6 px
+   between title, figure and detail, 14 px above a picture, 12 px above the
+   source line, so the four tiles line up with each other.
+   ========================================================================= */
+.tile .pv{ margin-top: 8px; }
+.tile .pv--tile svg{ max-height: 184px; overflow: visible; }
+.tile__src{ padding-top: 6px; }
+.tile__s{ text-wrap: pretty; }
