@@ -9,6 +9,11 @@ Notable changes to NepalDisaster.com, newest first. The format follows
   amber, caution thin amber, open thin grey), follows the filter chips, and tapping a route shows its reason.
   The lines are schematic, placed from the named towns, and the page says so. When the route table is more than
   two days old, the big red "closed" figure goes grey and reads "closed on <date>" instead of looking like today.
+- History page: a timeline strip now opens the page, with the nine disasters in time order, each showing its
+  Wikipedia picture, year and toll. Tapping one opens it below, exactly as the list on the side does. If a picture
+  is missing the tile shows its type and keeps the year and the toll. The list and the detail view are unchanged,
+  except that two entries (Jure landslide, 2017 Terai floods) pointed at Wikipedia pages that do not exist, so their
+  details never loaded; they now point at the right articles.
 - Weather page: each district's five-day forecast is now five day tiles instead of a table. The icon is bigger and
   coloured by the weather (sun amber, rain blue, storm red), and a small bar under it shows the rain for the day
   (full bar is 100 mm, the point we call extreme). Same numbers as before: high and low, rain, and chance of rain,
