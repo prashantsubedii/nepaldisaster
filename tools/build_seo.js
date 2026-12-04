@@ -61,6 +61,7 @@ const META = {
   'relief.html':          ['weekly',  '0.7'],
   'prepare.html':         ['monthly', '0.7'],
   'get-alerts.html':      ['monthly', '0.7'],
+  'safe.html':            ['monthly', '0.7'],
   'nepal-disaster.html':  ['weekly',  '0.7'],
   'history.html':         ['monthly', '0.6'],
   'about-developer.html': ['monthly', '0.3'],
