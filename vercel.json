@@ -7,12 +7,16 @@
     "api/satrain.js": { "maxDuration": 30 },
     "api/fires.js": { "maxDuration": 30 },
     "api/news.js": { "maxDuration": 15 },
-    "api/notify.js": { "maxDuration": 60 }
+    "api/signup.js": { "maxDuration": 60 }
   },
   "redirects": [
     { "source": "/lib/:path*", "destination": "/404", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/api/subscribe", "destination": "/api/signup?fn=subscribe" },
+    { "source": "/api/telegram", "destination": "/api/signup?fn=telegram" },
+    { "source": "/api/notify", "destination": "/api/signup?fn=notify" },
+    { "source": "/api/logout", "destination": "/api/login?logout=1" },
     { "source": "/adminprashant", "destination": "/adminprashant.html" },
     { "source": "/lite", "destination": "/api/news?feed=lite" }
   ],
