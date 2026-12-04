@@ -48,6 +48,21 @@ seconds, and its Nepal results were mostly off-topic). See ADR-0009.
 Used by `/api/news?feed=updates` and the "Latest official update" card on the home page. NDRRMA's browser pages call
 the same endpoints. Reuse terms are not published, so this is covered by the data-reuse request already listed below.
 
+## District action card (added 4 Dec 2026)
+
+The card on the home page reads no new feed. It reuses `/api/monitor` (rivers and rain) and `/api/warnings`
+(district alerts), and the district outlines in `assets/geo/nepal-map.json`. Its fixed text comes from:
+
+| Source | What it gives | Checked | Notes |
+|---|---|---|---|
+| Ministry of Home Affairs, disaster hotline 1234 ([Ratopati](https://english.ratopati.com/story/69702/new-toll-free-number-1234-launched-for-disaster-related-complaints-and-information-calls-can-be-made-directly-to-the-district), [Republica](https://myrepublica.nagariknetwork.com/news/disaster-related-hotline-number-1234-comes-into-operation-in-all-districts-34-45.html), [NepaliTelecom](https://www.nepalitelecom.com/2026/07/home-ministry-brings-disaster-hotline-1234-into-operation.html)) | 24-hour line in all 77 districts since July 2026. A call goes to the caller's District Emergency Operation Centre; from Kathmandu, Lalitpur and Bhaktapur it goes to the National Emergency Operation Centre. Replaced 1149 | 4 Dec 2026 | Whether it is free on every network is not stated by the ministry; the card does not say "free" |
+| Nepal Risk Reduction Consortium, [Common Messages for Disaster Risk Reduction in Nepal](https://www.dpnet.org.np/public/uploads/files/Common%20Messages%20for%20Disaster%20Risk%20Reduction%20in%20Nepal_English%20Version%202020-02-04%2006-37-37.pdf) (communications group chaired by the Ministry of Home Affairs) | Flood and landslide advice: stay out of flood water, listen to local radio, ask about the community early warning system, landslide warning signs, call for help when cut off | 4 Dec 2026 | English version. The card's wording follows it closely; the Nepali text is our translation and needs a native check |
+| UNICEF, [How to stay safe during and after floods](https://www.unicef.org/laos/how-stay-safe-during-and-after-floods) | "Move to higher ground" | 4 Dec 2026 | Not Nepal-specific; the same step the site already gave |
+
+No shelter or open-space list is shown: none is published per district in a form we can check. The card says so.
+"Upstream" means stations in the same BIPAD river basin as the district's own stations, north of them and within
+120 km. It is labelled as a rough guide, not a forecast.
+
 ## Places
 
 | Source | What it gives | Licence | Use |

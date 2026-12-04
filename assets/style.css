@@ -3592,6 +3592,72 @@ html[lang="ne"] .upd__h, .upd [lang="ne"]{ font-family: var(--f-np); }
 @media (max-width: 700px){ .pv svg{ max-height: 96px; } }
 
 /* =========================================================================
+   District action card (home page, 4 Dec 2026)
+   One card for one district: status, what is coming, what to do, where to go, who to call.
+   Built like .upd: one surface, rows divided by 1px rules, status as a shape plus a word. Tokens only.
+   ========================================================================= */
+.dcard{ padding: 0 0 8px; scroll-margin-top: 72px; }
+.dcard__pick{ display: flex; flex-direction: column; gap: 8px; margin: 0 0 16px; }
+.dcard__lab{ font-size: 0.875rem; font-weight: 500; color: var(--ink-2); }
+.dcard__ctl{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dcard__sel{ flex: 1 1 240px; min-width: 0; max-width: 360px; height: 44px; padding: 0 12px; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper-2); border: 1px solid var(--rule-2); border-radius: var(--r); }
+.dcard__sel:focus-visible, .dcard__gps:focus-visible, .dccall:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.dcard__gps{ min-height: 44px; }
+.dcard__priv{ margin: 0; max-width: 62ch; font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+.dcard__msg{ margin: 0; font-size: 0.875rem; color: var(--ink-2); }
+.dcard__msg:empty{ display: none; }
+.dcard__intro{ margin: 0; max-width: 62ch; color: var(--ink-2); line-height: 1.6; }
+.dcard__card{ background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 24px; }
+.dcard__status{ padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+.dcard__eye{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; }
+.dcard__dn{ font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+.dcard__h{ font-family: var(--b-head); font-size: 1.5rem; font-weight: 500; line-height: 1.25; margin: 0; color: var(--ink); max-width: 40ch; }
+.dcard__why{ margin: 10px 0 0; padding: 0 0 0 18px; color: var(--ink-2); line-height: 1.5; }
+.dctag{ display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); font-family: var(--f-body); font-size: 0.75rem; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.dctag--lv{ font-size: 0.875rem; color: var(--ink); padding: 3px 12px; }
+.dcard__cols{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; }
+.dcard__col{ min-width: 0; }
+.dcard__h3{ margin: 20px 0 10px; font-size: 1.125rem; font-weight: 500; color: var(--ink); }
+.dcard__h4{ margin: 16px 0 4px; font-size: 0.875rem; font-weight: 500; color: var(--ink-2); }
+.dcard__note{ margin: 4px 0 0; font-size: 0.75rem; line-height: 1.5; color: var(--muted); }
+.dcard__note a, .dcard__more{ color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
+.dcard__note a:hover, .dcard__more:hover{ text-decoration-color: currentColor; }
+.dcard__p{ margin: 0; max-width: 62ch; color: var(--ink-2); line-height: 1.6; }
+.dcard__src{ margin: 12px 0 0; font-size: 0.75rem; color: var(--muted); }
+.dcard__map{ margin: 4px 0 0; }
+.dcm{ display: block; width: 100%; height: auto; max-height: 200px; }
+.dcm__n{ fill: none; stroke: var(--rule-2); stroke-width: .8; stroke-linejoin: round; }
+.dcm__d{ fill: var(--paper-3); stroke: var(--ink-2); stroke-width: 1.2; stroke-linejoin: round; }
+.dcrows, .dcfacts, .dccalls{ list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.dcrow{ padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.dcrow__top{ display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dcrow__n{ min-width: 0; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.dcrow__m{ margin-top: 2px; font-size: 0.75rem; color: var(--muted); }
+.dcrow .gmeter{ margin: 8px 0 2px; }
+.dcfacts{ margin-top: 16px; }
+.dcfact{ display: grid; grid-template-columns: minmax(96px, auto) minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 0.875rem; }
+.dcfact__k{ color: var(--muted); }
+.dcfact__v{ color: var(--ink); overflow-wrap: anywhere; }
+.dcdo{ margin: 0; padding: 0 0 0 20px; color: var(--ink); line-height: 1.6; }
+.dcdo li + li{ margin-top: 8px; }
+.dccall{ display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 10px 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.dccall:hover .dccall__n{ text-decoration: underline; text-underline-offset: 3px; }
+.dccall__t{ display: flex; flex-direction: column; min-width: 0; }
+.dccall__n{ font-weight: 500; }
+.dccall__d{ font-size: 0.75rem; color: var(--muted); }
+.dccall__tel{ font-family: var(--b-head); font-size: 1.25rem; font-weight: 500; white-space: nowrap; }
+.dcard__links{ display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.dcard__foot{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 0.875rem; font-weight: 500; }
+html[lang="ne"] .dcard, html[lang="ne"] .dcard__h, html[lang="ne"] .dctag{ font-family: var(--f-np); }
+@media (max-width: 700px){
+  .dcard__card{ padding: 18px; }
+  .dcard__h{ font-size: 1.25rem; }
+  .dcard__cols{ grid-template-columns: minmax(0, 1fr); }
+  .dcard__sel{ max-width: none; flex-basis: 100%; }
+  .dcard__gps{ width: 100%; }
+}
+
+/* =========================================================================
    Part 28: Design rules (enforces DESIGN_RULES.md over everything above)
    67 rules. Styles: .brief, .nav, .hhelp, :root tokens, .btn, .hwsection, .hwbadge, .pagehead, .now, .panel, .mlg, elements, .verify, .foot
    ========================================================================= */
