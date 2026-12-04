@@ -38,6 +38,7 @@ nepaldisaster/
 ├── missing.html                # Missing persons: official channels + NDRRMA registry
 ├── rescue.html                 # Rescued persons registry (NDRRMA)
 ├── relief.html                 # PM relief fund: totals, QR codes, bank accounts
+├── /lite                       # Plain page for weak signal, built on the server (lib/lite.js)
 ├── stats.html                  # Detailed situation figures
 ├── history.html                # Past disasters (Wikipedia)
 ├── nepal-floods.html           # 2026 floods overview and FAQ
@@ -67,7 +68,7 @@ nepaldisaster/
 └── .github/workflows/          # Scheduled data refresh and deploy
 ```
 
-**Tests:** `node tools/test_monitor.js` checks the river, rain and earthquake parsers.
+**Tests:** `node tools/test_monitor.js` checks the river, rain and earthquake parsers; `node tools/test_lite.js` checks the lite page.
 
 ---
 
