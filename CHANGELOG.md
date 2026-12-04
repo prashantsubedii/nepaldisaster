@@ -14,6 +14,11 @@ Notable changes to NepalDisaster.com, newest first. The format follows
   plays once per visit (a still check mark if the reader prefers reduced motion). Warnings keep the full card.
 - During a warning the news feed refreshes every minute instead of every 10, and the server keeps its copy for
   one minute instead of ten.
+- History page: a timeline strip now opens the page, with the nine disasters in time order, each showing its
+  Wikipedia picture, year and toll. Tapping one opens it below, exactly as the list on the side does. If a picture
+  is missing the tile shows its type and keeps the year and the toll. The list and the detail view are unchanged,
+  except that two entries (Jure landslide, 2017 Terai floods) pointed at Wikipedia pages that do not exist, so their
+  details never loaded; they now point at the right articles.
 - Weather page: each district's five-day forecast is now five day tiles instead of a table. The icon is bigger and
   coloured by the weather (sun amber, rain blue, storm red), and a small bar under it shows the rain for the day
   (full bar is 100 mm, the point we call extreme). Same numbers as before: high and low, rain, and chance of rain,
