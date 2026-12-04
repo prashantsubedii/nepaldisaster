@@ -5,6 +5,10 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Fixed a stylesheet error from merging several changes at once: four comment headers lost their opening line, so the
+  first rule after each was ignored. News pictures on the home page showed at full size (a newspaper masthead filled
+  the screen), and the statistics tiles heading, the history strip and the weather day tiles lost their first style.
+  All four are restored.
 - Highway page: a map of Nepal now draws every route in its status colour (closed thick red, one-way dashed
   amber, caution thin amber, open thin grey), follows the filter chips, and tapping a route shows its reason.
   The lines are schematic, placed from the named towns, and the page says so. When the route table is more than
