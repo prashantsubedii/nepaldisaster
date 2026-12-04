@@ -1130,7 +1130,9 @@ function _outletMark(host,name){
   const letter=esc(String(name||"?").replace(/^the\s+/i,"").charAt(0).toUpperCase());
   return `<span class="src"><span class="src__logo" aria-hidden="true">${f?`<img src="assets/logos/${esc(f)}" alt="" width="20" height="20" loading="lazy" data-fallback="srclogo" data-letter="${letter}">`:letter}</span><span class="src__n">${esc(name||"")}</span></span>`;
 }
+function _okImg(u){ return u && !/place-?holder|default[-_]?(image|img|thumb)|no[-_]?image|\/logo[-_.\/]|masthead|favicon/i.test(u) ? u : ""; }
 function _pic(img,host,name,cls){
+  img=_okImg(img);
   const f=LOGO_MAP&&host&&LOGO_MAP[host];
   const tile=f?`<img class="pic__logo" src="assets/logos/${esc(f)}" alt="" loading="lazy">`:`<span class="pic__letter" aria-hidden="true">${esc(String(name||"?").replace(/^the\s+/i,"").charAt(0).toUpperCase())}</span>`;
   return `<span class="pic ${cls||""}${img?"":" pic--tile"}">${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback="newsimg">`:tile}</span>`;
@@ -2083,6 +2085,19 @@ function _nowIcon(level){
 }
 /* "1 river" / "3 rivers": a ".one" key is used when the count is 1 and it exists. */
 function _pl(key,c){ const k1=key+".one"; const k=(c===1 && I18N[LANG] && I18N[LANG][k1]) ? k1 : key; return t(k).replace("{n}",toNepDigits(String(c))); }
+/* TOP STORY. The newest story that has a real picture, shown under the status card so the home
+   page opens on a photo: headline first, then who reported it. If no story has a picture, nothing
+   is drawn. Picture, headline and link all come from the outlet's own feed. */
+function _topStory(){
+  const g=_mediaStories().find(x=>_okImg(x.img) && x.url && x.ts && Date.now()-x.ts<7*864e5);
+  if(!g) return "";
+  const lead=g.lead||g.outlets[0]||"";
+  return `<div class="wrap"><a class="tstory" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener">
+    ${_pic(g.img,g.host,lead,"pic--story").replace('class="pic ','data-host="'+esc(g.host||"")+'" data-letter="'+esc(String(lead).replace(/^the\s+/i,"").charAt(0).toUpperCase())+'" class="pic ')}
+    <span class="tstory__b"><span class="tstory__eye">${esc(t("home.top"))}</span>
+      <span class="tstory__t">${esc(g.title)}</span>
+      <span class="tstory__m">${_outletMark(g.host,lead)}<span class="mono">${esc(newsDate({ts:g.ts}))}</span></span></span></a></div>`;
+}
 function renderHome(){
   const root=$("#nowRoot"); if(!root) return;
   const S=_homeState(), n=v=>toNepDigits(String(v));
@@ -2118,7 +2133,7 @@ function renderHome(){
     <div class="now__head">${_nowIcon(S.level)}<h1 id="nowH" class="now__h">${esc(h)}</h1></div>
     ${p?`<p class="now__p">${esc(p)}</p>`:""}
     ${acts}
-  </div></div>`;
+  </div></div>${_topStory()}`;
   _renderHomeTiles(S);
   _renderHomeHelp();
 }
@@ -2217,7 +2232,7 @@ function _renderHomeHelp(){
       <span class="hhelp__name">${esc(TL(h.name))}</span><span class="hhelp__tel mono">${esc(toNepDigits(h.tel))}</span></a></li>`).join("");
 }
 Object.assign(I18N.en,{
-  "home.eye":"Nepal right now","home.loading":"Checking the live feeds…","home.more":"and {n} more",
+  "home.eye":"Nepal right now","home.top":"Top story","home.loading":"Checking the live feeds…","home.more":"and {n} more",
   "home.danger.riv":"{n} rivers above danger level","home.danger.riv.one":"1 river above danger level",
   "home.danger.dist":"Critical alerts in {n} districts","home.danger.dist.one":"Critical alert in 1 district",
   "home.danger.do":"If you are near these rivers, move to higher ground now and follow local authorities.",
@@ -2243,7 +2258,7 @@ Object.assign(I18N.en,{
   "home.past.st.w":"Official figures","home.past.st.t":"Deaths, missing and rescued, 2026 floods"
 });
 Object.assign(I18N.ne,{
-  "home.eye":"अहिलेको नेपाल","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
+  "home.eye":"अहिलेको नेपाल","home.top":"मुख्य समाचार","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
   "home.danger.riv":"{n} नदी खतरा तहमाथि","home.danger.dist":"{n} जिल्लामा गम्भीर सूचना",
   "home.danger.do":"यी नदी नजिक हुनुहुन्छ भने तुरुन्त अग्लो स्थानमा जानुहोस् र स्थानीय निकायको निर्देशन मान्नुहोस्।",
   "home.warn.riv":"{n} नदी चेतावनी तहमाथि","home.warn.dist":"{n} जिल्लामा सूचना",
@@ -2450,6 +2465,7 @@ function _rwBrief(id){
           <span class="rwarn__ago mono">${esc(_warnAgo(Date.parse(W.updated)))}</span>
         </div>
         <h2 class="rwarn__title">${esc(TL(W.title))}</h2>
+        ${W.img&&W.imgCredit?`<figure class="rwarn__fig"><img src="${esc(safeUrl(W.img))}" alt="${esc(TL(W.imgAlt)||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>${esc(W.imgCredit)}</figcaption></figure>`:""}
         <p class="rwarn__lead">${esc(TL(W.brief||W.lead))}</p>
         <div class="rwarn__cta">
           <a class="btn btn--primary btn--sm" href="flood-details.html">${esc(t("rw.details"))}</a>
