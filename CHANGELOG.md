@@ -9,6 +9,11 @@ Notable changes to NepalDisaster.com, newest first. The format follows
   amber, caution thin amber, open thin grey), follows the filter chips, and tapping a route shows its reason.
   The lines are schematic, placed from the named towns, and the page says so. When the route table is more than
   two days old, the big red "closed" figure goes grey and reads "closed on <date>" instead of looking like today.
+- Statistics page: six big numbers (confirmed dead, missing, rescued, injured, foreign nationals missing,
+  personnel deployed) now come first, each linking to its section. The detailed sections are collapsible, and
+  rankings (deaths by district, foreign nationals by country) show a bar for each row. Nothing was removed: every
+  table, note and source is still there, inside its section. The section that is mostly a ranking (foreign nationals by country) starts open on wide screens;
+  "Open all sections" and "Close all sections" buttons are above them. Printing opens every section.
 - History page: a timeline strip now opens the page, with the nine disasters in time order, each showing its
   Wikipedia picture, year and toll. Tapping one opens it below, exactly as the list on the side does. If a picture
   is missing the tile shows its type and keeps the year and the toll. The list and the detail view are unchanged,
