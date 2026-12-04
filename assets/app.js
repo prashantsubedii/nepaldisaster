@@ -285,13 +285,13 @@ const rwLevel = ()=>RAINWARN_STALE ? "recent" : RAINWARN.level;
    token required). `risk` tags a location the warning singles out. */
 const WEATHER_LOCS = [
   {id:"kathmandu", name:{en:"Kathmandu", ne:"काठमाडौं"}, sub:{en:"Bagmati · capital", ne:"बागमती · राजधानी"}, lat:27.7172, lng:85.3240},
-  {id:"rasuwa",    name:{en:"Rasuwa (Dhunche)", ne:"रसुवा (धुन्चे)"}, sub:{en:"Flood epicentre · high risk", ne:"बाढी केन्द्र · उच्च जोखिम"}, lat:28.1122, lng:85.2960, risk:true},
-  {id:"nuwakot",   name:{en:"Nuwakot (Bidur)", ne:"नुवाकोट (बिदुर)"}, sub:{en:"Trishuli corridor · high risk", ne:"त्रिशूली कोरिडोर · उच्च जोखिम"}, lat:27.9170, lng:85.1590, risk:true},
-  {id:"dhading",   name:{en:"Dhading (Dhadingbesi)", ne:"धादिङ (धादिङबेसी)"}, sub:{en:"Prithvi Highway · high risk", ne:"पृथ्वी राजमार्ग · उच्च जोखिम"}, lat:27.8690, lng:84.8980, risk:true},
-  {id:"chitwan",   name:{en:"Chitwan (Bharatpur)", ne:"चितवन (भरतपुर)"}, sub:{en:"Downstream Narayani", ne:"तल्लो नारायणी"}, lat:27.6833, lng:84.4333},
-  {id:"pokhara",   name:{en:"Pokhara", ne:"पोखरा"}, sub:{en:"Gandaki · heaviest-rain zone", ne:"गण्डकी · अत्यधिक वर्षा क्षेत्र"}, lat:28.2096, lng:83.9856, risk:true},
-  {id:"butwal",    name:{en:"Butwal", ne:"बुटवल"}, sub:{en:"Lumbini · heaviest-rain zone", ne:"लुम्बिनी · अत्यधिक वर्षा क्षेत्र"}, lat:27.7000, lng:83.4500, risk:true},
-  {id:"biratnagar",name:{en:"Biratnagar", ne:"विराटनगर"}, sub:{en:"Koshi · Terai watch", ne:"कोशी · तराई निगरानी"}, lat:26.4525, lng:87.2718}
+  {id:"rasuwa",    name:{en:"Rasuwa (Dhunche)", ne:"रसुवा (धुन्चे)"}, sub:{en:"Bagmati · Langtang", ne:"बागमती · लाङटाङ"}, lat:28.1122, lng:85.2960},
+  {id:"nuwakot",   name:{en:"Nuwakot (Bidur)", ne:"नुवाकोट (बिदुर)"}, sub:{en:"Bagmati · Trishuli valley", ne:"बागमती · त्रिशूली उपत्यका"}, lat:27.9170, lng:85.1590},
+  {id:"dhading",   name:{en:"Dhading (Dhadingbesi)", ne:"धादिङ (धादिङबेसी)"}, sub:{en:"Bagmati · Prithvi Highway", ne:"बागमती · पृथ्वी राजमार्ग"}, lat:27.8690, lng:84.8980},
+  {id:"chitwan",   name:{en:"Chitwan (Bharatpur)", ne:"चितवन (भरतपुर)"}, sub:{en:"Bagmati · Narayani", ne:"बागमती · नारायणी"}, lat:27.6833, lng:84.4333},
+  {id:"pokhara",   name:{en:"Pokhara", ne:"पोखरा"}, sub:{en:"Gandaki", ne:"गण्डकी"}, lat:28.2096, lng:83.9856},
+  {id:"butwal",    name:{en:"Butwal", ne:"बुटवल"}, sub:{en:"Lumbini", ne:"लुम्बिनी"}, lat:27.7000, lng:83.4500},
+  {id:"biratnagar",name:{en:"Biratnagar", ne:"विराटनगर"}, sub:{en:"Koshi", ne:"कोशी"}, lat:26.4525, lng:87.2718}
 ];
 
 
