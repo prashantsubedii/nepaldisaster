@@ -3045,7 +3045,7 @@ Object.assign(I18N.en,{
   "hw.allclear":"No highways are fully closed right now — travel with normal monsoon caution.","hw.call":"Call",
   "hw.summary":"National overview","hw.live":"Live road bulletins","hw.livesrc":"Auto-updating · Google News (road/traffic filter)","hw.nolive":"No new road bulletins on the wire right now.",
   "hw.precau":"Travel precautions","hw.precau1":"Travel in daylight; avoid hill highways after dark and during heavy rain.","hw.precau2":"Keep 2–3x normal travel time in hand and carry fuel, water and a power bank.","hw.precau3":"Never cross a flooded road or an active landslide — wait for clearance.","hw.precau4":"Confirm the section with the local traffic office (dial 103) before you set off.",
-  "hw.loading":"Loading highway status…","hw.legend":"Statuses are compiled from published reports and may lag real conditions.","hw.count.closed":"closed","hw.count.oneway":"one-way"
+  "hw.loading":"Loading highway status…","hw.hero.asof":"closed on {date}","hw.map.alt":"Schematic map of Nepal with each highway drawn in its status colour","hw.map.hint":"Tap a route to see what is wrong with it.","hw.map.note":"Schematic: lines show roughly where each route runs, not its exact path.","hw.legend":"Statuses are compiled from published reports and may lag real conditions.","hw.count.closed":"closed","hw.count.oneway":"one-way"
 });
 Object.assign(I18N.ne,{
   "nav.highway":"राजमार्ग अपडेट",
@@ -3095,7 +3095,7 @@ Object.assign(I18N.ne,{
   "hw.allclear":"अहिले कुनै राजमार्ग पूर्ण बन्द छैन — सामान्य मनसुन सावधानीसहित यात्रा गर्नुहोस्।","hw.call":"फोन",
   "hw.summary":"राष्ट्रिय अवलोकन","hw.live":"प्रत्यक्ष सडक बुलेटिन","hw.livesrc":"स्वतः अद्यावधिक · गुगल न्युज (सडक/ट्राफिक फिल्टर)","hw.nolive":"अहिले नयाँ सडक बुलेटिन छैन।",
   "hw.precau":"यात्रा सावधानी","hw.precau1":"दिउँसो यात्रा गर्नुहोस्; अँध्यारो र भारी वर्षामा पहाडी राजमार्ग नजानुहोस्।","hw.precau2":"सामान्यभन्दा २–३ गुणा बढी समय राख्नुहोस्; इन्धन, पानी र पावर बैंक बोक्नुहोस्।","hw.precau3":"बाढी आएको सडक वा सक्रिय पहिरो कहिल्यै नकाट्नुहोस् — सफा नभएसम्म पर्खनुहोस्।","hw.precau4":"निस्कनुअघि स्थानीय ट्राफिक कार्यालय (१०३) मा खण्ड पुष्टि गर्नुहोस्।",
-  "hw.loading":"राजमार्ग अवस्था लोड हुँदै…","hw.legend":"अवस्था प्रकाशित प्रतिवेदनबाट संकलित; वास्तविक अवस्थाभन्दा पछाडि हुन सक्छ।","hw.count.closed":"बन्द","hw.count.oneway":"एकतर्फी",
+  "hw.loading":"राजमार्ग अवस्था लोड हुँदै…","hw.hero.asof":"{date} मा बन्द","hw.map.alt":"प्रत्येक राजमार्गलाई अवस्थाको रङमा देखाइएको नेपालको योजनाबद्ध नक्सा","hw.map.hint":"के समस्या छ हेर्न सडकमा थिच्नुहोस्।","hw.map.note":"योजनाबद्ध: रेखाले सडक करिब कहाँ पर्छ भन्ने देखाउँछ, ठ्याक्कै बाटो होइन।","hw.legend":"अवस्था प्रकाशित प्रतिवेदनबाट संकलित; वास्तविक अवस्थाभन्दा पछाडि हुन सक्छ।","hw.count.closed":"बन्द","hw.count.oneway":"एकतर्फी",
   "news.read":"पूरा बुलेटिन पढ्नुहोस्",
   "npop.eye":"पछिल्लो अद्यावधिक","npop.badge":"भर्खरै","npop.read":"पूरा समाचार पढ्नुहोस् ↗","npop.all":"सबै समाचार",
   "npop.dismiss":"बन्द गर्नुहोस्","npop.auto":"नवीनतम शीर्षक · हरेक १० मिनेटमा जाँच","npop.more":"थप नयाँ शीर्षक",
@@ -5355,10 +5355,10 @@ function _hwRouteCard(rt, prov){
    two days it must not read as today's roads: say so, with the date and its age,
    above the figures. */
 const _HW_STALE_H=48;
-function _hwStale(){
-  if(!HW_DATA||!HW_DATA.updated_at) return "";
-  const ts=Date.parse(HW_DATA.updated_at); if(!isFinite(ts)) return "";
-  const hrs=(Date.now()-ts)/3600000; if(hrs<=_HW_STALE_H) return "";
+function _hwAge(){
+  if(!HW_DATA||!HW_DATA.updated_at) return null;
+  const ts=Date.parse(HW_DATA.updated_at); if(!isFinite(ts)) return null;
+  const hrs=(Date.now()-ts)/3600000; if(hrs<=_HW_STALE_H) return null;
   const days=Math.floor(hrs/24), loc=LANG==="ne"?"ne-NP":"en-GB";
   // Nepali dates use the site's own month names and digits: the browser's ne-NP
   // formatting is not available everywhere and falls back to English.
@@ -5366,6 +5366,36 @@ function _hwStale(){
     if(LANG==="ne"){ const iso=_updIsoFromMs(ts); date=_updDay(iso)+" "+toNepDigits(iso.slice(0,4)); }
     else date=new Date(ts).toLocaleDateString(loc,{day:"numeric",month:"long",year:"numeric"});
   }catch(_){ date=HW_DATA.updated_at; }
+  return {days,date};
+}
+/* ROUTE MAP. A schematic of Nepal with each route drawn as a line in its status colour.
+   Waypoints are placed by hand from the named towns, so the lines show where a route runs,
+   not its exact path. Closed = thick solid red, one-way = dashed amber, caution = thin amber,
+   open = thin grey, so the status never depends on colour alone. */
+const _HW_GEO={"Mugling – Kathmandu (Krishnabhir)":[[27.71,85.32],[27.74,85.14],[27.8,85.0],[27.86,84.85],[27.85,84.56]],"Parewabhir (Gajuri) — Malekhu side":[[27.8,85.03],[27.82,84.93]],"Naubise – Palung – Bhainse – Hetauda":[[27.74,85.14],[27.62,85.12],[27.52,85.03],[27.43,85.03]],"Narayanghat – Mugling":[[27.7,84.42],[27.78,84.5],[27.85,84.56]],"Betrawati – Rasuwagadhi (China border)":[[27.97,85.17],[28.1,85.25],[28.28,85.38]],"Trishuli – Mailung – Syaphrubesi":[[27.93,85.17],[28.05,85.2],[28.15,85.35]],"Khurkot – Nepalthok – Katunjebesi":[[27.64,85.71],[27.5,85.82],[27.4,85.88],[27.3,85.95]],"Kanti Lokpath (Kathmandu – Hetauda)":[[27.65,85.3],[27.55,85.22],[27.48,85.15],[27.43,85.03]],"Tokha – Chhahare":[[27.77,85.33],[27.8,85.25],[27.85,85.2]],"Mugling – Pokhara":[[27.85,84.56],[27.93,84.42],[28.05,84.25],[28.21,83.99]],"Pokhara – Baglung – Beni":[[28.21,83.99],[28.27,83.6],[28.34,83.57]],"Beni – Jomsom – Muktinath":[[28.34,83.57],[28.55,83.65],[28.78,83.72],[28.82,83.87]],"Belbagar (Jaimini-8, Baglung)":[[28.3,83.56],[28.38,83.6]],"Kanabagar (Nisi Khola RM, Baglung)":[[28.26,83.45],[28.3,83.35]],"Bhadrapur – Ilam – Taplejung":[[26.55,88.09],[26.91,87.93],[27.35,87.67]],"Dharan – Dhankuta – Hile":[[26.81,87.28],[26.98,87.34],[27.05,87.32]],"Itahari – Bardibas (East–West)":[[26.66,87.28],[26.78,86.7],[26.85,86.1],[26.99,85.9]],"Chharuwakhola – Nawakhola – Ranigaon":[[27.45,87.62],[27.3,87.68]],"Okhaldhunga – Salleri (Solu Khola)":[[27.31,86.5],[27.45,86.58]],"Pathlaiya – Birgunj":[[27.3,85.02],[27.01,84.87]],"Bardibas – Lahan – Inaruwa (East–West)":[[26.99,85.9],[26.73,86.48],[26.6,87.14]],"Ghartigaun – Kungri (Rolpa)":[[28.12,82.4],[28.25,82.62]],"Butwal – Palpa – Tansen":[[27.7,83.45],[27.87,83.54]],"Butwal – Kohalpur (East–West)":[[27.7,83.45],[27.78,82.95],[27.85,82.3],[28.1,81.75],[28.2,81.68]],"Bhalubang – Chakchake – Liwang":[[27.82,82.3],[28.05,82.45],[28.18,82.6]],"Rukumkot – Rijegad (Rukum West)":[[28.6,82.4],[28.65,82.55]],"Surkhet – Dailekh – Jumla":[[28.6,81.62],[28.85,81.72],[29.28,82.18]],"Kohalpur – Surkhet":[[28.2,81.68],[28.6,81.62]],"Kapurkot – Kharkhola (Salyan)":[[28.3,82.0],[28.4,82.2]],"Ranka section":[[29.12,82.0],[29.2,82.12]],"Attariya – Dadeldhura – Baitadi":[[28.8,80.57],[29.3,80.58],[29.55,80.55]],"Dhangadhi – Attariya – Mahendranagar (East–West)":[[28.69,80.6],[28.8,80.57],[28.97,80.18]]};
+function _hwMap(all){
+  if(!_geo) return "";
+  const S=100, X=lng=>((lng-80.05)*0.88*S), Y=lat=>((30.48-lat)*S);
+  const pts=a=>a.map(c=>X(c[1]).toFixed(1)+","+Y(c[0]).toFixed(1)).join(" ");
+  const ring=r=>"M"+r.map(c=>X(c[0]).toFixed(1)+","+Y(c[1]).toFixed(1)).join("L")+"Z";
+  const polys=g=>g.type==="MultiPolygon"?g.coordinates:[g.coordinates];
+  const outline=_geo.outline.features.map(f=>polys(f.geometry).map(p=>ring(p[0])).join("")).join("");
+  const prov=(_geo.provinces.features||[]).map(f=>polys(f.geometry).map(p=>ring(p[0])).join("")).join("");
+  const order={open:0,caution:1,oneway:2,closed:3};
+  const lines=all.filter(x=>_HW_GEO[x.rt.name]).sort((a,b)=>order[a.st]-order[b.st]).map(x=>{
+    const on=HW_FILTER==="all"||HW_FILTER===x.st, w=_HW_GEO[x.rt.name];
+    return `<g class="hwm__r hwm__r--${x.st}${on?"":" is-dim"}" tabindex="0" role="button" data-hwm="${esc(x.rt.name)}" aria-label="${esc(x.rt.name+", "+t("hw.st."+x.st))}">
+      <polyline class="hwm__hit" points="${pts(w)}"/><polyline class="hwm__l" points="${pts(w)}"/></g>`;
+  }).join("");
+  return `<figure class="hwm"><svg viewBox="0 0 717 413" role="img" aria-label="${esc(t("hw.map.alt"))}">
+      <path class="hwm__land" d="${outline}"/><path class="hwm__prov" d="${prov}"/>${lines}</svg>
+    <figcaption class="hwm__cap" id="hwmCap" aria-live="polite">${esc(t("hw.map.hint"))}</figcaption>
+    <ul class="hwm__key"><li class="hwm__k--closed">${esc(t("hw.st.closed"))}</li><li class="hwm__k--oneway">${esc(t("hw.st.oneway"))}</li><li class="hwm__k--caution">${esc(t("hw.st.caution"))}</li><li class="hwm__k--open">${esc(t("hw.st.open"))}</li></ul>
+    <p class="hwm__note">${esc(t("hw.map.note"))}</p></figure>`;
+}
+function _hwStale(){
+  const a=_hwAge(); if(!a) return "";
+  const days=a.days, date=a.date;
   return `<div class="hwstale" role="note">
     <span class="hwstale__tag">${esc(t("hw.stale.tag"))}</span>
     <div class="hwstale__b"><h3 class="hwstale__h">${esc(t("hw.stale.h"))}</h3>
@@ -5392,10 +5422,11 @@ function renderHighways(){
   const heroLine=t("hw.hero.line")
       .replace("{o}",String(nO)).replace("{c}",String(nCau))
       .replace("{open}",String(nOpen)).replace("{t}",String(total));
-  const hero=`<div class="hwhero hwhero--${worst}">
+  const age=_hwAge();
+  const hero=`<div class="hwhero hwhero--${worst}${age?" hwhero--stale":""}">
     <div class="hwhero__main">
       <span class="hwhero__eye">${esc(t("hw.hero"))}</span>
-      <div class="hwhero__big"><span class="hwhero__n mono">${nC}</span><span class="hwhero__unit">${esc(t("hw.hero.closed"))}</span></div>
+      <div class="hwhero__big"><span class="hwhero__n mono">${nC}</span><span class="hwhero__unit">${esc(age?t("hw.hero.asof").replace("{date}",age.date):t("hw.hero.closed"))}</span></div>
       <div class="hwhero__line">${esc(heroLine)}</div>
     </div>
     <div class="hwhero__side">
@@ -5419,6 +5450,7 @@ function renderHighways(){
   </div>`;
 
   const show=st=>HW_FILTER==="all"||HW_FILTER===st;
+  if(!_geo&&!_geoP) _loadGeo().then(()=>{ if($("#hwRoot")) renderHighways(); });
 
   /* ---- critical board: closed + one-way, cross-province, worst first ---- */
   let critical="";
@@ -5469,8 +5501,14 @@ function renderHighways(){
     </div>` : "";
 
   const body=(critical||sections)?(critical+sections):`<p class="hwloading">${esc(t("hw.nolive"))}</p>`;
-  root.innerHTML=_hwStale()+hero+rainAdv+summary+chips+`<div class="hwboard">${body}</div>`+live+precau+legend;
+  root.innerHTML=_hwStale()+hero+rainAdv+summary+chips+_hwMap(all)+`<div class="hwboard">${body}</div>`+live+precau+legend;
 
+  const cap=$("#hwmCap"), pick=g=>{
+    const x=all.find(y=>y.rt.name===g.getAttribute("data-hwm")); if(!x||!cap) return;
+    root.querySelectorAll(".hwm__r.is-sel").forEach(e=>e.classList.remove("is-sel")); g.classList.add("is-sel");
+    cap.innerHTML=`<b>${esc(x.rt.name)}</b> · ${esc(t("hw.st."+x.st))} · ${esc(x.prov)}<br>${esc(TL(x.rt.reason))}`;
+  };
+  root.querySelectorAll(".hwm__r").forEach(g=>{ g.addEventListener("click",()=>pick(g)); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(g); } }); });
   root.querySelectorAll("[data-hwf]").forEach(b=>b.addEventListener("click",()=>{ const f=b.getAttribute("data-hwf"); HW_FILTER=(HW_FILTER===f&&f!=="all")?"all":f; renderHighways(); }));
   const rf=$("#hwRefresh"); if(rf) rf.addEventListener("click",()=>{ rf.disabled=true; Promise.all([fetchHighways(),fetchHighwayNews()]).finally(()=>{ toast(LANG==="ne"?"राजमार्ग अवस्था अद्यावधिक भयो।":"Highway status refreshed.","crim"); }); });
 }

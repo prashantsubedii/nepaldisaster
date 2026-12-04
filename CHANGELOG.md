@@ -5,6 +5,10 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Highway page: a map of Nepal now draws every route in its status colour (closed thick red, one-way dashed
+  amber, caution thin amber, open thin grey), follows the filter chips, and tapping a route shows its reason.
+  The lines are schematic, placed from the named towns, and the page says so. When the route table is more than
+  two days old, the big red "closed" figure goes grey and reads "closed on <date>" instead of looking like today.
 - News stories now show a picture first, then the headline, then who reported it (the outlet's logo and
   name). Stories come straight from the outlets' own feeds (Kathmandu Post, Himalayan Times, Onlinekhabar,
   BBC, Al Jazeera, CNN and others), with the picture from the story's own page, so each has its real link.
