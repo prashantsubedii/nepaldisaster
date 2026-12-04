@@ -11,6 +11,40 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 - News: a Google headline is now kept only if it is about Nepal (the headline names Nepal, or it comes from a Nepali
   outlet), and the road headlines get the same check. This drops stories like a California landslide model and a
   landslide on a Philippine road that Google matched on a stray word.
+- Home page tiles on phones: the rain and earthquake maps now fill the card's width instead of sitting small on
+  the left with an empty right half. Past 184 px tall (wide phones, tablets) a map stops growing and sits centred.
+  The earthquake ring near the western border is no longer clipped. All four tiles share one spacing rhythm (14 px
+  above a picture, 12 px above the source line), and the detail line wraps between facts, never inside "24 Nov",
+  "10 days ago" or "0 at alert level", and never starts a line with "·". The map page panels are unchanged.
+- The Rescued persons page now opens in about a third of a second instead of waiting 6 seconds or more. The official
+  NDRRMA list is 2 MB and takes around 8 seconds to arrive, and the page used to wait for it before showing the saved
+  copy. It now shows the saved copy at once and swaps in the live list (and redraws) when it arrives.
+- Map page, "Rivers, rain and earthquakes now": each panel now has pictures, not only lists. Rivers show every
+  station on the outline of Nepal (round = below warning, triangle = above warning, diamond = above danger, hollow =
+  no recent reading) and each station row has a stage meter: a bar of green, amber and red zones with a marker
+  where the water is now, drawn in the gauge's own units so gauges that read height above sea level are not
+  misread. Rain shows the wet stations as circles sized by the 24-hour total, and a bar under each row on a 0 to
+  100 mm scale. Earthquakes show every recorded quake on the outline (size is magnitude, filled means the last 24
+  hours), a time strip so the gaps between quakes can be seen, and magnitude chips shaded by strength. The pictures
+  are decoration for screen readers; every figure is still stated in words under them. Same data as before.
+- River and district-alert feeds no longer make the page wait. The government source (BIPAD) takes 2 to 5 seconds
+  to answer, and the home card used to wait for it. Now the server answers at once with the last copy it holds, if
+  that copy is under 15 minutes old, and the page then asks it to re-read the sources and updates when they answer.
+  The home card now shows the true age of what it is showing: the older of the river reading and the district
+  alerts ("6 min ago"), not the time of the request, so a copy from the server's store is never presented as
+  "0 min ago". Measured locally with the server's store holding 5-minute-old copies: the status card appeared
+  after 0.3 s instead of 4.4 s, then moved to "0 min ago" once the sources answered.
+- Home page speed: the Top story card used to appear only after the slowest feed (the river stations, 5 to 14
+  seconds on a cold server) had answered. News now shows from the saved hourly snapshot at once, the live news
+  replaces it when it arrives, and the home page redraws as soon as news is in. With the river feed held back 6 s
+  and the live news 4 s, the Top story appeared after 0.9 s instead of 11.5 s.
+- Offline mode: after a first visit with signal, the site opens with no signal. The pages, styles, scripts, fonts,
+  logos and the map outline are kept on the phone, and the map pictures you have viewed are kept too (a new version
+  of the site always loads first when there is a signal). Live figures are never kept: without signal the home card
+  says it cannot confirm the situation, and adds what this phone last confirmed and how long ago, so an old "calm"
+  is never read as today's. The offline notice reads "Offline: live figures are not updating", and it now actually
+  shows (it was sitting unstyled at the bottom of the page). Nepali wording for the notice and the "last confirmed"
+  line needs a Nepali speaker's check. See ADR-0010.
 - Source logos: every outlet shown on a story now has its logo. Google News headlines carry the publisher's site
   address, which the hourly refresh now reads, so the logo of each publisher is saved with the others in
   assets/logos/ (16 new ones today, so no source in the list shows a bare letter). The logo lookup also tries the
