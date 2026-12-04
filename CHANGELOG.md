@@ -5,6 +5,14 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Map page, "Rivers, rain and earthquakes now": each panel now has pictures, not only lists. Rivers show every
+  station on the outline of Nepal (round = below warning, triangle = above warning, diamond = above danger, hollow =
+  no recent reading) and each station row has a stage meter: a bar of green, amber and red zones with a marker
+  where the water is now, drawn in the gauge's own units so gauges that read height above sea level are not
+  misread. Rain shows the wet stations as circles sized by the 24-hour total, and a bar under each row on a 0 to
+  100 mm scale. Earthquakes show every recorded quake on the outline (size is magnitude, filled means the last 24
+  hours), a time strip so the gaps between quakes can be seen, and magnitude chips shaded by strength. The pictures
+  are decoration for screen readers; every figure is still stated in words under them. Same data as before.
 - River and district-alert feeds no longer make the page wait. The government source (BIPAD) takes 2 to 5 seconds
   to answer, and the home card used to wait for it. Now the server answers at once with the last copy it holds, if
   that copy is under 15 minutes old, and the page then asks it to re-read the sources and updates when they answer.
