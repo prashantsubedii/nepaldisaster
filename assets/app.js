@@ -2275,6 +2275,7 @@ function renderHome(){
   </div></div>${_topStory()}`;
   _renderHomeTiles(S);
   _renderHomeHelp();
+  renderDistrictCard();
 }
 /* Tile previews: a small picture of the same data the tile states in words, so
    the numbers can be read at a glance. They are decorative (aria-hidden); the
@@ -2419,6 +2420,403 @@ Object.assign(I18N.ne,{
   "home.past.bg.w":"११ अक्टोबर २०२६ · गोरखा","home.past.bg.t":"बूढीगण्डकी बाढी",
   "home.past.bk.w":"२६ अगस्ट २०२६ · रसुवादेखि नवलपरासीसम्म","home.past.bk.t":"भोटेकोशी–त्रिशूली हिमनदी बाढी",
   "home.past.st.w":"आधिकारिक तथ्यांक","home.past.st.t":"२०२६ बाढी: मृत्यु, बेपत्ता र उद्धार"
+});
+
+/* =========================================================================
+   DISTRICT ACTION CARD (home page, 4 Dec 2026)
+   Pick a district, or use this phone's location, and get one card: what is coming (river stations
+   in the district and upstream, rain, today's official alerts), what to do now, where to go and who
+   to call. Built because the 26 Aug 2026 flood SMS was generic: no place, no severity, no advice.
+   - Data: the feeds the home page already reads. LIVE_MON (/api/monitor: DHM river and rain stations
+     via BIPAD) and LIVE_WARN (/api/warnings: BIPAD district alerts). Outlines: assets/geo/nepal-map.json.
+     Nothing new is fetched.
+   - "Upstream" is an approximation and the card says so: stations in the same river basin (BIPAD's
+     basin field) as the district's own stations, north of them, within 120 km. Most rivers in Nepal
+     flow south. A district with no station of its own gets its nearest stations instead, labelled
+     as nearest, not upstream.
+   - Location: navigator.geolocation once, on a tap. The position is matched to a district in this
+     browser and dropped. It is never stored and never sent. Only the district name is kept
+     (localStorage "nd.district"), so the card opens on it next time.
+   - Advice: Nepal Risk Reduction Consortium common messages (communications group chaired by the
+     Ministry of Home Affairs). Hotline 1234: Ministry of Home Affairs, 24 hours, routed to the caller's
+     District Emergency Operation Centre (Kathmandu, Lalitpur, Bhaktapur: the National Emergency
+     Operation Centre), in operation since July 2026.
+   - No shelter list: there is no verified one for most districts, so the card says that instead of
+     guessing.
+   ========================================================================= */
+const DC_KEY="nd.district", DC_UP_KM=120, DC_NEAR_KM=40;
+const DC_VALLEY=new Set(["kathmandu","lalitpur","bhaktapur"]);
+const DC_PROV={1:{en:"Koshi",ne:"कोशी"},2:{en:"Madhesh",ne:"मधेश"},3:{en:"Bagmati",ne:"बागमती"},4:{en:"Gandaki",ne:"गण्डकी"},5:{en:"Lumbini",ne:"लुम्बिनी"},6:{en:"Karnali",ne:"कर्णाली"},7:{en:"Sudurpashchim",ne:"सुदूरपश्चिम"}};
+const DC_ADVICE_URL="https://www.dpnet.org.np/public/uploads/files/Common%20Messages%20for%20Disaster%20Risk%20Reduction%20in%20Nepal_English%20Version%202020-02-04%2006-37-37.pdf";
+const DC_CALL=["1234","100","102","1114","101"];
+let _dcName=null, _dcInit=false, _dcMsg="", _dcBusy=false;
+const _dcKey=s=>String(s||"").toLowerCase().replace(/[^a-z]/g,"");
+function _dcList(){ return (_geo&&_geo.districts&&_geo.districts.features)||[]; }
+function _dcFind(name){
+  const k=_dcKey(name); if(!k) return null;
+  const L=_dcList();
+  return L.find(f=>_dcKey(f.properties.n)===k) || null;
+}
+function _dcRings(g){ return !g?[]: g.type==="Polygon"?[g.coordinates]: g.type==="MultiPolygon"?g.coordinates:[]; }
+/* Even-odd test over every ring, so holes count as outside. */
+function _dcIn(f,lat,lng){
+  let c=false;
+  _dcRings(f.geometry).forEach(poly=>poly.forEach(ring=>{
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++){ const [xi,yi]=ring[i],[xj,yj]=ring[j];
+      if((yi>lat)!==(yj>lat) && lng<(xj-xi)*(lat-yi)/(yj-yi)+xi) c=!c; }
+  }));
+  return c;
+}
+function _dcKm(a,b,c,d){ const r=Math.PI/180, x=(d-b)*r*Math.cos((a+c)/2*r), y=(c-a)*r; return Math.sqrt(x*x+y*y)*6371; }
+function _dcAt(lat,lng){ return _dcList().find(f=>_dcIn(f,lat,lng))||null; }
+function _dcLabel(f){ return (LANG==="ne"&&f.properties.ne)?f.properties.ne:f.properties.n; }
+function _dcStored(){ try{ return localStorage.getItem(DC_KEY)||""; }catch(_){ return ""; } }
+function _dcStore(n){ try{ if(n) localStorage.setItem(DC_KEY,n); else localStorage.removeItem(DC_KEY); }catch(_){} }
+
+/* Everything the card says about one district, worked out from the live feeds. */
+function _dcData(f){
+  const P=f.properties, lp=P.lp||[0,0], k=_dcKey(P.n), mon=LIVE_MON, W=LIVE_WARN;
+  const rivOk=!!(mon&&mon.rivers&&mon.rivers.at&&!mon.rivers.error);
+  const rainOk=!!(mon&&mon.rain&&mon.rain.at&&!mon.rain.error);
+  const wOk=!!(W&&Array.isArray(W.districts)&&!W.error);
+  const rivers=rivOk?(mon.rivers.items||[]).filter(r=>isFinite(r.lat)&&isFinite(r.lng)):[];
+  const own=rivers.filter(r=>_dcIn(f,r.lat,r.lng));
+  const ownIds=new Set(own.map(r=>r.id));
+  const basins=new Set(own.map(r=>_dcKey(r.basin)).filter(Boolean));
+  const south=own.length?Math.min.apply(null,own.map(r=>r.lat)):lp[0];
+  const dist=r=>_dcKm(lp[0],lp[1],r.lat,r.lng);
+  const up=basins.size ? rivers.filter(r=>!ownIds.has(r.id) && basins.has(_dcKey(r.basin)) && r.lat>south && dist(r)<=DC_UP_KM) : [];
+  const near=own.length ? [] : rivers.filter(r=>dist(r)<=DC_NEAR_KM);
+  const rk=r=>r.old?0:_monRank(r.status);
+  const bySev=(a,b)=>rk(b)-rk(a) || dist(a)-dist(b);
+  own.sort(bySev); up.sort(bySev); near.sort(bySev);
+  const rain=rainOk?(mon.rain.items||[]).filter(r=>!r.old&&isFinite(r.lat)&&isFinite(r.lng)&&_dcIn(f,r.lat,r.lng)):[];
+  const wetTop=rain.filter(r=>r.h24!=null&&r.h24>0).sort((a,b)=>b.h24-a.h24)[0]||null;
+  const rainHot=rain.filter(r=>r.status==="danger"||r.status==="warning").sort((a,b)=>_monRank(b.status)-_monRank(a.status));
+  const wd=wOk?(W.districts.find(d=>_dcKey(d.name)===k)||null):null;
+  const roads=wOk?(W.roads||[]).filter(x=>_dcKey(x.district)===k):[];
+  const st=(a,s)=>a.filter(r=>!r.old&&r.status===s);
+  const c={ ownD:st(own,"danger"), upD:st(up,"danger"), nearD:st(near,"danger"),
+            ownW:st(own,"warning"), upW:st(up,"warning"), nearW:st(near,"warning") };
+  const reasons=[];
+  const add=(key,a)=>{ if(a.length) reasons.push({key,n:a.length,names:a.map(r=>r.name)}); };
+  add("dc.r.ownD",c.ownD); add("dc.r.upD",c.upD); add("dc.r.nearD",c.nearD);
+  if(wd&&wd.crit) reasons.push({key:"dc.r.alertD",n:wd.crit});
+  if(rainHot.length&&rainHot[0].status==="danger") reasons.push({key:"dc.r.rainD",n:rainHot.filter(r=>r.status==="danger").length,names:rainHot.filter(r=>r.status==="danger").map(r=>r.name)});
+  const nDanger=reasons.length;
+  add("dc.r.ownW",c.ownW); add("dc.r.upW",c.upW); add("dc.r.nearW",c.nearW);
+  if(wd&&!wd.crit&&(wd.river||wd.rain)) reasons.push({key:"dc.r.alertW",n:(wd.river||0)+(wd.rain||0)});
+  if(rainHot.some(r=>r.status==="warning")) reasons.push({key:"dc.r.rainW",n:rainHot.filter(r=>r.status==="warning").length,names:rainHot.filter(r=>r.status==="warning").map(r=>r.name)});
+  let level;
+  if(nDanger) level="danger";
+  else if(reasons.length) level="warning";
+  else if(rivOk&&wOk) level="calm";
+  else if(!LIVE_MON_TRIED||!LIVE_WARN_TRIED) level="loading";
+  else level="unknown";
+  return {level, reasons, own, up, near, rain, wetTop, rainHot, wd, roads, rivOk, rainOk, wOk,
+    hours:wOk?(W.window_hours||24):24, rivAt:rivOk?mon.rivers.at:0, wAt:wOk?W.at:0};
+}
+
+/* A small map: the district, its neighbours, and the stations the card talks about. Decoration only
+   (aria-hidden); every station is listed in words beside it. */
+function _dcMap(f,D){
+  const pts=D.own.concat(D.up,D.near);
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  const grow=(x,y)=>{ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; };
+  _dcRings(f.geometry).forEach(p=>p[0].forEach(([x,y])=>grow(x,y)));
+  pts.forEach(r=>grow(r.lng,r.lat));
+  const px=Math.max(.04,(x1-x0)*.1), py=Math.max(.04,(y1-y0)*.1); x0-=px; x1+=px; y0-=py; y1+=py;
+  const W=320, H=200, k=Math.cos(((y0+y1)/2)*Math.PI/180);
+  const s=Math.min(W/((x1-x0)*k), H/(y1-y0)), ox=(W-(x1-x0)*k*s)/2, oy=(H-(y1-y0)*s)/2;
+  const P=(x,y)=>(ox+(x-x0)*k*s).toFixed(1)+" "+(oy+(y1-y)*s).toFixed(1);
+  const path=g=>_dcRings(g).map(poly=>poly.map(r=>"M"+r.map(([x,y])=>P(x,y)).join("L")+"Z").join("")).join("");
+  const hit=g=>{ let a=1e9,b=-1e9,c=1e9,d=-1e9; _dcRings(g).forEach(p=>p[0].forEach(([x,y])=>{ if(x<a)a=x; if(x>b)b=x; if(y<c)c=y; if(y>d)d=y; })); return b>=x0&&a<=x1&&d>=y0&&c<=y1; };
+  const nb=_dcList().filter(g=>g!==f&&hit(g.geometry)).map(g=>`<path class="dcm__n" d="${path(g.geometry)}"/>`).join("");
+  const mark=r=>{
+    const [x,y]=P(r.lng,r.lat).split(" ").map(Number), st=r.old?"unknown":r.status;
+    if(st==="danger") return `<path d="M${x} ${y-6}L${x+6} ${y}L${x} ${y+6}L${x-6} ${y}Z" fill="var(--sev-crit)" stroke="var(--paper-2)" stroke-width="1.2"/>`;
+    if(st==="warning") return `<path d="M${x} ${y-6}L${x+6} ${y+5}L${x-6} ${y+5}Z" fill="var(--sev-warn)" stroke="var(--paper-2)" stroke-width="1.2"/>`;
+    if(st==="normal") return `<circle cx="${x}" cy="${y}" r="3.4" fill="var(--sev-safe)" stroke="var(--paper-2)" stroke-width="1.2"/>`;
+    return `<circle cx="${x}" cy="${y}" r="3" fill="var(--paper-2)" stroke="var(--muted)" stroke-width="1.2"/>`;
+  };
+  const rk=r=>r.old?0:_monRank(r.status);
+  return `<svg class="dcm" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">${nb}<path class="dcm__d" d="${path(f.geometry)}"/>${pts.slice().sort((a,b)=>rk(a)-rk(b)).map(mark).join("")}</svg>`;
+}
+
+function _dcRiverRow(r){
+  const st=r.old?"unknown":r.status;
+  const marks=[r.warning!=null?t("warn.lvl.warn")+" "+_monNum(r.warning,1):"", r.danger!=null?t("warn.lvl.dngr")+" "+_monNum(r.danger,1):""].filter(Boolean).join(" · ");
+  return `<li class="dcrow">
+    <div class="dcrow__top"><span class="dcrow__n">${esc(r.name)}</span><span class="dctag">${_shape(st,11)} ${esc(r.old?t("mon.st.old"):_monStatus(r.status))}</span></div>
+    <div class="dcrow__m mono">${r.old?"":esc(_monNum(r.level,2))+" m"+(marks?" · "+esc(marks):"")+(r.trend?" · "+esc(_warnTrend(r.trend)):"")+" · "}${esc(_monAgo(r.t))}</div>
+    ${_monMeter(r)}
+  </li>`;
+}
+function _dcGroup(title,list,max,note){
+  if(!list.length) return "";
+  const more=list.length-max;
+  return `<h4 class="dcard__h4">${esc(title)}</h4>${note?`<p class="dcard__note">${esc(note)}</p>`:""}<ul class="dcrows">${list.slice(0,max).map(_dcRiverRow).join("")}</ul>${more>0?`<p class="dcard__note">${esc(t("dc.more").replace("{n}",toNepDigits(String(more))))}</p>`:""}`;
+}
+
+function _dcControls(){
+  const L=_dcList().slice();
+  const byP={}; L.forEach(f=>{ (byP[f.properties.p]=byP[f.properties.p]||[]).push(f); });
+  const opts=Object.keys(byP).sort().map(p=>`<optgroup label="${esc(TL(DC_PROV[p]||{en:"Province "+p}))}">${
+    byP[p].sort((a,b)=>_dcLabel(a).localeCompare(_dcLabel(b))).map(f=>`<option value="${esc(f.properties.n)}"${f.properties.n===_dcName?" selected":""}>${esc(_dcLabel(f))}</option>`).join("")}</optgroup>`).join("");
+  const geoOk=typeof navigator!=="undefined" && "geolocation" in navigator;
+  return `<div class="hsec__head"><h2 id="dcH">${esc(t("dc.h"))}</h2></div>
+    <div class="dcard__pick">
+      <label class="dcard__lab" for="dcSel">${esc(t("dc.pick"))}</label>
+      <div class="dcard__ctl">
+        <select id="dcSel" class="dcard__sel"><option value="">${esc(t("dc.pick.ph"))}</option>${opts}</select>
+        ${geoOk?`<button type="button" class="btn btn--sm dcard__gps" id="dcGps">${esc(t(_dcBusy?"dc.gps.busy":"dc.gps"))}</button>`:""}
+      </div>
+      ${geoOk?`<p class="dcard__priv">${esc(t("dc.gps.priv"))}</p>`:""}
+      <p class="dcard__msg" id="dcMsg" role="status">${esc(_dcMsg)}</p>
+    </div>
+    <div id="dcBody" aria-live="polite"></div>`;
+}
+
+function renderDistrictCard(){
+  const root=$("#districtRoot"); if(!root) return;
+  if(!_dcList().length){
+    // Outlines load once (they are shared with the maps). Until then the static text in index.html stays.
+    if(!_dcInit){ _dcInit=true; _loadGeo().then(g=>{
+      if(!g||!_dcList().length){ root.innerHTML=`<div class="hsec__head"><h2>${esc(t("dc.h"))}</h2></div><p class="dcard__note">${esc(t("dc.nogeo"))}</p>`; return; }
+      root.dataset.lang=""; renderDistrictCard(); }); }
+    return;
+  }
+  if(_dcName===null){
+    let want="";
+    try{ want=new URLSearchParams(location.search).get("district")||""; }catch(_){}
+    const f=_dcFind(want)||_dcFind(_dcStored());
+    _dcName=f?f.properties.n:"";
+  }
+  if(root.dataset.lang!==LANG){ root.dataset.lang=LANG; root.innerHTML=_dcControls(); }
+  const sel=$("#dcSel"); if(sel && sel.value!==_dcName) sel.value=_dcName;
+  const body=$("#dcBody"); if(!body) return;
+  const f=_dcFind(_dcName);
+  if(!f){ body.innerHTML=`<p class="dcard__intro">${esc(t("dc.intro"))}</p>`; return; }
+  body.innerHTML=_dcBody(f,_dcData(f));
+}
+
+function _dcBody(f,D){
+  const name=_dcLabel(f), n=v=>toNepDigits(String(v)), valley=DC_VALLEY.has(_dcKey(f.properties.n));
+  const nm=(a)=>a.slice(0,2).join(", ")+(a.length>2?" "+t("home.more").replace("{n}",n(a.length-2)):"");
+  const why=D.reasons.map(r=>{
+    const k=(r.n===1&&I18N[LANG]&&I18N[LANG][r.key+".one"])?r.key+".one":r.key;
+    return t(k).replace("{n}",n(r.n)).replace("{d}",name)+(r.names&&r.names.length?": "+nm(r.names):"");
+  });
+  const lvlWord={danger:"dc.lv.danger",warning:"dc.lv.warning",calm:"dc.lv.calm",unknown:"dc.lv.unknown",loading:"dc.lv.loading"}[D.level];
+  const shapeOf={danger:"danger",warning:"warning",calm:"normal"}[D.level]||"unknown";
+  const head = D.level==="calm" ? t("dc.h.calm").replace("{d}",name)
+             : D.level==="unknown" ? t("dc.h.unknown").replace("{d}",name)
+             : D.level==="loading" ? t("home.loading")
+             : why[0];
+  const rest = (D.level==="danger"||D.level==="warning") ? why.slice(1) : [];
+
+  /* what is coming */
+  let coming="";
+  const any=D.own.length||D.up.length||D.near.length;
+  if(D.rivOk){
+    coming += any?`<div class="dcard__map">${_dcMap(f,D)}</div>`:"";
+    coming += _dcGroup(t("dc.g.own").replace("{d}",name), D.own, 5, "");
+    coming += _dcGroup(t("dc.g.up"), D.up, 4, t("dc.g.up.note").replace("{d}",name));
+    coming += _dcGroup(t("dc.g.near"), D.near, 3, t("dc.g.near.note").replace("{d}",name));
+    if(!any) coming += `<p class="dcard__note">${esc(t("dc.g.none").replace("{d}",name))}</p>`;
+  } else {
+    coming += `<p class="dcard__note">${esc(t("dc.g.off"))}</p>`;
+  }
+  let facts="";
+  if(D.rainOk){
+    const r=D.wetTop;
+    facts += `<li class="dcfact"><span class="dcfact__k">${esc(t("dc.f.rain"))}</span><span class="dcfact__v">${
+      !D.rain.length ? esc(t("dc.f.rain.none").replace("{d}",name))
+      : r ? esc(t("dc.f.rain.top").replace("{mm}",_monNum(r.h24,1)).replace("{s}",r.name))+(D.rainHot.length?` <span class="dctag">${_shape(D.rainHot[0].status,11)} ${esc(_monStatus(D.rainHot[0].status))}</span>`:"")
+      : esc(t("dc.f.rain.dry").replace("{n}",n(D.rain.length)))}</span></li>`;
+  }
+  if(D.wOk){
+    const wd=D.wd, h=n(D.hours);
+    facts += `<li class="dcfact"><span class="dcfact__k">${esc(t("dc.f.alerts"))}</span><span class="dcfact__v">${
+      wd ? esc(t("dc.f.alerts.some").replace("{h}",h).replace("{r}",n(wd.river||0)).replace("{rn}",n(wd.rain||0)).replace("{rd}",n(wd.road||0)))
+         : esc(t("dc.f.alerts.none").replace("{h}",h))}</span></li>`;
+    D.roads.slice(0,3).forEach(x=>{
+      facts += `<li class="dcfact"><span class="dcfact__k">${esc(t("dc.f.road"))}</span><span class="dcfact__v">${esc(x.place)}${x.reason?" · "+esc(x.reason):""}</span></li>`;
+    });
+  }
+  if(facts) coming += `<ul class="dcfacts">${facts}</ul>`;
+  const srcBits=[];
+  if(D.rivAt) srcBits.push(t("dc.src.riv").replace("{ago}",_monAgo(D.rivAt)));
+  if(D.wAt) srcBits.push(t("dc.src.warn").replace("{ago}",_monAgo(D.wAt)));
+
+  /* what to do now */
+  const doKeys = D.level==="danger" ? ["dc.do.d1","dc.do.d2","dc.do.d3"]
+               : D.level==="calm"   ? ["dc.do.c1","dc.do.c2","dc.do.ls"]
+               : ["dc.do.w1","dc.do.w2","dc.do.w3","dc.do.ls"];
+  const todo=`<ol class="dcdo">${doKeys.map(k=>`<li>${esc(t(k).replace("{d}",name))}</li>`).join("")}</ol>
+    <p class="dcard__note">${esc(t("dc.do.src"))} <a href="${esc(DC_ADVICE_URL)}" target="_blank" rel="noopener">${esc(t("dc.do.src.l"))} ↗</a></p>`;
+
+  /* who to call */
+  const hl=tel=>HELPLINES.national.find(h=>h.tel===tel);
+  const calls=DC_CALL.map(tel=>{
+    let nameT, desc;
+    if(tel==="1234"){ nameT=t("dc.call.1234"); desc=t(valley?"dc.call.1234.v":"dc.call.1234.d").replace("{d}",name); }
+    else { const h=hl(tel); if(!h) return ""; nameT=TL(h.name); desc=TL(h.desc); }
+    return `<li><a class="dccall" href="tel:${esc(tel)}"><span class="dccall__t"><span class="dccall__n">${esc(nameT)}</span><span class="dccall__d">${esc(desc)}</span></span><span class="dccall__tel mono">${esc(toNepDigits(tel))}</span></a></li>`;
+  }).join("");
+
+  return `<div class="dcard__card dcard--${D.level}">
+    <div class="dcard__status">
+      <p class="dcard__eye"><span class="dctag dctag--lv">${_shape(shapeOf,13)} ${esc(t(lvlWord))}</span><span class="dcard__dn">${esc(name)}</span></p>
+      <h3 class="dcard__h">${esc(head)}</h3>
+      ${rest.length?`<ul class="dcard__why">${rest.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    </div>
+    <div class="dcard__cols">
+      <div class="dcard__col">
+        <h3 class="dcard__h3">${esc(t("dc.s.coming"))}</h3>
+        ${coming}
+        ${srcBits.length?`<p class="dcard__src mono">${esc(srcBits.join(" · "))}</p>`:""}
+      </div>
+      <div class="dcard__col">
+        <h3 class="dcard__h3">${esc(t("dc.s.do"))}</h3>
+        ${todo}
+        <h3 class="dcard__h3">${esc(t("dc.s.go"))}</h3>
+        <p class="dcard__p">${esc(t("dc.go.p").replace(/\{d\}/g,name))}</p>
+        <h3 class="dcard__h3">${esc(t("dc.s.call"))}</h3>
+        <ul class="dccalls">${calls}</ul>
+      </div>
+    </div>
+    <div class="dcard__foot">
+      <button type="button" class="btn btn--sm" id="dcShare">${esc(t("dc.share"))}</button>
+      <a class="dcard__more" href="alerts.html">${esc(t("dc.map"))} →</a>
+    </div>
+  </div>`;
+}
+
+function _dcSet(name,remember){
+  _dcName=name||"";
+  if(remember) _dcStore(_dcName);
+  renderDistrictCard();
+}
+function _dcLocate(){
+  if(_dcBusy||!("geolocation" in navigator)) return;
+  _dcBusy=true; _dcMsg=""; const b=$("#dcGps"); if(b){ b.textContent=t("dc.gps.busy"); b.disabled=true; }
+  const done=msg=>{ _dcBusy=false; _dcMsg=msg||""; const r=$("#districtRoot"); if(r) r.dataset.lang=""; renderDistrictCard(); };
+  navigator.geolocation.getCurrentPosition(pos=>{
+    // Used here, once, then dropped: the coordinates are not stored and not sent anywhere.
+    const f=_dcAt(pos.coords.latitude,pos.coords.longitude);
+    if(!f){ done(t("dc.gps.out")); return; }
+    _dcName=f.properties.n; _dcStore(_dcName);
+    done(t("dc.gps.ok").replace("{d}",_dcLabel(f)));
+  }, err=>{
+    done(t(err&&err.code===1?"dc.gps.denied":"dc.gps.fail"));
+  }, {enableHighAccuracy:false, timeout:15000, maximumAge:600000});
+}
+function _dcShare(){
+  const f=_dcFind(_dcName); if(!f) return;
+  const u=location.origin+location.pathname+"?district="+encodeURIComponent(f.properties.n)+"#district";
+  copy(u);
+}
+function wireDistrictCard(){
+  const root=$("#districtRoot"); if(!root) return;
+  root.addEventListener("change",e=>{ if(e.target&&e.target.id==="dcSel"){ _dcMsg=""; const m=$("#dcMsg"); if(m) m.textContent=""; _dcSet(e.target.value,true); } });
+  root.addEventListener("click",e=>{
+    if(e.target.closest("#dcGps")) _dcLocate();
+    else if(e.target.closest("#dcShare")) _dcShare();
+  });
+  renderDistrictCard();
+}
+Object.assign(I18N.en,{
+  "dc.h":"Your district","dc.pick":"Choose your district","dc.pick.ph":"Choose a district",
+  "dc.gps":"Use my location","dc.gps.busy":"Finding your district…",
+  "dc.gps.priv":"Your location is checked on this device only, to find your district. It is not saved or sent anywhere. Only the district name is remembered here.",
+  "dc.gps.ok":"Found: {d}.","dc.gps.out":"Your location is not inside a district of Nepal. Choose a district from the list.",
+  "dc.gps.denied":"Location is turned off for this site. Choose your district from the list instead.",
+  "dc.gps.fail":"Couldn't get your location. Choose your district from the list.",
+  "dc.intro":"Choose your district to see the rivers upstream, what to do now and who to call.",
+  "dc.nogeo":"The district list couldn't load. In an emergency, call 1234 or 100.",
+  "dc.lv.danger":"Danger","dc.lv.warning":"Warning","dc.lv.calm":"No warnings now","dc.lv.unknown":"Live data unavailable","dc.lv.loading":"Checking",
+  "dc.h.calm":"No river or rain warnings for {d} right now.",
+  "dc.h.unknown":"The live feeds for {d} can't be reached right now. Follow the steps below, and call 1234 if you're worried.",
+  "dc.r.ownD":"{n} river stations in {d} are above danger level","dc.r.ownD.one":"A river station in {d} is above danger level",
+  "dc.r.upD":"{n} stations upstream are above danger level","dc.r.upD.one":"A station upstream is above danger level",
+  "dc.r.nearD":"{n} stations near {d} are above danger level","dc.r.nearD.one":"A station near {d} is above danger level",
+  "dc.r.alertD":"{n} critical official alerts for {d}","dc.r.alertD.one":"A critical official alert for {d}",
+  "dc.r.rainD":"Rain at {n} stations in {d} is at danger level","dc.r.rainD.one":"Rain at a station in {d} is at danger level",
+  "dc.r.ownW":"{n} river stations in {d} are above warning level","dc.r.ownW.one":"A river station in {d} is above warning level",
+  "dc.r.upW":"{n} stations upstream are above warning level","dc.r.upW.one":"A station upstream is above warning level",
+  "dc.r.nearW":"{n} stations near {d} are above warning level","dc.r.nearW.one":"A station near {d} is above warning level",
+  "dc.r.alertW":"{n} official river and rain alerts for {d}","dc.r.alertW.one":"An official river or rain alert for {d}",
+  "dc.r.rainW":"Rain at {n} stations in {d} is at warning level","dc.r.rainW.one":"Rain at a station in {d} is at warning level",
+  "dc.s.coming":"What's coming","dc.s.do":"What to do now","dc.s.go":"Where to go","dc.s.call":"Who to call",
+  "dc.g.own":"River stations in {d}","dc.g.up":"Upstream",
+  "dc.g.up.note":"Same river system, further north. Rivers in Nepal mostly flow south, so water here can reach {d} later. A rough guide, not a forecast.",
+  "dc.g.near":"Nearest river stations",
+  "dc.g.near.note":"{d} has no river station of its own in the feed. These are within 40 km and may be on other rivers.",
+  "dc.g.none":"No river station reports from in or near {d}.","dc.g.off":"River readings can't be reached right now.",
+  "dc.more":"{n} more not shown. The live map has them all.",
+  "dc.f.rain":"Rain, 24 h","dc.f.rain.top":"{mm} mm at {s}","dc.f.rain.dry":"No rain at {n} stations","dc.f.rain.none":"No rain station in {d}",
+  "dc.f.alerts":"Official alerts","dc.f.alerts.some":"Last {h} h: river {r}, rain {rn}, road {rd}","dc.f.alerts.none":"None in the last {h} h","dc.f.road":"Road",
+  "dc.src.riv":"River and rain: DHM via BIPAD, {ago}","dc.src.warn":"Alerts: BIPAD (NDRRMA), {ago}",
+  "dc.do.d1":"Move to higher ground now, uphill and away from the river and streams.",
+  "dc.do.d2":"Stay out of flood water. Do not play, bathe or swim in it.",
+  "dc.do.d3":"If water cuts you off, call 1234 or 100 and say exactly where you are.",
+  "dc.do.w1":"Stay away from riverbanks and streams.",
+  "dc.do.w2":"Plan your way uphill, away from the river, before you need it.",
+  "dc.do.w3":"Listen to local radio and watch for warnings from local authorities.",
+  "dc.do.ls":"Landslide signs: cracks in land, roads or walls, tilting trees, new or muddy springs, streams that suddenly stop, falling stones. If you see them, move to a safe place away from the slope.",
+  "dc.do.c1":"Save 1234 in your phone. It is the disaster hotline, open 24 hours.",
+  "dc.do.c2":"Ask your ward office where your community's safe place is, and whether it has a flood early warning system.",
+  "dc.do.src":"Advice from the common messages for disaster risk reduction (Nepal Risk Reduction Consortium, Ministry of Home Affairs).","dc.do.src.l":"Read the messages",
+  "dc.go.p":"There is no verified list of shelters or safe places for {d} that we can show. In a flood, go uphill, away from rivers and streams. Ask your ward office, or call 1234, for your community's safe place.",
+  "dc.call.1234":"Disaster hotline","dc.call.1234.d":"Goes to {d}'s emergency operation centre, 24 hours","dc.call.1234.v":"Goes to the National Emergency Operation Centre, 24 hours",
+  "dc.share":"Copy link to this card","dc.map":"Open the live map"
+});
+Object.assign(I18N.ne,{
+  "dc.h":"तपाईंको जिल्ला","dc.pick":"आफ्नो जिल्ला छान्नुहोस्","dc.pick.ph":"जिल्ला छान्नुहोस्",
+  "dc.gps":"मेरो स्थान प्रयोग गर्नुहोस्","dc.gps.busy":"तपाईंको जिल्ला खोज्दै…",
+  "dc.gps.priv":"तपाईंको जिल्ला पत्ता लगाउन स्थान यही उपकरणमा मात्र जाँचिन्छ। यो कतै सुरक्षित गरिँदैन वा पठाइँदैन। यहाँ जिल्लाको नाम मात्र सम्झिइन्छ।",
+  "dc.gps.ok":"भेटियो: {d}।","dc.gps.out":"तपाईंको स्थान नेपालको कुनै जिल्लाभित्र परेन। सूचीबाट जिल्ला छान्नुहोस्।",
+  "dc.gps.denied":"यो साइटका लागि स्थान बन्द छ। बरु सूचीबाट आफ्नो जिल्ला छान्नुहोस्।",
+  "dc.gps.fail":"तपाईंको स्थान पाउन सकिएन। सूचीबाट आफ्नो जिल्ला छान्नुहोस्।",
+  "dc.intro":"माथिल्लो भेगका नदी, अहिले के गर्ने र कसलाई फोन गर्ने हेर्न आफ्नो जिल्ला छान्नुहोस्।",
+  "dc.nogeo":"जिल्ला सूची खुल्न सकेन। आपत्कालमा १२३४ वा १०० मा फोन गर्नुहोस्।",
+  "dc.lv.danger":"खतरा","dc.lv.warning":"चेतावनी","dc.lv.calm":"अहिले चेतावनी छैन","dc.lv.unknown":"प्रत्यक्ष तथ्यांक उपलब्ध छैन","dc.lv.loading":"जाँच्दै",
+  "dc.h.calm":"{d} का लागि अहिले नदी वा वर्षाको चेतावनी छैन।",
+  "dc.h.unknown":"{d} का प्रत्यक्ष स्रोतमा अहिले पुग्न सकिएन। तलका कदम अपनाउनुहोस्, र चिन्ता लागे १२३४ मा फोन गर्नुहोस्।",
+  "dc.r.ownD":"{d} का {n} नदी मापन केन्द्र खतरा तहमाथि छन्","dc.r.ownD.one":"{d} को एउटा नदी मापन केन्द्र खतरा तहमाथि छ",
+  "dc.r.upD":"माथिल्लो भेगका {n} मापन केन्द्र खतरा तहमाथि छन्","dc.r.upD.one":"माथिल्लो भेगको एउटा मापन केन्द्र खतरा तहमाथि छ",
+  "dc.r.nearD":"{d} नजिकका {n} मापन केन्द्र खतरा तहमाथि छन्","dc.r.nearD.one":"{d} नजिकको एउटा मापन केन्द्र खतरा तहमाथि छ",
+  "dc.r.alertD":"{d} का लागि {n} गम्भीर आधिकारिक सूचना","dc.r.alertD.one":"{d} का लागि एउटा गम्भीर आधिकारिक सूचना",
+  "dc.r.rainD":"{d} का {n} केन्द्रमा वर्षा खतरा तहमा छ","dc.r.rainD.one":"{d} को एउटा केन्द्रमा वर्षा खतरा तहमा छ",
+  "dc.r.ownW":"{d} का {n} नदी मापन केन्द्र चेतावनी तहमाथि छन्","dc.r.ownW.one":"{d} को एउटा नदी मापन केन्द्र चेतावनी तहमाथि छ",
+  "dc.r.upW":"माथिल्लो भेगका {n} मापन केन्द्र चेतावनी तहमाथि छन्","dc.r.upW.one":"माथिल्लो भेगको एउटा मापन केन्द्र चेतावनी तहमाथि छ",
+  "dc.r.nearW":"{d} नजिकका {n} मापन केन्द्र चेतावनी तहमाथि छन्","dc.r.nearW.one":"{d} नजिकको एउटा मापन केन्द्र चेतावनी तहमाथि छ",
+  "dc.r.alertW":"{d} का लागि {n} आधिकारिक नदी र वर्षा सूचना","dc.r.alertW.one":"{d} का लागि एउटा आधिकारिक नदी वा वर्षा सूचना",
+  "dc.r.rainW":"{d} का {n} केन्द्रमा वर्षा चेतावनी तहमा छ","dc.r.rainW.one":"{d} को एउटा केन्द्रमा वर्षा चेतावनी तहमा छ",
+  "dc.s.coming":"के आउँदैछ","dc.s.do":"अहिले के गर्ने","dc.s.go":"कहाँ जाने","dc.s.call":"कसलाई फोन गर्ने",
+  "dc.g.own":"{d} का नदी मापन केन्द्र","dc.g.up":"माथिल्लो भेग",
+  "dc.g.up.note":"उही नदी प्रणाली, अझ उत्तरमा। नेपालका नदी प्रायः दक्षिणतिर बग्छन्, त्यसैले यहाँको पानी पछि {d} पुग्न सक्छ। यो मोटो अनुमान हो, पूर्वानुमान होइन।",
+  "dc.g.near":"नजिकका नदी मापन केन्द्र",
+  "dc.g.near.note":"स्रोतमा {d} को आफ्नै नदी मापन केन्द्र छैन। यी ४० किलोमिटरभित्रका हुन्, र अर्कै नदीमा पनि हुन सक्छन्।",
+  "dc.g.none":"{d} भित्र वा नजिकका कुनै नदी मापन केन्द्रको रिपोर्ट छैन।","dc.g.off":"नदीको मापन अहिले पाउन सकिएन।",
+  "dc.more":"अरू {n} देखाइएको छैन। प्रत्यक्ष नक्सामा सबै छन्।",
+  "dc.f.rain":"वर्षा, २४ घण्टा","dc.f.rain.top":"{s} मा {mm} मिमि","dc.f.rain.dry":"{n} केन्द्रमा वर्षा छैन","dc.f.rain.none":"{d} मा वर्षा मापन केन्द्र छैन",
+  "dc.f.alerts":"आधिकारिक सूचना","dc.f.alerts.some":"पछिल्लो {h} घण्टा: नदी {r}, वर्षा {rn}, सडक {rd}","dc.f.alerts.none":"पछिल्लो {h} घण्टामा छैन","dc.f.road":"सडक",
+  "dc.src.riv":"नदी र वर्षा: जल तथा मौसम विज्ञान विभाग, बिपद पोर्टलमार्फत, {ago}","dc.src.warn":"सूचना: बिपद पोर्टल (प्राधिकरण), {ago}",
+  "dc.do.d1":"अहिले नै नदी र खोलाबाट टाढा, उकालोतिर अग्लो ठाउँमा जानुहोस्।",
+  "dc.do.d2":"बाढीको पानीबाट टाढा रहनुहोस्। त्यसमा नखेल्नुहोस्, ननुहाउनुहोस्, नपौडिनुहोस्।",
+  "dc.do.d3":"पानीले घेरिएमा १२३४ वा १०० मा फोन गरी आफू ठ्याक्कै कहाँ हुनुहुन्छ भन्नुहोस्।",
+  "dc.do.w1":"नदी किनार र खोलाबाट टाढा रहनुहोस्।",
+  "dc.do.w2":"आवश्यक पर्नुअघि नै नदीबाट टाढा उकालो जाने बाटो तय गर्नुहोस्।",
+  "dc.do.w3":"स्थानीय रेडियो सुन्नुहोस् र स्थानीय निकायका चेतावनीमा ध्यान दिनुहोस्।",
+  "dc.do.ls":"पहिरोका संकेत: जमिन, सडक वा पर्खालमा चिरा, ढल्किँदै गरेका रूख, नयाँ वा धमिलो मुहान, अचानक रोकिएको खोला, खस्दै गरेका ढुंगा। यस्तो देखे भिरबाट टाढा सुरक्षित ठाउँमा जानुहोस्।",
+  "dc.do.c1":"आफ्नो फोनमा १२३४ सेभ गर्नुहोस्। यो २४ घण्टा खुला विपद् हटलाइन हो।",
+  "dc.do.c2":"तपाईंको समुदायको सुरक्षित ठाउँ कहाँ छ, र बाढी पूर्वसूचना प्रणाली छ कि छैन, वडा कार्यालयमा सोध्नुहोस्।",
+  "dc.do.src":"सल्लाह: विपद् जोखिम न्यूनीकरणका साझा सन्देश (नेपाल जोखिम न्यूनीकरण कन्सोर्टियम, गृह मन्त्रालय)।","dc.do.src.l":"सन्देश पढ्नुहोस् (अंग्रेजी)",
+  "dc.go.p":"{d} का लागि हामीले देखाउन मिल्ने प्रमाणित आश्रयस्थल वा सुरक्षित ठाउँको सूची छैन। बाढीमा नदी र खोलाबाट टाढा उकालोतिर जानुहोस्। आफ्नो समुदायको सुरक्षित ठाउँबारे वडा कार्यालयमा सोध्नुहोस् वा १२३४ मा फोन गर्नुहोस्।",
+  "dc.call.1234":"विपद् हटलाइन","dc.call.1234.d":"{d} को आपत्कालीन कार्य सञ्चालन केन्द्रमा जान्छ, २४ घण्टा","dc.call.1234.v":"राष्ट्रिय आपत्कालीन कार्य सञ्चालन केन्द्रमा जान्छ, २४ घण्टा",
+  "dc.share":"यो कार्डको लिङ्क कपी गर्नुहोस्","dc.map":"प्रत्यक्ष नक्सा खोल्नुहोस्"
 });
 
 /* ---------------------------------------------------------------------------
@@ -3026,6 +3424,7 @@ function wire(){
     whileVisible(fetchMonitor, 60000);
     document.addEventListener("visibilitychange",()=>{ if(!document.hidden) fetchMonitor(); });
   }
+  if($("#districtRoot")) wireDistrictCard();                    // homepage — district action card (picker, optional location)
   if($("#updRoot")){                                              // homepage — latest official notice from NDRRMA
     fetchUpdates();
     whileVisible(fetchUpdates, 600000);
