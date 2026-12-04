@@ -1,5 +1,7 @@
 {
   "aljazeera.com": "aljazeera.com.ico",
+  "asianews.network": "asianews.network.png",
+  "bbc.co.uk": "bbc.co.uk.png",
   "bbc.com": "bbc.com.png",
   "channelnewsasia.com": "channelnewsasia.com.ico",
   "cnn.com": "cnn.com.png",
@@ -9,15 +11,18 @@
   "dailyrecordnews.com": "dailyrecordnews.com.png",
   "demokratis.co.id": "demokratis.co.id.webp",
   "dw.com": "dw.com.png",
+  "english.onlinekhabar.com": "english.onlinekhabar.com.png",
   "english.ratopati.com": "english.ratopati.com.png",
   "foxnews.com": "foxnews.com.png",
   "idahostatejournal.com": "idahostatejournal.com.ico",
   "insurancebusinessmag.com": "insurancebusinessmag.com.png",
   "jfeed.com": "jfeed.com.png",
   "kathmandupost.com": "kathmandupost.com.png",
+  "moreechampion.com.au": "moreechampion.com.au.png",
   "nepalitimes.com": "nepalitimes.com.png",
   "news.un.org": "news.un.org.ico",
   "newsofbahrain.com": "newsofbahrain.com.png",
+  "novanews.co.za": "novanews.co.za.jpg",
   "nzherald.co.nz": "nzherald.co.nz.png",
   "omanobserver.om": "omanobserver.om.png",
   "risingnepaldaily.com": "risingnepaldaily.com.png",
@@ -27,5 +32,6 @@
   "thehimalayantimes.com": "thehimalayantimes.com.png",
   "thehindu.com": "thehindu.com.png",
   "thenationalnews.com": "thenationalnews.com.jpg",
-  "vovworld.vn": "vovworld.vn.ico"
+  "vovworld.vn": "vovworld.vn.ico",
+  "witness.co.za": "witness.co.za.jpg"
 }
