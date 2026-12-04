@@ -5,6 +5,12 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Stories with no picture of their own (headline-only items) now show a real file photo for their topic (flood,
+  landslide, road, earthquake) instead of a drawing. Each is marked "File photo" on the picture, and the credits
+  are printed under the list: ESA (flood, a satellite view of the August 2026 glacier flood), Gunjan Raj Giri
+  (landslide), Anup Sadi (road) and Punya (earthquake), all openly licensed from Wikimedia Commons and saved on this
+  site in assets/topic/. They are not pictures of the story, and the page says so. Headlines on no topic keep the
+  drawing.
 - Phone tap targets: "Read at original source", "Open full map", "Back to home", the bank-detail "Copy" buttons and the
   "Leaflet" map credit link are now at least 24 px tall (32 px for the first four where there is room), so they are
   easier to hit with a thumb. Nothing else about them changes.
