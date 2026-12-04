@@ -2301,13 +2301,18 @@ function _pvGeo(){
   const d=rings.map(r=>"M"+r.map(([x,y])=>px(x,y).join(",")).join("L")+"Z").join("");
   return (_pvShape={W,H,d,px});
 }
-function _pvMap(draw,cls){
+function _pvMap(draw,cls,align){
   const g=_pvGeo(); if(!g) return "";
-  return `<span class="pv${cls?" "+cls:""}" aria-hidden="true"><svg viewBox="0 0 ${g.W} ${g.H}" preserveAspectRatio="xMinYMid meet" focusable="false"><path class="pv__land" d="${g.d}"/>${draw(g)}</svg></span>`;
+  return `<span class="pv${cls?" "+cls:""}" aria-hidden="true"><svg viewBox="0 0 ${g.W} ${g.H}" preserveAspectRatio="${align||"xMinYMid"} meet" focusable="false"><path class="pv__land" d="${g.d}"/>${draw(g)}</svg></span>`;
 }
 function _pvBar(parts){
   const total=parts.reduce((a,x)=>a+x.n,0)||1;
   return `<span class="pv" aria-hidden="true"><span class="pv__bar">${parts.filter(x=>x.n).map(x=>`<i style="width:${(x.n/total*100).toFixed(2)}%;background:${x.c}"></i>`).join("")}</span></span>`;
+}
+/* A tile's detail line is short facts joined by " · ". On a phone it wraps, so keep each short fact
+   ("24 Nov", "10 days ago", "0 at alert level") on one line and never start a line with the dot. */
+function _tileSub(sub){
+  return String(sub).split(" · ").map(p=>{ const e=esc(p); return p.length<=18?e.replace(/ /g,"&nbsp;"):e; }).join("&nbsp;· ");
 }
 function _renderHomeTiles(S){
   const g=$("#homeTiles"); if(!g) return;
@@ -2315,7 +2320,7 @@ function _renderHomeTiles(S){
   const tile=(href,label,big,cls,sub,src,pv)=>`<a class="tile tile--${cls}" href="${href}">
       <span class="tile__l">${esc(label)}</span>
       <span class="tile__v">${big}</span>
-      <span class="tile__s">${esc(sub)}</span>${pv||""}
+      <span class="tile__s">${_tileSub(sub)}</span>${pv||""}
       <span class="tile__src">${esc(src)}</span></a>`;
   const wait=label=>`<div class="tile tile--wait"><span class="tile__l">${esc(label)}</span><span class="tile__s">${esc(LIVE_MON_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></div>`;
   let html="";
@@ -2339,7 +2344,7 @@ function _renderHomeTiles(S){
       `${n((top?top.h24:0).toFixed(1))} <small>mm</small>`, hot?"warning":"rain",
       (top?t("home.tile.rain.top").replace("{s}",top.name)+" ":"")+t("home.tile.rain.sub").replace("{w}",n(wet.length)).replace("{n}",n(it.length)).replace("{a}",n(hot)),
       "DHM · "+_monAgo(M.rain.at),
-      _pvMap(g=>wet.filter(r=>isFinite(r.lat)&&isFinite(r.lng)).map(r=>{ const [x,y]=g.px(r.lng,r.lat); return `<circle cx="${x}" cy="${y}" r="${Math.min(7,1.6+Math.sqrt(r.h24)*1.4).toFixed(1)}" fill="var(--sev-adv)" fill-opacity=".55"/>`; }).join("")));
+      _pvMap(g=>wet.filter(r=>isFinite(r.lat)&&isFinite(r.lng)).map(r=>{ const [x,y]=g.px(r.lng,r.lat); return `<circle cx="${x}" cy="${y}" r="${Math.min(7,1.6+Math.sqrt(r.h24)*1.4).toFixed(1)}" fill="var(--sev-adv)" fill-opacity=".55"/>`; }).join(""),"pv--tile","xMidYMid"));
   } else html+=wait(t("mon.rain.h"));
   // Earthquake
   if(M && M.quakes && M.quakes.items && M.quakes.items.length){
@@ -2349,7 +2354,7 @@ function _renderHomeTiles(S){
       q.place+" · "+_monDate(q.t)+" · "+_monAgo(q.t),
       "NSC · "+t("home.tile.eq.note"),
       isFinite(q.lat)&&isFinite(q.lng)?_pvMap(g=>{ const [x,y]=g.px(q.lng,q.lat), r=(4+q.mag*2.2).toFixed(1);
-        return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--eq)" fill-opacity=".18" stroke="var(--eq)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--eq)"/>`; }):"");
+        return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--eq)" fill-opacity=".18" stroke="var(--eq)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--eq)"/>`; },"pv--tile","xMidYMid"):"");
   } else html+=wait(t("home.tile.eq"));
   // Roads: closure notices from the Department of Roads (via BIPAD), never a news headline.
   // No notice is not "all clear" (a road can close before one is published), and a feed
