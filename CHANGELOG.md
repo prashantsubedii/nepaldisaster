@@ -5,6 +5,11 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Story pictures: a story now always shows a picture. If the outlet's own picture is missing, blocked, or fails to
+  load, a small drawing for the topic (flood, landslide, road, earthquake, or a news page) is shown with the outlet's
+  logo in the corner, instead of a plain grey letter. The drawings are part of the page, so they cannot fail to load.
+  A picture that stalls for six seconds is swapped the same way. No picture is invented: the drawing is plainly an
+  illustration, and the headline and link are unchanged.
 - Home page: a "Top story" card now sits under the status card, so the page opens on a photo. It shows the newest
   story from the last seven days that has a real picture, with the headline first and then the outlet's logo and
   name; it links to the outlet's own page. If no story has a picture, nothing is shown. Pictures that are an

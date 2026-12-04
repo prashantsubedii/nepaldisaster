@@ -3895,6 +3895,21 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
 @media (prefers-reduced-motion: reduce){ .tstory{ transition: none; } }
 
 /* =========================================================================
+   Story pictures: every story always shows a picture (4 Dec 2026)
+   ========================================================================= */
+.pic--tile{ display: grid; place-items: center; place-content: center; gap: 6px; color: var(--muted); }
+.pic__art{ width: 40%; max-width: 44px; min-width: 22px; height: auto; aspect-ratio: 1; }
+.pic--row .pic__art{ width: 28px; }
+.pic--card .pic__art, .pic--story .pic__art{ width: 64px; max-width: none; stroke-width: 1.2; }
+.pic--story .pic__art{ width: 48px; }
+.pic--tile .pic__logo{ position: absolute; right: 6px; bottom: 6px; width: 18px; height: 18px; border-radius: 4px; background: var(--paper); }
+.pic--tile .pic__letter{ position: absolute; right: 6px; bottom: 4px; font-size: 0.75rem; }
+.pic--card.pic--tile{ height: auto; aspect-ratio: 16 / 9; border: 0; border-bottom: 1px solid var(--rule); }
+.pic__art--flood, .pic__art--landslide{ color: var(--info); }
+.pic__art--quake{ color: var(--danger); }
+.pic__art--road{ color: var(--watch); }
+
+/* =========================================================================
    Part 29: Header and navigation (2 Dec 2026)
    One bar on desktop. On phones a slim top bar plus a bottom tab bar. A
    "More" panel holds the sections that are not in the main bar. Replaces the
