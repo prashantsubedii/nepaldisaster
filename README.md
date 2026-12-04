@@ -60,6 +60,7 @@ nepaldisaster/
 ├── scripts/                    # Deploy and password-hash helpers
 ├── docs/                       # Documentation: research record, architecture, decisions, reference, how-to
 ├── CHANGELOG.md                # Notable changes, newest first
+├── changes/                    # One changelog entry per open pull request, folded into CHANGELOG.md
 ├── CITATION.cff                # How to cite the project
 ├── DESIGN_RULES.md             # Binding UI rules: read before changing any page or style
 ├── vercel.json                 # Routes, headers and function limits
