@@ -1536,6 +1536,57 @@ function _warnSummaryLine(W){
 }
 
 /* ---- the alerts-page section ---- */
+/* WARNING SCREEN. Built from what warning research agrees on: maps and the affected area rank highest in what
+   people want from a flood warning, consistent short elements are understood faster, and icons alone add little,
+   so every picture here carries a fact. WHERE: outline map with the district marked. HOW HIGH: the station's
+   gauge meter against its warning and danger marks, with a rising or falling arrow. HOW LONG: a bar that drains
+   to the time the feed's own reading lapses (about 25 minutes after each check). WHAT TO DO: one line, with an
+   arrow up and away from the river. Nothing is forecast. The people figure is the census population of the alert
+   area, never a count of people affected. */
+function _wsClock(ms){ const d=new Date(ms+(5*60+45)*60000), p=x=>String(x).padStart(2,"0"); return toNepDigits(p(d.getUTCHours())+":"+p(d.getUTCMinutes())); }
+function _wsPeople(n){ const r=n>=1e5?Math.round(n/1000)*1000:Math.round(n/100)*100; return toNepDigits(String(r).replace(/\B(?=(\d{3})+(?!\d))/g,",")); }
+function _wsArrow(kind){
+  const d=kind==="rising"?"M12 19V6M6 11l6-6 6 6":kind==="falling"?"M12 5v13M6 13l6 6 6-6":"M5 12h13M13 6l6 6-6 6";
+  return `<svg class="ws__arr ws__arr--${kind}" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function _wsMap(d,crit){
+  if(!isFinite(d.lat)||!isFinite(d.lng)) return "";
+  return _pvMap(g=>{ const [x,y]=g.px(d.lng,d.lat), c=crit?"var(--sev-crit)":"var(--sev-warn)";
+    return `<circle cx="${x}" cy="${y}" r="13" fill="${c}" fill-opacity=".18"/><circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="var(--paper)" stroke-width="1.5"/>`; },"ws__map");
+}
+function _wsCard(d,W){
+  const crit=d.crit>0, now=Date.now(), n=v=>toNepDigits(String(v));
+  const st=W.rivers.filter(r=>r.district===d.name).sort((a,b)=>(b.crit?1:0)-(a.crit?1:0)||b.ts-a.ts)[0];
+  const trend=st&&st.steady?(/RIS/i.test(st.steady)?"rising":/FALL/i.test(st.steady)?"falling":"steady"):"";
+  const read=st&&st.level!=null?`${n(st.level)} m`:"";
+  const marks=st?[st.warning!=null?t("ws.mark.w")+" "+n(st.warning):"", st.danger!=null?t("ws.mark.d")+" "+n(st.danger):""].filter(Boolean).join(" · "):"";
+  const left=d.exp?Math.max(0,Math.min(1,(d.exp-now)/(25*60000))):0;
+  const live=d.exp&&d.exp>now;
+  const timing=d.exp?(live?t("ws.lapse").replace("{t}",_wsClock(d.exp)):t("ws.lapsed").replace("{t}",_wsClock(d.exp-25*60000))):"";
+  const name=(LANG==="ne"&&d.ne)?d.ne:d.name, map=_wsMap(d,crit);
+  return `<article class="ws ws--${crit?"danger":"warning"}">
+    <header class="ws__h">${_shape(crit?"danger":"warning",14)}<h3 class="ws__t">${esc(name)}</h3><span class="ws__lvl">${esc(t(crit?"ws.lvl.danger":"ws.lvl.warn"))}</span></header>
+    ${(map||st)?`<div class="ws__vis${map?"":" ws__vis--nomap"}">${map}
+      <div class="ws__read">
+        ${st?`<div class="ws__st">${esc(st.station)}</div>`:""}
+        ${st?`<div class="ws__lv"><span class="mono">${esc(read)}</span>${trend?`<span class="ws__tr">${_wsArrow(trend)}${esc(_warnTrend(trend.toUpperCase()))}</span>`:""}</div>`:""}
+        ${st?_monMeter(st):""}
+        ${marks?`<div class="ws__mk mono">${esc(marks)}</div>`:""}
+      </div>
+    </div>`:""}
+    ${timing?`<div class="ws__time"><span class="ws__bar${live?"":" is-off"}" aria-hidden="true"><i style="width:${(left*100).toFixed(0)}%"></i></span><span class="ws__tt">${esc(timing)}</span></div>`:""}
+    <p class="ws__do">${_wsArrow("rising")}<span>${esc(t(crit?"ws.act.danger":"ws.act.warn"))}</span></p>
+    ${d.pop?`<p class="ws__pp">${esc(t("ws.people").replace("{n}",_wsPeople(d.pop)))}</p>`:""}
+  </article>`;
+}
+function _warnScreenHtml(W,cap){
+  if(!W || !Array.isArray(W.districts) || !W.districts.length) return "";
+  const list=W.districts.slice(0,cap||6);
+  return `<section class="wscreen" aria-labelledby="wsH"><h2 id="wsH" class="wscreen__h">${esc(t("ws.h"))}</h2>
+    <div class="wscreen__g">${list.map(d=>_wsCard(d,W)).join("")}</div>
+    <p class="wscreen__src">${esc(t("ws.src"))} <a href="https://bipadportal.gov.np" target="_blank" rel="noopener">BIPAD (NDRRMA)</a> · DHM · ${esc(t("ws.call"))}${W.districts.length>list.length?` · <a href="alerts.html#todayWarningsRoot">${esc(t("ws.more").replace("{n}",toNepDigits(String(W.districts.length-list.length))))}</a>`:""}</p>
+  </section>`;
+}
 function renderTodayWarningsSection(){
   const root=$("#todayWarningsRoot"); if(!root) return;
   if(!LIVE_WARN && !LIVE_WARN_TRIED){ root.innerHTML=`<p class="hwloading">${esc(t("warn.loading"))}</p>`; return; }
@@ -1552,6 +1603,7 @@ function renderTodayWarningsSection(){
           <h2 id="twarnH" class="twarn__title">${esc(t("warn.live.h"))}</h2>
           <p class="twarn__lead">${esc(_warnSummaryLine(W))}</p>
         </div>
+        ${_warnScreenHtml(W,40)}
         <div class="twarn__body">${_warnLiveBody(W)}</div>
         <div class="twarn__footer">
           <div class="twarn__guidance"><strong>${esc(t("warn.do.h"))}</strong> ${esc(t("warn.do.p"))}</div>
@@ -2272,7 +2324,7 @@ function renderHome(){
     <div class="now__head">${_nowIcon(S.level)}<h1 id="nowH" class="now__h">${esc(h)}</h1></div>
     ${p?`<p class="now__p">${esc(p)}</p>`:""}
     ${acts}
-  </div></div>${_topStory()}`;
+  </div></div>${(S.level==="warning"||S.level==="danger")?`<div class="wrap">${_warnScreenHtml(LIVE_WARN,4)}</div>`:""}${_topStory()}`;
   _renderHomeTiles(S);
   _renderHomeHelp();
 }
@@ -2284,7 +2336,7 @@ let _pvShape=null, _pvAsked=false;
 function _pvGeo(){
   if(_pvShape) return _pvShape;
   if(!_geo||!_geo.outline){
-    if(!_pvAsked){ _pvAsked=true; _loadGeo().then(()=>{ if(_geo&&_geo.outline){ renderHome(); renderMonitor(); } }); }
+    if(!_pvAsked){ _pvAsked=true; _loadGeo().then(()=>{ if(_geo&&_geo.outline){ renderHome(); renderMonitor(); if(typeof renderTodayWarningsSection==="function") renderTodayWarningsSection(); } }); }
     return null;
   }
   const rings=[];
@@ -2376,7 +2428,10 @@ function _renderHomeHelp(){
       <span class="hhelp__name">${esc(TL(h.name))}</span><span class="hhelp__tel mono">${esc(toNepDigits(h.tel))}</span></a></li>`).join("");
 }
 Object.assign(I18N.en,{
-  "home.eye":"Nepal right now","mon.eq.days":"days ago","mon.eq.now":"now","pic.file":"File photo","pic.credits":"File photos are not from the stories; they show the topic. Credits:","home.top":"Top story","home.loading":"Checking the live feeds…","home.more":"and {n} more",
+  "home.eye":"Nepal right now","ws.h":"Active warnings","ws.lvl.danger":"Danger","ws.lvl.warn":"Warning","ws.mark.w":"warning","ws.mark.d":"danger",
+  "ws.lapse":"Reading ends {t} unless renewed","ws.lapsed":"Not renewed since {t}",
+  "ws.act.danger":"Move to higher ground now, away from the river.","ws.act.warn":"Keep away from the riverbank. Be ready to move.",
+  "ws.people":"About {n} people live in this area (census).","ws.src":"Source:","ws.call":"Emergency 100","ws.more":"{n} more on the alert map","mon.eq.days":"days ago","mon.eq.now":"now","pic.file":"File photo","pic.credits":"File photos are not from the stories; they show the topic. Credits:","home.top":"Top story","home.loading":"Checking the live feeds…","home.more":"and {n} more",
   "home.danger.riv":"{n} rivers above danger level","home.danger.riv.one":"1 river above danger level",
   "home.danger.dist":"Critical alerts in {n} districts","home.danger.dist.one":"Critical alert in 1 district",
   "home.danger.do":"If you are near these rivers, move to higher ground now and follow local authorities.",
@@ -2402,7 +2457,10 @@ Object.assign(I18N.en,{
   "home.past.st.w":"Official figures","home.past.st.t":"Deaths, missing and rescued, 2026 floods"
 });
 Object.assign(I18N.ne,{
-  "home.eye":"अहिलेको नेपाल","mon.eq.days":"दिन अघि","mon.eq.now":"अहिले","pic.file":"संग्रह तस्बिर","pic.credits":"संग्रह तस्बिरहरू समाचारका होइनन्, विषय देखाउन मात्र हुन्। श्रेय:","home.top":"मुख्य समाचार","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
+  "home.eye":"अहिलेको नेपाल","ws.h":"सक्रिय चेतावनी","ws.lvl.danger":"खतरा","ws.lvl.warn":"चेतावनी","ws.mark.w":"चेतावनी","ws.mark.d":"खतरा",
+  "ws.lapse":"नवीकरण नभए रिडिङ {t} मा सकिन्छ","ws.lapsed":"{t} पछि नवीकरण भएको छैन",
+  "ws.act.danger":"अहिले नै नदीबाट टाढा, अग्लो ठाउँमा जानुहोस्।","ws.act.warn":"नदी किनारबाट टाढा रहनुहोस्। जान तयार रहनुहोस्।",
+  "ws.people":"यो क्षेत्रमा करिब {n} मानिस बस्छन् (जनगणना)।","ws.src":"स्रोत:","ws.call":"आपत्कालीन १००","ws.more":"थप {n} अलर्ट नक्सामा","mon.eq.days":"दिन अघि","mon.eq.now":"अहिले","pic.file":"संग्रह तस्बिर","pic.credits":"संग्रह तस्बिरहरू समाचारका होइनन्, विषय देखाउन मात्र हुन्। श्रेय:","home.top":"मुख्य समाचार","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
   "home.danger.riv":"{n} नदी खतरा तहमाथि","home.danger.dist":"{n} जिल्लामा गम्भीर सूचना",
   "home.danger.do":"यी नदी नजिक हुनुहुन्छ भने तुरुन्त अग्लो स्थानमा जानुहोस् र स्थानीय निकायको निर्देशन मान्नुहोस्।",
   "home.warn.riv":"{n} नदी चेतावनी तहमाथि","home.warn.dist":"{n} जिल्लामा सूचना",
