@@ -4249,3 +4249,23 @@ html[lang="ne"] .news h3{ line-height: 1.5; }
 .asu__tg{ display: block; font-size: 0.875rem; padding: 6px 0; color: var(--accent); }
 .asu__rules{ margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 0.875rem; color: var(--ink-2); }
 html[lang="ne"] .asu__note, html[lang="ne"] .asu__rules, html[lang="ne"] .asu__name{ line-height: 1.6; }
+
+/* safe.html: "I'm safe" messages (assets/safe.js). Reuses the .asu panels. */
+.safe__hint{ margin: 6px 0 0; font-size: 0.75rem; }
+.safe__label{ font-family: var(--f-cond); font-weight: 500; font-size: 0.75rem; color: var(--ink-2); margin: 0 0 5px; }
+html[lang="ne"] .safe__label{ font-family: var(--f-np); }
+.safe__opts{ display: grid; gap: 8px; }
+.safe__opts .safe__opt{ display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; margin: 0;
+  border: 1px solid var(--line-strong); border-radius: var(--r); font-family: var(--f-body); font-size: 0.875rem;
+  color: var(--ink); cursor: pointer; }
+.safe__opts .safe__opt input{ width: auto; flex: 0 0 auto; margin: 0; padding: 0; border: 0; accent-color: var(--ink); }
+.safe__opts .safe__opt:has(input:checked){ border-color: var(--ink); }
+.safe__help{ margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--sev-crit); font-size: 0.875rem; color: var(--ink); }
+.safe__msgs{ list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.safe__m{ padding: 10px 12px; border: 1px solid var(--rule); border-left: 3px solid var(--sev-safe); border-radius: var(--r); }
+.safe__m--help{ border-left-color: var(--sev-crit); }
+.safe__mst{ margin: 0; font-size: 1rem; font-weight: 500; color: var(--ink); }
+.safe__mmeta{ margin: 2px 0 0; font-size: 0.75rem; color: var(--ink-2); }
+.safe__mnote{ margin: 6px 0 0; font-size: 0.875rem; color: var(--ink); overflow-wrap: anywhere; }
+.safe__del{ margin-top: 12px; }
+html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
