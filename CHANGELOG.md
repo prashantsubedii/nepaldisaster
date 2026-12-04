@@ -5,6 +5,9 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- The Rescued persons page now opens in about a third of a second instead of waiting 6 seconds or more. The official
+  NDRRMA list is 2 MB and takes around 8 seconds to arrive, and the page used to wait for it before showing the saved
+  copy. It now shows the saved copy at once and swaps in the live list (and redraws) when it arrives.
 - Map page, "Rivers, rain and earthquakes now": each panel now has pictures, not only lists. Rivers show every
   station on the outline of Nepal (round = below warning, triangle = above warning, diamond = above danger, hollow =
   no recent reading) and each station row has a stage meter: a bar of green, amber and red zones with a marker

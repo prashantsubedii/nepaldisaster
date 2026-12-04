@@ -4561,13 +4561,15 @@ function rescueLoc(p){
 function rescueStatus(p){ return (LANG==="ne" && p.status_ne) ? p.status_ne : (p.status||""); }
 function capWord(s){ s=String(s||""); return s ? s.charAt(0).toUpperCase()+s.slice(1) : ""; }
 
-async function loadRescue(){
-  if(RESCUE) return RESCUE;
-  // 1) live pull straight from the official NDRRMA API (it sends CORS headers,
+/* The official feed is about 2 MB and takes around 8 seconds, so the page opens on the saved copy at once and the
+   live list replaces it when it arrives (the page redraws). Without a saved copy it waits for the live one. */
+let _rescueLiveRun=null;
+async function _rescueLive(){
+  // live pull straight from the official NDRRMA API (it sends CORS headers,
   //    so this works in the browser and gives the freshest named registry)
   try{
     const [pr, cr] = await Promise.all([
-      fetch("https://ndrrma.gov.np/api/v1/rescues/rescued-persons/?limit=-1",{signal:AbortSignal.timeout(6000)}),
+      fetch("https://ndrrma.gov.np/api/v1/rescues/rescued-persons/?limit=-1",{signal:AbortSignal.timeout(25000)}),
       fetch("https://ndrrma.gov.np/api/v1/rescues/status-counts/?limit=-1",{signal:AbortSignal.timeout(6000)}).catch(()=>null)
     ]);
     if(pr && pr.ok){
@@ -4592,10 +4594,17 @@ async function loadRescue(){
       }
     }
   }catch(e){}
-  // 2) same-origin snapshot fallback (assets/rescues.json via tools/fetch_rescues.js)
-  if(!RESCUE){
-    try{ const r=await fetch("assets/rescues.json",{cache:"no-store"}); if(r.ok) RESCUE=await r.json(); }catch(e){}
+  return RESCUE;
+}
+async function loadRescue(){
+  if(RESCUE) return RESCUE;
+  // saved copy first (assets/rescues.json via tools/fetch_rescues.js): same site, shows in a moment
+  try{ const r=await fetch("assets/rescues.json"); if(r.ok) RESCUE=await r.json(); }catch(e){}
+  if(!_rescueLiveRun){
+    _rescueLiveRun=_rescueLive().catch(()=>{});
+    if(RESCUE) _rescueLiveRun.then(()=>{ if(RESCUE&&RESCUE.live&&document.querySelector("#rescueRoot .rescue")) renderRescuePage(); });
   }
+  if(!RESCUE) await _rescueLiveRun;
   return RESCUE;
 }
 
