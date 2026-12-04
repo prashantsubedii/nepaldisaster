@@ -2945,6 +2945,9 @@ Object.assign(I18N.ne,{
   "hx.bg":"बुढीगण्डकी बाढीको प्रतिवेदन","hx.bg.s":"११ अक्टोबर २०२६ · पूर्ण प्रतिवेदन र सुरक्षा",
   "hx.lang.aria":"भाषा अंग्रेजीमा बदल्नुहोस्","notif.earlier":"अघिल्ला सूचना (२०२६ सेप्टेम्बरको बाढी)",
 });
+/* Safety guides page link in the More panel (prepare.html). */
+Object.assign(I18N.en,{ "hx.prep":"Safety guides","hx.prep.s":"Earthquake, landslide, flood and a go bag · works offline" });
+Object.assign(I18N.ne,{ "hx.prep":"सुरक्षा निर्देशिका","hx.prep.s":"भूकम्प, पहिरो, बाढी र आपत्कालीन झोला · अफलाइन पनि खुल्छ" });
 Object.assign(I18N.en,{
   "nav.flood":"Floods","nav.fl.stats":"Situation details","nav.wx.fc":"Forecast & rain warning","nav.wx.fc.s":"5-day forecast · DHM warning · live wind",
   "nav.alerts.s":"Every warned district, plotted automatically","nav.fl.ov":"Flood overview","nav.fl.ov.s":"Cause, timeline & affected districts",

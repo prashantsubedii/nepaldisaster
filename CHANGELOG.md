@@ -5,14 +5,12 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
-- Lite page at /lite (Nepali at /lite?lang=ne) for weak signal and old phones. The whole situation on one plain page:
-  the same status as the home card, rivers above warning, district alerts, road notices, heavy rain, earthquakes of
-  the last 3 days, the newest NDRRMA notices and the helplines as tap-to-call links. It is built on the server, so it
-  needs no scripts, fonts, pictures or map: about 4 to 5 KB, 2 KB compressed, against about 240 KB compressed for
-  the home page's own HTML, script and styles, before the map library, fonts and map pictures. Same rules as the full site: every figure shows its age, a source that
-  cannot be reached says so and is never read as "all clear", and the offline copy kept by the service worker never
-  includes it. Linked from the home page footer, and shown to phones that cannot run the full site's scripts.
-  `node tools/test_lite.js` checks it. Nepali wording needs a Nepali speaker's check.
+- New page, Safety guides (/prepare), linked from More: what to do in an earthquake (drop, cover, hold on, with
+  pictures, and what to do in bed, outdoors, in a vehicle or a wheelchair), the warning signs of a landslide, how to
+  stay safe in a flood, a go-bag checklist that remembers ticks on the phone, and the national emergency numbers. In
+  English and Nepali, printable, and kept for offline use with the rest of the site. Every step comes from IFRC key
+  messages, NSET's go-bag list or WHO flood advice, listed on the page; the drawings are made for the site. The Nepali
+  text needs a Nepali speaker's check before it is promoted.
 - Home page tiles on phones: the rain and earthquake maps now fill the card's width instead of sitting small on
   the left with an empty right half. Past 184 px tall (wide phones, tablets) a map stops growing and sits centred.
   The earthquake ring near the western border is no longer clipped. All four tiles share one spacing rhythm (14 px
