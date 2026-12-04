@@ -3933,6 +3933,29 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
 @media (prefers-reduced-motion: reduce){ .netpill{ transition: none; } }
 
 /* =========================================================================
+   Alerts page panels: pictures for rivers, rain and earthquakes (4 Dec 2026)
+   ========================================================================= */
+.pv--card{ margin: 2px 0 8px; }
+.pv--card svg{ max-height: 210px; overflow: visible; }
+.gmeter{ position: relative; display: block; height: 8px; margin: 8px 6px 4px; border-radius: 4px; background: var(--paper-3); }
+.gmeter i{ position: absolute; top: 0; height: 100%; }
+.gmeter__s{ left: 0; background: color-mix(in srgb, var(--sev-safe) 40%, transparent); border-radius: 4px 0 0 4px; }
+.gmeter__w{ background: color-mix(in srgb, var(--sev-warn) 55%, transparent); }
+.gmeter__d{ right: 0; width: auto; background: color-mix(in srgb, var(--sev-crit) 55%, transparent); border-radius: 0 4px 4px 0; }
+.gmeter__m{ position: absolute; top: -3px; width: 4px; height: 14px; margin-left: -2px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--paper); }
+.rbar{ display: block; height: 6px; margin: 6px 0 2px; border-radius: 3px; background: var(--paper-3); overflow: hidden; }
+.rbar i{ display: block; height: 100%; border-radius: 3px; background: var(--sev-adv); }
+.mrow--warning .rbar i, .mrow--danger .rbar i{ background: var(--sev-warn); }
+.eqtl{ margin: 0 0 8px; }
+.eqtl svg{ display: block; width: 100%; height: auto; }
+.eqtl__ax{ stroke: var(--rule-2); stroke-width: 1; }
+.eqtl__l{ display: flex; justify-content: space-between; padding: 0 12px; font-size: 0.6875rem; color: var(--muted); }
+.mrow .meq__mag--l{ background: var(--paper-3); color: var(--ink); }
+.mrow .meq__mag--m{ background: color-mix(in srgb, var(--eq) 28%, var(--paper-3)); color: var(--ink); }
+.mrow .meq__mag--h{ background: var(--eq); color: var(--white); }
+.mrow--recent .meq__mag{ box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--eq); }
+
+/* =========================================================================
    Part 29: Header and navigation (2 Dec 2026)
    One bar on desktop. On phones a slim top bar plus a bottom tab bar. A
    "More" panel holds the sections that are not in the main bar. Replaces the
