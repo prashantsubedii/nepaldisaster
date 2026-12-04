@@ -38,6 +38,7 @@ nepaldisaster/
 ├── missing.html                # Missing persons: official channels + NDRRMA registry
 ├── rescue.html                 # Rescued persons registry (NDRRMA)
 ├── relief.html                 # PM relief fund: totals, QR codes, bank accounts
+├── /lite                       # Plain page for weak signal, built on the server (lib/lite.js)
 ├── stats.html                  # Detailed situation figures
 ├── history.html                # Past disasters (Wikipedia)
 ├── nepal-floods.html           # 2026 floods overview and FAQ
@@ -60,13 +61,14 @@ nepaldisaster/
 ├── scripts/                    # Deploy and password-hash helpers
 ├── docs/                       # Documentation: research record, architecture, decisions, reference, how-to
 ├── CHANGELOG.md                # Notable changes, newest first
+├── changes/                    # One changelog entry per open pull request, folded into CHANGELOG.md
 ├── CITATION.cff                # How to cite the project
 ├── DESIGN_RULES.md             # Binding UI rules: read before changing any page or style
 ├── vercel.json                 # Routes, headers and function limits
 └── .github/workflows/          # Scheduled data refresh and deploy
 ```
 
-**Tests:** `node tools/test_monitor.js` checks the river, rain and earthquake parsers. `node tools/test_alerts.js` checks alert sign-up with every outside service faked.
+**Tests:** `node tools/test_monitor.js` checks the river, rain and earthquake parsers; `node tools/test_lite.js` checks the lite page; `node tools/test_alerts.js` checks alert sign-up with every outside service faked.
 
 ---
 

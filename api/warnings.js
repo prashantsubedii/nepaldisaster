@@ -22,7 +22,7 @@ const { cmd } = require('../lib/kv');
 // One normaliser for server and browser — see assets/warn-normalize.js.
 const W = require('../assets/warn-normalize.js');
 
-const CACHE_KEY = 'cache:warnings:v2';   // v2: stations + districts carry lat/lng
+const CACHE_KEY = 'cache:warnings:v3';   // v3: districts carry from/exp/pop/hh
 const DIST_KEY = 'cache:bipad:districts:v1';
 const TTL = 30;             // re-check BIPAD at most every 30 s (was 15 min)
 const STALE = 12 * 3600;    // keep a stale copy up to 12h for fallback
