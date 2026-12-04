@@ -3956,6 +3956,38 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
 .mrow--recent .meq__mag{ box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--eq); }
 
 /* =========================================================================
+   Warning screen: map, gauge, time left, one action (4 Dec 2026)
+   ========================================================================= */
+.wscreen{ margin-top: 16px; }
+.wscreen__h{ margin: 0 0 10px; font-size: 1.125rem; font-weight: 500; }
+.wscreen__g{ display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.wscreen__src{ margin: 10px 0 0; font-size: 0.75rem; color: var(--muted); }
+.wscreen__src a{ color: inherit; text-decoration: underline; }
+.ws{ background: var(--paper-2); border: 1px solid var(--rule); border-left: 5px solid var(--sev-warn); border-radius: 14px; padding: 14px 16px; min-width: 0; display: grid; gap: 10px; }
+.ws--danger{ border-left-color: var(--sev-crit); }
+.ws__h{ display: flex; align-items: center; gap: 8px; }
+.ws__t{ margin: 0; font-size: 1rem; font-weight: 500; }
+.ws__lvl{ margin-left: auto; font-size: 0.75rem; font-weight: 500; color: var(--ink-2); }
+.ws--danger .ws__lvl{ color: var(--sev-crit); }
+.ws__vis{ display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: center; }
+.ws__vis--nomap{ grid-template-columns: minmax(0, 1fr); }
+.ws__map{ margin: 0; }
+.ws__map svg{ max-height: 110px; }
+.ws__read{ min-width: 0; }
+.ws__st{ font-size: 0.8125rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws__lv{ display: flex; align-items: baseline; gap: 10px; font-size: 1.375rem; font-weight: 500; }
+.ws__tr{ display: inline-flex; align-items: center; gap: 2px; font-size: 0.8125rem; font-weight: 500; color: var(--ink-2); }
+.ws__arr--rising{ color: var(--sev-crit); }
+.ws__mk{ font-size: 0.6875rem; color: var(--muted); }
+.ws__time{ display: grid; gap: 4px; }
+.ws__bar{ display: block; height: 4px; border-radius: 2px; background: var(--paper-3); overflow: hidden; }
+.ws__bar i{ display: block; height: 100%; background: var(--ink-2); border-radius: 2px; }
+.ws__tt{ font-size: 0.75rem; color: var(--muted); }
+.ws__do{ margin: 0; display: flex; align-items: flex-start; gap: 8px; font-size: 0.9375rem; font-weight: 500; }
+.ws__do .ws__arr{ flex: none; margin-top: 2px; color: var(--accent); }
+.ws__pp{ margin: 0; font-size: 0.75rem; color: var(--muted); }
+
+/* =========================================================================
    Part 29: Header and navigation (2 Dec 2026)
    One bar on desktop. On phones a slim top bar plus a bottom tab bar. A
    "More" panel holds the sections that are not in the main bar. Replaces the
