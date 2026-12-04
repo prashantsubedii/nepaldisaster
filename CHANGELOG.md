@@ -5,6 +5,12 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- Live map: all seven layers are now switched on when the page opens, on the home page and the full map: Warnings,
+  River stations, Rain (24 h), Earthquakes, Satellite rain, Fire hotspots and Landslide risk zones. Readers can still
+  switch any of them off.
+- News: a Google headline is now kept only if it is about Nepal (the headline names Nepal, or it comes from a Nepali
+  outlet), and the road headlines get the same check. This drops stories like a California landslide model and a
+  landslide on a Philippine road that Google matched on a stray word.
 - Source logos: every outlet shown on a story now has its logo. Google News headlines carry the publisher's site
   address, which the hourly refresh now reads, so the logo of each publisher is saved with the others in
   assets/logos/ (16 new ones today, so no source in the list shows a bare letter). The logo lookup also tries the
