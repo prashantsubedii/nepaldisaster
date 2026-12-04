@@ -46,6 +46,13 @@
       ]
     },
     {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, max-age=0" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    },
+    {
       "source": "/assets/live_data.json",
       "headers": [
         { "key": "Cache-Control", "value": "no-store, max-age=0" }
