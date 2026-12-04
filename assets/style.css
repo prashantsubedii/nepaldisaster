@@ -3658,6 +3658,40 @@ html[lang="ne"] .dcard, html[lang="ne"] .dcard__h, html[lang="ne"] .dctag{ font-
   .dcard__gps{ width: 100%; }
 }
 
+/* Relay kit (4 Dec 2026): pass the warning on by SMS, read-aloud script or a printed notice.
+   Same surface as the card; the texts sit on the sunken surface so they read as something to copy. */
+.dcrelay{ margin-top: 24px; padding-top: 4px; border-top: 1px solid var(--rule); scroll-margin-top: 72px; }
+.dcrelay__g{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; margin-top: 4px; }
+.dcrelay__part{ min-width: 0; }
+.dcrelay__sms, .dcrelay__say{ margin: 8px 0 0; padding: 12px 14px; background: var(--paper-3); border-radius: var(--r); color: var(--ink); line-height: 1.6; overflow-wrap: anywhere; user-select: all; }
+.dcrelay__say{ user-select: text; }
+.dcrelay__say p{ margin: 0; }
+.dcrelay__say p + p{ margin-top: 10px; }
+.dcrelay__btns{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.dcrelay__btns .btn{ min-height: 44px; display: inline-flex; align-items: center; }
+.ws__relay{ margin: 0; font-size: 0.875rem; font-weight: 500; }
+.ws__relay a{ color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
+.ws__relay a:hover{ text-decoration-color: currentColor; }
+html[lang="ne"] .dcrelay__sms, html[lang="ne"] .dcrelay__say, .rnotice[lang="ne"]{ font-family: var(--f-np); }
+@media (max-width: 700px){ .dcrelay__g{ grid-template-columns: minmax(0, 1fr); } }
+
+/* The printed notice: built into #printNotice only when "Print a notice" is pressed, and the only thing printed then. */
+.rnotice{ display: none; }
+@media print{
+  html.print-notice body > *:not(#printNotice){ display: none !important; }
+  html.print-notice .rnotice{ display: block; color: var(--black); background: var(--white); padding: 0; font-size: 1.125rem; line-height: 1.5; }
+  .rnotice__lv{ margin: 0; font-size: 2rem; font-weight: 500; }
+  .rnotice__d{ margin: 0 0 4px; font-size: 3rem; font-weight: 500; line-height: 1.1; }
+  .rnotice__t{ margin: 0 0 20px; font-size: 1rem; }
+  .rnotice__what{ margin: 0 0 16px; padding-left: 22px; font-size: 1.25rem; }
+  .rnotice__h{ margin: 16px 0 8px; font-size: 1.5rem; font-weight: 500; }
+  .rnotice__do{ margin: 0 0 20px; padding-left: 26px; font-size: 1.5rem; line-height: 1.4; }
+  .rnotice__do li + li{ margin-top: 8px; }
+  .rnotice__call{ display: flex; align-items: baseline; gap: 16px; margin: 0 0 20px; padding: 12px 0; border-top: 2px solid var(--black); border-bottom: 2px solid var(--black); font-size: 1.25rem; }
+  .rnotice__tel{ font-size: 3rem; font-weight: 500; }
+  .rnotice__src{ margin: 0 0 6px; font-size: 0.875rem; }
+}
+
 /* =========================================================================
    Part 28: Design rules (enforces DESIGN_RULES.md over everything above)
    67 rules. Styles: .brief, .nav, .hhelp, :root tokens, .btn, .hwsection, .hwbadge, .pagehead, .now, .panel, .mlg, elements, .verify, .foot

@@ -1577,6 +1577,7 @@ function _wsCard(d,W){
     ${timing?`<div class="ws__time"><span class="ws__bar${live?"":" is-off"}" aria-hidden="true"><i style="width:${(left*100).toFixed(0)}%"></i></span><span class="ws__tt">${esc(timing)}</span></div>`:""}
     <p class="ws__do">${_wsArrow("rising")}<span>${esc(t(crit?"ws.act.danger":"ws.act.warn"))}</span></p>
     ${d.pop?`<p class="ws__pp">${esc(t("ws.people").replace("{n}",_wsPeople(d.pop)))}</p>`:""}
+    <p class="ws__relay"><a href="/?district=${encodeURIComponent(d.name)}#relay">${esc(t("ws.relay"))} →</a></p>
   </article>`;
 }
 function _warnScreenHtml(W,cap){
@@ -2432,7 +2433,7 @@ Object.assign(I18N.en,{
   "home.eye":"Nepal right now","ws.h":"Active warnings","ws.lvl.danger":"Danger","ws.lvl.warn":"Warning","ws.mark.w":"warning","ws.mark.d":"danger",
   "ws.lapse":"Reading ends {t} unless renewed","ws.lapsed":"Not renewed since {t}",
   "ws.act.danger":"Move to higher ground now, away from the river.","ws.act.warn":"Keep away from the riverbank. Be ready to move.",
-  "ws.people":"About {n} people live in this area (census).","ws.src":"Source:","ws.call":"Emergency 100","ws.more":"{n} more on the alert map","mon.eq.days":"days ago","mon.eq.now":"now","pic.file":"File photo","pic.credits":"File photos are not from the stories; they show the topic. Credits:","home.top":"Top story","home.loading":"Checking the live feeds…","home.more":"and {n} more",
+  "ws.people":"About {n} people live in this area (census).","ws.relay":"Pass it on: SMS, radio script, notice","ws.src":"Source:","ws.call":"Emergency 100","ws.more":"{n} more on the alert map","mon.eq.days":"days ago","mon.eq.now":"now","pic.file":"File photo","pic.credits":"File photos are not from the stories; they show the topic. Credits:","home.top":"Top story","home.loading":"Checking the live feeds…","home.more":"and {n} more",
   "home.danger.riv":"{n} rivers above danger level","home.danger.riv.one":"1 river above danger level",
   "home.danger.dist":"Critical alerts in {n} districts","home.danger.dist.one":"Critical alert in 1 district",
   "home.danger.do":"If you are near these rivers, move to higher ground now and follow local authorities.",
@@ -2462,7 +2463,7 @@ Object.assign(I18N.ne,{
   "home.eye":"अहिलेको नेपाल","ws.h":"सक्रिय चेतावनी","ws.lvl.danger":"खतरा","ws.lvl.warn":"चेतावनी","ws.mark.w":"चेतावनी","ws.mark.d":"खतरा",
   "ws.lapse":"नवीकरण नभए रिडिङ {t} मा सकिन्छ","ws.lapsed":"{t} पछि नवीकरण भएको छैन",
   "ws.act.danger":"अहिले नै नदीबाट टाढा, अग्लो ठाउँमा जानुहोस्।","ws.act.warn":"नदी किनारबाट टाढा रहनुहोस्। जान तयार रहनुहोस्।",
-  "ws.people":"यो क्षेत्रमा करिब {n} मानिस बस्छन् (जनगणना)।","ws.src":"स्रोत:","ws.call":"आपत्कालीन १००","ws.more":"थप {n} अलर्ट नक्सामा","mon.eq.days":"दिन अघि","mon.eq.now":"अहिले","pic.file":"संग्रह तस्बिर","pic.credits":"संग्रह तस्बिरहरू समाचारका होइनन्, विषय देखाउन मात्र हुन्। श्रेय:","home.top":"मुख्य समाचार","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
+  "ws.people":"यो क्षेत्रमा करिब {n} मानिस बस्छन् (जनगणना)।","ws.relay":"अरूलाई भन्नुहोस्: एसएमएस, रेडियोमा पढ्ने, सूचना","ws.src":"स्रोत:","ws.call":"आपत्कालीन १००","ws.more":"थप {n} अलर्ट नक्सामा","mon.eq.days":"दिन अघि","mon.eq.now":"अहिले","pic.file":"संग्रह तस्बिर","pic.credits":"संग्रह तस्बिरहरू समाचारका होइनन्, विषय देखाउन मात्र हुन्। श्रेय:","home.top":"मुख्य समाचार","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
   "home.danger.riv":"{n} नदी खतरा तहमाथि","home.danger.dist":"{n} जिल्लामा गम्भीर सूचना",
   "home.danger.do":"यी नदी नजिक हुनुहुन्छ भने तुरुन्त अग्लो स्थानमा जानुहोस् र स्थानीय निकायको निर्देशन मान्नुहोस्।",
   "home.warn.riv":"{n} नदी चेतावनी तहमाथि","home.warn.dist":"{n} जिल्लामा सूचना",
@@ -2663,7 +2664,9 @@ function renderDistrictCard(){
   const f=_dcFind(_dcName);
   if(!f){ body.innerHTML=`<p class="dcard__intro">${esc(t("dc.intro"))}</p>`; return; }
   body.innerHTML=_dcBody(f,_dcData(f));
+  if(!_dcJumped && location.hash==="#relay"){ const r=document.getElementById("relay"); if(r){ _dcJumped=true; setTimeout(()=>r.scrollIntoView({block:"start"}),60); } }
 }
+let _dcJumped=false;
 
 function _dcBody(f,D){
   const name=_dcLabel(f), n=v=>toNepDigits(String(v)), valley=DC_VALLEY.has(_dcKey(f.properties.n));
@@ -2751,11 +2754,89 @@ function _dcBody(f,D){
         <ul class="dccalls">${calls}</ul>
       </div>
     </div>
+    ${(D.level==="danger"||D.level==="warning")?_dcRelay(f,D,why,doKeys.filter(k=>k!=="dc.do.ls").map(k=>t(k).replace("{d}",name))):""}
     <div class="dcard__foot">
       <button type="button" class="btn btn--sm" id="dcShare">${esc(t("dc.share"))}</button>
       <span class="dcard__links"><a class="dcard__more" href="prepare.html">${esc(t("hx.prep"))} →</a><a class="dcard__more" href="alerts.html">${esc(t("dc.map"))} →</a></span>
     </div>
   </div>`;
+}
+
+/* RELAY KIT (4 Dec 2026). Words to pass the warning on: one SMS, a read-aloud script, a notice to print.
+   The texts are built in assets/relay.js (tested by tools/test_relay.js). Nothing is sent from here:
+   the SMS button opens the phone's own messages app, share opens the phone's share sheet. */
+const DC_RELAY_KIND={"dc.r.ownD":"own","dc.r.upD":"up","dc.r.nearD":"near","dc.r.alertD":"alert","dc.r.rainD":"rain",
+  "dc.r.ownW":"own","dc.r.upW":"up","dc.r.nearW":"near","dc.r.alertW":"alert","dc.r.rainW":"rain"};
+let _dcRelayNow=null;
+function _dcRelay(f,D,why,acts){
+  if(typeof NDRelay==="undefined"||!D.reasons.length) return "";
+  const r0=D.reasons[0], kind=DC_RELAY_KIND[r0.key]||"alert";
+  const at=D.rivAt||D.wAt||Date.now();
+  const o={lang:LANG, level:D.level, kind, district:_dcLabel(f), station:(r0.names&&r0.names[0])||"", at, reasons:why, actions:acts};
+  const sms=NDRelay.sms(o), seg=NDRelay.segments(sms), say=NDRelay.script(o);
+  _dcRelayNow={sms, say, notice:NDRelay.notice(o)};
+  const n=v=>toNepDigits(String(v));
+  const count=t(seg.parts>1?"rl.count.n":"rl.count.1").replace("{c}",n(sms.length)).replace("{p}",n(seg.parts));
+  const canShare=typeof navigator!=="undefined"&&!!navigator.share;
+  return `<section class="dcrelay" id="relay" aria-labelledby="rlH">
+    <h3 class="dcard__h3" id="rlH">${esc(t("rl.h"))}</h3>
+    <p class="dcard__p">${esc(t("rl.p").replace("{d}",_dcLabel(f)))}</p>
+    <div class="dcrelay__g">
+      <div class="dcrelay__part">
+        <h4 class="dcard__h4">${esc(t("rl.sms.h"))}</h4>
+        <p class="dcrelay__sms" lang="${LANG}">${esc(sms)}</p>
+        <p class="dcard__note">${esc(count)} ${esc(t("rl.sms.note"))}</p>
+        <div class="dcrelay__btns">
+          <a class="btn btn--sm btn--primary" href="sms:?&body=${encodeURIComponent(sms)}">${esc(t("rl.sms.send"))}</a>
+          ${canShare?`<button type="button" class="btn btn--sm" data-relay="share">${esc(t("rl.share"))}</button>`:""}
+          <button type="button" class="btn btn--sm" data-relay="copy-sms">${esc(t("rl.copy"))}</button>
+        </div>
+      </div>
+      <div class="dcrelay__part">
+        <h4 class="dcard__h4">${esc(t("rl.say.h"))}</h4>
+        <p class="dcard__note">${esc(t("rl.say.note"))}</p>
+        <div class="dcrelay__say" lang="${LANG}">${say.map(x=>`<p>${esc(x)}</p>`).join("")}</div>
+        <div class="dcrelay__btns">
+          <button type="button" class="btn btn--sm" data-relay="copy-say">${esc(t("rl.copy"))}</button>
+          <button type="button" class="btn btn--sm" data-relay="print">${esc(t("rl.print"))}</button>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+function _dcCopy(text){
+  const ok=()=>toast(t("toast.copied"));
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok,()=>toast(t("rl.copy.fail")));
+  else toast(t("rl.copy.fail"));
+}
+/* The notice is built on its own, outside the page, and only it is printed (see .rnotice in style.css). */
+function _dcPrint(){
+  const N=_dcRelayNow&&_dcRelayNow.notice; if(!N) return;
+  let el=document.getElementById("printNotice");
+  if(!el){ el=document.createElement("div"); el.id="printNotice"; el.className="rnotice"; document.body.appendChild(el); }
+  el.setAttribute("lang",LANG);
+  el.innerHTML=`<p class="rnotice__lv">${esc(N.level)}</p>
+    <h1 class="rnotice__d">${esc(N.district)}</h1>
+    <p class="rnotice__t">${esc(N.time)}</p>
+    ${N.what.length?`<ul class="rnotice__what">${N.what.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    <h2 class="rnotice__h">${esc(t("rl.notice.do"))}</h2>
+    <ol class="rnotice__do">${N.actions.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <p class="rnotice__call"><span class="rnotice__tel">${esc(N.hotline)}</span><span>${esc(N.hotlineNote)}</span></p>
+    <p class="rnotice__src">${esc(N.source)}</p>
+    <p class="rnotice__src">${esc(N.check)}</p>`;
+  document.documentElement.classList.add("print-notice");
+  const done=()=>{ document.documentElement.classList.remove("print-notice"); window.removeEventListener("afterprint",done); };
+  window.addEventListener("afterprint",done);
+  window.print();
+  setTimeout(done,60000);
+}
+function _dcRelayClick(btn){
+  const R=_dcRelayNow; if(!R) return;
+  const what=btn.dataset.relay;
+  if(what==="copy-sms") _dcCopy(R.sms);
+  else if(what==="copy-say") _dcCopy(R.say.join("\n\n"));
+  else if(what==="print") _dcPrint();
+  else if(what==="share"&&navigator.share) navigator.share({text:R.sms}).catch(()=>{});
 }
 
 function _dcSet(name,remember){
@@ -2788,6 +2869,7 @@ function wireDistrictCard(){
   root.addEventListener("click",e=>{
     if(e.target.closest("#dcGps")) _dcLocate();
     else if(e.target.closest("#dcShare")) _dcShare();
+    else { const b=e.target.closest("[data-relay]"); if(b) _dcRelayClick(b); }
   });
   renderDistrictCard();
 }
@@ -2835,7 +2917,13 @@ Object.assign(I18N.en,{
   "dc.do.src":"Advice from the common messages for disaster risk reduction (Nepal Risk Reduction Consortium, Ministry of Home Affairs).","dc.do.src.l":"Read the messages",
   "dc.go.p":"There is no verified list of shelters or safe places for {d} that we can show. In a flood, go uphill, away from rivers and streams. Ask your ward office, or call 1234, for your community's safe place.",
   "dc.call.1234":"Disaster hotline","dc.call.1234.d":"Goes to {d}'s emergency operation centre, 24 hours","dc.call.1234.v":"Goes to the National Emergency Operation Centre, 24 hours",
-  "dc.share":"Copy link to this card","dc.map":"Open the live map"
+  "dc.share":"Copy link to this card","dc.map":"Open the live map",
+  "rl.h":"Pass it on","rl.p":"Many people in {d} won't see this page. Send it to family and neighbours, your ward chair or a local FM station. A text message reaches any phone, with no internet.",
+  "rl.sms.h":"Text message","rl.count.1":"{c} characters, 1 SMS.","rl.count.n":"{c} characters, {p} SMS.",
+  "rl.sms.note":"It names the time and source, so whoever gets it can check it is still current.",
+  "rl.sms.send":"Send as SMS","rl.share":"Share","rl.copy":"Copy","rl.copy.fail":"Couldn't copy. Select the text and copy it yourself.",
+  "rl.say.h":"For radio, a loudspeaker or a phone call","rl.say.note":"Read it slowly, twice.",
+  "rl.print":"Print a notice","rl.notice.do":"What to do now"
 });
 Object.assign(I18N.ne,{
   "dc.h":"तपाईंको जिल्ला","dc.pick":"आफ्नो जिल्ला छान्नुहोस्","dc.pick.ph":"जिल्ला छान्नुहोस्",
@@ -2881,7 +2969,13 @@ Object.assign(I18N.ne,{
   "dc.do.src":"सल्लाह: विपद् जोखिम न्यूनीकरणका साझा सन्देश (नेपाल जोखिम न्यूनीकरण कन्सोर्टियम, गृह मन्त्रालय)।","dc.do.src.l":"सन्देश पढ्नुहोस् (अंग्रेजी)",
   "dc.go.p":"{d}का लागि हामीले देखाउन मिल्ने प्रमाणित आश्रयस्थल वा सुरक्षित ठाउँको सूची छैन। बाढीमा नदी र खोलाबाट टाढा उकालोतिर जानुहोस्। आफ्नो समुदायको सुरक्षित ठाउँबारे वडा कार्यालयमा सोध्नुहोस् वा १२३४ मा फोन गर्नुहोस्।",
   "dc.call.1234":"विपद् हटलाइन","dc.call.1234.d":"{d}को आपत्कालीन कार्य सञ्चालन केन्द्रमा जान्छ, २४ घण्टा","dc.call.1234.v":"राष्ट्रिय आपत्कालीन कार्य सञ्चालन केन्द्रमा जान्छ, २४ घण्टा",
-  "dc.share":"यो कार्डको लिङ्क कपी गर्नुहोस्","dc.map":"प्रत्यक्ष नक्सा खोल्नुहोस्"
+  "dc.share":"यो कार्डको लिङ्क कपी गर्नुहोस्","dc.map":"प्रत्यक्ष नक्सा खोल्नुहोस्",
+  "rl.h":"अरूलाई पनि भन्नुहोस्","rl.p":"{d}का धेरै मानिसले यो पेज देख्दैनन्। परिवार र छिमेकी, वडाध्यक्ष वा स्थानीय एफएम रेडियोलाई पठाउनुहोस्। एसएमएस इन्टरनेटबिना जुनसुकै फोनमा पुग्छ।",
+  "rl.sms.h":"एसएमएस","rl.count.1":"{c} अक्षर, १ एसएमएस।","rl.count.n":"{c} अक्षर, {p} एसएमएस।",
+  "rl.sms.note":"यसमा समय र स्रोत छ, त्यसैले पाउनेले यो अझै ताजा हो कि होइन जाँच्न सक्छन्।",
+  "rl.sms.send":"एसएमएस पठाउनुहोस्","rl.share":"सेयर गर्नुहोस्","rl.copy":"कपी गर्नुहोस्","rl.copy.fail":"कपी हुन सकेन। अक्षर छानेर आफैं कपी गर्नुहोस्।",
+  "rl.say.h":"रेडियो, माइक वा फोनमा पढ्न","rl.say.note":"बिस्तारै, दुई पटक पढ्नुहोस्।",
+  "rl.print":"सूचना छाप्नुहोस्","rl.notice.do":"अहिले के गर्ने"
 });
 
 /* ---------------------------------------------------------------------------

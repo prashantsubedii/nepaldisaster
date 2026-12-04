@@ -195,6 +195,23 @@ test('message text names the station, its reading and the source, in English and
   assert.ok(!/all clear|safe now|सुरक्षित छ/i.test(all));
   assert.ok(R.message('r:5', { level: 2, station: { name: 'Narayani at Devghat', level: 8.1, danger: 8, warning: 7, trend: 'rising', t: NOW } }, 'en').body.indexOf('8.1 m (danger mark 8 m)') > 0);
 });
+test('every message opens with the one thing to do, which differs by level, and gives 1234', () => {
+  const L = R.districtLevels(ROWS, NOW);
+  const en = R.message('d:sindhuli', L['d:sindhuli'], 'en'), ne = R.message('d:sindhuli', L['d:sindhuli'], 'ne');
+  assert.ok(en.body.startsWith('Move uphill, away from rivers, now.'), en.body);
+  assert.ok(ne.body.startsWith('अहिले नै नदीबाट टाढा उकालो जानुहोस्।'), ne.body);
+  assert.ok(en.body.endsWith('Disaster hotline 1234, Police 100.') && ne.body.indexOf('१२३४') > 0);
+  const rain = R.message('d:chitwan', L['d:chitwan'], 'en');
+  assert.ok(rain.body.startsWith('Stay away from rivers and steep slopes.'), rain.body);
+  const st = s => R.message('r:5', { level: s, station: { name: 'Narayani at Devghat', level: 8.1, danger: 8, warning: 7, t: NOW } }, 'en').body;
+  assert.ok(st(2).startsWith('Move uphill') && st(1).startsWith('Stay away from riverbanks'));
+  assert.notStrictEqual(st(2).split('.')[0], st(1).split('.')[0]);
+});
+test('a district message opens that district card; a station message opens the map', () => {
+  const L = R.districtLevels(ROWS, NOW);
+  assert.strictEqual(R.message('d:sindhuli', L['d:sindhuli'], 'en').url, '/?district=Sindhuli#district');
+  assert.strictEqual(R.message('r:5', { level: 1, station: { name: 'x', t: NOW } }, 'en').url, '/alerts?station=5');
+});
 test('topics are checked against the 77 districts and numeric station ids', () => {
   assert.strictEqual(P.DISTRICTS.length, 77);
   assert.ok(R.topicOk('d:sindhuli') && R.topicOk('r:123'));
@@ -373,6 +390,13 @@ test('/api/notify caps messages per subscriber per day', async () => {
     const r = await call(notify, { method: 'GET', headers: AUTH });
     assert.strictEqual(r.body.capped, 2); assert.strictEqual(sent.length, 0);
   } finally { Date.now = realNow; }
+});
+
+test('auth: a malformed cookie does not throw', () => {
+  const A = require('../lib/auth');
+  const req = { headers: { cookie: 'other=%E0%A4%A; ' + A.COOKIE + '=%zz' } };
+  assert.doesNotThrow(() => A.isAuthed(req));
+  assert.strictEqual(A.isAuthed(req), false);
 });
 
 (async () => {

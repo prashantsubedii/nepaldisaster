@@ -50,4 +50,54 @@ assert.ok(html.includes('lang="ne"') && html.includes('रसुवा') && html
 assert.ok(html.includes('href="tel:100"'), 'phone links keep 0-9');
 assert.ok(Buffer.byteLength(html) < 30 * 1024);
 
+// The date reads "4 Dec", never "4/12" (April 12 to half the world).
+html = render(calm, 'en', now);
+assert.ok(/Figures from 4 Dec, 09:\d\d Nepal time/.test(html), 'date as day and month name');
+assert.ok(render(calm, 'ne', now).includes('४ डिसेम्बर'));
+
+// Nothing to report: empty sections fold into one line instead of four headings that say "None".
+assert.ok(html.includes('Nothing to report right now: no rivers above warning level, no district alerts, no road closure notices, no earthquakes in the last 3 days.'));
+assert.ok(!html.includes('<h2>Rivers above warning level</h2>') && !html.includes('<h2>District alerts</h2>'));
+assert.ok(html.includes('call 103'), 'road tip kept');
+// ...but a source that can't be reached keeps its own section.
+html = render(Object.assign({}, calm, { warnings: null }), 'en', now);
+assert.ok(html.includes('<h2>District alerts</h2>') && html.includes('Can&#39;t be reached right now.'));
+
+// District picker: a plain form, every district, no scripts.
+html = render(calm, 'en', now);
+assert.ok(html.includes('<form action="/lite" method="get">') && html.includes('<option value="kaski">Kaski</option>'));
+assert.equal((html.match(/<option /g) || []).length, 78, '77 districts plus all of Nepal');
+assert.ok(render(calm, 'ne', now).includes('<input type="hidden" name="lang" value="ne">'));
+
+// One district: its own stations and the ones upstream, its alerts and roads, and the rest of Nepal in one line.
+const kaski = JSON.parse(JSON.stringify(calm));
+kaski.monitor.rivers.items = [
+  { id: 1, name: 'Seti at Pokhara', basin: 'Gandaki', lat: 28.21, lng: 83.99, status: 'normal', level: 2, warning: 5, danger: 7, t: ago(20), old: false },
+  { id: 2, name: 'Seti upstream', basin: 'Gandaki', lat: 28.70, lng: 84.0, status: 'warning', level: 5.5, warning: 5, danger: 7, t: ago(20), old: false },
+  { id: 3, name: 'Far away', basin: 'Koshi', lat: 27.0, lng: 87.5, status: 'danger', level: 9, warning: 5, danger: 7, t: ago(20), old: false }];
+kaski.warnings.roads = [{ place: 'Lumle', district: 'Kaski', reason: 'Landslide' }, { place: 'Elsewhere', district: 'Jhapa', reason: 'x' }];
+html = render(kaski, 'en', now, 'kaski');
+assert.ok(html.includes('<option value="kaski" selected>'));
+assert.ok(html.includes('Warning for Kaski'), 'district level from its own and upstream stations');
+assert.ok(html.indexOf('Seti upstream') < html.indexOf('Seti at Pokhara'), 'worst first');
+assert.ok(html.includes('upstream') && html.includes('It is an estimate.'));
+assert.ok(!html.includes('Far away'), 'only this district and upstream');
+assert.ok(html.includes('Lumle') && !html.includes('Elsewhere'));
+assert.ok(html.includes('<h2>Rest of Nepal</h2>') && html.includes('1 river above danger level'), 'national danger still shown');
+assert.ok(html.includes('Bookmark this page to open Kaski'));
+assert.ok(html.includes('href="https://nepaldisaster.com/lite?d=kaski"'));
+html = render(kaski, 'ne', now, 'kaski');
+assert.ok(html.includes('कास्की का लागि चेतावनी') && html.includes('href="/lite?d=kaski"'));
+// A calm district with both feeds up says so; with a feed down it says it can't confirm.
+html = render(calm, 'en', now, 'kaski');
+assert.ok(html.includes('No active warnings for Kaski'));
+html = render(Object.assign({}, calm, { warnings: null }), 'en', now, 'kaski');
+assert.ok(html.includes('We can&#39;t confirm the situation in Kaski'));
+
+// Size: still small with the full district list, in both languages.
+for (const l of ['en', 'ne']) for (const dk of ['', 'kaski']) {
+  const b = Buffer.byteLength(render(busy, l, now, dk));
+  assert.ok(b < 30 * 1024, l + ' ' + dk + ' ' + b);
+}
+
 console.log('lite page: all checks passed');
