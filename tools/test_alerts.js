@@ -375,6 +375,13 @@ test('/api/notify caps messages per subscriber per day', async () => {
   } finally { Date.now = realNow; }
 });
 
+test('auth: a malformed cookie does not throw', () => {
+  const A = require('../lib/auth');
+  const req = { headers: { cookie: 'other=%E0%A4%A; ' + A.COOKIE + '=%zz' } };
+  assert.doesNotThrow(() => A.isAuthed(req));
+  assert.strictEqual(A.isAuthed(req), false);
+});
+
 (async () => {
   for (const [name, fn] of tests) {
     try { await fn(); passed++; console.log('ok   ' + name); }
