@@ -4281,4 +4281,5 @@ html[lang="ne"] .safe__label{ font-family: var(--f-np); }
 .safe__mmeta{ margin: 2px 0 0; font-size: 0.75rem; color: var(--ink-2); }
 .safe__mnote{ margin: 6px 0 0; font-size: 0.875rem; color: var(--ink); overflow-wrap: anywhere; }
 .safe__del{ margin-top: 12px; }
+.safe__mv{ margin: 6px 0 0; }
 html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
