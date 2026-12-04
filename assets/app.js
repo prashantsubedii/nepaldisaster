@@ -1108,7 +1108,7 @@ document.addEventListener("error", e=>{
     case "hl": if(img.parentNode) img.parentNode.innerHTML=window.__hlfallback(img); break;
     case "avatar": { img.style.display="none"; const ph=img.parentNode&&img.parentNode.querySelector(".person__ph"); if(ph){ ph.hidden=false; ph.style.display="grid"; } break; }
     case "qr": { img.style.display="none"; const fb=document.getElementById("qrFallback"); if(fb) fb.style.display="block"; break; }
-    case "newsimg": { const box=img.closest(".pic"); if(box){ box.classList.add("pic--tile"); img.remove(); const b=box.dataset.host&&LOGO_MAP&&LOGO_MAP[box.dataset.host]; box.insertAdjacentHTML("beforeend", b?`<img class="pic__logo" src="assets/logos/${b}" alt="">`:`<span class="pic__letter" aria-hidden="true">${box.dataset.letter||"?"}</span>`); } break; }
+    case "newsimg": { const box=img.closest(".pic"); if(box){ box.classList.add("pic--tile"); img.remove(); box.insertAdjacentHTML("beforeend", _picTile(box.dataset.topic,box.dataset.host,box.dataset.name)); } break; }
     case "srclogo": { const l=img.closest(".src__logo"); if(l) l.textContent=img.dataset.letter||"?"; break; }
     case "htlthumb": img.style.display="none"; break;
     case "npopthumb": { const box=img.closest(".npop__thumb"); if(box) box.remove(); break; }
@@ -1130,12 +1130,45 @@ function _outletMark(host,name){
   const letter=esc(String(name||"?").replace(/^the\s+/i,"").charAt(0).toUpperCase());
   return `<span class="src"><span class="src__logo" aria-hidden="true">${f?`<img src="assets/logos/${esc(f)}" alt="" width="20" height="20" loading="lazy" data-fallback="srclogo" data-letter="${letter}">`:letter}</span><span class="src__n">${esc(name||"")}</span></span>`;
 }
-function _okImg(u){ return u && !/place-?holder|default[-_]?(image|img|thumb)|no[-_]?image|\/logo[-_.\/]|masthead|favicon/i.test(u) ? u : ""; }
-function _pic(img,host,name,cls){
-  img=_okImg(img);
+/* A story with no usable picture gets a drawn one for its topic, never a blank or a bare letter.
+   The drawings are inline (no network), the outlet's logo sits in the corner. */
+const _TOPIC_ART={
+  flood:'<path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M5 10 12 4l7 6"/><path d="M7 10v3M17 10v3"/>',
+  landslide:'<path d="M3 8 21 20H3Z"/><circle cx="14" cy="15" r="1.4"/><circle cx="9.5" cy="17.5" r="1"/><path d="M12 4l1.5 2M16 5.5l1 2"/>',
+  road:'<path d="M9 3 5 21M15 3l4 18"/><path d="M12 5v2M12 11v2M12 17v2"/>',
+  quake:'<path d="M2 12h4l2-6 3 12 3-9 2 3h6"/><path d="M3 21h18"/>',
+  news:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>'
+};
+function _topicOf(title){
+  const m=_MEDIA_TOPICS.find(([,,re])=>re.test(String(title||"")));
+  return m?m[0]:"news";
+}
+function _picTile(topic,host,name){
   const f=LOGO_MAP&&host&&LOGO_MAP[host];
-  const tile=f?`<img class="pic__logo" src="assets/logos/${esc(f)}" alt="" loading="lazy">`:`<span class="pic__letter" aria-hidden="true">${esc(String(name||"?").replace(/^the\s+/i,"").charAt(0).toUpperCase())}</span>`;
-  return `<span class="pic ${cls||""}${img?"":" pic--tile"}">${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback="newsimg">`:tile}</span>`;
+  const d=_TOPIC_ART[topic]||_TOPIC_ART.news;
+  const mark=f?`<img class="pic__logo" src="assets/logos/${esc(f)}" alt="">`
+    :`<span class="pic__letter" aria-hidden="true">${esc(String(name||"?").replace(/^the\s+/i,"").charAt(0).toUpperCase())}</span>`;
+  return `<svg class="pic__art pic__art--${esc(topic)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>${mark}`;
+}
+function _okImg(u){ return u && !/place-?holder|default[-_]?(image|img|thumb)|no[-_]?image|\/logo[-_.\/]|masthead|favicon/i.test(u) ? u : ""; }
+/* A hotlinked picture that neither loads nor errors (a stalled connection) would leave an empty
+   grey box. Ten seconds after a picture is drawn, any one near the screen that has not arrived is
+   swapped for the topic tile; scrolling re-checks, so none is left empty. */
+let _picTimer=0;
+function _picSweep(){
+  _picTimer=0;
+  $$(".pic img[data-fallback='newsimg']").forEach(im=>{
+    if(im.complete&&im.naturalWidth>1) return;
+    const r=im.getBoundingClientRect();
+    if(r.top<innerHeight*2&&r.bottom>-innerHeight) im.dispatchEvent(new Event("error"));
+  });
+}
+function _picWatch(){ if(!_picTimer) _picTimer=setTimeout(_picSweep,6000); }
+addEventListener("scroll",_picWatch,{passive:true});
+function _pic(img,host,name,cls,title){
+  img=_okImg(img); if(img) _picWatch();
+  const topic=_topicOf(title);
+  return `<span class="pic ${cls||""}${img?"":" pic--tile"}" data-host="${esc(host||"")}" data-name="${esc(name||"")}" data-topic="${esc(topic)}">${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback="newsimg">`:_picTile(topic,host,name)}</span>`;
 }
 /* MEDIA REPORTS (home page). News headlines gathered from the live wire, plus road
    headlines, shown in a collapsible section and labelled as not official. The same
@@ -1211,7 +1244,7 @@ function renderMedia(){
     const tag=g.url?`a class="media__row" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener"`:`div class="media__row"`;
     const lead=g.lead||g.outlets[0]||"";
     const more=g.outlets.length>1?`<span class="src__more">${esc(t("home.more").replace("{n}",n(g.outlets.length-1)))}</span>`:"";
-    return `<${tag}>${_pic(g.img,g.host,lead,"pic--row").replace('class="pic ','data-host="'+esc(g.host||"")+'" data-letter="'+esc(String(lead).replace(/^the\s+/i,"").charAt(0).toUpperCase())+'" class="pic ')}<span class="media__t">${esc(g.title)}</span><span class="media__m">${_outletMark(g.host,lead)}${more}<span class="media__d mono">${esc(day)}</span></span></${g.url?"a":"div"}>`;
+    return `<${tag}>${_pic(g.img,g.host,lead,"pic--row",g.title)}<span class="media__t">${esc(g.title)}</span><span class="media__m">${_outletMark(g.host,lead)}${more}<span class="media__d mono">${esc(day)}</span></span></${g.url?"a":"div"}>`;
   }).join("")
   + (list.length?"":`<p class="media__load mono">${esc(t("media.none"))}</p>`)
   + (list.length>4?`<button type="button" class="media__more" data-more>${esc(_mediaFull?t("media.less"):t("media.more").replace("{n}",n(Math.min(12,list.length)-4)))}</button>`:"");
@@ -1232,7 +1265,7 @@ function renderNews(limit){
     const live = limit?ordered.slice(0,limit):ordered;
     g.innerHTML=live.map(n=>`
       <a class="news news--watch news--live" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" aria-label="${esc(n.title)}">
-        ${_pic(n.img,n.host,n.source,"pic--card").replace('class="pic ','data-host="'+esc(n.host||"")+'" data-letter="'+esc(String(n.source||"?").replace(/^the\s+/i,"").charAt(0).toUpperCase())+'" class="pic ')}
+        ${_pic(n.img,n.host,n.source,"pic--card",n.title)}
         <div class="news__body">
           <h3>${esc(n.title)}</h3>
           <div class="news__meta">${_outletMark(n.host,n.source)}<span class="news__time mono">${esc(newsDate(n))}</span></div>
@@ -2093,7 +2126,7 @@ function _topStory(){
   if(!g) return "";
   const lead=g.lead||g.outlets[0]||"";
   return `<div class="wrap"><a class="tstory" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener">
-    ${_pic(g.img,g.host,lead,"pic--story").replace('class="pic ','data-host="'+esc(g.host||"")+'" data-letter="'+esc(String(lead).replace(/^the\s+/i,"").charAt(0).toUpperCase())+'" class="pic ')}
+    ${_pic(g.img,g.host,lead,"pic--story",g.title)}
     <span class="tstory__b"><span class="tstory__eye">${esc(t("home.top"))}</span>
       <span class="tstory__t">${esc(g.title)}</span>
       <span class="tstory__m">${_outletMark(g.host,lead)}<span class="mono">${esc(newsDate({ts:g.ts}))}</span></span></span></a></div>`;
