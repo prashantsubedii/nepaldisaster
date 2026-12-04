@@ -1,7 +1,8 @@
 # Changelog
 
 Notable changes to NepalDisaster.com, newest first. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Entries from merged pull requests wait in
+[changes/](changes/) until `node tools/changelog.js` folds them in here.
 
 ## Unreleased
 
