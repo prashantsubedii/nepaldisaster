@@ -999,26 +999,32 @@ async function _getFeed(apiPath, cachePath){
 /* An emergency is any active warning on the home card. The news feed then asks the server for
    a 1-minute-old copy (?fast=1) and re-checks every minute instead of every 10. */
 function _emergency(){ try{ const l=_homeState().level; return l==="danger"||l==="warning"; }catch(_){ return false; } }
+/* Put a list of stories on the page: home top story, news grid, media list, news page. */
+async function _applyNews(items){
+  await _loadLogos();
+  const firstLoad = !LIVE_NEWS;
+  LIVE_NEWS=items;
+  // Prime silently on a browser's very first visit — otherwise every item is
+  // "new" and the popup would fire for a headline the reader never missed.
+  if(firstLoad && !NEWSPOP_SEEN.size){ LIVE_NEWS.forEach(n=>{ const id=_newsId(n); if(id) NEWSPOP_SEEN.add(id); }); _saveNewsPopSeen(); }
+  renderNews(document.body.dataset.newsLimit?+document.body.dataset.newsLimit:0);
+  renderMedia();
+  renderNewsPage();
+  renderHome();      // the top story sits on the home page; it must not wait for the slower river feed
+  // Offer the newest headline as a corner card, after the priming pass above.
+  if(!firstLoad || NEWSPOP_SEEN.size) maybeNewsPopup();
+}
 async function fetchLiveNews(){
   try{
-    const j=await _getFeed(_emergency()?"/api/news?fast=1":"/api/news","assets/news_cache.json");
-    if(j && Array.isArray(j.items) && j.items.length){
-      await _loadLogos();
-      const firstLoad = !LIVE_NEWS;
-      LIVE_NEWS=j.items;
-      // Prime silently on a browser's very first visit — otherwise every item is
-      // "new" and the popup would fire for a headline the reader never missed.
-      if(firstLoad && !NEWSPOP_SEEN.size){ LIVE_NEWS.forEach(n=>{ const id=_newsId(n); if(id) NEWSPOP_SEEN.add(id); }); _saveNewsPopSeen(); }
-      renderNews(document.body.dataset.newsLimit?+document.body.dataset.newsLimit:0);
-      renderMedia();
-      renderNewsPage();
-      // Offer the newest headline as a corner card. maybeNewsPopup() had been
-      // written but never called from anywhere, so the card could not appear at
-      // all; it now runs on every refresh AFTER the priming pass above, and
-      // takes the session popup budget only if a district warning has not
-      // already used it.
-      if(!firstLoad || NEWSPOP_SEEN.size) maybeNewsPopup();
+    // First paint: the hourly snapshot is a plain file and answers at once. The live endpoint can be slow
+    // when its cache is cold, so it replaces the snapshot when it arrives instead of being waited for.
+    if(!LIVE_NEWS){
+      fetch("assets/news_cache.json",{signal:AbortSignal.timeout(9000)}).then(r=>r.ok?r.json():null).then(j=>{
+        if(!LIVE_NEWS && j && Array.isArray(j.items) && j.items.length) return _applyNews(j.items);
+      }).catch(()=>{});
     }
+    const j=await _getFeed(_emergency()?"/api/news?fast=1":"/api/news","assets/news_cache.json");
+    if(j && Array.isArray(j.items) && j.items.length) await _applyNews(j.items);
   }catch(_){ /* keep built-in bulletins */ }
 }
 const OKICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
