@@ -2,7 +2,7 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-04
-- **Pull request:** #NN
+- **Pull request:** #54
 
 ## Context
 
