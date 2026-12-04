@@ -1,0 +1,53 @@
+name: Send alert messages
+
+# Asks /api/notify to check the official DHM warning levels for every district
+# and river station someone follows, and to message the subscribers of any that
+# have risen (see docs/how-to/set-up-alerts.md).
+#
+# Something has to call /api/notify every few minutes. The Vercel Hobby plan only
+# allows daily cron jobs, so pick one (details in the how-to):
+#   - Vercel Cron, once the project is on a Pro team (add the cron to vercel.json)
+#   - an Upstash QStash schedule (same Upstash account as the KV store)
+#   - this workflow, by uncommenting the schedule below. Every 5 minutes is about
+#     8,600 Actions minutes a month, more than a free private repository gets.
+# Run it by hand (Actions → Send alert messages → Run workflow) for a dry run.
+#
+# Needs two repository secrets:
+#   CRON_SECRET  the same value as the CRON_SECRET environment variable in Vercel
+#   SITE_URL     optional; defaults to https://www.nepaldisaster.com
+# Until CRON_SECRET is set, every run stops at the first step and sends nothing.
+on:
+  # schedule:
+  #   - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Dry run: report what would be sent, send nothing'
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: send-alerts
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Call /api/notify
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry && '1' || '0' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET is not set; alerts are switched off."; exit 0; fi
+          url="${SITE_URL:-https://www.nepaldisaster.com}/api/notify"
+          if [ "$DRY" = "1" ]; then url="$url?dry=1"; fi
+          code=$(curl -sS -o out.json -w '%{http_code}' --max-time 90 -H "Authorization: Bearer $CRON_SECRET" "$url")
+          echo "HTTP $code"
+          # Counts only; never print message bodies or subscriber details in public logs.
+          jq -c '{topics, evaluated, rising: (.rising|length), sent, failed, capped, removed, sources, skipped, error}' out.json 2>/dev/null || true
+          [ "$code" -lt 500 ]

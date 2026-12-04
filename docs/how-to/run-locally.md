@@ -27,5 +27,6 @@ loading or "last heard" states. That is enough for layout, text and translation 
 ## Checks before a pull request
 
 - `node tools/test_monitor.js`: parser tests for rivers, rain and earthquakes.
+- `node tools/test_alerts.js`: alert sign-up tests. Every outside service is faked, so nothing is sent.
 - Look at every page you changed in light and dark at 1280 px, and in light at 375 px, in English
   and Nepali (see `DESIGN_RULES.md`, "How to check a change").
