@@ -8,12 +8,18 @@
    `fetch`. */
 
 const assert = require('assert');
+const crypto = require('crypto');
 
 process.env.KV_REST_API_URL = 'https://kv.test';
 process.env.KV_REST_API_TOKEN = 'test';
 process.env.TELEGRAM_BOT_TOKEN = 'tok';
 process.env.TELEGRAM_WEBHOOK_SECRET = 'hook-secret';
 process.env.TELEGRAM_BOT_USERNAME = 'nd_test_bot';
+const b64u = b => Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+const vapid = crypto.createECDH('prime256v1'); vapid.generateKeys();
+process.env.VAPID_PUBLIC_KEY = b64u(vapid.getPublicKey());
+process.env.VAPID_PRIVATE_KEY = b64u(vapid.getPrivateKey());
+process.env.VAPID_SUBJECT = 'mailto:test@example.com';
 
 const SAFE = require('../lib/safe');
 const SAFETG = require('../lib/safetg');
@@ -29,7 +35,14 @@ function redis(a) {
   const [c, k, ...r] = a; const C = String(c).toUpperCase();
   switch (C) {
     case 'GET': return kv.has(k) ? kv.get(k) : null;
-    case 'SET': { kv.set(k, r[0]); const i = r.indexOf('EX'); if (i >= 0) ttl.set(k, r[i + 1]); return 'OK'; }
+    case 'SET': { if (r.includes('NX') && kv.has(k)) return null; kv.set(k, r[0]); const i = r.indexOf('EX'); if (i >= 0) ttl.set(k, r[i + 1]); return 'OK'; }
+    case 'HSET': { const h = kv.get(k) || new Map(); h.set(r[0], r[1]); kv.set(k, h); return 1; }
+    case 'HLEN': return kv.has(k) ? kv.get(k).size : 0;
+    case 'HEXISTS': return kv.has(k) && kv.get(k).has(r[0]) ? 1 : 0;
+    case 'HDEL': { let n = 0; if (kv.has(k)) r.forEach(f => { if (kv.get(k).delete(f)) n++; }); return n; }
+    case 'HGETALL': return kv.has(k) ? [].concat(...[...kv.get(k)].map(([f, v]) => [f, v])) : [];
+    case 'SADD': { const st = kv.get(k) || new Set(); r.forEach(x => st.add(x)); kv.set(k, st); return 1; }
+    case 'SMEMBERS': return kv.has(k) ? [...kv.get(k)] : [];
     case 'DEL': return kv.delete(k) ? 1 : 0;
     case 'INCR': { const v = parseInt(kv.get(k) || '0', 10) + 1; kv.set(k, String(v)); return v; }
     case 'EXPIRE': ttl.set(k, r[0]); return 1;
@@ -41,9 +54,16 @@ global.fetch = async (url, opts) => {
   const json = o => ({ ok: true, status: 200, json: async () => o });
   if (url === 'https://kv.test') return json({ result: redis(JSON.parse(opts.body)) });
   if (url === 'https://kv.test/pipeline') return json(JSON.parse(opts.body).map(a => ({ result: redis(a) })));
+  if (url.startsWith('https://api.telegram.org/bot')) { sentTg.push(JSON.parse(opts.body)); return json({ ok: true }); }
+  if (url.startsWith('https://fcm.googleapis.com/')) {
+    sentPush.push(url);
+    const code = url.endsWith('/gone') ? 410 : 201;
+    return { ok: code < 300, status: code, json: async () => ({}) };
+  }
   throw new Error('unexpected fetch ' + url);
 };
-const reset = () => { kv.clear(); ttl.clear(); };
+const sentTg = [], sentPush = [];
+const reset = () => { kv.clear(); ttl.clear(); sentTg.length = 0; sentPush.length = 0; };
 
 let ipN = 0;
 function call(body, opt) {
@@ -310,6 +330,82 @@ test('Telegram: alert commands and stray text still go where they did', async ()
   assert.strictEqual(SAFETG.wants({ chat: { type: 'group' }, text: 'I\'m safe' }), false);
   assert.strictEqual(SAFETG.wants({ chat: { type: 'group' }, contact: {} }), false);
   assert.strictEqual((await tg(dm({ text: '/safe' }), { secret: 'wrong' })).code, 401);
+});
+
+/* ---------- notify me ---------- */
+function browserSub(path) {
+  const e = crypto.createECDH('prime256v1'); e.generateKeys();
+  return { endpoint: 'https://fcm.googleapis.com/fcm/send/' + (path || 'abc123'), keys: { p256dh: b64u(e.getPublicKey()), auth: b64u(crypto.randomBytes(16)) } };
+}
+test('notify me: a browser can watch a number before any message exists, and hears about the first one', async () => {
+  reset();
+  let r = await call({ action: 'watch', phone: '9841234567', via: 'push', subscription: browserSub(), lang: 'en' });
+  assert.strictEqual(r.code, 200);
+  assert.ok(!/9841234567/.test(JSON.stringify([...kv.entries()].map(([k, v]) => [k, v instanceof Map ? [...v] : v]))), 'number stored');
+  await call({ action: 'post', phone: '9841234567', status: 'safe', note: 'secret note' });
+  assert.strictEqual(sentPush.length, 1);
+});
+test('notify me: Telegram watchers get the status and whether it is verified, never the note', async () => {
+  reset();
+  const r = await call({ action: 'watch', phone: '9841234567', via: 'telegram', lang: 'en' });
+  assert.ok(/^[0-9a-f]{24}$/.test(r.body.token));
+  const fam = 777001;
+  const w = await tg(dm({ text: '/start w_' + r.body.token }, fam));
+  assert.ok(/ending 4567/.test(w.body.text), w.body.text);
+  assert.ok(/expired/.test((await tg(dm({ text: '/start w_' + r.body.token }, fam))).body.text), 'token reused');
+  await call({ action: 'post', phone: '9841234567', status: 'help', note: 'send money to x' });
+  assert.strictEqual(sentTg.length, 1);
+  assert.strictEqual(sentTg[0].chat_id, fam);
+  assert.ok(/I need help/.test(sentTg[0].text) && /Not verified/.test(sentTg[0].text) && !/money/.test(sentTg[0].text));
+  // the owner's verified message is marked so
+  await share('9779841234567'); await say('I\'m safe');
+  assert.strictEqual(sentTg.length, 2);
+  assert.ok(/Verified/.test(sentTg[1].text));
+});
+test('notify me: website messages notify at most once per 10 minutes; verified ones always do', async () => {
+  reset();
+  await call({ action: 'watch', phone: '9841234567', via: 'push', subscription: browserSub() });
+  for (let i = 0; i < 5; i++) await call({ action: 'post', phone: '9841234567', status: 'safe' });
+  assert.strictEqual(sentPush.length, 1);
+  await share('9779841234567'); await say('I\'m safe'); await say('I need help');
+  assert.strictEqual(sentPush.length, 3);
+});
+test('notify me: a PIN guards watching, and the notice then says only that there is a message', async () => {
+  reset();
+  await call({ action: 'post', phone: '9841234567', status: 'safe', pin: '4821' });
+  assert.strictEqual((await call({ action: 'watch', phone: '9841234567', via: 'telegram' })).body.error, 'pin needed');
+  const r = await call({ action: 'watch', phone: '9841234567', via: 'telegram', pin: '4821' });
+  await tg(dm({ text: '/start w_' + r.body.token }, 777002));
+  kv.delete('safewn:' + [...kv.keys()].find(k => k.startsWith('safe:')).slice(5));
+  await call({ action: 'post', phone: '9841234567', status: 'help', pin: '4821' });
+  assert.strictEqual(sentTg.length, 1);
+  assert.ok(/has a PIN/.test(sentTg[0].text) && !/need help/.test(sentTg[0].text), sentTg[0].text);
+});
+test('notify me: at most 10 watchers per number; gone browsers are dropped; unwatch and /safe_unwatch stop it', async () => {
+  reset();
+  for (let i = 0; i < 10; i++) assert.strictEqual((await call({ action: 'watch', phone: '9841234567', via: 'push', subscription: browserSub(i === 0 ? 'gone' : 'b' + i) })).code, 200);
+  assert.strictEqual((await call({ action: 'watch', phone: '9841234567', via: 'push', subscription: browserSub('b99') })).body.error, 'full');
+  assert.strictEqual((await call({ action: 'watch', phone: '9841234567', via: 'push', subscription: { endpoint: 'https://evil.example/x', keys: {} } })).body.error, 'subscription');
+  await call({ action: 'post', phone: '9841234567', status: 'safe' });
+  assert.strictEqual(sentPush.length, 10);
+  const h = [...kv.entries()].find(([k]) => k.startsWith('safew:'))[1];
+  assert.strictEqual(h.size, 9, 'gone browser kept');
+  await call({ action: 'unwatch', phone: '9841234567', endpoint: browserSub('b1').endpoint });
+  assert.strictEqual(h.size, 8);
+  reset();
+  const r = await call({ action: 'watch', phone: '9841234567', via: 'telegram' });
+  await tg(dm({ text: '/start w_' + r.body.token }, 777003));
+  assert.ok(/Stopped/.test((await tg(dm({ text: '/safe_unwatch' }, 777003))).body.text));
+  await call({ action: 'post', phone: '9841234567', status: 'safe' });
+  assert.strictEqual(sentTg.length, 0);
+});
+test('notify me: a failing notification never fails the post', async () => {
+  reset();
+  await call({ action: 'watch', phone: '9841234567', via: 'push', subscription: browserSub() });
+  const real = global.fetch;
+  global.fetch = async (url, o) => { if (String(url).startsWith('https://fcm')) throw new Error('push down'); return real(url, o); };
+  try { assert.strictEqual((await call({ action: 'post', phone: '9841234567', status: 'safe' })).code, 200); }
+  finally { global.fetch = real; }
 });
 
 /* ---------- limits ---------- */
