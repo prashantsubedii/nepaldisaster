@@ -1,5 +1,7 @@
 {
+  "aa.com.tr": "aa.com.tr.ico",
   "aljazeera.com": "aljazeera.com.ico",
+  "apnews.com": "apnews.com.png",
   "asianews.network": "asianews.network.png",
   "bbc.co.uk": "bbc.co.uk.png",
   "bbc.com": "bbc.com.png",
@@ -20,12 +22,14 @@
   "facebook.com": "facebook.com.ico",
   "foxnews.com": "foxnews.com.png",
   "gazettextra.com": "gazettextra.com.png",
+  "goshennews.com": "goshennews.com.png",
   "hpenews.com": "hpenews.com.ico",
   "idahostatejournal.com": "idahostatejournal.com.ico",
   "insurancebusinessmag.com": "insurancebusinessmag.com.png",
   "iol.co.za": "iol.co.za.png",
   "jfeed.com": "jfeed.com.png",
   "kathmandupost.com": "kathmandupost.com.png",
+  "kdhnews.com": "kdhnews.com.png",
   "malaymail.com": "malaymail.com.png",
   "moreechampion.com.au": "moreechampion.com.au.png",
   "nepalitimes.com": "nepalitimes.com.png",
@@ -38,6 +42,7 @@
   "nytimes.com": "nytimes.com.ico",
   "nzherald.co.nz": "nzherald.co.nz.png",
   "omanobserver.om": "omanobserver.om.png",
+  "ottumwacourier.com": "ottumwacourier.com.png",
   "risingnepaldaily.com": "risingnepaldaily.com.png",
   "stuff.co.nz": "stuff.co.nz.png",
   "taipeitimes.com": "taipeitimes.com.jpg",
@@ -49,5 +54,6 @@
   "thestar.com.my": "thestar.com.my.png",
   "thevibes.com": "thevibes.com.ico",
   "vovworld.vn": "vovworld.vn.ico",
+  "wionews.com": "wionews.com.webp",
   "witness.co.za": "witness.co.za.jpg"
 }
