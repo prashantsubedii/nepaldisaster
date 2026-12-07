@@ -1,4 +1,4 @@
-/* PREVIEW: the moving parts of the August look (LIVE strip, hero photo, "Just in" card), fed by today's stories. */
+/* PREVIEW: the moving parts of the August look (LIVE strip, photo, "Just in" card). It moves nothing on the page, fed by today's stories. */
 (function(){
   const ne=()=>typeof LANG!=="undefined"&&LANG==="ne";
   const stories=()=>{ try{ return _mediaStories().filter(g=>g.title&&g.url); }catch(e){ return []; } };
@@ -17,32 +17,12 @@
   function photo(){
     const g=stories().find(x=>_okImg(x.img));
     const src=g?safeUrl(g.img):"assets/topic/flood.jpg";
-    const credit=g?(ne()?"तस्बिर: ":"Photo with the latest story: ")+outlet(g):(ne()?"संग्रह तस्बिर":"File photo");
+    const credit=g?(ne()?"तस्बिर: ":"Photo: ")+outlet(g):(ne()?"संग्रह तस्बिर":"File photo");
     const im=new Image();
-    im.onload=()=>{ document.documentElement.style.setProperty("--ag-photo",`url("${src.replace(/"/g,"%22")}")`);
-      document.querySelectorAll(".agh, .pagehead").forEach(h=>h.dataset.credit=credit); };
+    im.onload=()=>{ const s=document.documentElement.style;
+      s.setProperty("--ag-photo",`url("${src.replace(/"/g,"%22")}")`);
+      s.setProperty("--ag-credit",JSON.stringify(credit)); };
     im.src=src;
-  }
-
-  /* keep the headline and number boxes together; the district cards and top story follow them */
-  function arrange(){
-    const hero=document.getElementById("nowRoot"), tiles=document.querySelector(".home > .tiles");
-    if(!hero||!tiles) return;
-    /* one photo block holds the headline and the four numbers */
-    const block=document.createElement("div"); block.className="agh"; hero.before(block); block.append(hero,tiles);
-    let after=document.querySelector(".ag-after");
-    if(!after){ after=document.createElement("div"); after.className="ag-after"; block.after(after); }
-    const move=()=>{ const extra=[...hero.children].slice(1); if(extra.length){ after.replaceChildren(...extra); } else if(hero.querySelector(".now__card:not(.now--loading)")) after.replaceChildren(); };
-    new MutationObserver(()=>{ if(hero.children.length) move(); }).observe(hero,{childList:true});
-    move();
-  }
-
-  /* the red bar: the headline of the latest official update shown further down the page */
-  function bar(){
-    const upd=document.getElementById("updRoot"), main=document.getElementById("main"); if(!upd||!main) return;
-    const h=upd.querySelector("h2,h3"); if(!h) return;
-    let b=document.querySelector(".agb"); if(!b){ b=document.createElement("div"); b.className="agb"; main.prepend(b); }
-    b.innerHTML=`<div class="wrap"><b>${ne()?"आधिकारिक जानकारी":"Official update"}</b><a href="#updRoot">${esc(h.textContent.trim())}</a></div>`;
   }
 
   function justIn(){
@@ -58,8 +38,7 @@
   }
 
   function start(){
-    arrange();
-    [600,2500,7000].forEach(ms=>setTimeout(()=>{ strip(); photo(); bar(); },ms));
+    [600,2500,7000].forEach(ms=>setTimeout(()=>{ strip(); photo(); },ms));
     setTimeout(justIn,3500);
     setInterval(strip,60000);
   }
