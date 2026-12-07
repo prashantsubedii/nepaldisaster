@@ -6,7 +6,7 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
-- The status card on the home page shows a live map of every river station beside the headline, on a plain dark
+- The status card on the home page now shows a live map of every river station beside the headline, on a plain dark
   background instead of a photo. Grey text in dark mode is brighter.
 - August 2026 style on the current layout: a scrolling LIVE strip of headlines, capitals with a red marker in the
   menu, large capital headings, coloured edges on the live readings and a "Just in" card.
