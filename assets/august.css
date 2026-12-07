@@ -1,5 +1,6 @@
-/* PREVIEW: the August 2026 style on the live site's own layout. Nothing is moved or removed: same header, same
-   sections in the same order. Only colour, type and shape change. Switch off by removing the two tags in the HTML. */
+/* AUGUST STYLE (approved 8 Dec 2026, see DESIGN_RULES.md): the late-August 2026 look on the current layout.
+   Nothing is moved or removed; only colour, type and shape change, plus the LIVE strip, the river map in the
+   status card and the "Just in" card (assets/august.js). */
 :root{ --ag-ink:#0b0e14; --ag-ink-2:#151a23; --ag-red:#c8102e; --ag-line:rgba(255,255,255,.14); --ag-soft:rgba(255,255,255,.74); --ag-head:"Anek Latin","Anek Devanagari",system-ui,sans-serif; }
 
 /* 1. LIVE strip */

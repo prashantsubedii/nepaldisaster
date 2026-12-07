@@ -1,4 +1,5 @@
-/* PREVIEW: the moving parts of the August look (LIVE strip, river map in the status card, "Just in" card). It moves nothing on the page, fed by today's stories. */
+/* AUGUST STYLE: the LIVE strip of headlines, the river map in the status card and the "Just in" card, fed by the
+   same stories and readings as the rest of the page. It moves nothing on the page. */
 (function(){
   const ne=()=>typeof LANG!=="undefined"&&LANG==="ne";
   const stories=()=>{ try{ return _mediaStories().filter(g=>g.title&&g.url); }catch(e){ return []; } };
