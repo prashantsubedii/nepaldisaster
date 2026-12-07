@@ -1,41 +1,83 @@
 {
-  "at": 1796613433234,
+  "at": 1796655658048,
   "items": [
     {
-      "title": "Weather Forecast: Partial Influence of Western Low-Pressure System",
+      "title": "Devighat Flood Displaced Narratives",
       "source": "Ratopati English",
       "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/89804/chance-of-rain-and-snowfall-in-the-himalayan-region-windy-conditions-possible-in-some-places",
-      "date": "Mon, 07 Dec 2026 00:04:51 +0000",
-      "ts": 1796601891000,
-      "img": "https://npcdn.ratopati.com/media/news/cold-winter_6f9sp6fizp_vp12hwdLjs.webp",
+      "url": "http://english.ratopati.com/story/89853/the-house-built-with-qatars-sweat-has-been-destroyed-leaving-the-debt-piled-up",
+      "date": "Mon, 07 Dec 2026 12:15:00 +0000",
+      "ts": 1796645700000,
+      "img": "https://npcdn.ratopati.com/media/setting/banner-image_sPOGzj8QHe.jpg",
+      "tried": true
+    },
+    {
+      "title": "Nepal flood survivors wait for aid as winter sets in",
+      "source": "Al Jazeera",
+      "host": "aljazeera.com",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeVVoN3czUTZlNE9Rd1Nza2VyR3dPWVh1QjNxUElRUHo5TzAxcFNTbHJFRno1ZTY3cVRLdVo2VTI0RGdqMFFzZ3FlSmNvTHhDeWdBZklGSTBqVjk3UkpERmN0OG1yOGhtOW9jTm9tdnpuMjBDRTlPTmNwRFJOYkFMLXdKeXpRdGdCOHdtS25OWWVmNEtqWDM2dtIBngFBVV95cUxOQ0VicUNqX1hoX3hXN25wR2pmakFsV0ZDNG1DdlYzS0tiblBkWFFTYzljbkwwQk5UdUx3VzhvZ3ZrZzJodk9XaXZNNm04YV9lUlVLbWs4ZUdUVEl4OU05X2t1LU03U0JVM1dSYmxVN0M2ek5ycVIwbVRxTlZ1THpNcmVFMHdiMnVtdlJfbHc0RXlvTlQxdkNiR1o4YW9HZw?oc=5",
+      "date": "Mon, 07 Dec 2026 09:46:58 GMT",
+      "ts": 1796636818000
+    },
+    {
+      "title": "Nepal makes first DNA matches of August flood victims",
+      "source": "Edition.mv",
+      "host": "edition.mv",
+      "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5zSWVwOU9waVF3WmRHaTZidE8wN1RZZjVmNUk2QUxVQl9qa0g0ajFJV2ZyTnFhdXlYdjUxMjQxRnF6YTdW?oc=5",
+      "date": "Mon, 07 Dec 2026 08:25:13 GMT",
+      "ts": 1796631913000
+    },
+    {
+      "title": "‘We don’t need bags of rice’: Nepal returns remains of 10 flood victims after DNA identification as anger mounts",
+      "source": "The Independent",
+      "host": "independent.co.uk",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSHBlSlRxcV9PUVpsbkdHZ19UaUw4cXBIX25rWkM3TTZYUmFtWnR2bTV4UENJUmpCdEZFb2c2ejhmR1dSM2JXWk4tTjJKdHM5b1NjN29CX2M0SDVLTXNJcjdkdzNMN3FoNDVYdWx3RTlmUFBQemdJeUY2b2tTUjJNaC05eUpZd1FndmkzUmNVaXJxeklBTFNCOWtaV05zLTRHaGlic3NrNjZLcjQ?oc=5",
+      "date": "Mon, 07 Dec 2026 06:29:00 GMT",
+      "ts": 1796624940000
+    },
+    {
+      "title": "Experts urge rethink of infrastructure and settlement planning after Bhotekoshi disaster",
+      "source": "The Kathmandu Post",
+      "host": "kathmandupost.com",
+      "url": "https://kathmandupost.com/money/2026/12/07/experts-urge-rethink-of-infrastructure-and-settlement-planning-after-bhotekoshi-disaster",
+      "date": "Mon, 07 Dec 2026 06:00:00 GMT",
+      "ts": 1796623200000,
+      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/bigya071220260207061000x0-1796654234.jpg",
+      "tried": true
+    },
+    {
+      "title": "Flood victims' remains returned to families",
+      "source": "The Himalayan Times",
+      "host": "thehimalayantimes.com",
+      "url": "https://thehimalayantimes.com/nepal/flood-victims-remains-returned-to-families",
+      "date": "Mon, 07 Dec 2026 11:30:46 +0545",
+      "ts": 1796622346000,
+      "img": "https://thehimalayantimes.com/thehimalayantimes/uploads/images/2026/12/07/52157.jpg",
       "tried": true
     },
     {
       "title": "Nepal flood survivors seethe as aid lags 100 days after thousands killed",
-      "source": "Audacy",
-      "host": "audacy.com",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUFhtQWRRaTAxUG9VamNwQUVvNDhoc18wMHF2OWJkUnljMHZHOS11N3g1Mk5HMEZkUzFYXzVpX180MEl0REpvR01TS1I2UWVxYXlxWWJpZEFqTUxSUGJ3ak5Ea1VnTUVHWGQ4WGFieW8wZXk4cDBEZHFRUjhrMjBtN1c3RFVCV1RMWndHQ0dHQ1RRUm1DZW5mTWhIRmw2NVdDM1F3eGc0aDY?oc=5",
-      "date": "Sun, 06 Dec 2026 18:33:00 GMT",
-      "ts": 1796581980000
+      "source": "AP News",
+      "host": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNbm1zTEpDd0ZzZDlreUxvREljOTVhZUh0S214Z0V5d3NpWTVBd1ZIS3NUMmZ6X2g5clhIcmFJLTJXdnJUclRoYV83cU50SlZwaDR4bTRDMjVaSk9NMUxXdUdNN3FUWTBIc3hDUnlTQXdtR0RUSGVHUWV4TlhESTZGZFd5Rlp6U25kWGdSbTRuZldvWDhn?oc=5",
+      "date": "Mon, 07 Dec 2026 05:27:00 GMT",
+      "ts": 1796621220000
+    },
+    {
+      "title": "‘We don’t need bags of rice’: anger grows in Nepal over sluggish flood aid",
+      "source": "South China Morning Post",
+      "host": "scmp.com",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOU09xTmpoYlczc0VYWVk5Sk5TajUzaV81WXc4LU0xTU1hcVBwUVlXeEtweUVGNVczVUt2b1Rvbm1YUXRjeG9yZU52c05Nc3NuTHRldV94QWtzS3JqbWt6b1NJeTFsNjhPRGM4V2xscHVIMkRfZE1ISkp5ZXNQVG1Qdy1Dem1yUnpYc0JBWUtOd012ODRTRnI4cklPZGJQV1V5clRYWGZpdGh6UXZqcHNibWRBR3ZaZVhaU0xOZzVNaG14QTZaTWE3OW5WcERIQdIBzgFBVV95cUxQNHpOVmRmVmluMGVlNXJOLXI0bXpPajVBb1daWjAyS0dSZGxMUTZDUHpidmtEbFhsWWIyODhaSUtMSTMzMGNENkw5U3FKMm8zX3hWNDNpeUloTHlYdHBiSEVwR1I3UEx6ck5aMUJvaS1WTEJJeW1BcUFDT3hNUUZiRjdySEI2T2pLSnJCSlJ4eUJnVzItelZtSXRkSTItTDNxQXpFODhLT0t3dVFDamVxNmlOaXNvSW1NX0pRUXBvTGV1Nzl5alhnMDBuRkdvQQ?oc=5",
+      "date": "Mon, 07 Dec 2026 01:05:00 GMT",
+      "ts": 1796605500000
     },
     {
       "title": "AAPI Contributes $60,000 to Nepal Flood Relief Efforts",
       "source": "INDIA New England News",
       "host": "indianewengland.com",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPaWRLbnpvYjI3b053UjlxblRvNkY2WUd4cXlwVnJSdmNYdUxNUGp3N0hPci1KZGFpckludktvZ0RpS1pQWWNEOTJMbFcwQmROM0pJYmZka3BWREVHLVpGVnFkMjNsUTJ5UFREVV9paEVmZDZjSjkyckdBQWFqbFc3YnBuVHJNcjky?oc=5",
-      "date": "Sun, 06 Dec 2026 18:21:31 GMT",
-      "ts": 1796581291000
-    },
-    {
-      "title": "Body of Missing Boy Found in Marsyangdi River",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/89795/body-of-missing-person-found-after-9-days",
-      "date": "Sun, 06 Dec 2026 16:30:48 +0000",
-      "ts": 1796574648000,
-      "img": "https://npcdn.ratopati.com/media/news/tanahu-map_us5mlswuc2_MPGIzBN5w0.jpg",
-      "tried": true
+      "date": "Sun, 06 Dec 2026 18:21:32 GMT",
+      "ts": 1796581292000
     },
     {
       "title": "Nepal returns remains of 10 flood victims to families after DNA matches",
@@ -56,20 +98,12 @@
       "ts": 1796571342000
     },
     {
-      "title": "After Nepal’s flood closure, 2 Odisha families await final news about missing kin",
-      "source": "The Times of India",
-      "host": "timesofindia.indiatimes.com",
-      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPdzBmTFktbktacEFaRFkxYWZtWUJBMGEtZ0lodWJjLTJhQlZVY0MtMjdvRmxqdGhXb1NCdUNhMVdTaGd2aU9TYXFuMnRnZGxsZE5TQmdjejlqdkM1dU0tdF9rMGlZY3J1bmNoQnBwU0tkRTQyaHpHV1czZDNWbUtubUktc1N1LW4zV0RQc25fMjExYnBROHl6dkk4aU9NYnFRM2gyUUQwYVhRcFdrNVV6UXhSb2F5b1NYVmdlTGlzY0pmZ1VJV0xYOGJGbWp1VmRRdnhZYmlzamc1NUxOVXhEUWNPdjN4WEFWODBFdWZEZ9IB9AFBVV95cUxNN05Fa2trQi14Y0dtZkRuWW03MVk3d19zVzFkdUY4NGFCRGVLdXMxMUhNa0d4aGFFWUpFbDhGWEJDWDVPYlNFeS0xbTB3ZlBPYURBZmFUNkVpcUdJOHdpei13azZjSHljd3diUkQzR25zSV9CMEtrVll4ZHR4TThESmdoZWRqZXZFRnE2ZjBjTklKbDlqb1RnXzZnQVlzMkRkTjQ4QWxJeTZleG15Q2dxWHR5SjF1ZEZuMTk2YTgwNzhzOUtjYlFiZkFKZzFrc2J1TTdVM3FyMFpSN256MWF2MjZxNTQtX0EzYnZKdW5oNXpoaHF6?oc=5",
-      "date": "Sun, 06 Dec 2026 15:19:00 GMT",
-      "ts": 1796570340000
-    },
-    {
-      "title": "Families Of 54 Malaysians Missing In Nepal Disaster May Have To Wait Till January 2027 For Death Certs",
-      "source": "BusinessToday Malaysia",
-      "host": "businesstoday.com.my",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOSUtNREo4NFhwcHZXa2dEQjhqVzJHNjkyOTk3cXdUbnl3UFhCOWJqWGdDTWhWQTh4RHhiZFZFZi1RSnZSV2cxWGtRRk9welBhdlVxc1kzVEdLTlZpV3ZWQ1NzRDVfSlQ2RE14TndKd1lSNG5BUGlkZFhrb1VqQk5HZGlmc1pSdTVqaWRkb0xxcGwzS1pxQlpVQ3RHVHZlVkFrSTd5UEhoVTBObk5NeE4tMXV4RWtKc2ZoMjl6cDNpOUpEY2VnNFYyNTdpNDExN1BCZEIwQnFVLXJ3eGxQbXNjdA?oc=5",
-      "date": "Sun, 06 Dec 2026 14:50:14 GMT",
-      "ts": 1796568614000
+      "title": "Nepal starts handover of remains of 13 Tibet-Nepal flood victims to families after DNA test",
+      "source": "Times of Oman",
+      "host": "timesofoman.com",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdE53eUcteWwzdzQwcWdfR01vQWh2aUNBSGdrUE9JM20tVmdwcUVqbDhoRV9GQW54TGI5TU94N2w1ZExXWXkwTXRIZ0xWdEtlU0RXQU9xQUROb3JqMmxfWFJESDFFRUd3S3lMQVNUc1V5RmFXQnlscXNZRWx0WGhHOWRvMWt0by12NU5MZzhGRzFpRUFGRXNmSmw5TEhKck10MmhJemp5M2tyclpOQkR0dnBacFhVOVJpOXRPbDdnOXpnQ05OY1dyYU5B?oc=5",
+      "date": "Sun, 06 Dec 2026 11:41:00 GMT",
+      "ts": 1796557260000
     },
     {
       "title": "Nepal Flood",
@@ -80,42 +114,6 @@
       "ts": 1796556558000
     },
     {
-      "title": "Nepal begins handing over remains of 13 Tibet-Nepal flood victims after DNA tests",
-      "source": "شبكة تواصل الإخبارية",
-      "host": "twaslnews1.twaslnews.com",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5sVkhuRFdpcWxaTGU0bExzUndrakM0cTROdVc3ZjlNZURJWTJxRnctUEVyYXB4T1VwdXYzYXlWMlRWcXVUZjBlcTQ1STY5YzhiTHRN?oc=5",
-      "date": "Sun, 06 Dec 2026 11:13:27 GMT",
-      "ts": 1796555607000
-    },
-    {
-      "title": "Nepal starts handover of remains of 13 Tibet-Nepal flood victims to families after DNA test",
-      "source": "ANI News",
-      "host": "aninews.in",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQUUdtRjhHeFh4Y3pvazNaVDktUndyeXR6b3U2NXlsLU9mMGVLYVFCSHhqdGt1REVBalU0aThHWnA5d0tQYWxISDZZdzRKUmdzbi1walFLdVdMOFZlYWlmUGhDOUZLeVRNaE5JSXJKWXAyN1poTjFvUU1HNElZNmxnTmxHSU56ak9SME9WMjN3TkZQVTYyTGZocXE1ZXdtellGd21XbURoQlFiYi1lYzExcnpLLTR5VkpSY01uSkFpVDJRX3N3SFpZdnYxWEpveXE3M05UY25iaWM3NFEz?oc=5",
-      "date": "Sun, 06 Dec 2026 10:32:00 GMT",
-      "ts": 1796553120000
-    },
-    {
-      "title": "DNA tests identify 13 victims of Bhotekoshi floods, remains handed over to families",
-      "source": "Onlinekhabar English",
-      "host": "english.onlinekhabar.com",
-      "url": "https://english.onlinekhabar.com/dna-victims-bhotekoshi-floods-handed-families.html",
-      "date": "Sun, 06 Dec 2026 09:13:00 +0000",
-      "ts": 1796548380000,
-      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/death-body-rasuwa-flood-8-1024x500-1.jpg",
-      "tried": true
-    },
-    {
-      "title": "Technical study conducted in flood-affected areas of Dhaulagiri",
-      "source": "Onlinekhabar English",
-      "host": "english.onlinekhabar.com",
-      "url": "https://english.onlinekhabar.com/technical-study-conducted-in-flood-affected-areas-of-dhaulagiri.html",
-      "date": "Sun, 06 Dec 2026 08:10:15 +0000",
-      "ts": 1796544615000,
-      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/Kalingandaki-nadi-niyantran-1024x500-1.jpg",
-      "tried": true
-    },
-    {
       "title": "Death toll from attacks in central Nigeria rises to 80, local official says",
       "source": "The Kathmandu Post",
       "host": "kathmandupost.com",
@@ -123,16 +121,6 @@
       "date": "Sun, 06 Dec 2026 06:00:00 GMT",
       "ts": 1796536800000,
       "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2019/default/tkp-no-image-bnw.jpg",
-      "tried": true
-    },
-    {
-      "title": "Search for missing MH370 plane resumes, families say",
-      "source": "The Kathmandu Post",
-      "host": "kathmandupost.com",
-      "url": "https://kathmandupost.com/world/2026/12/06/search-for-missing-mh370-plane-resumes-families-say",
-      "date": "Sun, 06 Dec 2026 06:00:00 GMT",
-      "ts": 1796536800000,
-      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/world/20261206T062444Z1LYNXMPEMB502YRTROPTP4MALAYSIAAVIATIONMH370-1796543448.jpg",
       "tried": true
     },
     {
@@ -152,14 +140,6 @@
       "ts": 1796457600000
     },
     {
-      "title": "Nepal declares dead thousands missing since August floods",
-      "source": "GMA Network",
-      "host": "gmanetwork.com",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQV21hZTdKbGo1bkNjb09LMHdoZmpMR3pvLTRtNUdOSFlfSUpZYkdETVJYS2MyRkljRWR2SU85Vk1wanNGQkUzZjhYYlJveXFrZnRCSFRDT0s0ZTdFeFZlbnBTejEtbzRZZl9kdUxBUndSV21tQmtUMW9IR1VRSDBRellvUVhORF83STk3MmtCRERmSG9ySFFIZTluUmtfOWtER2x6aUt3LUtjOU8wa0cyVFA0ay15ODJIdmJtVENB0gHDAUFVX3lxTE1qbHh6N3hNVjQyWmxzYUE1Tm9Zb3pKWjN2anp4ZTdDZFVVWDIwNDc1amZZUEh6TmVvTExVd0dmRWVIZjhENmRCMFVtN1JiSUs5eXBNMXVUc0Z6U0JoYlhWaUU0WTFiZHYwZklHRWpqdlg3TTFKYy1ERkUxOHZVdHFBWk5TVmotZEQ2WF9TdjhlbHdZaktTM0F1Zmx2MTV4Tm9JQ09hSzhMVXRYWTZmU3dxbXF3cmJucmJsZE84eGl2NVNBNA?oc=5",
-      "date": "Fri, 04 Dec 2026 13:39:34 GMT",
-      "ts": 1796391574000
-    },
-    {
       "title": "Nepal’s Official Death Toll From Summer Floods Rises Past 5,000",
       "source": "The New York Times",
       "host": "nytimes.com",
@@ -174,14 +154,6 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9qcXNPN09vZWVQLUhYSFN0UEhLS01PNGVWRUlKRldBNGFTZ01wT3J6T2xpdjlFc0RjMFQza0ZPMlMxVnBuSnNvV1ZKWU1abl8xS2tCUzFFTUI?oc=5",
       "date": "Fri, 04 Dec 2026 11:37:49 GMT",
       "ts": 1796384269000
-    },
-    {
-      "title": "Nepal makes first DNA matches of August flood victims",
-      "source": "CNA",
-      "host": "channelnewsasia.com",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPU2FaT1dBSmpPcWw2NWZ6N1hCV1I3SkRMSGFfNFVJQjhwcVowZy1sOF82c1lJcGlZMkJiSEZiSEhCT1F4dS1tc0xtTzhkNGFidUg2V2IteFFXOXUxbkpSMnRzb1pNTTEyZHRGRTRSQUMwNE01aFdaLWppVXg0a0NSLUxB?oc=5",
-      "date": "Fri, 04 Dec 2026 06:52:38 GMT",
-      "ts": 1796367158000
     },
     {
       "title": "The survivor who still can't go home 100 days after Nepal flood",
@@ -206,14 +178,6 @@
       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOa241UlV2cG5hUkQ1UTVHSGJzNHRYTWktTG5VcjZROE1TT0NvYkMxNm1yRlhOdnhab1hIcmo0WFRnbVQ4bEtINHFqbFVjOWdMQU04OW9PdUU0MVRtOXFBZlg4RGVGRVdtS3d4MnJHbjFSUkZuQ1otNE5UU250WlI1MktsaUM4ckhzYkFMdW00VGNCdDFONHFsOUlZS0FqUHFCQW82bkg2U29LVUdTdjJSZnVzdW1WRjB1Yng5cV9aWWFnUDNIV01sUXVFcnB3QQ?oc=5",
       "date": "Thu, 03 Dec 2026 16:09:30 GMT",
       "ts": 1796314170000
-    },
-    {
-      "title": "Thousands missing after Nepal’s catastrophic August floods officially declared dead",
-      "source": "CNN",
-      "host": "cnn.com",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZEJIbWJwSzktczhmdDZrdmR6OW1NZXk1XzJweW10NjhOYnhESmpUNXZhRTFzZzBtVG5BV0FDbi1CMmxjdTl1WmdjRzJRbGNORm9wZ1luQjJJX1ZwMVJkNkkzdWxWUmNYZW1kdDhaN0xsUEM2aU9yNTllV2xIQmZ5Sg?oc=5",
-      "date": "Thu, 03 Dec 2026 14:55:58 GMT",
-      "ts": 1796309758000
     },
     {
       "title": "100 days after Nepal’s deadly deluge",
@@ -318,22 +282,52 @@
       "tried": true
     },
     {
-      "title": "WFP seeks $28 million for flood recovery as winter sets in",
-      "source": "The Himalayan Times",
-      "host": "thehimalayantimes.com",
-      "url": "https://thehimalayantimes.com/nepal/wfp-seeks-28-million-for-flood-recovery-as-winter-sets-in",
-      "date": "Tue, 24 Nov 2026 17:14:01 +0545",
-      "ts": 1795519741000,
-      "img": "https://thehimalayantimes.com/thehimalayantimes/uploads/images/2026/11/24/51969.jpg",
-      "tried": true
-    },
-    {
       "title": "India seizes Nepal flood crisis to rebuild influence as China gains ground",
       "source": "Reuters",
       "host": "reuters.com",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTnU2a1FSRUdHcUdRWFJ2anlnZU85a2paRkpEM29oZTdRbTlNWF8zc1R6cjlWYTBUU3BTTzVDRGczVl9IMjFFamdvRUVlVWpMNHBTTnBoc1VRLVcwb0ptTW5ZcUVqSWttZV9hYzBQMEVnN21USHp4MC1IVHZRSk9rV2ZocXZyUjJNZkstbDBxQm1CenRBYk5QTlJTbEF1WFpBZjlGOVF3NEJJckJlaEkzdTFPa2l1Z2c?oc=5",
       "date": "Tue, 24 Nov 2026 08:00:00 GMT",
       "ts": 1795507200000
+    },
+    {
+      "title": "India announces a $1.6 billion aid package for Nepal’s flood recovery",
+      "source": "AP News",
+      "host": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQNTNPcnhTTndtR0F1d3haak1ZZWNEajF5eTQtb3JlV25oNlJFZ2ZCbk9xQ0x4M2ZwVnFRRWVCY1lNd1lScWp2cjJxR2pvQzRqX1gzbEREZVlTS2E4b0MyQXFRd3NPSzRRVU1ka2NtZXFGbWRxa185SkwtOWRmcFRCaXBVeS1HdWhIWFE?oc=5",
+      "date": "Mon, 23 Nov 2026 08:00:00 GMT",
+      "ts": 1795420800000
+    },
+    {
+      "title": "These women are Nepal's unsung heroes: shattered by the floods yet helping survivors",
+      "source": "NPR",
+      "host": "npr.org",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQNms5N1NSR2ZHVE82NnZWV2NybWNEa29JREdRc09DUjlHb2lIMlp4d0Z3MWtDSTF4aUZDdEVFcjNLS0FjQkhCZmwwb1lBQnFxM0MxNG5DNVhNOVpuUTlGUVVFcVc5eHI3aEczcXFJWWZYNzFvbmdCR3dXU0kzUVhwbVh2eDRKc0k?oc=5",
+      "date": "Wed, 18 Nov 2026 08:00:00 GMT",
+      "ts": 1794988800000
+    },
+    {
+      "title": "Nepal Came to Climate Talks in Dire Need. It’s a Test for the World.",
+      "source": "The New York Times",
+      "host": "nytimes.com",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBhVjNBM0hjaU9xM0Myak93ZmRxcS1BbEVVUzloam42UmFBRHcxaUFabUY2cjFTOEh5OWtUY2R6OW9yYjhHMXVNNnJFenpLdmE4YTNsZVYtaHhkVWN0Y0pPNjA5UDBMOGJNdjRwS3p4dW90NHVMVHk3MHdVYXI?oc=5",
+      "date": "Wed, 18 Nov 2026 08:00:00 GMT",
+      "ts": 1794988800000
+    },
+    {
+      "title": "Nepal’s Deadliest Glacier Collapse Exposes Larger Risks",
+      "source": "Columbia University",
+      "host": "news.climate.columbia.edu",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNYVRxOVpNY2JCOEJzXzFsSGI0WWd5eU1aclFEei0tamVjVE5SbGptYTZoUWt1ZnF6a0ZKdlVaUzEzc0E4ZUtfTktkeC1vOGNMNkduaXFnQkowTG55X0RETG1iNDRicFIxbXoyWWFJQ2w3LTRHNGJ1Q3pGbU9CRHZsZXI2N25UaXp4THJhbEFycDZTd3VFeldYR2ItaWNaNFB6U2c?oc=5",
+      "date": "Tue, 17 Nov 2026 08:00:00 GMT",
+      "ts": 1794902400000
+    },
+    {
+      "title": "Flash Flood Warning in Nepal Came Far Too Late. How Could it be Improved?",
+      "source": "The Maritime Executive",
+      "host": "maritime-executive.com",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQW1PSFlfU3BlN3U1UlJjSnhkYlRpWTBRb0x3S3JFRC1rcVZYUHBoUFFTREgyX3l2WVA2bWl0eGs3UWxBTlVTdjZkbDhkaWt2QmtfOHZYNHk1UjdkcEtBdlp1QUl0dUtXSElPZUYzeWFHT1pFQUh1VUhLX3dEamM2ZXVKRDdIRkNwbkRlaUIyQ1pwQ2YxbTIwWmN3eXlFbmVTVTI3WmEwdE9SOWM2OEhLQmV3UQ?oc=5",
+      "date": "Sun, 15 Nov 2026 08:00:00 GMT",
+      "ts": 1794729600000
     },
     {
       "title": "UN aid operation underway in Nepal following fresh floods",
