@@ -1,4 +1,4 @@
-/* PREVIEW: the moving parts of the August look (LIVE strip, photo, "Just in" card). It moves nothing on the page, fed by today's stories. */
+/* PREVIEW: the moving parts of the August look (LIVE strip, river map in the status card, "Just in" card). It moves nothing on the page, fed by today's stories. */
 (function(){
   const ne=()=>typeof LANG!=="undefined"&&LANG==="ne";
   const stories=()=>{ try{ return _mediaStories().filter(g=>g.title&&g.url); }catch(e){ return []; } };
@@ -14,15 +14,28 @@
     bar.innerHTML=`<span class="agt__tag">LIVE</span><div class="agt__v"><div class="agt__run" style="--agt-s:${list.length*12}s">${one(false)}${one(true)}</div></div>`;
   }
 
-  function photo(){
-    const g=stories().find(x=>_okImg(x.img));
-    const src=g?safeUrl(g.img):"assets/topic/flood.jpg";
-    const credit=g?(ne()?"तस्बिर: ":"Photo: ")+outlet(g):(ne()?"संग्रह तस्बिर":"File photo");
-    const im=new Image();
-    im.onload=()=>{ const s=document.documentElement.style;
-      s.setProperty("--ag-photo",`url("${src.replace(/"/g,"%22")}")`);
-      s.setProperty("--ag-credit",JSON.stringify(credit)); };
-    im.src=src;
+  /* the picture in the status card: every river station on the outline of Nepal, from the same live feed */
+  function riverMap(){
+    const card=document.querySelector("#nowRoot .now__card");
+    if(!card||card.querySelector(".agm")||typeof LIVE_MON==="undefined"||!LIVE_MON||!LIVE_MON.rivers) return;
+    const it=(LIVE_MON.rivers.items||[]).filter(r=>isFinite(r.lat)&&isFinite(r.lng)); if(!it.length) return;
+    const st=r=>r.old?"old":r.status==="danger"?"danger":r.status==="warning"?"warning":"normal";
+    const look={old:["#8a93a3",1.7],normal:["#34d399",2],warning:["#fbbf24",4.6],danger:["#f87171",5.4]};
+    const order={old:0,normal:1,warning:2,danger:3};
+    const map=_pvMap(g=>it.slice().sort((a,b)=>order[st(a)]-order[st(b)]).map(r=>{ const [x,y]=g.px(r.lng,r.lat), [c,rad]=look[st(r)];
+      return `<circle cx="${x}" cy="${y}" r="${rad}" fill="${c}"${rad>3?' stroke="#fff" stroke-width="1"':""}/>`; }).join(""),"","xMidYMid");
+    if(!map) return;
+    const all=LIVE_MON.rivers.items, n={old:0,normal:0,warning:0,danger:0}; all.forEach(r=>n[st(r)]++);
+    const word=ne()?{normal:"सामान्य",warning:"चेतावनीमाथि",danger:"खतरामाथि",old:"रिपोर्ट छैन"}:{normal:"normal",warning:"above warning",danger:"above danger",old:"not reporting"};
+    const a=document.createElement("a"); a.className="agm"; a.href="alerts.html";
+    a.innerHTML=`${map}<span class="agm__k">${["normal","warning","danger","old"].map(k=>`<span><i style="background:${look[k][0]}"></i><b>${esc(toNepDigits(String(n[k])))}</b>${word[k]}</span>`).join("")}</span><span class="agm__s" style="display:block">${ne()?"नदी स्टेशन · DHM":"River stations · DHM"} · ${esc(_monAgo(LIVE_MON.rivers.at))}</span>`;
+    card.appendChild(a);
+  }
+
+  function watchCard(){
+    const hero=document.getElementById("nowRoot"); if(!hero) return;
+    new MutationObserver(riverMap).observe(hero,{childList:true});
+    [300,1500,4000,9000].forEach(ms=>setTimeout(riverMap,ms));
   }
 
   function justIn(){
@@ -38,7 +51,8 @@
   }
 
   function start(){
-    [600,2500,7000].forEach(ms=>setTimeout(()=>{ strip(); photo(); },ms));
+    [600,2500,7000].forEach(ms=>setTimeout(()=>{ strip(); },ms));
+    watchCard();
     setTimeout(justIn,3500);
     setInterval(strip,60000);
   }
