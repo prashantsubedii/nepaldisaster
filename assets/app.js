@@ -29,8 +29,8 @@
    runs after first paint and the page would visibly flash the wrong palette on
    every navigation. */
 const THEME_KEY = "nd_theme";
-/* Two choices only, light and dark (owner, 2026-12-01). Default is light
-   (owner, 2026-09-24). Anyone who had picked the old "follow my device" option
+/* Two choices only, light and dark (owner, 2026-12-01). Default is dark
+   (preview of 8 Dec 2026, to match the photo header; it was light from 2026-09-24). Anyone who had picked the old "follow my device" option
    keeps whatever their device shows today, saved as light or dark. */
 function systemPrefersDark(){
   return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
@@ -41,7 +41,7 @@ function storedTheme(){
     if(v==="light"||v==="dark") return v;
     if(v==="system"){ const m=systemPrefersDark()?"dark":"light"; localStorage.setItem(THEME_KEY,m); return m; }
   }catch(e){}
-  return "light";
+  return "dark";
 }
 function applyTheme(){
   const cur = storedTheme();
@@ -1040,7 +1040,7 @@ function renderEvent(){
     if(hero) hero.classList.add("hero--ok");
   }else{
     $$("[data-eas]").forEach(e=>e.textContent=RAINWARN_STALE
-      ? t("eas.recent")+" · "+TL(RAINWARN.title)+" — "+toNepDigits(RAINWARN.window)
+      ? TL(RAINWARN.title)+" — "+toNepDigits(RAINWARN.window)
       : TL(EVENT.strip||EVENT.eas));
     $$("[data-event-title]").forEach(e=>e.textContent=TL(EVENT.title));
     $$("[data-event-region]").forEach(e=>e.textContent=TL(EVENT.region));
@@ -2404,9 +2404,9 @@ function _renderHomeTiles(S){
   if(M && M.quakes && M.quakes.items && M.quakes.items.length){
     const q=M.quakes.items[0];
     html+=tile("alerts.html#monitorRoot",t("home.tile.eq"),
-      `${n(q.mag.toFixed(1))} <small>ML</small>`,"eq",
+      `${n(q.mag.toFixed(1))} <small>${M.quakes.backup?"M":"ML"}</small>`,"eq",
       q.place+" · "+_monDate(q.t)+" · "+_monAgo(q.t),
-      "NSC · "+t("home.tile.eq.note"),
+      (M.quakes.backup?"EMSC":"NSC")+" · "+t("home.tile.eq.note"),
       isFinite(q.lat)&&isFinite(q.lng)?_pvMap(g=>{ const [x,y]=g.px(q.lng,q.lat), r=(4+q.mag*2.2).toFixed(1);
         return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--eq)" fill-opacity=".18" stroke="var(--eq)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--eq)"/>`; },"pv--tile","xMidYMid"):"");
   } else html+=wait(t("home.tile.eq"));
