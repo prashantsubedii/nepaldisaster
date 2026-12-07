@@ -6,6 +6,9 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- August 2026 style on the current layout: a scrolling LIVE strip of headlines, capitals with a red marker in the
+  menu, a photo behind the status card and page headings, coloured edges on the live readings and a "Just in" card.
+  No section was moved or removed.
 - The site now opens in dark mode unless you have chosen light; the sun and moon button still switches.
 - Earthquakes show again. The Nepal earthquake centre's website is serving a security certificate for a different
   host, so it cannot be read safely. While that lasts, the figures come from the European-Mediterranean Seismological
