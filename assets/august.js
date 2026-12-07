@@ -15,12 +15,12 @@
   }
 
   function photo(){
-    const hero=document.getElementById("nowRoot"); if(!hero) return;
     const g=stories().find(x=>_okImg(x.img));
     const src=g?safeUrl(g.img):"assets/topic/flood.jpg";
     const credit=g?(ne()?"तस्बिर: ":"Photo with the latest story: ")+outlet(g):(ne()?"संग्रह तस्बिर":"File photo");
     const im=new Image();
-    im.onload=()=>{ hero.style.setProperty("--ag-photo",`url("${src.replace(/"/g,"%22")}")`); hero.dataset.credit=credit; };
+    im.onload=()=>{ document.documentElement.style.setProperty("--ag-photo",`url("${src.replace(/"/g,"%22")}")`);
+      document.querySelectorAll(".agh, .pagehead").forEach(h=>h.dataset.credit=credit); };
     im.src=src;
   }
 
@@ -28,8 +28,10 @@
   function arrange(){
     const hero=document.getElementById("nowRoot"), tiles=document.querySelector(".home > .tiles");
     if(!hero||!tiles) return;
+    /* one photo block holds the headline and the four numbers */
+    const block=document.createElement("div"); block.className="agh"; hero.before(block); block.append(hero,tiles);
     let after=document.querySelector(".ag-after");
-    if(!after){ after=document.createElement("div"); after.className="ag-after"; tiles.after(after); }
+    if(!after){ after=document.createElement("div"); after.className="ag-after"; block.after(after); }
     const move=()=>{ const extra=[...hero.children].slice(1); if(extra.length){ after.replaceChildren(...extra); } else if(hero.querySelector(".now__card:not(.now--loading)")) after.replaceChildren(); };
     new MutationObserver(()=>{ if(hero.children.length) move(); }).observe(hero,{childList:true});
     move();
