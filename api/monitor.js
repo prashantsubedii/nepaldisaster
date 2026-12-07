@@ -2,7 +2,7 @@
 /* GET /api/monitor → live river stations, rain stations and recent earthquakes.
 
    rivers, rain: every DHM station via the BIPAD Portal (NDRRMA)
-   quakes:       the National Earthquake Monitoring & Research Centre table
+   quakes:       the National Earthquake Monitoring & Research Centre table; EMSC if that cannot be read
 
    Each source is cached on its own in KV, so one slow or failing source never
    blanks the others. A failing source falls back to its last good copy, which
@@ -50,9 +50,17 @@ const SOURCES = {
     key: 'cache:monitor:quakes:v1',
     name: 'National Earthquake Monitoring & Research Centre',
     async load() {
-      const r = await fetch(M.NSC_HOME, { headers: HTML_UA, signal: AbortSignal.timeout(25000) });
-      if (!r.ok) throw new Error('nsc ' + r.status);
-      return M.parseNSC(await r.text());
+      try {
+        const r = await fetch(M.NSC_HOME, { headers: HTML_UA, signal: AbortSignal.timeout(8000) });
+        if (!r.ok) throw new Error('nsc ' + r.status);
+        const items = M.parseNSC(await r.text());
+        if (items.length) return items;
+      } catch (_) { /* the Nepal centre is unreachable: use the backup below */ }
+      const b = await fetch(M.EMSC_URL, { headers: JSON_UA, signal: AbortSignal.timeout(15000) });
+      if (!b.ok) throw new Error('emsc ' + b.status);
+      const items = M.parseEMSC(await b.json());
+      items.backup = 'EMSC (backup: the Nepal centre cannot be reached)';
+      return items;
     }
   }
 };
@@ -67,7 +75,8 @@ async function getSource(id, now, refresh) {
     const items = await s.load(now);
     // An empty result from a source that normally has rows is a fault, not an all-clear.
     if (!items.length) throw new Error('empty');
-    const fresh = { at: now, source: s.name, items };
+    const fresh = { at: now, source: items.backup || s.name, items };
+    if (items.backup) fresh.backup = true;
     try { await cmd(['SET', s.key, JSON.stringify(fresh), 'EX', String(KEEP)]); } catch (_) {}
     return fresh;
   } catch (e) {
