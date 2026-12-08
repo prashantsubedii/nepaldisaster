@@ -1,0 +1,93 @@
+/* AUGUST STYLE (approved 8 Dec 2026, see DESIGN_RULES.md): the late-August 2026 look on the current layout.
+   Nothing is moved or removed; only colour, type and shape change, plus the LIVE strip, the river map in the
+   status card and the "Just in" card (assets/august.js). */
+:root{ --ag-ink:#0b0e14; --ag-ink-2:#151a23; --ag-red:#c8102e; --ag-line:rgba(255,255,255,.14); --ag-soft:rgba(255,255,255,.74); --ag-head:"Anek Latin","Anek Devanagari",system-ui,sans-serif; }
+
+/* 1. LIVE strip */
+.agt{ display:flex; align-items:stretch; background:var(--ag-ink); color:var(--ag-soft); font:500 .8125rem/1 "IBM Plex Mono",monospace; height:36px; overflow:hidden; }
+.agt__tag{ flex:none; display:flex; align-items:center; padding:0 14px; background:var(--ag-red); color:#fff; font-weight:700; letter-spacing:.08em; }
+.agt__v{ flex:1; min-width:0; overflow:hidden; display:flex; align-items:center; }
+.agt__run{ display:flex; flex:none; width:max-content; white-space:nowrap; animation:agrun var(--agt-s,90s) linear infinite; }
+.agt__run a{ flex:none; color:inherit; text-decoration:none; padding:0 22px; line-height:36px; }
+.agt__run a b{ color:#fff; margin-right:8px; font-weight:700; }
+.agt:hover .agt__run, .agt:focus-within .agt__run{ animation-play-state:paused; }
+@keyframes agrun{ to{ transform:translateX(-50%); } }
+@media (prefers-reduced-motion:reduce){ .agt__run{ animation:none; } .agt__v{ overflow-x:auto; } }
+
+/* 2. header: same single row, with the August capitals and red pill */
+@media (min-width:1000px){
+  .hx .hx__nav{ align-items:center; }
+  .hx .hx__nav a, .hx .hx__nav button{ min-height:36px; padding:0 14px; border:0; border-radius:999px; text-transform:uppercase; font-weight:700; font-size:.8125rem; letter-spacing:.04em; }
+  .hx .hx__nav a[aria-current="page"]{ background:var(--ag-red); color:#fff; }
+  .hx .hx__nav a::after, .hx .hx__nav button::after{ display:none !important; }
+}
+html[lang="ne"] .hx .hx__nav a, html[lang="ne"] .hx .hx__nav button{ text-transform:none; letter-spacing:0; }
+
+/* 3. the event strip, in August red */
+.eas, .eas *{ color:#fff !important; }
+.eas, .eas .wrap, .eas__label{ background:var(--ag-red) !important; }
+.eas__label{ text-transform:uppercase; letter-spacing:.14em; font-weight:700; }
+
+/* 4. the status card and page headings: solid dark, no photo behind words (text over a busy picture is hard to
+      read). The card's picture is a live map of every river station, so it shows what the headline says. */
+:root[data-theme="dark"]{ --ink:#F3F5F8; --ink-2:#E1E5EB; --muted:#BDC4CE; --faint:#A3ACB8; }
+.now__card, .now__card.now--calm{ --ag-state:#34d399; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); grid-template-rows:repeat(4,auto) 1fr; column-gap:32px; row-gap:0; align-content:center; align-items:start; padding:28px 32px !important; background:var(--ag-ink-2) !important; color:#fff; border:1px solid var(--ag-line) !important; border-top:4px solid var(--ag-state) !important; border-radius:16px; }
+.now__card.now--warning{ --ag-state:#fbbf24; } .now__card.now--danger{ --ag-state:#f87171; }
+.now__card.now--unknown, .now__card.now--loading{ --ag-state:#8a93a3; }
+.now__card > :not(.agm), .now__card.now--calm > :not(.agm){ grid-column:1; grid-row:auto; }
+.now__eye, .now__eye *{ color:#BDC4CE !important; text-transform:uppercase; letter-spacing:.12em; font-weight:700; font-size:.8125rem; }
+.now__head, .now--calm .now__head{ display:flex; align-items:flex-start; gap:14px; margin:14px 0 12px; }
+.now__icon{ flex:none; margin-top:6px; }
+.now__h, .now--calm .now__h{ margin:0; font-family:var(--ag-head); font-stretch:125%; font-weight:800 !important; text-transform:uppercase; letter-spacing:-.005em; line-height:1.08; font-size:clamp(1.875rem,3.4vw,2.75rem) !important; color:#fff !important; text-wrap:balance; }
+.now__p, .now--calm .now__p{ margin:0; font-size:1.0625rem !important; line-height:1.6; color:#E1E5EB !important; max-width:56ch; }
+.now__cta, .now__card.now--calm .now__cta{ display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; align-self:start; }
+.now__card .btn{ min-height:46px; padding-inline:22px; border-radius:999px; text-transform:uppercase; letter-spacing:.04em; font-weight:700; font-size:.8125rem; background:transparent !important; border:1.5px solid rgba(255,255,255,.45) !important; color:#fff !important; justify-content:center; text-align:center; }
+.now__card .now__cta .btn:last-child{ background:var(--ag-red) !important; border-color:var(--ag-red) !important; }
+.agm{ grid-column:2; grid-row:1 / -1; align-self:center; min-width:0; display:block; color:#fff; text-decoration:none; }
+.agm .pv{ display:block; margin:0; }
+.agm .pv svg{ display:block; width:100%; height:auto; max-height:230px; }
+.agm .pv__land{ fill:#232a37; stroke:#58637a; stroke-width:.8; }
+.agm__k{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 18px; margin:10px 0 0; font-size:.875rem; color:#E1E5EB; }
+.agm__k b{ font:700 1rem "IBM Plex Mono",monospace; color:#fff; margin-right:4px; }
+.agm__k i{ display:inline-block; width:9px; height:9px; margin-right:6px; border-radius:50%; }
+.agm__s{ margin:6px 0 0; text-align:center; font-size:.75rem; color:#BDC4CE; }
+@media (max-width:860px){
+  .now__card, .now__card.now--calm{ grid-template-columns:minmax(0,1fr); grid-template-rows:none; padding:20px 18px !important; }
+  .agm{ grid-column:1; grid-row:auto; margin-top:20px; }
+  .now__cta, .now__card.now--calm .now__cta{ display:grid; grid-template-columns:1fr 1fr; }
+}
+.pagehead{ background:var(--ag-ink-2) !important; color:#fff; border:0; border-bottom:1px solid var(--ag-line); }
+.pagehead .eyebrow{ color:#BDC4CE !important; text-transform:uppercase !important; letter-spacing:.12em !important; font-weight:700; font-size:.8125rem; }
+.pagehead h1{ font-family:var(--ag-head); font-stretch:125%; font-weight:800 !important; text-transform:uppercase; letter-spacing:-.005em !important; line-height:1.08; font-size:clamp(1.875rem,4vw,2.75rem) !important; color:#fff !important; }
+.pagehead p{ color:#E1E5EB !important; font-size:1.0625rem; line-height:1.6; }
+html[lang="ne"] .now__h, html[lang="ne"] .pagehead h1{ text-transform:none; line-height:1.35; }
+
+/* 5. the four readings stay where they are, with the August coloured edge */
+.home .tile{ border-radius:14px; border-left:4px solid var(--ag-edge,#8a93a3) !important; }
+.home .tile--normal{ --ag-edge:#34d399; } .home .tile--warning{ --ag-edge:#fbbf24; }
+.home .tile--danger{ --ag-edge:#f87171; } .home .tile--rain{ --ag-edge:#60a5fa; }
+.home .tile:nth-child(3){ --ag-edge:#c084fc; } .home .tile:nth-child(4){ --ag-edge:#f87171; }
+.home .tile__l{ text-transform:uppercase; letter-spacing:.08em; font-weight:700; font-size:.75rem; }
+.home .tile__v{ font-family:"IBM Plex Mono",monospace; font-weight:700; }
+
+/* the same shapes on every page */
+.btn, .relief__actions a, main .btn--sm{ border-radius:999px !important; }
+.rescue__kpi, .stats-glance > *, .sglance > *{ border-radius:14px !important; border-left:4px solid var(--rule-2) !important; }
+.trv-sec section{ padding:0 !important; margin:0 !important; }
+.trv-sec{ padding-bottom:0 !important; }
+.trv-sec + section{ padding-top:16px !important; }
+.trv-sec #trvRoute{ width:100%; max-width:420px; min-height:44px; padding:0 12px; border:1px solid var(--rule-2); border-radius:10px; background:var(--paper-2); color:var(--ink); font-size:1rem; display:block; margin:4px 0 12px; }
+
+/* 6. "Just in" card */
+.agj{ position:fixed; right:20px; bottom:20px; z-index:60; width:min(380px,calc(100vw - 24px)); background:var(--paper-2); color:var(--ink); border:1px solid var(--rule); border-top:4px solid var(--ag-red); border-radius:16px; padding:16px 18px; box-shadow:0 18px 40px rgba(0,0,0,.28); animation:agin .26s ease-out; }
+@keyframes agin{ from{ transform:translateY(24px); opacity:0; } }
+.agj__top{ display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.75rem; color:var(--muted); }
+.agj__tag{ background:var(--ag-red); color:#fff; border-radius:999px; padding:3px 10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.agj__x{ margin-left:auto; width:44px; height:44px; margin-block:-12px; margin-right:-12px; border:0; background:none; color:var(--muted); font-size:1.5rem; cursor:pointer; }
+.agj__t{ margin:0 0 6px; font-size:1.125rem; font-weight:700; line-height:1.3; }
+.agj__s{ margin:0 0 12px; font-size:.75rem; color:var(--muted); }
+.agj__a{ display:flex; gap:8px; flex-wrap:wrap; }
+.agj__a a{ min-height:40px; display:inline-flex; align-items:center; padding:0 16px; border-radius:999px; border:1px solid var(--rule-2); color:var(--ink); text-decoration:none; font-size:.8125rem; font-weight:700; }
+.agj__a a:first-child{ background:var(--ag-red); border-color:var(--ag-red); color:#fff; }
+@media (max-width:999px){ .agj{ right:12px; left:12px; width:auto; bottom:76px; } .agj__t{ font-size:1rem; } }
+@media (prefers-reduced-motion:reduce){ .agj{ animation:none; } }

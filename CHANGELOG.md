@@ -6,6 +6,16 @@ Notable changes to NepalDisaster.com, newest first. The format follows
 
 ## Unreleased
 
+- The status card on the home page now shows a live map of every river station beside the headline, on a plain dark
+  background instead of a photo. Grey text in dark mode is brighter.
+- August 2026 style on the current layout: a scrolling LIVE strip of headlines, capitals with a red marker in the
+  menu, large capital headings, coloured edges on the live readings and a "Just in" card.
+  No section was moved or removed.
+- The site now opens in dark mode unless you have chosen light; the sun and moon button still switches.
+- Earthquakes show again. The Nepal earthquake centre's website is serving a security certificate for a different
+  host, so it cannot be read safely. While that lasts, the figures come from the European-Mediterranean Seismological
+  Centre (EMSC), limited to events inside Nepal, named by district and labelled as a backup source.
+- The top strip no longer says "Recent event" twice.
 - New page, Safety guides (/prepare), linked from More: what to do in an earthquake (drop, cover, hold on, with
   pictures, and what to do in bed, outdoors, in a vehicle or a wheelchair), the warning signs of a landslide, how to
   stay safe in a flood, a go-bag checklist that remembers ticks on the phone, and the national emergency numbers. In

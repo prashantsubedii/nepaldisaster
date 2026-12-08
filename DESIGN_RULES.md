@@ -11,6 +11,20 @@ that file enforces this document over the earlier parts. The table of contents
 at the top of the stylesheet lists every part; order matters, so add a change
 to the last part that already styles that component.
 
+## August style (approved 8 Dec 2026)
+
+Readers said the 1 December look was too much like any other website and remembered the late-August one. The
+August style sits on top of the current layout (`assets/august.css`, `assets/august.js`). Where it and the rules
+below disagree, these exceptions win; everything else below still applies.
+
+- **Dark is the default theme.** The sun and moon button still switches, and a saved choice is kept.
+- **Capitals** on the menu, page headings, the status card headline and small labels, in English only.
+- **Coloured top or left edge** on the status card and the four live readings. The words still state the status.
+- **A moving LIVE strip** of headlines. It pauses on hover and keyboard focus and stands still with reduced motion.
+- **A "Just in" card**, once per visit until closed, never shown during a danger warning.
+- **No photo behind words.** The status card shows a live river map beside the text.
+- Grey text in dark mode uses the brighter values in `august.css`.
+
 ## Never
 
 - **Raw hex colours outside a token definition.** Add a `--token` and use it. Leaflet marker colours in `app.js` are the only exception, because the map draws them as SVG attributes.
