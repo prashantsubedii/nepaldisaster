@@ -2,13 +2,15 @@
 
 ## Pages only (no live data)
 
-Any static file server works. From the repository root:
+From the repository root:
 
 ```bash
-python3 -m http.server 8000
+python3 tools/serve.py 8000
 ```
 
-Open http://localhost:8000/index.html. Calls to `/api/*` fail, so live panels show their
+Open http://localhost:8000/. Pages link to clean addresses such as `/alerts` (the address Google
+indexes), so use `tools/serve.py`, which maps `/alerts` to `alerts.html` the way Vercel does. A plain
+`python3 -m http.server` opens the pages but not the links between them. Calls to `/api/*` fail, so live panels show their
 loading or "last heard" states. That is enough for layout, text and translation work.
 
 ## Pages and server functions

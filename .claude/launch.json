@@ -5,8 +5,7 @@
       "name": "static",
       "runtimeExecutable": "python",
       "runtimeArgs": [
-        "-m",
-        "http.server",
+        "tools/serve.py",
         "4321"
       ],
       "port": 4321
