@@ -1,6 +1,16 @@
 {
-  "at": 1796747553577,
+  "at": 1796783322597,
   "items": [
+    {
+      "title": "Weather Forecast: Partial Influence of Western Low Pressure System",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/90086/partial-impact-of-western-low-pressure-system-light-rain-and-snowfall-likely-in-these-three-provinces-today",
+      "date": "Wed, 09 Dec 2026 00:42:48 +0000",
+      "ts": 1796776968000,
+      "img": "https://npcdn.ratopati.com/media/news/himpat-mustang-1_yFdLjlyqe1.webp",
+      "tried": true
+    },
     {
       "title": "India waiting for names of missing nationals declared dead following Nepal floods: Randhir Jaiswal",
       "source": "Deccan Herald",
@@ -50,6 +60,14 @@
       "tried": true
     },
     {
+      "title": "Why Nepal Flood Aid Vanishes After 100 Days And Leaves Famil",
+      "source": "ИФЗ РАН",
+      "host": "geosirius.ifz.ru",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE93eHY1MV9GcnhvTk1IdWpQX2pNNHEyYkNoVFZsUzhuQ3R5YzF5QXZVUzRoX3ZSOURKMERIdjI3M2ludURPV196cDFqTEpSejVzLS1iXzJ2WjBlaGZmcEdKcmlPTVhQMnNvaGRvSWdFdHdOc08tVk1CYXEyUzd4aU0?oc=5",
+      "date": "Mon, 07 Dec 2026 12:05:55 GMT",
+      "ts": 1796645155000
+    },
+    {
       "title": "Nepal flood survivors wait for aid as winter sets in",
       "source": "Al Jazeera",
       "host": "aljazeera.com",
@@ -74,16 +92,6 @@
       "ts": 1796624940000
     },
     {
-      "title": "Experts urge rethink of infrastructure and settlement planning after Bhotekoshi disaster",
-      "source": "The Kathmandu Post",
-      "host": "kathmandupost.com",
-      "url": "https://kathmandupost.com/money/2026/12/07/experts-urge-rethink-of-infrastructure-and-settlement-planning-after-bhotekoshi-disaster",
-      "date": "Mon, 07 Dec 2026 06:00:00 GMT",
-      "ts": 1796623200000,
-      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/bigya071220260207061000x0-1796654234.jpg",
-      "tried": true
-    },
-    {
       "title": "Flood victims' remains returned to families",
       "source": "The Himalayan Times",
       "host": "thehimalayantimes.com",
@@ -95,11 +103,11 @@
     },
     {
       "title": "Nepal flood survivors seethe as aid lags 100 days after thousands killed",
-      "source": "AP News",
-      "host": "apnews.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNbm1zTEpDd0ZzZDlreUxvREljOTVhZUh0S214Z0V5d3NpWTVBd1ZIS3NUMmZ6X2g5clhIcmFJLTJXdnJUclRoYV83cU50SlZwaDR4bTRDMjVaSk9NMUxXdUdNN3FUWTBIc3hDUnlTQXdtR0RUSGVHUWV4TlhESTZGZFd5Rlp6U25kWGdSbTRuZldvWDhn?oc=5",
-      "date": "Mon, 07 Dec 2026 05:27:00 GMT",
-      "ts": 1796621220000
+      "source": "The Sun Chronicle",
+      "host": "thesunchronicle.com",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNWVZNYzhzaFEwZUNpeGRqMVlsX1dFSVlHN2w5V1IyeVJuSW1Ja0NvS19IYmdwOEhmT0V3VF9LbndRRWViWFFSVmktNHlvd2M4SU5GYXJ4ZEg1eWRVanpUUmRxNTgySEV0QjNlMkkxbi1kM3hSaDZzWkFKWTFua2lxTXYtMW0xUU5jSXJzTm9CaHFHWndZSUNLUzVEQXkydEV3QU9LckFMMzh1OEgxb3d4WTZDbXVnQ19IU3pQU1dqOUF4U2NUbFUySWgwaHMySnI1aFpTNzl6S2lWN1VnNDdBSk5mUnZESGxZQXQwSHJaelYyOUVuMS11VTU4a0dKaGI4clE?oc=5",
+      "date": "Mon, 07 Dec 2026 05:27:57 GMT",
+      "ts": 1796621277000
     },
     {
       "title": "‘We don’t need bags of rice’: anger grows in Nepal over sluggish flood aid",
@@ -118,12 +126,12 @@
       "ts": 1796556558000
     },
     {
-      "title": "Nepal flood survivors struggle to rebuild 100 days after disaster | Daily Sabah",
-      "source": "Daily Sabah",
-      "host": "dailysabah.com",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVjBVeUo0bVB0STZmRkNLazNabFpkaTJsQ2wxZnRNZG1TQkt4SzdBcHppUGRpbDZ0NWtXa2xrOERnWXJ4RE0xNW9MZzJlMVJnRHFqY3pNeXl4VWUwTGVWU1RNYzBHNmlCVk0wa1N5V1QxTmRsTElSd3FOcHpNWHU0SF92QjNGNjQzTTZpTUhfLVpuUUJEWlBZVnNCZlViY2preDdlMmVLdjZ3ZExpdDNhNdIBtgFBVV95cUxOMlR5Nmd1OW50NXd4QXBnZVBmV0xwSDdpNVJZaWNBWExXSjRrd2JqRmFjcDFjUWpVVVYtLUJNSVdDTkZSOHVrNXlnWnQ2ZlJDZ1dtTjNlZUtFeGQwcWZnV2hYNm1DNWgwbmN2Ml93ZlJYZU1pOXZwdmhZMnFGTHJuN2lVYlRsNjJMRUt4Qnd3c2NyT0VOYnV1czJWdjRHcUIwem1yd2UzaDJ1NUFQY2ltVWhhN1duQQ?oc=5",
-      "date": "Sat, 05 Dec 2026 12:53:00 GMT",
-      "ts": 1796475180000
+      "title": "Nepal flood survivors await aid 100 days after disaster killed thousands",
+      "source": "The Times of India",
+      "host": "timesofindia.indiatimes.com",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQN284Q1NrOG9leXczeWlBRzdhWk5GWm1WUkVaLVFGdEZCcmx0SEN0UkNta2dwYVVrbmVodHYtZ2RZcEJmM0NVMFpodk93ZFA3OHlFaUtwODU3enk5WjJSMFVtVnhTNk5JOF8zLURFQkcyd1lNMzE2YjZ0aThMLWU5SkwzdzFkUDJaQmdzMm1TS1ZwY3gzUnprM3VMNC1wNzB6Y29FNFV1dHJLQWZZT2Z0RWVoLXF5aUh4Q2tFTVg5SzE0TTRSQjdoc2Vwdm5XZksxN1ZmQnAxT2ZBTTV2MHJVS3pYM3dNd9IB6wFBVV95cUxNNVdjTFJRbjM4YlhmREFlWnUxVThEX182UnJQaDBFdjdzNmp1Nm1RSHZFbGNMMjNrclVhTjJvRnRLM1EwZ2l3V0dFRE9mWVVyMTh5QV9VLXdCeTBIQ1R6ODRWWll5WlFUbXZRb0lIMnF5dmMxU09JTnRmZHp5SW1YaTVaSy1oajRIelNYMC0zTnpNMUNBMFlxeW5HWTAxdWFYeGF4RGdKbS1kLThLMWpNeGk3LTZiNllIalRqbm5DazkxSmdLTlNzSXZGb285U1dBMDRJeERWaW13dFNENE40RU9vSi11ZTVDQjgw?oc=5",
+      "date": "Sat, 05 Dec 2026 14:44:00 GMT",
+      "ts": 1796481840000
     },
     {
       "title": "‘A flood without rain?’: A Nepal survivor on the ’tsunami’ that swept her home and livelihood away | Climate crisis",
@@ -222,6 +230,14 @@
       "tried": true
     },
     {
+      "title": "After the flood, Nepal feared a visitor drought. The pull of the mountains is stronger than the fear of their fury",
+      "source": "CNN",
+      "host": "cnn.com",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQY1hOLWdyTnFoQWZpMU5aUUZtZ3dXbFM4M2UycnlRdVNUN1p4VGhUa0Q4WGU0X3g2a2ZULUFyMUQ2d240LVptMGtJdVdVbEpZVG0wZEU2RGFacldGU1VvSXpqNk1QM1EtWnFablJ6RUo3bjAybWhJNlotTS1ZZDNEZzZsVDhnbDdURFE?oc=5",
+      "date": "Sat, 28 Nov 2026 08:00:00 GMT",
+      "ts": 1795852800000
+    },
+    {
       "title": "After the flood, Nepal feared a visitor drought. Turns out the pull of the mountains is stronger than the fear of their fury",
       "source": "CNN",
       "host": "cnn.com",
@@ -252,14 +268,6 @@
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNnpOU01MUFdtTC0tNVFqcDhrX3FRdGlZLVhpa1J5RTBWZDBMeHdzOWdxSktnaURZcW15MEhka1NUTm1zY3QzajFjdW1PM04tOE03OXlEVGFDbFAtWWJSRjcyVWZkZ0NQSWZTNGZhUGtHc2lJWEMxeXRDVm5DWUNBMU5GbUVEU3lXQXR3TlVIaUprQQ?oc=5",
       "date": "Wed, 25 Nov 2026 17:17:33 GMT",
       "ts": 1795627053000
-    },
-    {
-      "title": "India seizes Nepal flood crisis to rebuild influence as China gains ground",
-      "source": "Reuters",
-      "host": "reuters.com",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTnU2a1FSRUdHcUdRWFJ2anlnZU85a2paRkpEM29oZTdRbTlNWF8zc1R6cjlWYTBUU3BTTzVDRGczVl9IMjFFamdvRUVlVWpMNHBTTnBoc1VRLVcwb0ptTW5ZcUVqSWttZV9hYzBQMEVnN21USHp4MC1IVHZRSk9rV2ZocXZyUjJNZkstbDBxQm1CenRBYk5QTlJTbEF1WFpBZjlGOVF3NEJJckJlaEkzdTFPa2l1Z2c?oc=5",
-      "date": "Tue, 24 Nov 2026 08:00:00 GMT",
-      "ts": 1795507200000
     },
     {
       "title": "India announces a $1.6 billion aid package for Nepal’s flood recovery",
@@ -303,19 +311,11 @@
     },
     {
       "title": "Nepal’s Deadliest Glacier Collapse Exposes Larger Risks",
-      "source": "Columbia University",
+      "source": "State of the Planet",
       "host": "news.climate.columbia.edu",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNYVRxOVpNY2JCOEJzXzFsSGI0WWd5eU1aclFEei0tamVjVE5SbGptYTZoUWt1ZnF6a0ZKdlVaUzEzc0E4ZUtfTktkeC1vOGNMNkduaXFnQkowTG55X0RETG1iNDRicFIxbXoyWWFJQ2w3LTRHNGJ1Q3pGbU9CRHZsZXI2N25UaXp4THJhbEFycDZTd3VFeldYR2ItaWNaNFB6U2c?oc=5",
       "date": "Tue, 17 Nov 2026 08:00:00 GMT",
       "ts": 1794902400000
-    },
-    {
-      "title": "Nepal Flood Relief Continues; Field Medic Packs Reach the Philippines and Panama",
-      "source": "Direct Relief",
-      "host": "directrelief.org",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOMnVwMGx6Y2ZJeWYtOGt3TTg4RmhiRTRJRldLYzRzb2E0ek41S1UySTZJZ2QtOUtrVFRkNmllNTZJWDJjMkpFVmNsOWhQWkg3MUViZ1FtbF9CNXg1MjRIbFlNekdjT1NDUFFRLUZkN1hhcUF2TlZOczcxSXd5M0NBY1RVQ1dFWk0xRDBLNU1hZDVYRHE1TndZTGE2S1hTdGNyVHBJTXV6MXgyaXdrOTdUNzhxZm90dXRf?oc=5",
-      "date": "Fri, 23 Oct 2026 07:00:00 GMT",
-      "ts": 1792738800000
     },
     {
       "title": "UN aid operation underway in Nepal following fresh floods",
