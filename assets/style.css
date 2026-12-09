@@ -857,7 +857,7 @@ html, body {
 
 .foot__top {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
   padding: 36px 0 28px !important;
   width: 100%;
   box-sizing: border-box;

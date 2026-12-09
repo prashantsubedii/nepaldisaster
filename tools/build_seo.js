@@ -64,6 +64,11 @@ const META = {
   'safe.html':            ['monthly', '0.7'],
   'nepal-disaster.html':  ['weekly',  '0.7'],
   'history.html':         ['monthly', '0.6'],
+  // Topic pages built for search (Dec 2026): evergreen guides plus links to the live pages.
+  'nepal-earthquake.html':        ['hourly',  '0.8'],
+  'nepal-emergency-numbers.html': ['monthly', '0.8'],
+  'nepal-flood-warning.html':     ['monthly', '0.7'],
+  'nepal-landslide.html':         ['monthly', '0.7'],
   'about-developer.html': ['monthly', '0.3'],
 };
 const DEFAULT = ['weekly', '0.5'];

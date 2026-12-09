@@ -25,7 +25,7 @@ The layout follows three conventions that established projects use:
 | [architecture/decisions/](architecture/decisions/) | Explanation | Architecture decision records (ADRs) |
 | [reference/api.md](reference/api.md) | Reference | Every server endpoint: input, output, sources, limits |
 | [DATA_SOURCES.md](DATA_SOURCES.md) | Reference | Official data sources, freshness and licences |
-| [how-to/](how-to/) | How-to | Running the site locally, releasing, keeping these docs current |
+| [how-to/](how-to/) | How-to | Running the site locally, releasing, keeping these docs current, search and SEO |
 | [../DESIGN_RULES.md](../DESIGN_RULES.md) | Reference | Binding visual design rules |
 | [../CHANGELOG.md](../CHANGELOG.md) | Reference | Every release, newest first |
 | [../CITATION.cff](../CITATION.cff) | Reference | How to cite the project (GitHub shows a "Cite this repository" button) |

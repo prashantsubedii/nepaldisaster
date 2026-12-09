@@ -28,7 +28,7 @@
     if(!map) return;
     const all=LIVE_MON.rivers.items, n={old:0,normal:0,warning:0,danger:0}; all.forEach(r=>n[st(r)]++);
     const word=ne()?{normal:"सामान्य",warning:"चेतावनीमाथि",danger:"खतरामाथि",old:"रिपोर्ट छैन"}:{normal:"normal",warning:"above warning",danger:"above danger",old:"not reporting"};
-    const a=document.createElement("a"); a.className="agm"; a.href="alerts.html";
+    const a=document.createElement("a"); a.className="agm"; a.href="/alerts";
     a.innerHTML=`${map}<span class="agm__k">${["normal","warning","danger","old"].map(k=>`<span><i style="background:${look[k][0]}"></i><b>${esc(toNepDigits(String(n[k])))}</b>${word[k]}</span>`).join("")}</span><span class="agm__s" style="display:block">${ne()?"नदी स्टेशन · DHM":"River stations · DHM"} · ${esc(_monAgo(LIVE_MON.rivers.at))}</span>`;
     card.appendChild(a);
   }
@@ -46,7 +46,7 @@
     const box=document.createElement("aside"); box.className="agj"; box.setAttribute("aria-label",ne()?"भर्खरै":"Just in");
     box.innerHTML=`<div class="agj__top"><span class="agj__tag">${ne()?"भर्खरै":"Just in"}</span><span>${esc(g.ts?newsDate({ts:g.ts}):"")}</span><button type="button" class="agj__x" aria-label="${ne()?"बन्द":"Close"}">×</button></div>
       <p class="agj__t">${esc(g.title)}</p><p class="agj__s">${esc(outlet(g))}</p>
-      <div class="agj__a"><a href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener">${ne()?"पूरा समाचार":"Read the full story"}</a><a href="news.html">${ne()?"सबै समाचार":"All news"}</a></div>`;
+      <div class="agj__a"><a href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener">${ne()?"पूरा समाचार":"Read the full story"}</a><a href="/news">${ne()?"सबै समाचार":"All news"}</a></div>`;
     box.querySelector(".agj__x").addEventListener("click",()=>{ sessionStorage.setItem("ag_justin","1"); box.remove(); });
     document.body.appendChild(box);
   }

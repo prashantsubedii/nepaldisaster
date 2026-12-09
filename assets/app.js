@@ -224,10 +224,10 @@ const NATIONAL = {
    under stat.<key>. Each tile links to the live news page, where the reporting
    it summarises keeps updating on its own. */
 let STATS = [
-  {key:"bgHomes",   n:"35+", cls:"hstat--missing", href:"news.html"},
-  {key:"bgBridges", n:"4+",  cls:"hstat--death",   href:"news.html"},
-  {key:"bgMarkets", n:"4",                           href:"news.html"},
-  {key:"bgDeaths",  n:"0",   cls:"hstat--rescue",  href:"news.html"}
+  {key:"bgHomes",   n:"35+", cls:"hstat--missing", href:"/news"},
+  {key:"bgBridges", n:"4+",  cls:"hstat--death",   href:"/news"},
+  {key:"bgMarkets", n:"4",                           href:"/news"},
+  {key:"bgDeaths",  n:"0",   cls:"hstat--rescue",  href:"/news"}
 ];
 
 /* -------------------- RAINFALL WARNING (DHM heavy-rain alert, live event #2) --------------------
@@ -1068,7 +1068,7 @@ function renderStats(){
   }
   wrap.classList.remove("hero__stats--ok");
   wrap.innerHTML=STATS.map(s=>`
-    <a class="hstat ${s.cls||''}" href="${esc(safeUrl(s.href||("stats.html#"+s.key)))}" aria-label="${esc(t("stat."+s.key))}">
+    <a class="hstat ${s.cls||''}" href="${esc(safeUrl(s.href||("/stats#"+s.key)))}" aria-label="${esc(t("stat."+s.key))}">
       <div class="n mono">${esc(toNepDigits(s.n))}</div>
       <div class="lbl">${esc(t("stat."+s.key))}</div>
       <div class="hstat__go">${esc(t("stat.tap"))}</div>
@@ -1231,7 +1231,7 @@ function _mediaStories(){
   if(LIVE_NEWS&&LIVE_NEWS.length) LIVE_NEWS.forEach(n=>push(n,false));
   if(HOME_HW&&HOME_HW.length) HOME_HW.forEach(n=>push(n,true));
   if(!raw.length && typeof NEWS!=="undefined" && NEWS.length)           // built-in bulletins when no live feed answers
-    NEWS.forEach((n,i)=>raw.push({title:TL(n.title), source:n.src||"", url:"news.html?id="+i, ts:0, road:false}));
+    NEWS.forEach((n,i)=>raw.push({title:TL(n.title), source:n.src||"", url:"/news?id="+i, ts:0, road:false}));
   raw.sort((a,b)=>b.ts-a.ts);
   const groups=[];
   raw.forEach(r=>{
@@ -1311,7 +1311,7 @@ function renderNews(limit){
       </div>
     </article>`;}).join("");
   $$("#newsGrid .news").forEach(a=>{
-    const id=+a.dataset.news, go=()=>{location.href="news.html?id="+id;};
+    const id=+a.dataset.news, go=()=>{location.href="/news?id="+id;};
     a.addEventListener("click",go);
     a.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go();}});
   });
@@ -1585,7 +1585,7 @@ function _warnScreenHtml(W,cap){
   const list=W.districts.slice(0,cap||6);
   return `<section class="wscreen" aria-labelledby="wsH"><h2 id="wsH" class="wscreen__h">${esc(t("ws.h"))}</h2>
     <div class="wscreen__g">${list.map(d=>_wsCard(d,W)).join("")}</div>
-    <p class="wscreen__src">${esc(t("ws.src"))} <a href="https://bipadportal.gov.np" target="_blank" rel="noopener">BIPAD (NDRRMA)</a> · DHM · ${esc(t("ws.call"))}${W.districts.length>list.length?` · <a href="alerts.html#todayWarningsRoot">${esc(t("ws.more").replace("{n}",toNepDigits(String(W.districts.length-list.length))))}</a>`:""}</p>
+    <p class="wscreen__src">${esc(t("ws.src"))} <a href="https://bipadportal.gov.np" target="_blank" rel="noopener">BIPAD (NDRRMA)</a> · DHM · ${esc(t("ws.call"))}${W.districts.length>list.length?` · <a href="/alerts#todayWarningsRoot">${esc(t("ws.more").replace("{n}",toNepDigits(String(W.districts.length-list.length))))}</a>`:""}</p>
   </section>`;
 }
 function renderTodayWarningsSection(){
@@ -2311,11 +2311,11 @@ function renderHome(){
   if(S.level==="calm"||S.level==="warning"||S.level==="danger") _saveOk(h);
   if(S.level==="danger"||S.level==="warning"){
     acts=`<div class="now__cta">
-      ${S.manual?`<a class="btn btn--primary" href="flood-details.html">${esc(t("home.cta.report"))}</a>`:""}
-      <a class="btn ${S.manual?"":"btn--primary"}" href="alerts.html">${esc(t("home.cta.map"))}</a>
+      ${S.manual?`<a class="btn btn--primary" href="/flood-details">${esc(t("home.cta.report"))}</a>`:""}
+      <a class="btn ${S.manual?"":"btn--primary"}" href="/alerts">${esc(t("home.cta.map"))}</a>
       <a class="btn" href="#helplines">${esc(t("home.cta.help"))}</a></div>`;
   } else if(S.level!=="loading"){
-    acts=`<div class="now__cta"><a class="btn" href="alerts.html">${esc(t("home.cta.map"))}</a><a class="btn" href="#helplines">${esc(t("home.cta.help"))}</a></div>`;
+    acts=`<div class="now__cta"><a class="btn" href="/alerts">${esc(t("home.cta.map"))}</a><a class="btn" href="#helplines">${esc(t("home.cta.help"))}</a></div>`;
   }
   const at=_homeAt();
   const changed=_homeLast!==null && _homeLast!==S.level && S.level!=="loading"; _homeLast=S.level;
@@ -2383,7 +2383,7 @@ function _renderHomeTiles(S){
     const it=M.rivers.items, c={danger:0,warning:0,normal:0,old:0};
     it.forEach(r=>{ if(r.old) c.old++; else if(c[r.status]!=null) c[r.status]++; else c.old++; });
     const cls=c.danger?"danger":c.warning?"warning":"normal";
-    html+=tile("alerts.html#monitorRoot",t("mon.riv.h"),
+    html+=tile("/alerts#monitorRoot",t("mon.riv.h"),
       `${n(c.normal)} <small>${esc(t("home.tile.riv.of").replace("{n}",n(it.length)))}</small>`,cls,
       t("home.tile.riv.sub").replace("{w}",n(c.warning)).replace("{d}",n(c.danger)).replace("{o}",n(c.old)),
       "DHM · "+_monAgo(M.rivers.at),
@@ -2394,7 +2394,7 @@ function _renderHomeTiles(S){
     const it=M.rain.items.filter(r=>!r.old), wet=it.filter(r=>r.h24>0).sort((a,b)=>b.h24-a.h24);
     const hot=it.filter(r=>r.status==="danger"||r.status==="warning").length;
     const top=wet[0];
-    html+=tile("alerts.html#monitorRoot",t("mon.rain.h"),
+    html+=tile("/alerts#monitorRoot",t("mon.rain.h"),
       `${n((top?top.h24:0).toFixed(1))} <small>mm</small>`, hot?"warning":"rain",
       (top?t("home.tile.rain.top").replace("{s}",top.name)+" ":"")+t("home.tile.rain.sub").replace("{w}",n(wet.length)).replace("{n}",n(it.length)).replace("{a}",n(hot)),
       "DHM · "+_monAgo(M.rain.at),
@@ -2403,7 +2403,7 @@ function _renderHomeTiles(S){
   // Earthquake
   if(M && M.quakes && M.quakes.items && M.quakes.items.length){
     const q=M.quakes.items[0];
-    html+=tile("alerts.html#monitorRoot",t("home.tile.eq"),
+    html+=tile("/alerts#monitorRoot",t("home.tile.eq"),
       `${n(q.mag.toFixed(1))} <small>${M.quakes.backup?"M":"ML"}</small>`,"eq",
       q.place+" · "+_monDate(q.t)+" · "+_monAgo(q.t),
       (M.quakes.backup?"EMSC":"NSC")+" · "+t("home.tile.eq.note"),
@@ -2417,10 +2417,10 @@ function _renderHomeTiles(S){
   if(RD){
     const k=RD.length, hrs=LIVE_WARN.window_hours||72, r0=RD[0]||{};
     const first=[r0.station||r0.place,r0.district].filter(Boolean).join(" · ");
-    html+=tile("highway-updates.html",t("home.tile.road"),k?n(k):esc(t("home.tile.road.none")),k?"warning":"road",
+    html+=tile("/highway-updates",t("home.tile.road"),k?n(k):esc(t("home.tile.road.none")),k?"warning":"road",
       k?first+(k>1?" "+t("home.tile.road.more").replace("{n}",n(k-1)):""):t("home.tile.road.sub").replace("{h}",n(hrs)),
       "BIPAD · "+_monAgo(LIVE_WARN.at));
-  } else html+=`<a class="tile tile--road" href="highway-updates.html"><span class="tile__l">${esc(t("home.tile.road"))}</span><span class="tile__s">${esc(LIVE_WARN_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></a>`;
+  } else html+=`<a class="tile tile--road" href="/highway-updates"><span class="tile__l">${esc(t("home.tile.road"))}</span><span class="tile__s">${esc(LIVE_WARN_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></a>`;
   g.innerHTML=html;
 }
 function _renderHomeHelp(){
@@ -2759,7 +2759,7 @@ function _dcBody(f,D){
     ${(D.level==="danger"||D.level==="warning")?_dcRelay(f,D,why,doKeys.filter(k=>k!=="dc.do.ls").map(k=>t(k).replace("{d}",name))):""}
     <div class="dcard__foot">
       <button type="button" class="btn btn--sm" id="dcShare">${esc(t("dc.share"))}</button>
-      <span class="dcard__links"><a class="dcard__more" href="prepare.html">${esc(t("hx.prep"))} →</a><a class="dcard__more" href="alerts.html">${esc(t("dc.map"))} →</a></span>
+      <span class="dcard__links"><a class="dcard__more" href="/prepare">${esc(t("hx.prep"))} →</a><a class="dcard__more" href="/alerts">${esc(t("dc.map"))} →</a></span>
     </div>
   </div>`;
 }
@@ -3166,8 +3166,8 @@ function _rwBrief(id){
         ${W.img&&W.imgCredit?`<figure class="rwarn__fig"><img src="${esc(safeUrl(W.img))}" alt="${esc(TL(W.imgAlt)||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>${esc(W.imgCredit)}</figcaption></figure>`:""}
         <p class="rwarn__lead">${esc(TL(W.brief||W.lead))}</p>
         <div class="rwarn__cta">
-          <a class="btn btn--primary btn--sm" href="flood-details.html">${esc(t("rw.details"))}</a>
-          <a class="btn btn--sm" href="alerts.html">${esc(t("rw.map"))}</a>
+          <a class="btn btn--primary btn--sm" href="/flood-details">${esc(t("rw.details"))}</a>
+          <a class="btn btn--sm" href="/alerts">${esc(t("rw.map"))}</a>
         </div>
       </div>
     </div>`;
@@ -3194,10 +3194,10 @@ function renderRainWarn(){
               </div>
             </div>
             <div class="rwarn__cta">
-              <a class="btn btn--primary btn--sm" href="weather.html">${esc(t("rw.view"))}</a>
-              <a class="btn btn--sm" href="alerts.html">${esc(t("rw.map"))}</a>
-              <a class="btn btn--sm" href="highway-updates.html">${esc(t("rw.highway"))}</a>
-              <a class="btn btn--sm" href="nepal-floods.html">${esc(t("nstat.recovery"))}</a>
+              <a class="btn btn--primary btn--sm" href="/weather">${esc(t("rw.view"))}</a>
+              <a class="btn btn--sm" href="/alerts">${esc(t("rw.map"))}</a>
+              <a class="btn btn--sm" href="/highway-updates">${esc(t("rw.highway"))}</a>
+              <a class="btn btn--sm" href="/nepal-floods">${esc(t("nstat.recovery"))}</a>
             </div>
             <p class="rwarn__src">${esc(t("fpop.source"))} · ${esc(NATIONAL.source)}</p>
           </div>
@@ -3222,9 +3222,9 @@ function renderRainWarn(){
         <h2 class="rwarn__title">${esc(TL(W.title))}</h2>
         <p class="rwarn__lead">${esc(TL(W.brief||W.lead))}</p>
         <div class="rwarn__cta">
-          <a class="btn btn--primary btn--sm" href="flood-details.html">${esc(t("rw.details"))}</a>
+          <a class="btn btn--primary btn--sm" href="/flood-details">${esc(t("rw.details"))}</a>
           <a class="btn btn--sm" href="#helplines">${esc(t("hero.help"))}</a>
-          <a class="btn btn--sm" href="alerts.html">${esc(t("rw.map"))}</a>
+          <a class="btn btn--sm" href="/alerts">${esc(t("rw.map"))}</a>
         </div>
       </div>
     </div>`;
@@ -3252,9 +3252,9 @@ function renderRainWarn(){
         </div>
         ${W.highway?`<p class="rwarn__hwynote">${esc(TL(W.highway))}</p>`:""}
         <div class="rwarn__cta">
-          <a class="btn btn--primary btn--sm" href="highway-updates.html">${esc(t("rw.highway"))}</a>
-          <a class="btn btn--sm" href="alerts.html">${esc(t("rw.map"))}</a>
-          <a class="btn btn--sm" href="weather.html">${esc(t("rw.view"))}</a>
+          <a class="btn btn--primary btn--sm" href="/highway-updates">${esc(t("rw.highway"))}</a>
+          <a class="btn btn--sm" href="/alerts">${esc(t("rw.map"))}</a>
+          <a class="btn btn--sm" href="/weather">${esc(t("rw.view"))}</a>
           ${W.url?`<a class="btn btn--sm" href="${esc(safeUrl(W.url))}" target="_blank" rel="noopener">${esc(t("fpop.report"))}</a>`:""}
         </div>
         <p class="rwarn__src">${esc(t("fpop.source"))} · ${esc(W.source)}</p>
@@ -3281,7 +3281,7 @@ function _sitCounts(){
 function renderSituation(){
   const g=$("#sitCounts"); if(!g) return;
   const c=_sitCounts(), n=v=>c?toNepDigits(String(v)):"—";
-  const tile=(cls,v,k)=>`<a class="sit sit--${cls}" href="alerts.html">
+  const tile=(cls,v,k)=>`<a class="sit sit--${cls}" href="/alerts">
       <span class="sit__n">${v}</span><span class="sit__l">${esc(t("sit."+k))}</span><span class="sit__s">${esc(t("sit."+k+".s"))}</span></a>`;
   g.innerHTML=tile("crit",n(c&&c.crit),"crit")+tile("warn",n(c&&c.warn),"warn")+tile("adv",n(c&&c.adv),"adv");
   const src=$("#sitSrc");
@@ -3290,7 +3290,7 @@ function renderSituation(){
     : (LIVE_WARN_TRIED?t("sit.off"):t("sit.load"));
 }
 
-/* ---- Weather tab (weather.html) ---- */
+/* ---- Weather tab (/weather) ---- */
 /* WMO weather-interpretation codes → {label, icon-key}. Kept small: the codes
    that actually occur in a Nepal monsoon forecast, everything else → cloudy. */
 const WX_CODE={
@@ -3461,7 +3461,7 @@ function maybeRainPopup(){
     <h3 class="rpop__title">${esc(TL(W.title))}</h3>
     <p class="rpop__lead">${esc(TL(W.lead))}</p>
     <div class="rpop__cta">
-      <a class="btn btn--primary btn--sm" href="weather.html">${esc(t("rw.forecast"))}</a>
+      <a class="btn btn--primary btn--sm" href="/weather">${esc(t("rw.forecast"))}</a>
       <button class="btn btn--sm" id="rpopDismiss">${esc(t("fpop.dismiss"))}</button>
     </div>`;
   document.body.appendChild(el);   // visibility comes from CSS (animation), not a JS class toggle
@@ -3499,7 +3499,10 @@ Object.assign(I18N.ne,{
   "hx.bg":"बुढीगण्डकी बाढीको प्रतिवेदन","hx.bg.s":"११ अक्टोबर २०२६ · पूर्ण प्रतिवेदन र सुरक्षा",
   "hx.lang.aria":"भाषा अंग्रेजीमा बदल्नुहोस्","notif.earlier":"अघिल्ला सूचना (२०२६ सेप्टेम्बरको बाढी)",
 });
-/* Safety guides page link in the More panel (prepare.html). */
+/* Safety guides page link in the More panel (/prepare). */
+/* Footer column linking the topic pages (/nepal-earthquake and the others). */
+Object.assign(I18N.en,{ "foot.ready":"By disaster","foot.eq":"Earthquakes in Nepal","foot.fl":"Flood warnings","foot.ls":"Landslides","foot.num":"Emergency numbers" });
+Object.assign(I18N.ne,{ "foot.ready":"विपद् अनुसार","foot.eq":"नेपालमा भूकम्प","foot.fl":"बाढी चेतावनी","foot.ls":"पहिरो","foot.num":"आपत्कालीन नम्बर" });
 Object.assign(I18N.en,{ "hx.prep":"Safety guides","hx.prep.s":"Earthquake, landslide, flood and a go bag · works offline" });
 Object.assign(I18N.ne,{ "hx.prep":"सुरक्षा निर्देशिका","hx.prep.s":"भूकम्प, पहिरो, बाढी र आपत्कालीन झोला · अफलाइन पनि खुल्छ" });
 Object.assign(I18N.en,{
@@ -3859,7 +3862,7 @@ const NOTIFS=[
    url:"https://kathmandupost.com/national/2026/09/07/arnold-dix-says-nepal-rescue-teams-face-challenge-unlike-any-before",
    msg:{en:"Arnold Dix, the Australian tunnel expert who led the 2023 Silkyara rescue, arrived on 6 September and puts 41 people still trapped inside the Chilime hydropower tunnel. He describes not one rescue but several running at once, working with Indian Army and NDRF teams including Colonel Parikshit Mehra.",
         ne:"२०२३ को सिल्क्यारा उद्धार नेतृत्व गरेका अष्ट्रेलियाली सुरुङ विज्ञ आर्नल्ड डिक्स ६ सेप्टेम्बरमा आइपुगे; चिलिमे जलविद्युत् सुरुङभित्र ४१ जना अझै फसेको उनको आकलन छ। उनी भारतीय सेना र NDRF का टोलीसँग काम गर्दै छन्।"}},
-  {id:"relief-2026-0907-fund-10bn", sev:"relief", tag:{en:"Relief fund",ne:"राहत कोष"}, time:"7 Sept", src:"Kathmandu Post / Fonepay / NCHL", url:"relief.html",
+  {id:"relief-2026-0907-fund-10bn", sev:"relief", tag:{en:"Relief fund",ne:"राहत कोष"}, time:"7 Sept", src:"Kathmandu Post / Fonepay / NCHL", url:"/relief",
    msg:{en:"The PM Disaster Relief Fund passed Rs 10 billion on 6 September, the flood's eleventh day — 889,145 Fonepay and 246,614 NCHL transactions, and 93,850 Visa/Mastercard payments from abroad worth Rs 1.4 billion. A large share arrived in donations under Rs 100. Donate only through the official accounts, QR codes or the NCHL portal.",
         ne:"बाढीको ११औं दिन ६ सेप्टेम्बरमा प्रधानमन्त्री विपद् राहत कोष रु. १० अर्ब नाघ्यो — फोनपेबाट ८,८९,१४५ र NCHL बाट २,४६,६१४ कारोबार, विदेशबाट ९३,८५० भिसा/मास्टरकार्ड भुक्तानीबाट रु. १.४ अर्ब। धेरै रकम रु. १०० भन्दा कमका सहयोगबाट। आधिकारिक माध्यमबाट मात्र दान गर्नुहोस्।"}},
   {id:"tunnel-2026-0904-t3a-alive", sev:"relief", tag:{en:"Rescued alive",ne:"जीवित उद्धार"}, time:"4 Sept", src:"Nepali Army / AP",
@@ -3882,7 +3885,7 @@ const NOTIFS=[
   {id:"warn-2026-0901-riverside", sev:"danger", tag:{en:"Riverside RED alert",ne:"किनार रातो चेतावनी"}, time:"1 Sept", src:"NDRRMA / DHM", url:"https://www.dhm.gov.np",
    msg:{en:"Riverside Red Alert maintained for Rasuwa, Nuwakot, Dhading, Chitwan, Nawalparasi (E/W) and Gorkha. Trishuli runs ~3 m above danger level at Galchhi. Stay off the banks.",
         ne:"रसुवा, नुवाकोट, धादिङ, चितवन, नवलपरासी (पू/प) र गोरखामा नदी किनारमा रातो चेतावनी कायमै। गल्छीमा त्रिशूली खतरा विन्दुभन्दा ~३ मि. माथि। नदी किनारबाट टाढा बस्नुहोस्।"}},
-  {id:"traffic-2026-0901-nightban", sev:"watch", tag:{en:"Night travel ban",ne:"रातको यात्रा प्रतिबन्ध"}, time:"1 Sept", src:"Nepal Police Traffic", url:"highway-updates.html",
+  {id:"traffic-2026-0901-nightban", sev:"watch", tag:{en:"Night travel ban",ne:"रातको यात्रा प्रतिबन्ध"}, time:"1 Sept", src:"Nepal Police Traffic", url:"/highway-updates",
    msg:{en:"Night travel bans in force: BP Highway closed 6 PM–4 AM; Tokha–Chhahare Road closed 10 PM–5 AM. Prithvi Highway still cut at Krishnabhir. Confirm with traffic office (103) before travelling.",
         ne:"रातको यात्रा प्रतिबन्ध: बीपी राजमार्ग साँझ ६–बिहान ४; टोखा–छहरे सडक राति १०–बिहान ५ बजे बन्द। पृथ्वी राजमार्ग कृष्णभीरमा अझै अवरुद्ध। यात्रा अघि ट्राफिक कार्यालय (१०३) मा पुष्टि गर्नुहोस्।"}},
   {id:"warn-2026-0901-lhende", sev:"watch", tag:{en:"Dammed lake",ne:"बाँधिएको ताल"}, time:"1 Sept", src:"NDRRMA satellite analysis",
@@ -3891,7 +3894,7 @@ const NOTIFS=[
   {id:"tunnel-2026-0902-ut3a", sev:"watch", tag:{en:"Tunnel rescue",ne:"सुरुङ उद्धार"}, time:"2 Sept", src:"Nepali Army / NDRRMA",
    msg:{en:"A controlled explosion was set off inside the Upper Trishuli 3A tunnel and the Army has dug about 10 m down with excavators to clear water, mud and debris. 900 hydropower workers are missing across 12 projects and around 500 are believed still inside the tunnels.",
         ne:"माथिल्लो त्रिशूली ३A सुरुङभित्र नियन्त्रित विस्फोट गरिएको छ र सेनाले एक्साभेटरले करिब १० मिटर गहिरो खनेर पानी, हिलो र लेदो हटाउँदै छ। १२ आयोजनाका ९०० जलविद्युत् कामदार बेपत्ता छन् र करिब ५०० अझै सुरुङभित्रै रहेको अनुमान छ।"}},
-  {id:"relief-2026-0902-fund", sev:"relief", tag:{en:"Relief fund",ne:"राहत कोष"}, time:"2 Sept", src:"OPMCM / Radio Nepal", url:"relief.html",
+  {id:"relief-2026-0902-fund", sev:"relief", tag:{en:"Relief fund",ne:"राहत कोष"}, time:"2 Sept", src:"OPMCM / Radio Nepal", url:"/relief",
    msg:{en:"Last itemised on 3 September, the PM Disaster Relief Fund held Rs 7.885 billion across nine commercial banks plus USD 6,141,702 in its foreign-currency account. Rs 1 billion has been released through NDRRMA and Rs 675 million to 15 local units in Rasuwa, Nuwakot, Dhading, Gorkha and Tanahun. Donate only via official channels.",
         ne:"३ सेप्टेम्बरमा अन्तिम पटक विवरण सार्वजनिक हुँदा प्रधानमन्त्री विपद् राहत कोषमा नौ वाणिज्य बैंकमा रु. ७.८८५ अर्ब र विदेशी मुद्रा खातामा ६१,४१,७०२ अमेरिकी डलर थियो। NDRRMA मार्फत रु. १ अर्ब र १५ स्थानीय तहलाई रु. ६७.५ करोड निकासा। आधिकारिक माध्यमबाट मात्र दान गर्नुहोस्।"}}
 ];
@@ -4188,7 +4191,7 @@ function openNewsPopup(pick){
   const body  = pick.pinned ? TL(n.body)  : (pick.live ? "" : TL(n.body));
   const src   = pick.pinned ? (n.source||"") : (pick.live ? (n.source||"") : (n.src||""));
   const when  = pick.pinned ? TL(n.time) : (pick.live ? newsDate(n) : (n.time||""));
-  const href  = pick.pinned ? n.url : (pick.live ? n.url : ("news.html?id="+pick.index));
+  const href  = pick.pinned ? n.url : (pick.live ? n.url : ("/news?id="+pick.index));
   const ext   = pick.pinned || pick.live;
   const badge = pick.pinned ? TL(n.badge) : t("npop.badge");
   const titleHTML = pick.pinned ? _npopTitle(title, TL(n.hl)) : esc(title);
@@ -4225,7 +4228,7 @@ function openNewsPopup(pick){
       ${src?`<div class="npop__src">${esc(src)}</div>`:""}
       <div class="npop__actions">
         <a class="btn btn--primary btn--sm" href="${esc(safeUrl(href))}"${ext?' target="_blank" rel="noopener"':''}>${esc(pick.pinned?t("npop.brief.read"):t("npop.read"))}</a>
-        <a class="btn btn--ghost btn--sm" href="news.html">${esc(t("npop.all"))}</a>
+        <a class="btn btn--ghost btn--sm" href="/news">${esc(t("npop.all"))}</a>
       </div>
       ${pick.extra>0?`<div class="npop__foot">+${pick.extra} ${esc(t("npop.more"))} · ${esc(t("npop.auto"))}</div>`
                     :`<div class="npop__foot">${esc(t("npop.auto"))}</div>`}
@@ -4292,7 +4295,7 @@ function criticalWarnAlert(){
     id:"warn-crit-"+new Date().toLocaleDateString("en-CA")+"-"+crit.map(r=>r.station).sort().join("|"),
     sev:"danger", ts:Math.max(...crit.map(r=>r.ts||0)),
     title:t("warn.strip").replace("{r}",names).replace("{d}",where),
-    url:"alerts.html", __warn:true
+    url:"/alerts", __warn:true
   };
 }
 function topRiskyAlert(){
@@ -4422,7 +4425,7 @@ function openWarningsPopup(){
         <p class="fpop__body">${esc(lead)}</p>
         ${body}
         <div class="fpop__actions">
-          <a class="btn btn--primary" href="alerts.html">${esc(t("warn.cta.all"))}</a>
+          <a class="btn btn--primary" href="/alerts">${esc(t("warn.cta.all"))}</a>
           <button class="btn btn--ghost" id="fpopEnable"${notifSupported()&&Notification.permission==="default"?"":" hidden"}>${BELL_ICO}<span>${esc(t("notif.enable"))}</span></button>
           <button class="btn btn--ghost" id="fpopMore">${esc(t("fpop.view"))}</button>
         </div>
@@ -4790,9 +4793,9 @@ async function newsDetail(root,id){
     <div class="artbar">
       <button class="btn btn--ghost btn--sm" id="artBack">${esc(t("news.back2"))}</button>
       <div class="row-wrap" style="margin-left:auto">
-        ${prev!==null?`<a class="btn btn--ghost btn--sm" href="news.html?id=${prev}">${esc(t("news.prev"))}</a>`:""}
-        ${next!==null?`<a class="btn btn--ghost btn--sm" href="news.html?id=${next}">${esc(t("news.next"))}</a>`:""}
-        <a class="btn btn--sm" href="news.html" aria-label="Close" title="Close">✕</a>
+        ${prev!==null?`<a class="btn btn--ghost btn--sm" href="/news?id=${prev}">${esc(t("news.prev"))}</a>`:""}
+        ${next!==null?`<a class="btn btn--ghost btn--sm" href="/news?id=${next}">${esc(t("news.next"))}</a>`:""}
+        <a class="btn btn--sm" href="/news" aria-label="Close" title="Close">✕</a>
       </div>
     </div>
     <article class="article">
@@ -4808,7 +4811,7 @@ async function newsDetail(root,id){
         <button class="btn btn--ghost" id="artBack2">${esc(t("news.back2"))}</button>
       </div>
     </article>`;
-  const goBack=()=>{ if(history.length>1) history.back(); else location.href="news.html"; };
+  const goBack=()=>{ if(history.length>1) history.back(); else location.href="/news"; };
   const bb=$("#artBack"); if(bb) bb.addEventListener("click",goBack);
   const bb2=$("#artBack2"); if(bb2) bb2.addEventListener("click",goBack);
   if(!window.__artEsc){ window.__artEsc=true; document.addEventListener("keydown",e=>{ if(e.key==="Escape" && $("#newsRoot") && new URLSearchParams(location.search).get("id")!==null){ goBack(); } }); }
@@ -6224,7 +6227,7 @@ function renderHighways(){
   const rainAdv = RAINWARN.active ? `<div class="hwrain">
       <span class="hwrain__badge">${XTRI}<span>${esc(rwBadge())}</span> <span class="mono">${esc(toNepDigits(RAINWARN.window))}</span></span>
       <p>${esc(TL(RAINWARN.highway))}</p>
-      <a class="btn btn--sm" href="weather.html">${esc(t("rw.forecast"))}</a>
+      <a class="btn btn--sm" href="/weather">${esc(t("rw.forecast"))}</a>
     </div>` : "";
 
   const body=(critical||sections)?(critical+sections):`<p class="hwloading">${esc(t("hw.nolive"))}</p>`;
