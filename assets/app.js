@@ -1427,8 +1427,20 @@ async function _warnDirect(){
   const a=await get(NDWarn.BIPAD_ALERTS);
   return NDWarn.normalize((a&&a.results)||[], _bipadDistIdx, Date.now());
 }
+/* District alerts keep their last good copy on this device too (see LAST GOOD READING by fetchMonitor).
+   Past the 2-hour cutoff the copy is dropped and _WARN_LAST keeps only its time, for "last reading X ago". */
+let _WARN_LAST=0;
+function _warnFit(j){
+  if(!j || !j.at) return null;
+  if(_feedAge(j,FEED_MAX.warn)==="gone"){ _WARN_LAST=Math.max(_WARN_LAST,j.at); return null; }
+  return j;
+}
+function _warnOff(){
+  return _WARN_LAST ? t("feed.gone.warn").replace("{ago}",_monAgo(_WARN_LAST)) : t("sit.off");
+}
 async function fetchDistrictWarnings(){
   let j=null;
+  if(!LIVE_WARN){ const k=_feedStore().warn; LIVE_WARN=_warnFit(k&&Object.assign({},k,{stale:true})); }
   // The server answers at once with the copy it has (its time shown as "N min ago"); if that copy is over
   // 45 s old, a second request asks it to re-read BIPAD, which takes a few seconds that nothing here waits for.
   try{
@@ -1437,16 +1449,19 @@ async function fetchDistrictWarnings(){
   }catch(_){ /* offline or endpoint unavailable */ }
   if(j && Array.isArray(j.districts) && !j.error && j.at && Date.now()-j.at>45000){
     fetch("/api/warnings?refresh=1",{signal:AbortSignal.timeout(20000)}).then(r=>r.ok?r.json():null).then(x=>{
-      if(x && Array.isArray(x.districts) && !x.error){ LIVE_WARN=x; renderTodayWarningsSection(); renderSituation(); renderWarnMap(); renderHome(); }
+      if(x && Array.isArray(x.districts) && !x.error && _warnFit(x)){ LIVE_WARN=x; _feedSave("warn",x); renderTodayWarningsSection(); renderSituation(); renderWarnMap(); renderHome(); }
     }).catch(()=>{});
   }
   // A working feed with no alerts is a real answer ("no district warnings"),
   // not an outage. Only a missing payload or an explicit error is a failure.
   const usable=x=>x && Array.isArray(x.districts) && !x.error;
-  if(!usable(j) || (j.districts.length && j.districts[0].lat==null)){
+  // Read BIPAD straight from the browser when our endpoint failed, or only had an old copy.
+  if(!usable(j) || j.stale || !j.at || Date.now()-j.at>MON_SOURCE_OLD || (j.districts.length && j.districts[0].lat==null)){
     try{ const d=await _warnDirect(); if(usable(d)) j=d; }catch(_){}
   }
-  if(usable(j)) LIVE_WARN=j;
+  // The newest good copy wins: the answer just read, or the one already on the page or this device.
+  if(usable(j) && !(LIVE_WARN && LIVE_WARN.at>j.at)){ LIVE_WARN=_warnFit(j); if(LIVE_WARN) _feedSave("warn",j); }
+  else if(LIVE_WARN){ LIVE_WARN=_warnFit(LIVE_WARN); }
   LIVE_WARN_TRIED=true;
   renderTodayWarningsSection(); renderSituation(); renderWarnMap(); renderHome();
   return !!LIVE_WARN;
@@ -1852,7 +1867,7 @@ function renderWarnMap(){
   _updateFresh();
   const list=$("#alertList"), cnt=$("#alertCount"), sum=$("#mapSummary");
   if(!_map || !_warnLayer){
-    if(list && !LIVE_WARN) list.innerHTML=`<p class="arow__msg">${esc(LIVE_WARN_TRIED?t("sit.off"):t("sit.load"))}</p>`;
+    if(list && !LIVE_WARN) list.innerHTML=`<p class="arow__msg">${esc(LIVE_WARN_TRIED?_warnOff():t("sit.load"))}</p>`;
     return;
   }
   _warnLayer.clearLayers(); _markers={};
@@ -1860,7 +1875,7 @@ function renderWarnMap(){
   let msg=el.querySelector(".map__msg");
   if(!LIVE_WARN){
     if(!msg){ msg=document.createElement("div"); msg.className="map__msg"; el.appendChild(msg); }
-    msg.textContent=LIVE_WARN_TRIED?t("sit.off"):t("sit.load");
+    msg.textContent=LIVE_WARN_TRIED?_warnOff():t("sit.load");
     if(list) list.innerHTML=`<p class="arow__msg">${esc(msg.textContent)}</p>`;
     if(cnt) cnt.textContent="—";
     return;
@@ -2006,16 +2021,63 @@ async function _monMountCharts(){
   src.textContent=(j.source||"")+" · "+(j.stale?t("mon.src.quiet").replace("{ago}",_monAgo(j.at)):_monAgo(j.at));
 }
 const MON_SOURCE_OLD=30*60000;   // a source silent for 30 min gets a visible note
+/* LAST GOOD READING. When a government source or our own endpoint does not answer, the page shows the
+   last reading it had, with its time ("Last reading 40 min ago"), instead of an error. This device keeps
+   each feed's last good copy, so a reload or a weak signal still has it.
+   A reading is shown as live for 30 minutes (MON_SOURCE_OLD). After that it is shown with its age, up to a
+   cutoff per feed; past the cutoff it is not shown at all, and the page says there is no recent data:
+     rivers  3 h   a river can rise from normal to danger within a few hours of heavy rain
+     rain    6 h   the figure is a 24-hour total, so a quarter of it would be out of date
+     quakes 24 h   past earthquakes do not change, but a list a day old may be missing new ones
+     warn    2 h   district alerts and road notices; an old "none" must never read as an all-clear */
+const FEED_MAX={rivers:3*3600000, rain:6*3600000, quakes:24*3600000, warn:2*3600000};
+const _FEED_KEY="nd.feeds.v1";
+let _feedMem=null;
+function _feedStore(){
+  if(!_feedMem){ try{ _feedMem=JSON.parse(localStorage.getItem(_FEED_KEY)||"{}")||{}; }catch(_){ _feedMem={}; } }
+  return _feedMem;
+}
+function _feedSave(id,src){
+  const s=_feedStore(); if(!src || !src.at || (s[id] && s[id].at>=src.at)) return;
+  s[id]=src;
+  try{ localStorage.setItem(_FEED_KEY,JSON.stringify(s)); }catch(_){ /* storage full or off: the copy still lives in memory */ }
+}
+/* "live", "old" (shown with its age) or "gone" (past its cutoff, not shown). */
+function _feedAge(src,max){
+  if(!src || !src.at) return "gone";
+  const a=Date.now()-src.at;
+  return a>max ? "gone" : (src.stale || a>MON_SOURCE_OLD) ? "old" : "live";
+}
+const _feedHas=x=>!!(x && x.at && Array.isArray(x.items) && x.items.length && !x.gone);
+/* The newest good copy of one monitor source, from the server's answer, the page or this device. A copy past
+   its cutoff keeps its time (so the page can say when it was last heard from) but loses its readings. */
+function _monPick(id,live){
+  const kept=_feedStore()[id], have=LIVE_MON && LIVE_MON[id];
+  let best=[live,have,kept].filter(_feedHas).sort((a,b)=>b.at-a.at)[0];
+  if(best && best!==live) best=Object.assign({},best,{stale:true});
+  if(!best) return live || {at:null, source:"", items:[], error:"unavailable"};
+  if(best===live) _feedSave(id,live);
+  if(_feedAge(best,FEED_MAX[id])==="gone") return {at:best.at, source:best.source, items:[], stale:true, gone:true};
+  return best;
+}
+function _monMerge(j){
+  const out={at:(j&&j.at)||Date.now()};
+  ["rivers","rain","quakes"].forEach(id=>{ out[id]=_monPick(id, j&&j[id]); });
+  return out;
+}
 async function fetchMonitor(){
   const get=async u=>{ const r=await fetch(u,{signal:AbortSignal.timeout(30000)}); if(!r.ok) throw 0; const j=await r.json(); if(!(j&&j.rivers)) throw 0; return j; };
+  // 0. what this device last saw, at once, with its age, so the tiles never wait on the network
+  if(!LIVE_MON){ const k=_feedStore(); if(k.rivers||k.rain||k.quakes){ LIVE_MON=_monMerge(null); renderMonitor(); renderHome(); } }
   // 1. what the server has now: answers at once, with the time it was read, shown as "N min ago"
-  try{ LIVE_MON=await get("/api/monitor"); }catch(_){ /* offline: keep the last copy, its times show its age */ }
+  try{ LIVE_MON=_monMerge(await get("/api/monitor")); }
+  catch(_){ if(LIVE_MON) LIVE_MON=_monMerge(null); /* offline: keep the last copy, its times show its age */ }
   LIVE_MON_TRIED=true;
   renderMonitor(); renderHome();
   // 2. if that copy is over a minute old, ask the server to re-read the sources. It waits for them
   //    (about 5 s); nothing on the page does, and the figures update when it answers.
   if(!LIVE_MON || !LIVE_MON.rivers.at || Date.now()-LIVE_MON.rivers.at>60000){
-    try{ LIVE_MON=await get("/api/monitor?refresh=1"); renderMonitor(); renderHome(); }catch(_){}
+    try{ LIVE_MON=_monMerge(await get("/api/monitor?refresh=1")); renderMonitor(); renderHome(); }catch(_){}
   }
 }
 function _monAgo(ts){
@@ -2236,14 +2298,16 @@ function renderMonitorMap(){
    ========================================================================= */
 function _homeState(){
   const mon=LIVE_MON, W=LIVE_WARN;
-  const rv=(mon && mon.rivers && !mon.rivers.error) ? (mon.rivers.items||[]).filter(r=>!r.old) : null;
+  const rvSrc=(mon && mon.rivers && !mon.rivers.error && !mon.rivers.gone) ? mon.rivers : null;
+  const rv=rvSrc ? (rvSrc.items||[]).filter(r=>!r.old) : null;
   const dRiv=(rv||[]).filter(r=>r.status==="danger"), wRiv=(rv||[]).filter(r=>r.status==="warning");
   const manual=(RAINWARN.active && !RAINWARN_STALE) ? RAINWARN : null;
   const dCrit=W?(W.critical||0):0, dCount=W?(W.count||0):0;
   let level;
   if(dRiv.length || dCrit || (manual && manual.level==="red")) level="danger";
   else if(wRiv.length || dCount || manual) level="warning";
-  else if(rv && rv.length && W) level="calm";
+  // "No active warnings" only from readings that are live now: an old calm reading is not today's all-clear.
+  else if(rv && rv.length && W && _feedAge(rvSrc,FEED_MAX.rivers)==="live" && _feedAge(W,FEED_MAX.warn)==="live") level="calm";
   else if(!LIVE_MON_TRIED || !LIVE_WARN_TRIED) level="loading";
   else level="unknown";
   return {level, rv, dRiv, wRiv, manual, dCrit, dCount, hours:W?(W.window_hours||24):72};
@@ -2376,40 +2440,44 @@ function _renderHomeTiles(S){
       <span class="tile__v">${big}</span>
       <span class="tile__s">${_tileSub(sub)}</span>${pv||""}
       <span class="tile__src">${esc(src)}</span></a>`;
-  const wait=label=>`<div class="tile tile--wait"><span class="tile__l">${esc(label)}</span><span class="tile__s">${esc(LIVE_MON_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></div>`;
+  // A source that has not answered shows its last reading with its age; past the feed's cutoff it says so.
+  const wait=(label,src)=>`<div class="tile tile--wait"><span class="tile__l">${esc(label)}</span><span class="tile__s">${esc(
+    src&&src.at ? t("feed.gone").replace("{ago}",_monAgo(src.at)) : LIVE_MON_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></div>`;
+  const ago=(src,max)=>_feedAge(src,max)==="old" ? t("feed.last").replace("{ago}",_monAgo(src.at)) : _monAgo(src.at);
+  const old=(html,src,max)=>_feedAge(src,max)==="old" ? html.replace('class="tile ','class="tile tile--old ') : html;
   let html="";
   // Rivers
   if(M && M.rivers && M.rivers.items && M.rivers.items.length){
     const it=M.rivers.items, c={danger:0,warning:0,normal:0,old:0};
     it.forEach(r=>{ if(r.old) c.old++; else if(c[r.status]!=null) c[r.status]++; else c.old++; });
     const cls=c.danger?"danger":c.warning?"warning":"normal";
-    html+=tile("alerts.html#monitorRoot",t("mon.riv.h"),
+    html+=old(tile("alerts.html#monitorRoot",t("mon.riv.h"),
       `${n(c.normal)} <small>${esc(t("home.tile.riv.of").replace("{n}",n(it.length)))}</small>`,cls,
       t("home.tile.riv.sub").replace("{w}",n(c.warning)).replace("{d}",n(c.danger)).replace("{o}",n(c.old)),
-      "DHM · "+_monAgo(M.rivers.at),
-      _pvBar([{n:c.normal,c:"var(--sev-safe)"},{n:c.warning,c:"var(--sev-warn)"},{n:c.danger,c:"var(--sev-crit)"},{n:c.old,c:"var(--rule-2)"}]));
-  } else html+=wait(t("mon.riv.h"));
+      "DHM · "+ago(M.rivers,FEED_MAX.rivers),
+      _pvBar([{n:c.normal,c:"var(--sev-safe)"},{n:c.warning,c:"var(--sev-warn)"},{n:c.danger,c:"var(--sev-crit)"},{n:c.old,c:"var(--rule-2)"}])),M.rivers,FEED_MAX.rivers);
+  } else html+=wait(t("mon.riv.h"),M&&M.rivers);
   // Rain
   if(M && M.rain && M.rain.items && M.rain.items.length){
     const it=M.rain.items.filter(r=>!r.old), wet=it.filter(r=>r.h24>0).sort((a,b)=>b.h24-a.h24);
     const hot=it.filter(r=>r.status==="danger"||r.status==="warning").length;
     const top=wet[0];
-    html+=tile("alerts.html#monitorRoot",t("mon.rain.h"),
+    html+=old(tile("alerts.html#monitorRoot",t("mon.rain.h"),
       `${n((top?top.h24:0).toFixed(1))} <small>mm</small>`, hot?"warning":"rain",
       (top?t("home.tile.rain.top").replace("{s}",top.name)+" ":"")+t("home.tile.rain.sub").replace("{w}",n(wet.length)).replace("{n}",n(it.length)).replace("{a}",n(hot)),
-      "DHM · "+_monAgo(M.rain.at),
-      _pvMap(g=>wet.filter(r=>isFinite(r.lat)&&isFinite(r.lng)).map(r=>{ const [x,y]=g.px(r.lng,r.lat); return `<circle cx="${x}" cy="${y}" r="${Math.min(7,1.6+Math.sqrt(r.h24)*1.4).toFixed(1)}" fill="var(--sev-adv)" fill-opacity=".55"/>`; }).join(""),"pv--tile","xMidYMid"));
-  } else html+=wait(t("mon.rain.h"));
+      "DHM · "+ago(M.rain,FEED_MAX.rain),
+      _pvMap(g=>wet.filter(r=>isFinite(r.lat)&&isFinite(r.lng)).map(r=>{ const [x,y]=g.px(r.lng,r.lat); return `<circle cx="${x}" cy="${y}" r="${Math.min(7,1.6+Math.sqrt(r.h24)*1.4).toFixed(1)}" fill="var(--sev-adv)" fill-opacity=".55"/>`; }).join(""),"pv--tile","xMidYMid")),M.rain,FEED_MAX.rain);
+  } else html+=wait(t("mon.rain.h"),M&&M.rain);
   // Earthquake
   if(M && M.quakes && M.quakes.items && M.quakes.items.length){
     const q=M.quakes.items[0];
-    html+=tile("alerts.html#monitorRoot",t("home.tile.eq"),
+    html+=old(tile("alerts.html#monitorRoot",t("home.tile.eq"),
       `${n(q.mag.toFixed(1))} <small>${M.quakes.backup?"M":"ML"}</small>`,"eq",
       q.place+" · "+_monDate(q.t)+" · "+_monAgo(q.t),
-      (M.quakes.backup?"EMSC":"NSC")+" · "+t("home.tile.eq.note"),
+      (M.quakes.backup?"EMSC":"NSC")+" · "+(_feedAge(M.quakes,FEED_MAX.quakes)==="old"?ago(M.quakes,FEED_MAX.quakes):t("home.tile.eq.note")),
       isFinite(q.lat)&&isFinite(q.lng)?_pvMap(g=>{ const [x,y]=g.px(q.lng,q.lat), r=(4+q.mag*2.2).toFixed(1);
-        return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--eq)" fill-opacity=".18" stroke="var(--eq)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--eq)"/>`; },"pv--tile","xMidYMid"):"");
-  } else html+=wait(t("home.tile.eq"));
+        return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--eq)" fill-opacity=".18" stroke="var(--eq)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--eq)"/>`; },"pv--tile","xMidYMid"):""),M.quakes,FEED_MAX.quakes);
+  } else html+=wait(t("home.tile.eq"),M&&M.quakes);
   // Roads: closure notices from the Department of Roads (via BIPAD), never a news headline.
   // No notice is not "all clear" (a road can close before one is published), and a feed
   // that cannot be reached is shown as such, not as "none".
@@ -2417,10 +2485,11 @@ function _renderHomeTiles(S){
   if(RD){
     const k=RD.length, hrs=LIVE_WARN.window_hours||72, r0=RD[0]||{};
     const first=[r0.station||r0.place,r0.district].filter(Boolean).join(" · ");
-    html+=tile("highway-updates.html",t("home.tile.road"),k?n(k):esc(t("home.tile.road.none")),k?"warning":"road",
+    html+=old(tile("highway-updates.html",t("home.tile.road"),k?n(k):esc(t("home.tile.road.none")),k?"warning":"road",
       k?first+(k>1?" "+t("home.tile.road.more").replace("{n}",n(k-1)):""):t("home.tile.road.sub").replace("{h}",n(hrs)),
-      "BIPAD · "+_monAgo(LIVE_WARN.at));
-  } else html+=`<a class="tile tile--road" href="highway-updates.html"><span class="tile__l">${esc(t("home.tile.road"))}</span><span class="tile__s">${esc(LIVE_WARN_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></a>`;
+      "BIPAD · "+ago(LIVE_WARN,FEED_MAX.warn)),LIVE_WARN,FEED_MAX.warn);
+  } else html+=`<a class="tile tile--road" href="highway-updates.html"><span class="tile__l">${esc(t("home.tile.road"))}</span><span class="tile__s">${esc(
+    _WARN_LAST ? t("feed.gone").replace("{ago}",_monAgo(_WARN_LAST)) : LIVE_WARN_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></a>`;
   g.innerHTML=html;
 }
 function _renderHomeHelp(){
@@ -2446,6 +2515,8 @@ Object.assign(I18N.en,{
   "home.unknown.p":"Our live feeds can't be reached. This does not mean all is clear. Check bipadportal.gov.np, or call 100 in an emergency.",
   "home.cta.report":"Full report","home.cta.map":"Open live map","home.cta.help":"Emergency numbers",
   "home.tile.load":"Loading…","home.tile.off":"Source not reachable right now",
+  "feed.last":"Last reading {ago}","feed.gone":"No recent data. Last reading {ago}.",
+  "feed.gone.warn":"No recent alert data. Last reading {ago}. This does not mean all is clear.",
   "home.tile.riv.of":"of {n} normal","home.tile.riv.sub":"{w} above warning · {d} above danger · {o} not reporting",
   "home.tile.rain.top":"Highest: {s}.","home.tile.rain.sub":"{w} of {n} stations had rain · {a} at alert level",
   "home.tile.eq":"Latest earthquake","home.tile.eq.note":"can't be predicted","home.tile.road":"Road closure notices","home.tile.road.none":"None","home.tile.road.more":"+{n} more","home.tile.road.sub":"From the Department of Roads, in the last {h} hours. A road can be blocked before a notice is published.",
@@ -2474,6 +2545,8 @@ Object.assign(I18N.ne,{
   "home.unknown.p":"हाम्रा प्रत्यक्ष स्रोतमा पुग्न सकिएन। यसको अर्थ सबै ठीक छ भन्ने होइन। bipadportal.gov.np हेर्नुहोस्, वा आपत्कालमा १०० मा फोन गर्नुहोस्।",
   "home.cta.report":"पूरा विवरण","home.cta.map":"प्रत्यक्ष नक्सा","home.cta.help":"आपत्कालीन नम्बर",
   "home.tile.load":"लोड हुँदै…","home.tile.off":"स्रोतमा अहिले पुग्न सकिएन",
+  "feed.last":"पछिल्लो मापन {ago}","feed.gone":"हालको डाटा छैन। पछिल्लो मापन {ago}।",
+  "feed.gone.warn":"हालको सूचना डाटा छैन। पछिल्लो मापन {ago}। यसको अर्थ सबै ठीक छ भन्ने होइन।",
   "home.tile.riv.of":"सामान्य (कुल {n})","home.tile.riv.sub":"{w} चेतावनी तहमाथि · {d} खतरा तहमाथि · {o} मापन छैन",
   "home.tile.rain.top":"सबैभन्दा बढी: {s}।","home.tile.rain.sub":"{n} केन्द्रमध्ये {w} मा वर्षा · {a} सतर्कता तहमा",
   "home.tile.eq":"पछिल्लो भूकम्प","home.tile.eq.note":"पूर्वानुमान गर्न सकिँदैन","home.tile.road":"सडक अवरोध सूचना","home.tile.road.none":"छैन","home.tile.road.more":"+{n} थप","home.tile.road.sub":"सडक विभागबाट, पछिल्लो {h} घण्टामा। सूचना प्रकाशित हुनुअघि पनि सडक अवरुद्ध हुन सक्छ।",
@@ -3287,7 +3360,7 @@ function renderSituation(){
   const src=$("#sitSrc");
   if(src) src.textContent = c
     ? t("sit.src").replace("{h}",toNepDigits(String(c.hours)))+" · "+_warnAgo(c.at)
-    : (LIVE_WARN_TRIED?t("sit.off"):t("sit.load"));
+    : (LIVE_WARN_TRIED?_warnOff():t("sit.load"));
 }
 
 /* ---- Weather tab (weather.html) ---- */
