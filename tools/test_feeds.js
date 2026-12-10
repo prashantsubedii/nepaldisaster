@@ -1,0 +1,108 @@
+// Run: node tools/test_feeds.js — the live feeds keep answering when a government source is slow or down.
+//  1. /api/monitor and /api/warnings answer at once from their last good copy, however old, and a refresh
+//     that cannot reach a source returns that copy marked stale, within the function's time limit.
+//  2. The page keeps each feed's last good reading, shows its age, and stops showing it past the feed's cutoff.
+process.env.MONITOR_DEADLINE_MS = '300';
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+// ---- a fake KV store and a fake network -------------------------------------------------------------
+const store = new Map();
+const kvPath = require.resolve('../lib/kv');
+require.cache[kvPath] = { id: kvPath, filename: kvPath, loaded: true, exports: {
+  cmd: async ([op, key, val]) => op === 'GET' ? (store.has(key) ? store.get(key) : null) : (store.set(key, val), 'OK')
+} };
+let network = 'hang', calls = 0;
+global.fetch = async () => {
+  calls++;
+  if (network === 'down') throw new Error('unreachable');
+  return new Promise(() => {});                     // 'hang': never answers
+};
+const call = async (handler, query) => {
+  const res = { body: null, headers: {}, setHeader(k, v) { this.headers[k] = v; }, status() { return this; }, json(b) { this.body = b; } };
+  await handler({ query: query || {} }, res);
+  return res.body;
+};
+
+(async () => {
+  const monitor = require('../api/monitor');
+  const warnings = require('../api/warnings');
+  const H = 3600 * 1000, now = Date.now();
+  const copy = (at, n) => JSON.stringify({ at, source: 'DHM via BIPAD (NDRRMA)', items: Array.from({ length: n }, (_, i) => ({ id: i })) });
+  store.set('cache:monitor:rivers:v1', copy(now - 3 * H, 48));
+  store.set('cache:monitor:rain:v1', copy(now - 20 * 60000, 290));
+  store.set('cache:monitor:quakes:v1', copy(now - 5 * H, 10));
+
+  // A normal request never waits on the sources, even with a 3-hour-old copy.
+  calls = 0;
+  let t0 = Date.now(), j = await call(monitor);
+  assert.strictEqual(calls, 0, 'a normal request must not call the sources');
+  assert.ok(Date.now() - t0 < 200);
+  assert.strictEqual(j.rivers.items.length, 48);
+  assert.strictEqual(j.rivers.at, now - 3 * H, 'a kept copy keeps its own time');
+
+  // A refresh that cannot reach a slow source gives up at the deadline and returns the kept copy, marked stale.
+  calls = 0; t0 = Date.now();
+  j = await call(monitor, { refresh: '1' });
+  assert.ok(calls >= 3, 'a refresh asks the sources');
+  assert.ok(Date.now() - t0 < 2000, 'a refresh answers within the deadline');
+  assert.strictEqual(j.rivers.stale, true);
+  assert.strictEqual(j.rivers.items.length, 48);
+
+  // Nothing kept and nothing reachable: an explicit "unavailable", never an empty all-clear.
+  store.clear(); network = 'down';
+  j = await call(monitor, { refresh: '1' });
+  assert.deepStrictEqual([j.rivers.at, j.rivers.items.length, j.rivers.error], [null, 0, 'unavailable']);
+
+  // District alerts: the kept copy is served at once; a failed refresh serves it marked stale.
+  const W = { at: now - 90 * 60000, districts: [], rivers: [], rain: [], roads: [{ place: 'Muglin' }], count: 0 };
+  store.set('cache:warnings:v3', JSON.stringify(W));
+  calls = 0;
+  j = await call(warnings);
+  assert.strictEqual(calls, 0);
+  assert.strictEqual(j.roads.length, 1);
+  j = await call(warnings, { refresh: '1' });
+  assert.deepStrictEqual([j.stale, j.at, j.roads.length], [true, W.at, 1]);
+
+  // ---- the page's side: the LAST GOOD READING block of assets/app.js, run on its own ----------------
+  const src = fs.readFileSync(path.join(__dirname, '..', 'assets', 'app.js'), 'utf8');
+  const a = src.indexOf('const MON_SOURCE_OLD='), b = src.indexOf('async function fetchMonitor(){');
+  assert.ok(a > 0 && b > a, 'LAST GOOD READING block not found in app.js');
+  const mem = {};
+  const ctx = { LIVE_MON: null, Date, JSON, Object, Array,
+    localStorage: { getItem: k => mem[k] || null, setItem: (k, v) => { mem[k] = v; } } };
+  vm.createContext(ctx);
+  vm.runInContext(src.slice(a, b).replace(/^const |^let /gm, 'var ') + '\nthis.api={_feedAge,_monMerge,FEED_MAX};', ctx);
+  const { _feedAge, _monMerge, FEED_MAX } = ctx.api;
+  const at = mins => ({ at: Date.now() - mins * 60000, source: 'DHM', items: [{ id: 1 }] });
+
+  // live for 30 minutes, then shown with its age, then gone at each feed's cutoff
+  assert.strictEqual(_feedAge(at(10), FEED_MAX.rivers), 'live');
+  assert.strictEqual(_feedAge(at(45), FEED_MAX.rivers), 'old');
+  assert.strictEqual(_feedAge(at(179), FEED_MAX.rivers), 'old');
+  assert.strictEqual(_feedAge(at(181), FEED_MAX.rivers), 'gone');
+  assert.strictEqual(_feedAge(at(5 * 60), FEED_MAX.rain), 'old');
+  assert.strictEqual(_feedAge(at(7 * 60), FEED_MAX.rain), 'gone');
+  assert.strictEqual(_feedAge(at(20 * 60), FEED_MAX.quakes), 'old');
+  assert.strictEqual(_feedAge(at(25 * 60), FEED_MAX.quakes), 'gone');
+  assert.strictEqual(_feedAge(at(121), FEED_MAX.warn), 'gone');
+  assert.strictEqual(_feedAge(Object.assign(at(2), { stale: true }), FEED_MAX.rivers), 'old', 'a source that failed just now is not live');
+
+  // A good answer is kept on the device; when the next answer fails, the kept reading comes back with its age.
+  ctx.LIVE_MON = _monMerge({ at: Date.now(), rivers: at(5), rain: at(5), quakes: at(60) });
+  assert.ok(mem['nd.feeds.v1'], 'saved on the device');
+  ctx.LIVE_MON = null;
+  const down = { at: null, source: 'DHM', items: [], error: 'unavailable' };
+  const m = _monMerge({ at: Date.now(), rivers: down, rain: down, quakes: down });
+  assert.deepStrictEqual([m.rivers.items.length, m.rivers.stale], [1, true]);
+  assert.strictEqual(_feedAge(m.quakes, FEED_MAX.quakes), 'old');
+
+  // Past its cutoff, a reading keeps its time (for "last reading 4 h ago") but loses its figures.
+  ctx.LIVE_MON = null; delete mem['nd.feeds.v1']; ctx._feedMem = null;   // a device that has nothing newer
+  const old = _monMerge({ at: Date.now(), rivers: at(4 * 60), rain: down, quakes: down });
+  assert.deepStrictEqual([old.rivers.items.length, old.rivers.gone, !!old.rivers.at], [0, true, true]);
+
+  console.log('feeds: all checks passed');
+})().catch(e => { console.error(e); process.exit(1); });

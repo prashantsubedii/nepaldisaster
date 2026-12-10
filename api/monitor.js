@@ -12,12 +12,17 @@
 const { cmd } = require('../lib/kv');
 const M = require('../lib/monitor');
 
-const TTL = 60;            // re-check each source at most once a minute
-const KEEP = 24 * 3600;    // keep the last good copy for a day
-// BIPAD itself takes about 5 s to answer, so a page must never wait for it. A normal request returns the
-// last good copy at once if it is under 15 minutes old (its own time travels with it, and the page shows
-// "N min ago"). The page then asks again with ?refresh=1, which does wait for the sources and renews the copy.
-const FAST = 15 * 60 * 1000;
+const TTL = 60;                // re-check each source at most once a minute
+const KEEP = 7 * 24 * 3600;    // keep the last good copy for a week: the page decides how old is too old
+// BIPAD itself takes about 5 s to answer, and on a bad day 25 s or more, so a page must never wait for it.
+// A normal request returns the last good copy at once, however old (its own time travels with it, and the
+// page shows "N min ago", or "no recent data" past each feed's cutoff). The page then asks again with
+// ?refresh=1, which does wait for the sources and renews the copy.
+// Before, a copy over 15 minutes old made a normal request wait for the sources too. When BIPAD was slow
+// that request ran into the function's 30 s limit, the page got no answer at all, and every tile said
+// "Source not reachable right now" although a good copy was sitting in the store.
+// A refresh gives up on a source after DEADLINE and returns its last copy, so it always answers in time.
+const DEADLINE = Number(process.env.MONITOR_DEADLINE_MS) || 22 * 1000;   // tools/test_feeds.js shortens it
 
 const JSON_UA = { 'User-Agent': 'nepaldisaster.com/1.0', Accept: 'application/json' };
 // The NSC site rejects requests that don't look like a browser.
@@ -70,9 +75,11 @@ async function getSource(id, now, refresh) {
   let cached = null;
   try { const c = await cmd(['GET', s.key]); if (c) cached = JSON.parse(c); } catch (_) { /* KV not configured */ }
   if (cached && now - cached.at < TTL * 1000) return cached;
-  if (cached && !refresh && now - cached.at < FAST) return cached;
+  if (cached && !refresh) return cached;
   try {
-    const items = await s.load(now);
+    let timer;
+    const late = new Promise((_, no) => { timer = setTimeout(() => no(new Error('deadline')), DEADLINE); });
+    const items = await Promise.race([s.load(now), late]).finally(() => clearTimeout(timer));
     // An empty result from a source that normally has rows is a fault, not an all-clear.
     if (!items.length) throw new Error('empty');
     const fresh = { at: now, source: items.backup || s.name, items };
