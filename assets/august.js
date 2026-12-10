@@ -43,6 +43,9 @@
     if(!document.getElementById("nowRoot") || sessionStorage.getItem("ag_justin")) return;
     if(document.querySelector(".now--danger")) return;          // never cover a danger notice
     const g=stories()[0]; if(!g) return;
+    // the top story card already shows this headline: don't repeat it in a card over the page
+    const top=document.querySelector(".tstory__t");
+    if(top && top.textContent.trim()===g.title.trim()) return;
     const box=document.createElement("aside"); box.className="agj"; box.setAttribute("aria-label",ne()?"भर्खरै":"Just in");
     box.innerHTML=`<div class="agj__top"><span class="agj__tag">${ne()?"भर्खरै":"Just in"}</span><span>${esc(g.ts?newsDate({ts:g.ts}):"")}</span><button type="button" class="agj__x" aria-label="${ne()?"बन्द":"Close"}">×</button></div>
       <p class="agj__t">${esc(g.title)}</p><p class="agj__s">${esc(outlet(g))}</p>
