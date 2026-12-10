@@ -104,5 +104,18 @@ const call = async (handler, query) => {
   const old = _monMerge({ at: Date.now(), rivers: at(4 * 60), rain: down, quakes: down });
   assert.deepStrictEqual([old.rivers.items.length, old.rivers.gone, !!old.rivers.at], [0, true, true]);
 
+  // The home card's "No active warnings" holds while readings are inside their cutoffs. DHM updates about hourly,
+  // so a 53-minute-old river reading must not turn the card into "We can't confirm the situation".
+  const hs = src.indexOf('function _homeState(){'), he = src.indexOf('\n}\n', hs) + 3;
+  assert.ok(hs > 0, '_homeState not found in app.js');
+  Object.assign(ctx, { RAINWARN: {}, RAINWARN_STALE: false, LIVE_MON_TRIED: true, LIVE_WARN_TRIED: true });
+  vm.runInContext(src.slice(hs, he) + '\nthis.home=_homeState;', ctx);
+  const river = mins => ({ at: Date.now() - mins * 60000, source: 'DHM', items: [{ name: 'Koshi', status: 'normal' }] });
+  const warn = mins => ({ at: Date.now() - mins * 60000, count: 0, critical: 0, window_hours: 24 });
+  const level = (r, w) => { ctx.LIVE_MON = { rivers: r }; ctx.LIVE_WARN = w; return ctx.home().level; };
+  assert.strictEqual(level(river(53), warn(15)), 'calm', 'an hour-old DHM reading still gives no active warnings');
+  assert.strictEqual(level(river(4 * 60), warn(15)), 'unknown', 'past the 3 h river cutoff the card cannot confirm');
+  assert.strictEqual(level(river(10), warn(3 * 60)), 'unknown', 'past the 2 h alert cutoff the card cannot confirm');
+
   console.log('feeds: all checks passed');
 })().catch(e => { console.error(e); process.exit(1); });
