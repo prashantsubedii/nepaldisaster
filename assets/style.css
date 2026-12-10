@@ -4220,7 +4220,6 @@ html[lang="ne"] .news h3{ line-height: 1.5; }
    source line, so the four tiles line up with each other.
    ========================================================================= */
 .tile .pv{ margin-top: 8px; }
-.tile .pv--tile svg{ max-height: 184px; overflow: visible; }
 .tile__src{ padding-top: 6px; }
 .tile__s{ text-wrap: pretty; }
    Part 30: Alert sign-up page (get-alerts.html, assets/subscribe.js)
