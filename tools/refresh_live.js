@@ -18,7 +18,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { collectOutlets, mergeNews, saveLogos, isNepalStory } = require('../lib/outlets');
+const { collectOutlets, mergeNews, saveLogos, isNepalStory, onTopic } = require('../lib/outlets');
 
 const HAZARD =
   '(flood OR flooding OR landslide OR earthquake OR "heavy rain" OR rainfall OR ' +
@@ -67,7 +67,7 @@ function parse(xml, roadOnly) {
     let host = ''; try { host = new URL((b.match(/<source[^>]*\burl="([^"]+)"/) || [])[1] || '').hostname.replace(/^www\./, ''); } catch (_) {}
     const ts = date ? Date.parse(date) : 0;
     return { title, source: source || 'News', host, url: link, date, ts: isNaN(ts) ? 0 : ts };
-  }).filter(x => x.title && x.url && (!roadOnly || (ROADY.test(x.title) && isNepalStory(x))))
+  }).filter(x => x.title && x.url && (!roadOnly || (ROADY.test(x.title) && isNepalStory(x) && onTopic(x))))
     .sort((a, b) => b.ts - a.ts);
 }
 
