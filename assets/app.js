@@ -1941,7 +1941,7 @@ Object.assign(I18N.en,{
   "mon.lead":"Readings from every government river and rain station, and the latest earthquakes recorded by the National Seismological Centre. We relay these as published. For warnings and what to do, follow DHM, NDRRMA and your local authorities.",
   "mon.loading":"Loading live station readings…",
   "mon.src.ok":"updated {ago}","mon.src.quiet":"no new data — last reading {ago}","mon.src.off":"This source can't be reached right now. That does not mean all is clear — check bipadportal.gov.np and seismonepal.gov.np.",
-  "mon.ago.min":"{n} min ago","mon.ago.hr":"{n} h ago","mon.ago.day":"{n} days ago",
+  "mon.ago.now":"just now","mon.ago.min":"{n} min ago","mon.ago.hr":"{n} h ago","mon.ago.day":"{n} days ago",
   "mon.st.danger":"Above danger","mon.st.warning":"Above warning","mon.st.normal":"Below warning","mon.st.unknown":"No level set","mon.st.old":"Old reading",
   "mon.riv.h":"River levels","mon.riv.danger":"above danger","mon.riv.warning":"above warning","mon.riv.normal":"below warning","mon.riv.unknown":"no recent reading",
   "mon.all":"Show all {n} stations","mon.less":"Show fewer",
@@ -1963,7 +1963,7 @@ Object.assign(I18N.ne,{
   "mon.lead":"सरकारका सबै नदी र वर्षा मापन केन्द्रको पछिल्लो मापन, र राष्ट्रिय भूकम्प मापन केन्द्रले रेकर्ड गरेका पछिल्ला भूकम्प। यी जस्ताको तस्तै देखाइन्छ। चेतावनी र के गर्ने भन्नेबारे DHM, NDRRMA र स्थानीय निकायको निर्देशन पालना गर्नुहोस्।",
   "mon.loading":"प्रत्यक्ष मापन लोड हुँदै…",
   "mon.src.ok":"{ago} अद्यावधिक","mon.src.quiet":"नयाँ डाटा आएको छैन — पछिल्लो मापन {ago}","mon.src.off":"यो स्रोतमा अहिले पुग्न सकिएन। यसको अर्थ सबै ठीक छ भन्ने होइन — bipadportal.gov.np र seismonepal.gov.np हेर्नुहोस्।",
-  "mon.ago.min":"{n} मिनेट अघि","mon.ago.hr":"{n} घण्टा अघि","mon.ago.day":"{n} दिन अघि",
+  "mon.ago.now":"भर्खरै","mon.ago.min":"{n} मिनेट अघि","mon.ago.hr":"{n} घण्टा अघि","mon.ago.day":"{n} दिन अघि",
   "mon.st.danger":"खतरा तहमाथि","mon.st.warning":"चेतावनी तहमाथि","mon.st.normal":"चेतावनी तहमुनि","mon.st.unknown":"तह तोकिएको छैन","mon.st.old":"पुरानो मापन",
   "mon.riv.h":"नदीको सतह","mon.riv.danger":"खतरा तहमाथि","mon.riv.warning":"चेतावनी तहमाथि","mon.riv.normal":"चेतावनी तहमुनि","mon.riv.unknown":"हालको मापन छैन",
   "mon.all":"सबै {n} केन्द्र देखाउनुहोस्","mon.less":"कम देखाउनुहोस्",
@@ -2083,6 +2083,7 @@ async function fetchMonitor(){
 function _monAgo(ts){
   if(!ts) return "";
   const m=Math.max(0,Math.round((Date.now()-ts)/60000)), n=v=>toNepDigits(String(v));
+  if(m<1) return t("mon.ago.now");
   if(m<60) return t("mon.ago.min").replace("{n}",n(m));
   if(m<48*60) return t("mon.ago.hr").replace("{n}",n(Math.round(m/60)));
   return t("mon.ago.day").replace("{n}",n(Math.round(m/1440)));
@@ -2306,8 +2307,9 @@ function _homeState(){
   let level;
   if(dRiv.length || dCrit || (manual && manual.level==="red")) level="danger";
   else if(wRiv.length || dCount || manual) level="warning";
-  // "No active warnings" only from readings that are live now: an old calm reading is not today's all-clear.
-  else if(rv && rv.length && W && _feedAge(rvSrc,FEED_MAX.rivers)==="live" && _feedAge(W,FEED_MAX.warn)==="live") level="calm";
+  // "No active warnings" only from readings inside their cutoffs (rivers 3 h, alerts 2 h). DHM updates about once
+  // an hour, so a 50-minute-old reading is normal and still today's; past a cutoff the card says it can't confirm.
+  else if(rv && rv.length && W && _feedAge(rvSrc,FEED_MAX.rivers)!=="gone" && _feedAge(W,FEED_MAX.warn)!=="gone") level="calm";
   else if(!LIVE_MON_TRIED || !LIVE_WARN_TRIED) level="loading";
   else level="unknown";
   return {level, rv, dRiv, wRiv, manual, dCrit, dCount, hours:W?(W.window_hours||24):72};
@@ -2519,7 +2521,7 @@ Object.assign(I18N.en,{
   "feed.gone.warn":"No recent alert data. Last reading {ago}. This does not mean all is clear.",
   "home.tile.riv.of":"of {n} normal","home.tile.riv.sub":"{w} above warning · {d} above danger · {o} not reporting",
   "home.tile.rain.top":"Highest: {s}.","home.tile.rain.sub":"{w} of {n} stations had rain · {a} at alert level",
-  "home.tile.eq":"Latest earthquake","home.tile.eq.note":"can't be predicted","home.tile.road":"Road closure notices","home.tile.road.none":"None","home.tile.road.more":"+{n} more","home.tile.road.sub":"From the Department of Roads, in the last {h} hours. A road can be blocked before a notice is published.",
+  "home.tile.eq":"Latest earthquake","home.tile.eq.note":"Earthquakes can't be predicted","home.tile.road":"Road closure notices","home.tile.road.none":"None","home.tile.road.more":"+{n} more","home.tile.road.sub":"From the Department of Roads, in the last {h} hours. A road can be blocked before a notice is published.",
   "home.map.h":"Live map","home.map.more":"Open full map",
   "home.help.h":"Need help now?","home.help.p":"Call first. Say where you are, what happened, and how many people need help.","home.people.p":"Search the official lists from NDRRMA and Nepal Police. To report someone missing, call Police on 100 or the Nepal Red Cross family tracing service.",
   "home.people.missing":"Missing persons","home.people.rescued":"Rescued list",
@@ -2549,7 +2551,7 @@ Object.assign(I18N.ne,{
   "feed.gone.warn":"हालको सूचना डाटा छैन। पछिल्लो मापन {ago}। यसको अर्थ सबै ठीक छ भन्ने होइन।",
   "home.tile.riv.of":"सामान्य (कुल {n})","home.tile.riv.sub":"{w} चेतावनी तहमाथि · {d} खतरा तहमाथि · {o} मापन छैन",
   "home.tile.rain.top":"सबैभन्दा बढी: {s}।","home.tile.rain.sub":"{n} केन्द्रमध्ये {w} मा वर्षा · {a} सतर्कता तहमा",
-  "home.tile.eq":"पछिल्लो भूकम्प","home.tile.eq.note":"पूर्वानुमान गर्न सकिँदैन","home.tile.road":"सडक अवरोध सूचना","home.tile.road.none":"छैन","home.tile.road.more":"+{n} थप","home.tile.road.sub":"सडक विभागबाट, पछिल्लो {h} घण्टामा। सूचना प्रकाशित हुनुअघि पनि सडक अवरुद्ध हुन सक्छ।",
+  "home.tile.eq":"पछिल्लो भूकम्प","home.tile.eq.note":"भूकम्पको पूर्वानुमान गर्न सकिँदैन","home.tile.road":"सडक अवरोध सूचना","home.tile.road.none":"छैन","home.tile.road.more":"+{n} थप","home.tile.road.sub":"सडक विभागबाट, पछिल्लो {h} घण्टामा। सूचना प्रकाशित हुनुअघि पनि सडक अवरुद्ध हुन सक्छ।",
   "home.map.h":"प्रत्यक्ष नक्सा","home.map.more":"पूरा नक्सा",
   "home.help.h":"अहिले सहयोग चाहियो?","home.help.p":"पहिले फोन गर्नुहोस्। तपाईं कहाँ हुनुहुन्छ, के भयो र कति जनालाई सहयोग चाहिन्छ भन्नुहोस्।","home.people.p":"NDRRMA र नेपाल प्रहरीको आधिकारिक सूची खोज्नुहोस्। बेपत्ता व्यक्तिको खबर गर्न प्रहरी १०० वा नेपाल रेडक्रसको पारिवारिक खोज सेवामा सम्पर्क गर्नुहोस्।",
   "home.people.missing":"बेपत्ता व्यक्ति","home.people.rescued":"उद्धार सूची",
