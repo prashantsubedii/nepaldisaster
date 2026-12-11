@@ -17,7 +17,8 @@
  *    event.region from assets/live_data.json taking precedence (as app.js does).
  *    In calm mode (NATIONAL.normal) the national headline/sub are used instead.
  *
- * 2. sitemap.xml: regenerated from the *.html pages in the repo root, with
+ * 2. sitemap.xml: regenerated from the *.html pages in the repo root and the
+ *    district pages in district/ (written by tools/districts.js), with
  *    <lastmod> taken from the last git commit touching the page or the data it
  *    shows. New pages appear automatically. Needs full git history
  *    (actions/checkout fetch-depth: 0); with a shallow clone every date would be
@@ -65,9 +66,14 @@ const META = {
   'safe.html':            ['monthly', '0.7'],
   'nepal-disaster.html':  ['weekly',  '0.7'],
   'history.html':         ['monthly', '0.6'],
+  'districts.html':       ['monthly', '0.6'],
   'about-developer.html': ['monthly', '0.3'],
 };
 const DEFAULT = ['weekly', '0.5'];
+// One page per district (district/<name>.html, served at /district/<name>). Their live part is drawn in the
+// browser, so the HTML only changes when tools/districts.js writes it again.
+const DISTRICT_DIR = 'district';
+const DISTRICT_META = ['weekly', '0.6'];
 
 // Data files whose changes change what a page shows. The page's own HTML is
 // always included.
@@ -170,12 +176,16 @@ function writeSitemap() {
   const pages = fs.readdirSync(ROOT)
     .filter(f => f.endsWith('.html') && !EXCLUDE.has(f))
     .sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
+  const dir = path.join(ROOT, DISTRICT_DIR);
+  const districts = fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter(f => f.endsWith('.html')).sort().map(f => DISTRICT_DIR + '/' + f)
+    : [];
 
   const today = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
-  const urls = pages.map(f => {
+  const urls = pages.concat(districts).map(f => {
     const loc = f === 'index.html' ? `${SITE}/` : `${SITE}/${f.replace(/\.html$/, '')}`;
     const lastmod = lastCommit([f, ...(DEPS[f] || [])]) || today;
-    const [freq, prio] = META[f] || DEFAULT;
+    const [freq, prio] = META[f] || (districts.includes(f) ? DISTRICT_META : DEFAULT);
     return [
       '  <url>',
       `    <loc>${loc}</loc>`,

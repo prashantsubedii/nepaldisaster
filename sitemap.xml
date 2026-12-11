@@ -3,133 +3,679 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.nepaldisaster.com/</loc>
-    <lastmod>2026-12-10T23:58:50Z</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/about-developer</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/alerts</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
+    <loc>https://www.nepaldisaster.com/districts</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://www.nepaldisaster.com/flood-details</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/get-alerts</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/highway-updates</loc>
-    <lastmod>2026-12-10T23:58:50Z</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/history</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/missing</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/nepal-disaster</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/nepal-floods</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/news</loc>
-    <lastmod>2026-12-10T23:58:50Z</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/people</loc>
-    <lastmod>2026-12-11T00:00:00Z</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/prepare</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/relief</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/rescue</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/safe</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/stats</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://www.nepaldisaster.com/weather</loc>
-    <lastmod>2026-12-07T17:34:29-06:00</lastmod>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
+    <loc>https://www.nepaldisaster.com/district/achham</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/arghakhanchi</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/baglung</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/baitadi</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/bajhang</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/bajura</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/banke</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/bara</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/bardiya</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/bhaktapur</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/bhojpur</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/chitwan</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/dadeldhura</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/dailekh</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/dang</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/darchula</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/dhading</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/dhankuta</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/dhanusa</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/dolakha</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/dolpa</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/doti</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/gorkha</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/gulmi</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/humla</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/ilam</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/jajarkot</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/jhapa</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/jumla</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/kailali</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/kalikot</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/kanchanpur</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/kapilbastu</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/kaski</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/kathmandu</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/kavrepalanchok</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/khotang</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/lalitpur</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/lamjung</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/mahottari</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/makwanpur</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/manang</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/morang</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/mugu</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/mustang</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/myagdi</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/nawalparasi-east</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/nawalparasi-west</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/nuwakot</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/okhaldhunga</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/palpa</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/panchthar</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/parbat</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/parsa</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/pyuthan</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/ramechhap</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/rasuwa</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/rautahat</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/rolpa</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/rukum-east</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/rukum-west</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/rupandehi</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/salyan</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/sankhuwasabha</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/saptari</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/sarlahi</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/sindhuli</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/sindhupalchok</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/siraha</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/solukhumbu</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/sunsari</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/surkhet</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/syangja</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/tanahu</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/taplejung</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/terhathum</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.nepaldisaster.com/district/udayapur</loc>
+    <lastmod>2026-12-11T07:06:50+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://www.nepaldisaster.com/lite</loc>
-    <lastmod>2026-12-10T23:58:50Z</lastmod>
+    <lastmod>2026-12-11T06:26:00+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
   </url>
