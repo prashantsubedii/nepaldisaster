@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<!-- The offline page. sw.js keeps it on the phone and shows it only when a page is opened with no signal and that
+     page was never saved. No scripts (default-src 'none'); the one style block below is allowed by its hash, so
+     after editing the style, put the new hash in this policy (tools/test_offline_share.js checks it). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; style-src 'sha256-SVNhuuVCXIWJZzMMnE6jTCrZTkXsgvVeSHNtkpPJZH4='">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B1F33">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>No signal | NepalDisaster.com</title>
+<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+<style>
+:root{ color-scheme: light dark; --ink:#10202f; --muted:#4a5866; --paper:#ffffff; --paper2:#f3f5f7; --line:#c9d1d9; --accent:#0b1f33; }
+@media (prefers-color-scheme: dark){ :root{ --ink:#e8edf2; --muted:#b4bfca; --paper:#0b1520; --paper2:#13212f; --line:#3a4b5c; --accent:#e8edf2; } }
+*{ box-sizing: border-box; }
+body{ margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif; }
+main{ max-width: 40rem; margin: 0 auto; padding: 20px 16px 40px; }
+h1{ font-size: 1.5rem; line-height: 1.3; margin: 0 0 8px; }
+h2{ font-size: 1.125rem; margin: 28px 0 8px; }
+p{ margin: 0 0 8px; }
+.ne{ display: block; }
+.muted{ color: var(--muted); }
+ul{ list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+a{ color: var(--ink); }
+.again{ display: inline-block; margin-top: 8px; padding: 12px 20px; min-height: 48px; border-radius: 8px; background: var(--accent); color: var(--paper); font-weight: 600; text-decoration: none; }
+.num{ display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper2); text-decoration: none; }
+.num b{ font: 600 1.375rem/1 ui-monospace, Menlo, Consolas, monospace; min-width: 3.2em; }
+.num span{ display: flex; flex-direction: column; }
+.num small{ font-size: 0.875rem; color: var(--muted); }
+.page{ display: block; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <p class="muted">NepalDisaster.com</p>
+  <h1>You are offline <span class="ne" lang="ne">तपाईं अफलाइन हुनुहुन्छ</span></h1>
+  <p>This page is not saved on this phone and needs signal to open. You can still call the numbers below.</p>
+  <p lang="ne">यो पृष्ठ यो फोनमा सुरक्षित छैन, खोल्न सिग्नल चाहिन्छ। तलका नम्बरमा भने फोन गर्न सक्नुहुन्छ।</p>
+  <a class="again" href="">Try again <span lang="ne">· फेरि प्रयास गर्नुहोस्</span></a>
+
+  <h2>Emergency numbers <span class="ne" lang="ne">आपत्कालीन नम्बर</span></h2>
+  <p class="muted">Free to call from any phone. <span lang="ne">जुनसुकै फोनबाट निःशुल्क।</span></p>
+  <ul>
+    <li><a class="num" href="tel:1234"><b>1234</b><span><span>Disaster hotline <span lang="ne">· विपद् हटलाइन</span></span><small>Open 24 hours <span lang="ne">· २४ घण्टा खुला</span></small></span></a></li>
+    <li><a class="num" href="tel:100"><b>100</b><span><span>Nepal Police <span lang="ne">· नेपाल प्रहरी</span></span><small>Emergency <span lang="ne">· आपत्काल</span></small></span></a></li>
+    <li><a class="num" href="tel:101"><b>101</b><span><span>Fire brigade <span lang="ne">· दमकल</span></span><small>Fire and rescue <span lang="ne">· आगलागी र उद्धार</span></small></span></a></li>
+    <li><a class="num" href="tel:102"><b>102</b><span><span>Ambulance <span lang="ne">· एम्बुलेन्स</span></span><small>Medical transport <span lang="ne">· चिकित्सा यातायात</span></small></span></a></li>
+    <li><a class="num" href="tel:1114"><b>1114</b><span><span>Armed Police Force <span lang="ne">· सशस्त्र प्रहरी बल</span></span><small>Disaster response <span lang="ne">· विपद् प्रतिकार्य</span></small></span></a></li>
+    <li><a class="num" href="tel:1115"><b>1115</b><span><span>Health helpline <span lang="ne">· स्वास्थ्य हेल्पलाइन</span></span><small>Health emergency and information <span lang="ne">· स्वास्थ्य आपत्काल र जानकारी</span></small></span></a></li>
+  </ul>
+
+  <h2>Saved on this phone <span class="ne" lang="ne">यो फोनमा सुरक्षित पृष्ठ</span></h2>
+  <p class="muted">These open without signal. Figures in them are from the last time they loaded. <span class="ne" lang="ne">यी सिग्नलबिना खुल्छन्। तिनमा भएका तथ्यांक पछिल्लो पटक खुल्दाका हुन्।</span></p>
+  <ul>
+    <li><a class="page" href="/prepare">Safety guides <span lang="ne">· सुरक्षा निर्देशिका</span></a></li>
+    <li><a class="page" href="/">Home <span lang="ne">· गृह</span></a></li>
+    <li><a class="page" href="/flood-details">Budhi Gandaki flood report <span lang="ne">· बुढीगण्डकी बाढीको प्रतिवेदन</span></a></li>
+    <li><a class="page" href="/stats">Situation details <span lang="ne">· अवस्था विवरण</span></a></li>
+    <li><a class="page" href="/highway-updates">Highway updates <span lang="ne">· राजमार्ग अपडेट</span></a></li>
+  </ul>
+</main>
+</body>
+</html>
