@@ -1,0 +1,70 @@
+{
+  "_about": [
+    "Past events for the district pages (tools/districts.js). Only events this site already publishes, each tied to",
+    "the page that says which districts it hit. A district is listed only where that page names it. 'Kathmandu",
+    "Valley' means the three districts the site already treats as the valley (DC_VALLEY in assets/app.js):",
+    "Kathmandu, Lalitpur and Bhaktapur. Everything else on a district page is worked out from files the site",
+    "already ships: names, provinces, shapes and neighbours from assets/geo/nepal-map.json, roads from",
+    "assets/highways.json, helplines from HELPLINES in assets/app.js."
+  ],
+  "events": [
+    {
+      "id": "bg2026",
+      "href": "flood-details.html",
+      "title": "home.past.bg.t",
+      "line": "hx.bg.s",
+      "source": "flood-details.html: '2026 Budhi Gandaki Flood — Gorkha'",
+      "districts": { "Gorkha": "" }
+    },
+    {
+      "id": "aug2026",
+      "href": "nepal-floods.html",
+      "title": "home.past.bk.t",
+      "when": "26 Aug 2026",
+      "source": "nepal-floods.html, 'Which districts were affected?': primary districts Rasuwa and Nuwakot; downstream warnings for Dhading, Gorkha and Chitwan",
+      "districts": { "Rasuwa": "dp.ev.main", "Nuwakot": "dp.ev.main", "Dhading": "dp.ev.warned", "Gorkha": "dp.ev.warned", "Chitwan": "dp.ev.warned" }
+    },
+    {
+      "id": "fl2024",
+      "href": "history.html",
+      "history": "fl2024",
+      "source": "HISTORY in assets/app.js: 'Record September rain flooded the Kathmandu Valley'",
+      "districts": { "Kathmandu": "", "Lalitpur": "", "Bhaktapur": "" }
+    },
+    {
+      "id": "eq2023",
+      "href": "history.html",
+      "history": "eq2023",
+      "source": "HISTORY in assets/app.js: 'Jajarkot Earthquake'",
+      "districts": { "Jajarkot": "" }
+    },
+    {
+      "id": "eq2015",
+      "href": "history.html",
+      "history": "eq2015",
+      "source": "HISTORY in assets/app.js: 'Gorkha Earthquake', 'devastated the Kathmandu Valley'",
+      "districts": { "Gorkha": "", "Kathmandu": "", "Lalitpur": "", "Bhaktapur": "" }
+    },
+    {
+      "id": "ls2014",
+      "href": "history.html",
+      "history": "ls2014",
+      "source": "HISTORY in assets/app.js: 'A landslide in Sindhupalchok dammed the Sunkoshi river'",
+      "districts": { "Sindhupalchok": "" }
+    },
+    {
+      "id": "eq1988",
+      "href": "history.html",
+      "history": "eq1988",
+      "source": "HISTORY in assets/app.js: 'Udayapur Earthquake'",
+      "districts": { "Udayapur": "" }
+    },
+    {
+      "id": "eq1934",
+      "href": "history.html",
+      "history": "eq1934",
+      "source": "HISTORY in assets/app.js: 'flattened much of the Kathmandu Valley'",
+      "districts": { "Kathmandu": "", "Lalitpur": "", "Bhaktapur": "" }
+    }
+  ]
+}
