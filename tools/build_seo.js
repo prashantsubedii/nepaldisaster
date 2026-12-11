@@ -56,6 +56,7 @@ const META = {
   'highway-updates.html': ['hourly',  '0.9'],
   'alerts.html':          ['hourly',  '0.8'],
   'weather.html':         ['hourly',  '0.8'],
+  'people.html':          ['daily',   '0.8'],
   'missing.html':         ['daily',   '0.8'],
   'rescue.html':          ['daily',   '0.8'],
   'relief.html':          ['weekly',  '0.7'],
@@ -76,6 +77,7 @@ const DEPS = {
   'highway-updates.html': ['assets/highways_cache.json'],
   'stats.html':           ['assets/live_data.json'],
   'flood-details.html':   ['assets/live_data.json'],
+  'people.html':          ['assets/rescues.json'],
 };
 
 /* ---------- helpers ---------- */
