@@ -136,7 +136,9 @@ function footPages(page) {
 // "Keep going": five to seven next pages at the end of each page, picked by topic.
 // Most useful first. Titles and one-line reasons come from GROUPS, so they stay in step with the menu.
 const KEEP = {
-  'index.html': ['get-alerts.html', 'alerts.html', 'highway-updates.html', 'safe.html', 'prepare.html', 'weather.html', 'nepal-floods.html'],
+  // Home already links the map, weather, roads, news and the People pages in its "Find what you need" grid,
+  // so its list carries the pages that grid leaves out.
+  'index.html': ['get-alerts.html', 'prepare.html', 'nepal-floods.html', 'stats.html', '/lite'],
   'weather.html': ['alerts.html', 'get-alerts.html', 'highway-updates.html', 'prepare.html', 'nepal-floods.html', 'history.html'],
   'news.html': ['stats.html', 'nepal-floods.html', 'missing.html', 'rescue.html', 'relief.html', 'alerts.html'],
   'get-alerts.html': ['weather.html', 'alerts.html', 'prepare.html', 'safe.html', '/lite'],
