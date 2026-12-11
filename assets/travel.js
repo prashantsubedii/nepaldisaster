@@ -1,7 +1,8 @@
 /* =========================================================================
-   "Travel tonight?" on highway-updates.html: pick a road, say whether you
-   leave now or tonight, and see the official warnings out in the districts
-   that road passes through, with one plain line on what to do.
+   Official warnings on a route, for "Check my route" on highway-updates.html
+   (the block itself is drawn by assets/app.js, beside the road list it shares
+   its data with). Given the districts a route passes through, it lists the
+   official warnings out in those districts, with one plain line on what to do.
 
    Data: /api/warnings (DHM river and rain stations and Department of Roads
    notices, through the BIPAD Portal) and road headlines from /api/highways.
@@ -14,11 +15,11 @@
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
-  else { root.NDTravel = api; api.mount(); }
+  else root.NDTravel = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  /* Roads people ask about most, with the districts each passes through in order
+  /* Roads people ask about most (their headline words feed the news match in "Check my route"), with the districts each passes through in order
      (keys as in assets/geo/nepal-map.json) and place names that news headlines use. */
   var ROUTES = [
     { id: 'ktm-pkr', en: 'Kathmandu – Pokhara (Prithvi Highway)', ne: 'काठमाडौं – पोखरा (पृथ्वी राजमार्ग)',
@@ -145,10 +146,6 @@
 
   var T = {
     en: {
-      h: 'Travel tonight? Check your road',
-      p: 'Pick the road you plan to take. You see the official warnings out now in every district it passes through.',
-      road: 'Road', choose: 'Choose a road', when: 'Leaving', now: 'Now', tonight: 'Tonight',
-      loading: 'Checking warnings…',
       v: {
         unknown: 'We can’t check this road right now.',
         road: 'A road notice is up on this route. Call the traffic police on 103 to check it is open before you set off.',
@@ -179,10 +176,6 @@
       call: 'Call 103'
     },
     ne: {
-      h: 'आज राति यात्रा? आफ्नो बाटो जाँच्नुहोस्',
-      p: 'जाने बाटो छान्नुहोस्। त्यो बाटो हुँदै जाने हरेक जिल्लामा अहिले जारी आधिकारिक चेतावनी देख्नुहुन्छ।',
-      road: 'बाटो', choose: 'बाटो छान्नुहोस्', when: 'कहिले निस्कने', now: 'अहिले', tonight: 'आज राति',
-      loading: 'चेतावनी जाँच्दै…',
       v: {
         unknown: 'अहिले यो बाटो जाँच्न सकिएन।',
         road: 'यो बाटोमा सडक सूचना जारी छ। निस्कनुअघि बाटो खुला छ कि छैन ट्राफिक प्रहरीको १०३ मा फोन गरेर सोध्नुहोस्।',
@@ -214,118 +207,5 @@
     }
   };
 
-  function mount() {
-    var root = document.getElementById('travelApp');
-    if (!root) return;
-    var NE = '०१२३४५६७८९';
-    var lang = function () { return document.documentElement.getAttribute('lang') === 'ne' ? 'ne' : 'en'; };
-    var t = function (k) { return T[lang()][k]; };
-    var num = function (s) { return lang() === 'ne' ? String(s).replace(/[0-9]/g, function (d) { return NE[+d]; }) : String(s); };
-    var el = function (tag, attrs, kids) {
-      var e = document.createElement(tag);
-      Object.keys(attrs || {}).forEach(function (k) {
-        if (k === 'text') e.textContent = attrs[k];
-        else if (k === 'on') Object.keys(attrs.on).forEach(function (ev) { e.addEventListener(ev, attrs.on[ev]); });
-        else e.setAttribute(k, attrs[k]);
-      });
-      (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
-      return e;
-    };
-    var fmt = function (ts) {
-      try {
-        return new Intl.DateTimeFormat(lang() === 'ne' ? 'ne-NP' : 'en-GB', { timeZone: 'Asia/Kathmandu', hour: 'numeric', minute: '2-digit', day: 'numeric', month: 'short' }).format(new Date(ts));
-      } catch (_) { return num(new Date(ts).toISOString().slice(11, 16)) + ' UTC'; }
-    };
-
-    var S = { route: '', when: '', warnings: undefined, news: null, loading: false };
-    try { S.route = localStorage.getItem('nd_travel_route') || ''; } catch (_) {}
-    if (!ROUTES.some(function (r) { return r.id === S.route; })) S.route = '';
-
-    function load() {
-      if (S.loading || S.warnings !== undefined) return;
-      S.loading = true; render();
-      var get = function (u) {
-        var opt = {}; try { if (window.AbortSignal && AbortSignal.timeout) opt.signal = AbortSignal.timeout(9000); } catch (_) {}
-        return fetch(u, opt).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-      };
-      Promise.all([get('/api/warnings'), get('/api/highways')]).then(function (v) {
-        S.warnings = v[0]; S.news = v[1]; S.loading = false; render();
-      });
-    }
-
-    function result() {
-      var r = ROUTES.filter(function (x) { return x.id === S.route; })[0];
-      if (!r) return null;
-      if (S.loading || S.warnings === undefined) return el('p', { class: 'asu__note', 'aria-live': 'polite', text: t('loading') });
-      var c = check(r, S.warnings, S.news, S.when || 'now', Date.now());
-      var v = t('v'), why = t('why'), L = lang();
-      var kids = [el('p', { class: 'trv__verdict trv__verdict--' + c.verdict, text: v[c.verdict] })];
-      var sub = c.verdict === 'unknown' ? why.unknown
-        : c.verdict === 'wait' ? (c.night ? why.wait : why.waitDay)
-        : c.verdict === 'clear' ? why.clear
-        : (c.night ? t('night') : '');
-      if (sub) kids.push(el('p', { class: 'asu__note', text: sub }));
-      kids.push(el('p', {}, [el('a', { class: 'btn btn--sm', href: 'tel:103', text: t('call') })]));
-      if (c.hits.length) {
-        kids.push(el('h3', { class: 'asu__h', text: t('hitsH') }));
-        kids.push(el('div', { class: 'asu__list' }, c.hits.map(function (h) {
-          return el('div', { class: 'asu__row' }, [
-            el('span', { class: 'asu__name', text: L === 'ne' ? h.ne : h.name }),
-            el('span', { class: 'asu__st asu__st--' + (h.crit || h.road ? 'danger' : 'warning'), text: t('kinds')(h) })
-          ]);
-        })));
-      }
-      if (c.roads.length) {
-        kids.push(el('h3', { class: 'asu__h', text: t('roadsH') }));
-        kids.push(el('ul', { class: 'asu__rules' }, c.roads.slice(0, 5).map(function (x) {
-          return el('li', { text: [x.place || x.station, x.district].filter(Boolean).join(', ') + (x.reason ? ': ' + x.reason : '') + (x.ts ? ' (' + fmt(x.ts) + ')' : '') });
-        })));
-      }
-      if (c.news.length) {
-        kids.push(el('h3', { class: 'asu__h', text: t('newsH') }));
-        kids.push(el('ul', { class: 'asu__rules' }, c.news.map(function (n) {
-          return el('li', {}, [el('a', { href: n.url, target: '_blank', rel: 'noopener', text: n.title }), document.createTextNode(' · ' + (n.source || '') + ', ' + fmt(n.ts))]);
-        })));
-      }
-      if (c.at) kids.push(el('p', { class: 'asu__note trv__src', text: t('asof')(fmt(c.at), num(c.windowH)) + ' ' + t('whole') }));
-      return el('div', { class: 'trv__out', 'aria-live': 'polite' }, kids);
-    }
-
-    function render() {
-      var L = lang();
-      if (!S.when) S.when = nightIn(Date.now()) ? 'tonight' : 'now';
-      var sel = el('select', { id: 'trvRoute', on: { change: function (e) {
-        S.route = e.target.value; try { localStorage.setItem('nd_travel_route', S.route); } catch (_) {}
-        load(); render();
-      } } }, [el('option', { value: '', text: t('choose') })].concat(ROUTES.map(function (r) {
-        var o = el('option', { value: r.id, text: L === 'ne' ? r.ne : r.en }); if (r.id === S.route) o.setAttribute('selected', ''); return o;
-      })));
-      var opt = function (v) {
-        var i = el('input', { type: 'radio', name: 'trvWhen', value: v, on: { change: function () { S.when = v; render(); } } });
-        if (S.when === v) i.setAttribute('checked', '');
-        return el('label', { class: 'trv__when' }, [i, document.createTextNode(' ' + t(v))]);
-      };
-      var panel = el('section', { class: 'panel asu__panel trv', 'aria-labelledby': 'trvH' }, [
-        el('div', { class: 'panel__h' }, [el('h2', { id: 'trvH', text: t('h') })]),
-        el('div', { class: 'panel__b' }, [
-          el('p', { class: 'asu__note', text: t('p') }),
-          el('label', { class: 'asu__h', for: 'trvRoute', text: t('road') }),
-          el('div', { class: 'asu__inline' }, [sel]),
-          el('fieldset', { class: 'trv__whenset' }, [el('legend', { class: 'asu__h', text: t('when') }), opt('now'), opt('tonight')]),
-          result()
-        ])
-      ]);
-      // Re-rendering replaces the controls; keep keyboard and screen-reader focus where it was.
-      var f = document.activeElement, fid = f && root.contains(f) ? (f.id || (f.name ? 'when:' + f.value : '')) : '';
-      root.textContent = '';
-      root.appendChild(panel);
-      if (fid) { var n = fid.indexOf('when:') === 0 ? root.querySelector('input[name="trvWhen"][value="' + fid.slice(5) + '"]') : document.getElementById(fid); if (n) n.focus(); }
-    }
-
-    if (S.route) load();
-    render();
-    if (window.MutationObserver) new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  }
-
-  return { ROUTES: ROUTES, NAMES: NAMES, check: check, nightIn: nightIn, districtKey: districtKey, T: T, mount: mount };
+  return { ROUTES: ROUTES, NAMES: NAMES, check: check, nightIn: nightIn, districtKey: districtKey, T: T };
 });
