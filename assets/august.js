@@ -25,7 +25,7 @@
     // One still row of headlines (no scrolling animation, so no second copy for a loop): the reader swipes or
     // scrolls it sideways on a narrow screen, and every headline is a link.
     const links=list.map(g=>`<a href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener"><b>${esc(outlet(g))}</b>${esc(g.title)}</a>`).join("");
-    bar.innerHTML=`<span class="agt__tag">Live</span><div class="agt__v"><div class="agt__run">${links}</div></div>`;
+    bar.innerHTML=`<span class="agt__tag">${esc(typeof t==="function"?t("agt.live"):"Live")}</span><div class="agt__v"><div class="agt__run">${links}</div></div>`;
   }
 
   /* the picture in the status card: every river station on the outline of Nepal, from the same live feed */

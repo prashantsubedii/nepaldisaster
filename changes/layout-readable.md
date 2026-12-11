@@ -17,3 +17,15 @@
 
 The web app manifest's icon paths and start page were relative to /favicon/ and so pointed at /favicon/favicon/...;
 they now start with / so phones that add the site to the home screen find the icons and open the home page.
+
+Review fixes: a few small texts the first pass missed are now 14px too (the note shown when the relief QR picture
+cannot load, the source line under a news overview, the status badge on the text-only page, and the owner's stats
+page; chart labels there are 12px). Red status words on dark cards use the brighter red, and red text in light
+mode is a shade darker so it also reads on the grey page. The theme switch works even where the browser will not
+save the choice (some private modes); it then lasts for the visit. On the home and alerts pages the colour setting
+no longer waits for the map's stylesheet from another site. In light mode the status card's map outline and its
+button edges are darker, and in dark mode the map outline is brighter. The footer's small print is brighter
+(#9AA1AA, about 7.2:1). The headline strip's "Live" tag reads "ताजा" in Nepali. The not-found page says why it
+follows the device's setting through the stylesheet only. tools/test_readable.js now also checks sizes written in
+pages and scripts, capitals in every stylesheet (only the agreed headings keep them), and the contrast of every
+coloured status word.

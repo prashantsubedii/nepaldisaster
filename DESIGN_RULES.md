@@ -81,7 +81,7 @@ Use these names. Light values are listed, and dark values are defined beside the
 - **Scale:** 12, 14, 16, 18, 20, 24, 32, 40 and 48 px. Write them as rem (0.75, 0.875, 1, 1.125, 1.25, 1.5, 2, 2.5, 3). Readable text is never below 14 px (11 Dec 2026). The only exceptions are marked `readable-allow` in `style.css`: names drawn on the map, the map's credit line and the "File photo" mark on small thumbnails, all at 12 px. `tools/test_readable.js` checks this.
 - **Fluid sizes:** large headings may use `clamp()` between two steps of the scale.
 - **Weights:** 400 for text, 500 for headings, labels, buttons, `<b>` and `<strong>`.
-- **Heading exception (agreed with the owner):** Option B page titles and section titles are bold capitals: `.pagehead h1`, `.sec-head h2`, `.hsec__head h2`, `.hhelp h2`, `.hcard h2`, `.histview__t`. They use weight 700, `text-transform: uppercase` and letter-spacing .01em, in English only. In Nepali they are not transformed. Everything below them (card titles, footer columns, drawer titles) is sentence case at 500.
+- **Heading exception (agreed with the owner):** Option B page titles and section titles are bold capitals: `.pagehead h1`, `.sec-head h2`, `.hsec__head h2`, `.hhelp h2`, `.hcard h2`, `.histview__t`, and the home page's fold-out section titles `.acc__t`. The status card headline `.now__h` is the home page's title. They use weight 700, `text-transform: uppercase` and letter-spacing .01em, in English only. In Nepali they are not transformed. Everything below them (card titles, footer columns, drawer titles) is sentence case at 500.
 - **Wordmark:** "NEPALDISASTER.com" is the logo. It keeps its capitals and weight 700.
 
 ### Navigation
