@@ -3565,14 +3565,14 @@ Object.assign(I18N.en,{
   "hx.weather.full":"Weather and rain warning","hx.ref":"Reference","hx.hist.s":"Past floods, landslides and earthquakes",
   "hx.team":"About the team","hx.team.s":"Who builds this and where the data comes from",
   "hx.bg":"Budhi Gandaki flood report","hx.bg.s":"11 Oct 2026 · full report and safety",
-  "hx.lang.aria":"Switch language to Nepali","notif.earlier":"Earlier notices (September 2026 flood)",
+  "hx.lang.aria":"Switch language to Nepali","notif.history":"The 2026 Bhote Koshi flood: see the flood overview","notif.earlier":"Earlier notices (September 2026 flood)",
 });
 Object.assign(I18N.ne,{
   "hx.now":"अहिले","hx.map":"नक्सा","hx.weather":"मौसम","hx.roads":"सडक","hx.news":"समाचार","hx.more":"थप",
   "hx.weather.full":"मौसम र वर्षा चेतावनी","hx.ref":"सन्दर्भ","hx.hist.s":"विगतका बाढी, पहिरो र भूकम्प",
   "hx.team":"टोलीबारे","hx.team.s":"यो कसले बनाउँछ र तथ्यांक कहाँबाट आउँछ",
   "hx.bg":"बुढीगण्डकी बाढीको प्रतिवेदन","hx.bg.s":"११ अक्टोबर २०२६ · पूर्ण प्रतिवेदन र सुरक्षा",
-  "hx.lang.aria":"भाषा अंग्रेजीमा बदल्नुहोस्","notif.earlier":"अघिल्ला सूचना (२०२६ सेप्टेम्बरको बाढी)",
+  "hx.lang.aria":"भाषा अंग्रेजीमा बदल्नुहोस्","notif.history":"२०२६ को भोटेकोशी बाढी: बाढी विवरण हेर्नुहोस्","notif.earlier":"अघिल्ला सूचना (२०२६ सेप्टेम्बरको बाढी)",
 });
 /* Safety guides page link in the More panel (prepare.html). */
 Object.assign(I18N.en,{ "hx.prep":"Safety guides","hx.prep.s":"Earthquake, landslide, flood and a go bag · works offline" });
@@ -4776,7 +4776,10 @@ function renderNotifs(){
       <div class="nrow__src">${esc(n.src)}${n.url?` · <a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" style="color:var(--crimson)">${esc(t("news.source"))}</a>`:""}</div>
     </div>`;
   list.innerHTML=(live.length?live.map(row).join(""):`<div class="nrow nrow--empty">${esc(t("notif.empty"))}</div>`)
-    +(earlier.length?`<p class="nrow__sep">${esc(t("notif.earlier"))}</p>${earlier.map(row).join("")}`:"");
+    // The September 2026 flood notices are three months old and describe a situation that has moved on
+    // (people trapped, villages road-cut). Under "Alerts" they read as current, so the drawer points to
+    // the flood overview page instead of listing them.
+    +(earlier.length?`<p class="nrow__sep"><a href="nepal-floods.html">${esc(t("notif.history"))}</a></p>`:"");
 }
 
 /* ---------- history detail (lazy Wikipedia) ---------- */
