@@ -4307,7 +4307,7 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
 .callbar__lite a{ display: inline-block; min-height: 44px; line-height: 44px; color: var(--crimson-ink); }
 @media (max-width: 360px){ .callbar__list{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.mreport{ margin: 0 0 20px; }
+.mreport{ margin: 0 0 20px; padding: 0; }
 .mreport__list{ margin: 8px 0 12px; padding-left: 20px; }
 .mreport__list li{ margin: 4px 0; }
 .mreport__acts{ display: flex; flex-wrap: wrap; gap: 8px; }
