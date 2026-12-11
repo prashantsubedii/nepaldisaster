@@ -77,7 +77,7 @@ Use these names. Light values are listed, and dark values are defined beside the
 
 ### Type
 
-- **Faces:** Anek Latin / Anek Devanagari for headings, IBM Plex Sans / Plex Sans Devanagari for text, IBM Plex Mono for times, sources and figures. All are self-hosted in `assets/fonts`.
+- **Faces:** the phone's own fonts, nothing downloaded (from 11 Dec 2026): `--b-text` and `--b-head` are the system sans (Roboto and Noto Sans Devanagari on Android, San Francisco and Kohinoor Devanagari on iPhone, Segoe UI and Nirmala UI on Windows), `--b-mono` the system monospace for times, sources and figures. Why: the self-hosted Anek and IBM Plex faces were about 180 KB on an English page and 500 KB on a Nepali one, more than the rest of the page on a slow phone. Headings stay apart by size and weight, not by face. Don't add a web font back without measuring its cost on a slow connection.
 - **Scale:** 12, 14, 16, 18, 20, 24, 32, 40 and 48 px. Write them as rem (0.75, 0.875, 1, 1.125, 1.25, 1.5, 2, 2.5, 3). Readable text is never below 14 px (11 Dec 2026). The only exceptions are marked `readable-allow` in `style.css`: names drawn on the map, the map's credit line and the "File photo" mark on small thumbnails, all at 12 px. `tools/test_readable.js` checks this.
 - **Fluid sizes:** large headings may use `clamp()` between two steps of the scale.
 - **Weights:** 400 for text, 500 for headings, labels, buttons, `<b>` and `<strong>`.
