@@ -277,6 +277,15 @@ const RAINWARN = {
 const EVENT_STALE_DAYS = 7;
 const RAINWARN_STALE = RAINWARN.active &&
   Date.now() - Date.parse(RAINWARN.updated) > EVENT_STALE_DAYS*864e5;
+/* A month after its last check, a past event stops heading every page: the strip at the top and the event
+   name above page titles go, so the site does not open on a red banner for a flood two months over.
+   Its own pages (flood details, history) keep it. */
+const EVENT_HIDE_DAYS = 30;
+function _eventGone(updated, now){
+  const u = Date.parse(updated);
+  return !isNaN(u) && (now - u) > EVENT_HIDE_DAYS*864e5;
+}
+const RAINWARN_GONE = RAINWARN.active && _eventGone(RAINWARN.updated, Date.now());
 const rwBadge = ()=>RAINWARN_STALE ? t("rw.recent") : TL(RAINWARN.badge);
 const rwLevel = ()=>RAINWARN_STALE ? "recent" : RAINWARN.level;
 
@@ -1038,6 +1047,10 @@ function renderEvent(){
     if(note) note.textContent=applyTokens(t("hero.note.ok"));
     if(eas) eas.classList.add("eas--ok");
     if(hero) hero.classList.add("hero--ok");
+  }else if(RAINWARN_GONE){
+    $$(".eas").forEach(e=>{ e.hidden=true; });
+    $$("[data-event-title]").forEach(e=>{ e.hidden=true; });
+    return;
   }else{
     $$("[data-eas]").forEach(e=>e.textContent=RAINWARN_STALE
       ? TL(RAINWARN.title)+" — "+toNepDigits(RAINWARN.window)
@@ -1470,6 +1483,7 @@ async function fetchDistrictWarnings(){
 function _warnAgo(ts){
   if(!ts) return "";
   const mins=Math.max(0,Math.round((Date.now()-ts)/60000));
+  if(mins<1) return t("warn.ago.now");
   if(mins<60) return t("warn.ago.min").replace("{n}",toNepDigits(String(mins)));
   if(mins<48*60) return t("warn.ago.hr").replace("{n}",toNepDigits(String(Math.round(mins/60))));
   return t("warn.ago.day").replace("{n}",toNepDigits(String(Math.round(mins/1440))));
@@ -3708,8 +3722,8 @@ function trackVisit(){
 Object.assign(I18N.en,{
   "map.alerts":"alerts","map.alert":"alert","map.none":"No district warnings in the current window.","map.list":"Districts warned",
   "map.size":"Disc size = number of alerts · dots = reporting stations",
-  "wind.eye":"Live · ECMWF model via Windy.com","wind.h":"Bay of Bengal depression — live wind map","wind.open":"Open on Windy ↗",
-  "wind.p":"Animated surface wind and pressure for the Bay of Bengal and Nepal. Follow the circulation as the depression tracks west-northwest toward Nepal.",
+  "wind.eye":"Live · ECMWF model via Windy.com","wind.h":"Live wind map","wind.open":"Open on Windy ↗",
+  "wind.p":"Animated surface wind and pressure over Nepal and the Bay of Bengal, from the ECMWF weather model. It is a forecast model, not a warning.",
   "page.alerts.h":"Live alert map","page.alerts.p":"Every district with a live DHM river, rainfall or Department of Roads alert on the BIPAD portal, plotted automatically and refreshed every minute. Discs are coloured by the worst level in each district. Use the switches above the map to show river stations, rain, earthquakes, satellite rain, fire hotspots and landslide risk zones.",
   "sit.h":"Current situation","sit.crit":"Critical","sit.warn":"Warnings","sit.adv":"Advisories",
   "sit.crit.s":"districts with a river above danger level","sit.warn.s":"districts with a river above warning level","sit.adv.s":"districts with rainfall or road alerts",
@@ -3733,8 +3747,8 @@ Object.assign(I18N.en,{
 Object.assign(I18N.ne,{
   "map.alerts":"सूचना","map.alert":"सूचना","map.none":"हालको अवधिमा कुनै जिल्ला चेतावनी छैन।","map.list":"चेतावनी भएका जिल्ला",
   "map.size":"वृत्तको आकार = सूचनाको संख्या · थोप्ला = मापन केन्द्र",
-  "wind.eye":"प्रत्यक्ष · Windy.com मार्फत ECMWF मोडेल","wind.h":"बंगालको खाडीको न्यून चाप — प्रत्यक्ष हावा नक्सा","wind.open":"Windy मा खोल्नुहोस् ↗",
-  "wind.p":"बंगालको खाडी र नेपालको सतही हावा र वायुचापको एनिमेटेड नक्सा। न्यून चाप पश्चिम-उत्तरपश्चिम नेपालतर्फ सर्दै गर्दा यसको घुमाइ हेर्नुहोस्।",
+  "wind.eye":"प्रत्यक्ष · Windy.com मार्फत ECMWF मोडेल","wind.h":"प्रत्यक्ष हावा नक्सा","wind.open":"Windy मा खोल्नुहोस् ↗",
+  "wind.p":"नेपाल र बंगालको खाडीको सतही हावा र वायुचापको एनिमेटेड नक्सा, ECMWF मौसम मोडेलबाट। यो पूर्वानुमान मोडेल हो, चेतावनी होइन।",
   "page.alerts.h":"प्रत्यक्ष अलर्ट नक्सा","page.alerts.p":"बिपद पोर्टलमा DHM नदी, वर्षा वा सडक विभागको प्रत्यक्ष सूचना भएका सबै जिल्ला स्वतः नक्सामा — हरेक मिनेट अद्यावधिक। प्रत्येक जिल्लाको सबैभन्दा गम्भीर तहअनुसार रङ। नक्सामा नदी केन्द्र, वर्षा, भूकम्प, भू-उपग्रह वर्षा, आगलागी बिन्दु र पहिरो जोखिम क्षेत्र पनि देखाउन सकिन्छ।",
   "sit.h":"हालको अवस्था","sit.crit":"गम्भीर","sit.warn":"चेतावनी","sit.adv":"सूचना",
   "sit.crit.s":"खतराको तहभन्दा माथि नदी भएका जिल्ला","sit.warn.s":"चेतावनी तहभन्दा माथि नदी भएका जिल्ला","sit.adv.s":"वर्षा वा सडक सूचना भएका जिल्ला",
@@ -3779,7 +3793,7 @@ Object.assign(I18N.en,{
   "warn.k.river":"flood","warn.k.rain":"rain","warn.k.road":"road",
   "warn.st.danger":"Above danger","warn.st.warn":"Above warning","warn.lvl.warn":"warn","warn.lvl.dngr":"danger",
   "warn.trend.rising":"rising","warn.trend.falling":"falling","warn.trend.steady":"steady",
-  "warn.ago.min":"updated {n} min ago","warn.ago.hr":"updated {n} h ago","warn.ago.day":"updated {n} days ago",
+  "warn.ago.now":"updated just now","warn.ago.min":"updated {n} min ago","warn.ago.hr":"updated {n} h ago","warn.ago.day":"updated {n} days ago",
   "warn.do.h":"What to do:","warn.do.p":"If you are on a riverbank or below a steep slope in one of these districts, move to higher ground now. Do not cross a flooded road or an active landslide. Confirm any journey with the local traffic office on 103.",
   "warn.cta.bipad":"NDRRMA BIPAD portal ↗","warn.cta.dhm":"DHM bulletins ↗","warn.cta.all":"Full alert map",
   "warn.strip":"{r} is above its danger level — {d}. Move off the banks.",
@@ -3907,7 +3921,7 @@ Object.assign(I18N.ne,{
   "warn.k.river":"बाढी","warn.k.rain":"वर्षा","warn.k.road":"सडक",
   "warn.st.danger":"खतरा तह माथि","warn.st.warn":"चेतावनी तह माथि","warn.lvl.warn":"चेतावनी","warn.lvl.dngr":"खतरा",
   "warn.trend.rising":"बढ्दै","warn.trend.falling":"घट्दै","warn.trend.steady":"स्थिर",
-  "warn.ago.min":"{n} मिनेट अघि अद्यावधिक","warn.ago.hr":"{n} घण्टा अघि अद्यावधिक","warn.ago.day":"{n} दिन अघि अद्यावधिक",
+  "warn.ago.now":"भर्खरै अद्यावधिक","warn.ago.min":"{n} मिनेट अघि अद्यावधिक","warn.ago.hr":"{n} घण्टा अघि अद्यावधिक","warn.ago.day":"{n} दिन अघि अद्यावधिक",
   "warn.do.h":"के गर्ने:","warn.do.p":"यी जिल्लामा नदी किनार वा भिरालो पहाडमुनि हुनुहुन्छ भने तुरुन्तै अग्लो सुरक्षित स्थानमा जानुहोस्। बाढी आएको सडक वा सक्रिय पहिरो नकाट्नुहोस्। यात्रा गर्नुअघि स्थानीय ट्राफिक कार्यालय (१०३) मा पुष्टि गर्नुहोस्।",
   "warn.cta.bipad":"NDRRMA बिपद् पोर्टल ↗","warn.cta.dhm":"DHM बुलेटिन ↗","warn.cta.all":"पूर्ण अलर्ट नक्सा",
   "warn.strip":"{r} खतरा तहभन्दा माथि — {d}। नदी किनारबाट टाढा जानुहोस्।",
