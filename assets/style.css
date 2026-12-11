@@ -4284,3 +4284,6 @@ html[lang="ne"] .safe__label{ font-family: var(--f-np); }
 .safe__del{ margin-top: 12px; }
 .safe__mv{ margin: 6px 0 0; }
 html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
+
+/* A past event's strip and page kicker are hidden a month after its last check (renderEvent). */
+.eas[hidden], [data-event-title][hidden]{ display: none !important; }

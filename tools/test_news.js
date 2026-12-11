@@ -11,6 +11,7 @@ const story = (title, url, desc) => ({ title, url, desc: desc || '' });
 const OFF = [
   [RATO, story('UK to Supply Storm Shadow Missiles to Ukraine Next Month', 'http://english.ratopati.com/story/89981/britain-announces-delivery-of-storm-shadow')],
   [RATO, story('Paraguay Storm Kills 11, Damages Infrastructure', 'http://english.ratopati.com/story/90223/11-dead-in-paraguay-after-power')],
+  [RATO, story('Ecuador Floods Kill 56 Amid El Nino', 'http://english.ratopati.com/story/90376/el-nino-causes-heavy-rains-and-flooding-in-ecuador-56-dead')],
   [KP, story('Cyclone Kaani affects 23,000 Sri Lankans, with over 2,400 evacuated', 'https://kathmandupost.com/world/2026/12/10/cyclone-kaani-affects-23-000-sri-lankans')],
   [KP, story('Death toll from attacks in central Nigeria rises to 80, local official says', 'https://kathmandupost.com/world/2026/12/06/death-toll-from-attacks-in-central-nigeria')],
   [KP, story('Search for missing MH370 plane resumes, families say', 'https://kathmandupost.com/world/2026/12/06/search-for-missing-mh370-plane-resumes')]
