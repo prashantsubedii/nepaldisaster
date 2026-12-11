@@ -8,7 +8,7 @@
    - it never keeps live figures. /api/*, the live-status files and the government sites go straight to
      the network, so an old reading can never be shown as a current one. Without signal the page
      says it cannot confirm the situation, and shows the last status this device confirmed, with its age. */
-const VERSION = 'nd-v1';
+const VERSION = 'nd-v2';
 const SHELL = VERSION + '-shell', RUN = VERSION + '-run', TILES = VERSION + '-tiles';
 const PAGES = ['/', '/alerts', '/news', '/weather', '/highway-updates', '/relief', '/missing', '/rescue', '/history', '/stats', '/flood-details', '/prepare', '/safe', '/people'];
 const CORE = ['/assets/style.css', '/assets/app.js', '/assets/chart.js', '/assets/warn-normalize.js', '/assets/august.css', '/assets/august.js', '/assets/river-net.js', '/assets/relay.js', '/assets/travel.js', '/assets/prepare.css', '/assets/prepare.js', '/assets/logos/index.json',
@@ -115,7 +115,7 @@ self.addEventListener('push', e => {
     renotify: true,
     requireInteraction: m.level === 2,
     icon: '/favicon/favicon-192.png',
-    badge: '/favicon/favicon-96.png',
+    badge: '/favicon/badge-96.png',
     lang: /[\u0900-\u097F]/.test(title) ? 'ne' : 'en',
     data: { url: typeof m.url === 'string' && m.url.charAt(0) === '/' && m.url.charAt(1) !== '/' ? m.url : '/alerts' }
   }));
