@@ -4322,3 +4322,86 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
 .hwold > :not(summary){ margin-left: 12px; margin-right: 12px; }
 .mreport .panel__h h2{ font-size: 1.125rem; font-weight: 500; margin: 0; }
 .safe__help > p{ margin: 0; }
+
+/* =========================================================================
+   The shared frame (layout step 2). Markup comes from tools/frame.js.
+   Header: saved district chip, Call button with every emergency number, and on phones a menu button
+   (the tab bar's fifth slot now goes to Learn). Footer: every page, grouped by tab.
+   ========================================================================= */
+.hx__menubtn{ display: none; }
+
+/* saved district */
+.hxdist{
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 180px; height: 36px; padding: 0 12px;
+  border: 1px solid var(--rule-2); border-radius: var(--r-pill); color: var(--ink); text-decoration: none;
+  font-size: 0.875rem; font-weight: 500; transition: background-color 150ms var(--ease);
+}
+.hxdist:hover{ background: var(--paper-3); }
+.hxdist svg{ flex: none; width: 16px; height: 16px; color: var(--crimson); }
+.hxdist__n{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hxdist[data-empty]{ color: var(--muted); border-style: dashed; }
+
+/* Call: a <details>, so it opens and dials with no script */
+.hxcall{ position: relative; flex: none; }
+.hxcall__btn{
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--r-pill);
+  background: var(--crimson); color: var(--st-on); font-size: 0.875rem; font-weight: 600; cursor: pointer; list-style: none;
+  -webkit-user-select: none; user-select: none;
+}
+.hxcall__btn::-webkit-details-marker{ display: none; }
+.hxcall__btn::marker{ content: ""; }
+.hxcall__btn svg{ width: 16px; height: 16px; }
+.hxcall__btn:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.hxcall__list{
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 70; width: 280px; margin: 0; padding: 8px; list-style: none;
+  background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-sm); box-shadow: var(--sh-3);
+}
+.hxcall__h{ padding: 4px 8px 8px; font-size: 0.8125rem; color: var(--muted); }
+.hxcall__list a{
+  display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 8px; border-radius: var(--r-sm);
+  color: var(--ink); text-decoration: none; font-size: 0.9375rem;
+}
+.hxcall__list a:hover{ background: var(--paper-3); }
+.hxcall__n{ flex: none; min-width: 3.2em; font-weight: 700; color: var(--crimson); }
+
+/* the tab of the section a page belongs to is lit too, not only the tab's own page */
+.hx .hx__nav a[data-current="true"]{ color: var(--crimson); }
+
+/* More menu: three groups side by side */
+.hx__menu-in{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hx__col:first-child ul{ grid-template-columns: 1fr; }
+.hx__col a[aria-current="page"] b{ color: var(--crimson); }
+
+/* fit the extra header items before the bar wraps */
+@media (max-width: 1280px){ .hx__time{ display: none; } }
+@media (max-width: 1180px){ .hx__alerts-l{ display: none; } .hx__alerts{ width: 36px; padding: 0; justify-content: center; } .hx__count{ position: absolute; top: -6px; right: -6px; min-width: 18px; line-height: 18px; padding: 0 5px; } }
+@media (max-width: 1060px){ .hx .brand__sub{ display: none; } .hx__row{ gap: 16px; } }
+
+@media (max-width: 900px){
+  .hx__menubtn{ display: grid; }
+  .hx__tabs a[data-current="true"]{ color: var(--crimson); }
+  .hx__tools{ gap: 6px; min-width: 0; }
+  .hxdist{ max-width: 132px; padding: 0 10px; }
+  .hx__lang{ padding: 0 10px; }
+  /* the list drops under the header across the screen */
+  .hxcall__list{ position: fixed; left: 8px; right: 8px; top: calc(var(--hx-h) + 4px); width: auto; }
+}
+@media (max-width: 560px){
+  .hx .brand__name{ display: none; }
+  .hx__icon#themeBtn{ display: none; }
+  .hxcall__btn{ padding: 0 12px; }
+}
+@media (max-width: 380px){
+  .hxdist{ max-width: 96px; }
+  .hxcall__btn span{ display: none; }
+  .hxcall__btn{ width: 40px; padding: 0; justify-content: center; }
+}
+
+/* footer: every page, grouped by tab, across the full width */
+.foot .foot__top{ grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.foot__pages{ grid-column: 1 / -1; order: 2; padding-top: 20px; border-top: 1px solid var(--line-dark); }
+.foot__groups{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.foot__g{ margin: 0 0 4px; font-size: 0.75rem !important; color: var(--foot-ink-3); }
+.foot__pages a[aria-current="page"]{ color: var(--white); }
+@media (max-width: 800px){ .foot__groups{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px){ .foot .foot__top{ grid-template-columns: 1fr; } }

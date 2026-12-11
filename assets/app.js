@@ -958,6 +958,7 @@ function setLang(lang){
   $$("[data-i18n-ph]").forEach(el=>{ el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
   const lb=$("#langBtn"); if(lb){ lb.textContent=LANG==="ne"?"English":"नेपाली"; lb.setAttribute("lang",LANG==="ne"?"en":"ne"); lb.setAttribute("aria-label",t("hx.lang.aria")); }
   renderAll();
+  renderHxFrame();
 }
 
 /* ---- toast ---- */
@@ -2647,7 +2648,7 @@ function _dcKm(a,b,c,d){ const r=Math.PI/180, x=(d-b)*r*Math.cos((a+c)/2*r), y=(
 function _dcAt(lat,lng){ return _dcList().find(f=>_dcIn(f,lat,lng))||null; }
 function _dcLabel(f){ return (LANG==="ne"&&f.properties.ne)?f.properties.ne:f.properties.n; }
 function _dcStored(){ try{ return localStorage.getItem(DC_KEY)||""; }catch(_){ return ""; } }
-function _dcStore(n){ try{ if(n) localStorage.setItem(DC_KEY,n); else localStorage.removeItem(DC_KEY); }catch(_){} _renderLiteLink(); }
+function _dcStore(n){ try{ if(n) localStorage.setItem(DC_KEY,n); else localStorage.removeItem(DC_KEY); }catch(_){} _hxDistSaveNe(n); _renderLiteLink(); renderHxDist(); }
 
 /* Everything the card says about one district, worked out from the live feeds. */
 function _dcData(f){
@@ -2756,6 +2757,7 @@ function _dcControls(){
 
 function renderDistrictCard(){
   const root=$("#districtRoot"); if(!root) return;
+  if(_dcList().length) renderHxDist();   // fills in the Nepali name for a district saved before it was kept
   if(!_dcList().length){
     // Outlines load once (they are shared with the maps). Until then the static text in index.html stays.
     if(!_dcInit){ _dcInit=true; _loadGeo().then(g=>{
@@ -3643,6 +3645,67 @@ Object.assign(I18N.ne,{
   "nav.stats.s":"मृत्यु, बेपत्ता, उद्धार — आधिकारिक तथ्यांक","nav.missing.s":"सूची खोज्नुहोस् · प्रहरीलाई कसरी खबर गर्ने",
   "nav.rescue.s":"NDRRMA उद्धार अभिलेख","nav.relief.s":"प्रधानमन्त्री विपद् राहत कोषमा सहयोग"
 });
+/* ---- The shared frame (layout step 2; markup written by tools/frame.js) ----
+   The header shows the saved district and a Call button. The Call button is a <details>, so it opens and the
+   numbers work before this script loads; here it only closes on a tap outside or Escape. The district chip
+   reads the name the district card saved. The card also saves the Nepali name, so pages without the map
+   (which carries the Nepali names) can still show it in Nepali. */
+Object.assign(I18N.en,{
+  "hx.people":"People","hx.learn":"Learn","hx.menu":"Menu","hx.latest":"Latest flood",
+  "hx.call":"Call","hx.call.h":"Tap a number to call",
+  "hx.c.1234":"Disaster hotline","hx.c.100":"Police","hx.c.101":"Fire brigade","hx.c.102":"Ambulance",
+  "hx.c.103":"Traffic police","hx.c.1114":"Armed Police Force","hx.c.1115":"Health helpline",
+  "hx.dist.none":"Your district","hx.dist.aria":"Your district: {d}. Change it on the home page.","hx.dist.pick":"Choose your district on the home page",
+  "hx.safe":"I'm safe","hx.safe.s":"Tell your family you are safe, or look for someone",
+  "hx.news.s":"Latest reports from Nepali news sites","hx.getal":"Get warnings","hx.getal.s":"Sign up for warnings for your district or river",
+  "hx.ndinfo":"Nepal disaster information","hx.lite":"Text-only page","hx.lite.s":"Loads on a weak signal",
+  "foot.pages":"Every page"
+});
+Object.assign(I18N.ne,{
+  "hx.people":"मानिस","hx.learn":"सिकाइ","hx.menu":"मेनु","hx.latest":"पछिल्लो बाढी",
+  "hx.call":"फोन","hx.call.h":"फोन गर्न नम्बर थिच्नुहोस्",
+  "hx.c.1234":"विपद् हटलाइन","hx.c.100":"प्रहरी","hx.c.101":"दमकल","hx.c.102":"एम्बुलेन्स",
+  "hx.c.103":"ट्राफिक प्रहरी","hx.c.1114":"सशस्त्र प्रहरी बल","hx.c.1115":"स्वास्थ्य हेल्पलाइन",
+  "hx.dist.none":"तपाईंको जिल्ला","hx.dist.aria":"तपाईंको जिल्ला: {d}। गृहपृष्ठमा बदल्नुहोस्।","hx.dist.pick":"गृहपृष्ठमा आफ्नो जिल्ला छान्नुहोस्",
+  "hx.safe":"म सुरक्षित छु","hx.safe.s":"परिवारलाई आफू सुरक्षित भएको खबर दिनुहोस्, वा कसैलाई खोज्नुहोस्",
+  "hx.news.s":"नेपाली समाचार साइटका पछिल्ला खबर","hx.getal":"चेतावनी पाउनुहोस्","hx.getal.s":"आफ्नो जिल्ला वा नदीको चेतावनीका लागि दर्ता गर्नुहोस्",
+  "hx.ndinfo":"नेपाल विपद् जानकारी","hx.lite":"सादा पाठ पृष्ठ","hx.lite.s":"कमजोर नेटमा पनि खुल्छ",
+  "foot.pages":"सबै पृष्ठ"
+});
+const DC_KEY_NE="nd.district.ne";
+function _hxDistNe(){ try{ return localStorage.getItem(DC_KEY_NE)||""; }catch(_){ return ""; } }
+/* Save the Nepali name beside the English one, once the map's district list is loaded. */
+function _hxDistSaveNe(n){
+  try{
+    if(!n){ localStorage.removeItem(DC_KEY_NE); return; }
+    const f=(typeof _dcFind==="function")?_dcFind(n):null;
+    if(f&&f.properties.ne) localStorage.setItem(DC_KEY_NE,f.properties.ne);
+    else if(f) localStorage.removeItem(DC_KEY_NE);
+  }catch(_){}
+}
+function renderHxDist(){
+  const a=$("[data-hxdist]"); if(!a) return;
+  const en=_dcStored();
+  if(en && !_hxDistNe()) _hxDistSaveNe(en);
+  const name=en ? ((LANG==="ne"&&_hxDistNe())||en) : "";
+  const label=a.querySelector("[data-hxdist-name]");
+  if(label) label.textContent=name||t("hx.dist.none");
+  a.toggleAttribute("data-empty",!name);
+  a.setAttribute("aria-label", name ? t("hx.dist.aria").replace("{d}",name) : t("hx.dist.pick"));
+}
+function renderHxFrame(){
+  renderHxDist();
+  $$("[data-num]").forEach(el=>{ const v=el.getAttribute("data-num"); el.textContent=LANG==="ne"?toNepDigits(v):v; });
+  $$("[data-i18n-aria]").forEach(el=>el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria"))));
+}
+function wireHxCall(){
+  const d=$("[data-hxcall]"); if(!d) return;
+  document.addEventListener("click",e=>{ if(d.open && !e.target.closest("[data-hxcall]")) d.open=false; });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape" && d.open){ d.open=false; const s=d.querySelector("summary"); if(s) s.focus(); } });
+  // the call list and the More menu never sit open on top of each other
+  d.addEventListener("toggle",()=>{ if(d.open){ const m=$("#hxMore"); if(m&&!m.hidden){ m.hidden=true; $$("[data-more]").forEach(b=>b.setAttribute("aria-expanded","false")); } } });
+  $$("[data-more]").forEach(b=>b.addEventListener("click",()=>{ d.open=false; }));
+}
 function wireMore(){
   const panel=$("#hxMore"); if(!panel) return;
   const btns=$$("[data-more]");
@@ -3673,7 +3736,7 @@ function wire(){
   });
   // year
   $$("[data-year]").forEach(e=>e.textContent=new Date().getFullYear());
-  injectChrome(); wireMore();
+  injectChrome(); wireMore(); wireHxCall();
   initMap(); initMissingForm(); initHistoryDetail();
   setLang(LANG);
   tickClocks(); setInterval(tickClocks,1000);
