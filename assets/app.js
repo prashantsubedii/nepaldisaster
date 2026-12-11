@@ -6360,8 +6360,10 @@ function renderHighways(){
 
   // Rain advisory — surfaces the live DHM heavy-rain warning at the top of the
   // road board, since fresh landslides on the temporary tracks are the biggest
-  // threat to these routes right now.
-  const rainAdv = RAINWARN.active ? `<div class="hwrain">
+  // threat to these routes right now. A month after its last check it stops heading
+  // the road page, like everywhere else (RAINWARN_GONE): a "this week" travel note
+  // from two months ago is not road advice.
+  const rainAdv = (RAINWARN.active && !RAINWARN_GONE) ? `<div class="hwrain">
       <span class="hwrain__badge">${XTRI}<span>${esc(rwBadge())}</span> <span class="mono">${esc(toNepDigits(RAINWARN.window))}</span></span>
       <p>${esc(TL(RAINWARN.highway))}</p>
       <a class="btn btn--sm" href="weather.html">${esc(t("rw.forecast"))}</a>

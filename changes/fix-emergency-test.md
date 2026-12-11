@@ -7,5 +7,6 @@
   Missing persons opens with "Report someone missing": a tappable 100, what to tell the police, and the Red Cross
   tracing links, since the form below only keeps a note on the phone. "I need help" on I'm safe shows tappable 1234
   and 100 buttons, and the district is filled in from the home page. Highway updates no longer calls itself live:
-  a road table not updated for 7 days folds under "Older notices" with its date, below today's route check. While a
+  a road table not updated for 7 days folds under "Older notices" with its date, below today's route check, and the October Dashain travel note no longer heads
+  the page a month after the flood. While a
   warning is up, home shows no moving headline strip and no "Just in" card.

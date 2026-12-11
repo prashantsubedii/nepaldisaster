@@ -80,6 +80,7 @@ test('roads: notices not confirmed for 7 days fold under "Older notices"', () =>
   assert.strictEqual(ctx.f(new Date(now - 7 * day).toISOString(), now), true);
   assert.strictEqual(ctx.f('', now), false, 'no date never hides the table');
   assert.ok(app.includes('<details class="hwold"'), 'renderHighways folds the old table');
+  assert.ok(app.includes('const rainAdv = (RAINWARN.active && !RAINWARN_GONE)'), 'a month-old travel note no longer heads the road page');
   assert.ok(!read('highway-updates.html').includes('Live status of Nepal'), 'the page no longer calls itself live');
 });
 
@@ -133,8 +134,8 @@ test('the text-only page puts 1234 first and a call row right under the status',
     const html = lite.render({ warnings: null, monitor: null, updates: null }, lang, Date.now(), '');
     const call = html.indexOf('<p class="call">'), form = html.indexOf('<form');
     assert.ok(call > 0 && call < form, lang + ': call row before the district picker');
-    const first = html.slice(call).match(/tel:(\d+)/)[1];
-    assert.strictEqual(first, '1234');
+    const row = html.slice(call, html.indexOf('</p>', call));
+    assert.deepStrictEqual(Array.from(row.matchAll(/tel:(\d+)/g), m => m[1]), ['1234', '100', '102'], lang + ': same first three as the home call buttons');
     const list = html.slice(html.indexOf('<ul class="help">')).match(/tel:(\d+)/)[1];
     assert.strictEqual(list, '1234');
   }
