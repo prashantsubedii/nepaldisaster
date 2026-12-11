@@ -94,5 +94,5 @@ html[lang="ne"] .prep{ font-family: var(--f-np); }
   .pagehead h1, .pagehead p{ color: var(--ink) !important; }
   .prep-sec{ break-inside: avoid-page; padding: 12px 0; background: none !important; }
   .prep-step, .prep-sign, .prep-num{ break-inside: avoid; }
-  .prep-src a::after{ content: " " attr(href); font-size: 0.75rem; word-break: break-all; }
+  .prep-src a::after{ content: " " attr(href); font-size: 0.875rem; word-break: break-all; }
 }

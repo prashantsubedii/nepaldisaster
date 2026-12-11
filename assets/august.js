@@ -1,4 +1,4 @@
-/* AUGUST STYLE: the LIVE strip of headlines, the river map in the status card and the "Just in" card, fed by the
+/* AUGUST STYLE: the LIVE strip of headlines (a still row since 11 Dec 2026; it never scrolls by itself), the river map in the status card and the "Just in" card, fed by the
    same stories and readings as the rest of the page. It moves nothing on the page, and shows neither the strip
    nor the card while a warning is up. */
 (function(){
@@ -22,8 +22,10 @@
     const s=list.map(g=>g.url).join("|")+ne(); if(s===sig) return; sig=s;
     let bar=document.querySelector(".agt");
     if(!bar){ bar=document.createElement("div"); bar.className="agt"; document.body.insertBefore(bar,document.querySelector("header.hx")); }
-    const one=hidden=>list.map(g=>`<a href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener"${hidden?' tabindex="-1" aria-hidden="true"':""}><b>${esc(outlet(g))}</b>${esc(g.title)}</a>`).join("");
-    bar.innerHTML=`<span class="agt__tag">LIVE</span><div class="agt__v"><div class="agt__run" style="--agt-s:${list.length*12}s">${one(false)}${one(true)}</div></div>`;
+    // One still row of headlines (no scrolling animation, so no second copy for a loop): the reader swipes or
+    // scrolls it sideways on a narrow screen, and every headline is a link.
+    const links=list.map(g=>`<a href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener"><b>${esc(outlet(g))}</b>${esc(g.title)}</a>`).join("");
+    bar.innerHTML=`<span class="agt__tag">Live</span><div class="agt__v"><div class="agt__run">${links}</div></div>`;
   }
 
   /* the picture in the status card: every river station on the outline of Nepal, from the same live feed */
@@ -32,10 +34,11 @@
     if(!card||card.querySelector(".agm")||typeof LIVE_MON==="undefined"||!LIVE_MON||!LIVE_MON.rivers) return;
     const it=(LIVE_MON.rivers.items||[]).filter(r=>isFinite(r.lat)&&isFinite(r.lng)); if(!it.length) return;
     const st=r=>r.old?"old":r.status==="danger"?"danger":r.status==="warning"?"warning":"normal";
-    const look={old:["#8a93a3",1.7],normal:["#34d399",2],warning:["#fbbf24",4.6],danger:["#f87171",5.4]};
+    // colours come from the card (assets/august.css), so the dots stay clear on its light and its dark face
+    const look={old:["var(--agm-old)",1.7],normal:["var(--agm-ok)",2],warning:["var(--agm-warn)",4.6],danger:["var(--agm-danger)",5.4]};
     const order={old:0,normal:1,warning:2,danger:3};
     const map=_pvMap(g=>it.slice().sort((a,b)=>order[st(a)]-order[st(b)]).map(r=>{ const [x,y]=g.px(r.lng,r.lat), [c,rad]=look[st(r)];
-      return `<circle cx="${x}" cy="${y}" r="${rad}" fill="${c}"${rad>3?' stroke="#fff" stroke-width="1"':""}/>`; }).join(""),"","xMidYMid");
+      return `<circle cx="${x}" cy="${y}" r="${rad}" fill="${c}"${rad>3?' stroke="var(--agm-ring)" stroke-width="1"':""}/>`; }).join(""),"","xMidYMid");
     if(!map) return;
     const all=LIVE_MON.rivers.items, n={old:0,normal:0,warning:0,danger:0}; all.forEach(r=>n[st(r)]++);
     const word=ne()?{normal:"सामान्य",warning:"चेतावनीमाथि",danger:"खतरामाथि",old:"रिपोर्ट छैन"}:{normal:"normal",warning:"above warning",danger:"above danger",old:"not reporting"};
