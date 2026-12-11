@@ -4501,3 +4501,9 @@ html[lang="ne"] .ppl__hint, html[lang="ne"] .ppl__where, html[lang="ne"] .ppl__w
   .ppl__row{ flex-direction: column; }
   .ppl__acts .btn{ flex: 1 1 100%; }
 }
+
+/* ND logo: the header and footer mark is the same drawing as the app icon,
+   white letters on one fixed red, whatever the theme or alert level */
+.brand__mark, .foot .brand__mark, .foot__brand .brand__mark, :root[data-theme="dark"] .brand__mark{
+  background: #D32F2F !important; border-radius: 22% !important; box-shadow: none !important; }
+.brand__mark svg, .foot__brand .brand__mark svg{ width: 100% !important; height: 100% !important; display: block; }
