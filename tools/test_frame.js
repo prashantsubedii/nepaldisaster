@@ -1,13 +1,14 @@
 // Run: node tools/test_frame.js
 // Checks the shared frame (layout step 2): every page carries the same header, tab bar, menu and footer list,
 // the Call button lists the same numbers as the script and works with no script, every page is reachable
-// from the footer, and every label has English and Nepali.
+// from the footer, and every label has English and Nepali. Also checks the "Keep going" links at the
+// end of every page (layout step 3).
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { execFileSync } = require('child_process');
-const { TAB_OF, TABS, CALLS, GROUPS, frame } = require('./frame');
+const { TAB_OF, TABS, CALLS, GROUPS, KEEP, frame } = require('./frame');
 const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 let passed = 0;
@@ -128,6 +129,45 @@ test('every label in the frame has English and Nepali', () => {
     for (const m of frameHtml.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g)) keys.add(m[1]);
   }
   const DEV = /[\u0900-\u097F]/;
+  for (const k of keys) {
+    const vals = [...app.matchAll(new RegExp('"' + k.replace(/\./g, '\\.') + '":"([^"]*)"', 'g'))].map(m => m[1]);
+    assert.ok(vals.some(v => !DEV.test(v)), k + ' has no English string');
+    assert.ok(vals.some(v => DEV.test(v)), k + ' has no Nepali string');
+  }
+});
+
+test('every page ends with five to seven Keep going links, inside its main', () => {
+  for (const p of pages) {
+    const html = read(p);
+    const m = html.match(/<section class="keep"[\s\S]*?<\/section>\s*<\/main>/g) || [];
+    assert.strictEqual(m.length, 1, p + ': one Keep going section, right before </main>');
+    const hrefs = [...m[0].matchAll(/<a href="([^"]+)"/g)].map(x => x[1]);
+    assert.ok(hrefs.length >= 5 && hrefs.length <= 7, p + ': ' + hrefs.length + ' links');
+    assert.deepStrictEqual(hrefs, KEEP[p], p + ': links in the order KEEP lists them');
+    assert.strictEqual(new Set(hrefs).size, hrefs.length, p + ': no link twice');
+    assert.ok(!hrefs.includes(p), p + ': no link to itself');
+  }
+});
+
+test('every Keep going link goes to a page that exists and says why to open it', () => {
+  const routes = read('vercel.json');
+  const known = new Map(GROUPS.flatMap(g => g.pages.map(x => [x.href, x])));
+  for (const p of pages) for (const href of KEEP[p]) {
+    if (href.startsWith('/')) assert.ok(routes.includes('"source": "' + href + '"'), href + ' has a route');
+    else assert.ok(fs.existsSync(path.join(root, href)), href + ' exists');
+    assert.ok(known.get(href) && known.get(href).sKey, href + ': has a one-line reason');
+  }
+  assert.deepStrictEqual(Object.keys(KEEP).sort(), pages.slice().sort(), 'KEEP covers every framed page');
+});
+
+test('every Keep going label has English and Nepali', () => {
+  const keys = new Set();
+  for (const p of pages) {
+    const sec = read(p).match(/<section class="keep"[\s\S]*?<\/section>/)[0];
+    for (const m of sec.matchAll(/data-i18n="([^"]+)"/g)) keys.add(m[1]);
+  }
+  assert.ok(keys.has('keep.h'));
+  const DEV = /[ऀ-ॿ]/;
   for (const k of keys) {
     const vals = [...app.matchAll(new RegExp('"' + k.replace(/\./g, '\\.') + '":"([^"]*)"', 'g'))].map(m => m[1]);
     assert.ok(vals.some(v => !DEV.test(v)), k + ' has no English string');

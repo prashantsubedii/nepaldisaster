@@ -57,17 +57,17 @@ const CALLS = [
 const P = (href, key, en, sKey, sEn) => ({ href, key, en, sKey, sEn });
 const GROUPS = [
   { key: 'hx.now', en: 'Now', menuKey: 'hx.latest', menuEn: 'Latest flood', pages: [
-    P('index.html', 'nav.home', 'Home'),
+    P('index.html', 'nav.home', 'Home', 'hx.home.s', "Warnings now, your district and today's weather"),
     P('flood-details.html', 'hx.bg', 'Budhi Gandaki flood report', 'hx.bg.s', '11 Oct 2026 · full report and safety'),
     P('nepal-floods.html', 'nav.fl.ov', 'Flood overview', 'nav.fl.ov.s', 'Cause, timeline & affected districts'),
     P('stats.html', 'nav.fl.stats', 'Situation details', 'nav.stats.s', 'Deaths, missing, rescued — official figures'),
     P('news.html', 'nav.news', 'Live news', 'hx.news.s', 'Latest reports from Nepali news sites'),
     P('weather.html', 'hx.weather.full', 'Weather and rain warning', 'nav.wx.fc.s', '5-day forecast · DHM warning · live wind'),
     P('get-alerts.html', 'hx.getal', 'Get warnings', 'hx.getal.s', 'Sign up for warnings for your district or river'),
-    P('nepal-disaster.html', 'hx.ndinfo', 'Nepal disaster information'),
+    P('nepal-disaster.html', 'hx.ndinfo', 'Nepal disaster information', 'hx.ndinfo.s', 'Helplines, warnings and relief in one place'),
   ] },
-  { key: 'hx.map', en: 'Map', pages: [P('alerts.html', 'nav.alerts', 'Alert map')] },
-  { key: 'hx.roads', en: 'Roads', pages: [P('highway-updates.html', 'nav.highway', 'Highway updates')] },
+  { key: 'hx.map', en: 'Map', pages: [P('alerts.html', 'nav.alerts', 'Alert map', 'nav.alerts.s', 'Every warned district, plotted automatically')] },
+  { key: 'hx.roads', en: 'Roads', pages: [P('highway-updates.html', 'nav.highway', 'Highway updates', 'nav.highway.s', 'Which highways are closed or blocked now')] },
   { key: 'hx.people', en: 'People', menuKey: 'hx.people', menuEn: 'People', pages: [
     P('safe.html', 'hx.safe', "I'm safe", 'hx.safe.s', 'Tell your family you are safe, or look for someone'),
     P('missing.html', 'nav.missing', 'Missing persons', 'nav.missing.s', 'Search the list · how to report'),
@@ -133,6 +133,40 @@ function footPages(page) {
     '</div></nav>';
 }
 
+// "Keep going": five to seven next pages at the end of each page, picked by topic.
+// Most useful first. Titles and one-line reasons come from GROUPS, so they stay in step with the menu.
+const KEEP = {
+  'index.html': ['get-alerts.html', 'alerts.html', 'highway-updates.html', 'safe.html', 'prepare.html', 'weather.html', 'history.html'],
+  'weather.html': ['alerts.html', 'get-alerts.html', 'highway-updates.html', 'prepare.html', 'nepal-floods.html', 'history.html'],
+  'news.html': ['stats.html', 'nepal-floods.html', 'missing.html', 'rescue.html', 'relief.html', 'alerts.html'],
+  'get-alerts.html': ['weather.html', 'alerts.html', 'prepare.html', 'safe.html', '/lite'],
+  'flood-details.html': ['nepal-floods.html', 'stats.html', 'missing.html', 'rescue.html', 'relief.html', 'prepare.html'],
+  'nepal-floods.html': ['stats.html', 'missing.html', 'rescue.html', 'relief.html', 'highway-updates.html', 'flood-details.html', 'history.html'],
+  'stats.html': ['nepal-floods.html', 'missing.html', 'rescue.html', 'relief.html', 'news.html', 'history.html'],
+  'nepal-disaster.html': ['alerts.html', 'get-alerts.html', 'safe.html', 'prepare.html', 'relief.html', 'history.html'],
+  'alerts.html': ['weather.html', 'get-alerts.html', 'highway-updates.html', 'safe.html', 'prepare.html', 'nepal-floods.html'],
+  'highway-updates.html': ['alerts.html', 'weather.html', 'get-alerts.html', 'safe.html', 'prepare.html'],
+  'safe.html': ['missing.html', 'rescue.html', 'relief.html', 'get-alerts.html', 'prepare.html'],
+  'missing.html': ['safe.html', 'rescue.html', 'stats.html', 'relief.html', 'nepal-floods.html'],
+  'rescue.html': ['missing.html', 'safe.html', 'stats.html', 'relief.html', 'nepal-floods.html'],
+  'relief.html': ['stats.html', 'nepal-floods.html', 'missing.html', 'rescue.html', 'news.html'],
+  'prepare.html': ['get-alerts.html', 'weather.html', 'alerts.html', 'safe.html', 'history.html', '/lite'],
+  'history.html': ['prepare.html', 'nepal-floods.html', 'flood-details.html', 'stats.html', 'get-alerts.html'],
+  'about-developer.html': ['index.html', 'prepare.html', 'get-alerts.html', 'nepal-disaster.html', '/lite'],
+};
+const PAGE = {};
+for (const g of GROUPS) for (const p of g.pages) PAGE[p.href] = p;
+
+function keep(page) {
+  const items = (KEEP[page] || []).map(href => {
+    const p = PAGE[href];
+    if (!p) throw new Error(page + ': keep link to unknown page ' + href);
+    return '<li><a href="' + p.href + '"><b data-i18n="' + p.key + '">' + p.en + '</b>' +
+      (p.sKey ? '<small data-i18n="' + p.sKey + '">' + p.sEn + '</small>' : '') + '</a></li>';
+  }).join('');
+  return '<section class="keep" aria-labelledby="keepH"><div class="wrap"><h2 class="keep__h" id="keepH" data-i18n="keep.h">Keep going</h2><ul class="keep__list">' + items + '</ul></div></section>\n</main>';
+}
+
 // Each block is found by its opening tag, so running this again replaces what it wrote last time.
 const BLOCKS = [
   ['nav', /<nav class="hx__nav"[\s\S]*?<\/nav>/, nav],
@@ -141,6 +175,8 @@ const BLOCKS = [
   ['tools', /<div class="hx__tools">[\s\S]*?<\/div>(?=\s*<\/div>\s*<\/header>)/, tools],
   ['tabs', /<nav class="hx__tabs"[\s\S]*?<\/nav>/, tabs],
   // the old hand-written "Sections" column, or the list this file wrote
+  // the Keep going section this file wrote last time, if any, and the page's one </main>
+  ['keep', /(?:<section class="keep"[\s\S]*?<\/section>\s*)?<\/main>/, keep],
   ['footer', /<div>\s*<h4 data-i18n="foot.sections">[\s\S]*?<\/div>|<nav class="foot__pages"[\s\S]*?<\/div><\/nav>/, footPages],
 ];
 
@@ -168,4 +204,4 @@ if (require.main === module) {
   } else console.log('frame: rewrote ' + stale.length + ' of ' + Object.keys(TAB_OF).length + ' pages');
 }
 
-module.exports = { TAB_OF, TABS, CALLS, GROUPS, frame };
+module.exports = { TAB_OF, TABS, CALLS, GROUPS, KEEP, frame };
