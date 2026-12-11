@@ -4450,7 +4450,7 @@ main > .keep{ padding: 28px 0 36px; border-top: 1px solid var(--line); margin-to
 
 /* People hub (people.html): one search over both lists, then four cards */
 .ppl{ padding-top: 20px; padding-bottom: 8px; }
-.ppl .panel{ border-radius: var(--r-sm); }
+.ppl .panel{ border-radius: var(--r-sm); padding: 0; }  /* a panel is a <section>, which the base rule pads 40px+ */
 .ppl .panel__h h2{ font-size: 1.125rem; font-weight: 600; margin: 0; }
 .ppl .btn{ min-height: 44px; }
 .ppl__find{ margin-bottom: 16px; }
