@@ -38,7 +38,7 @@ const SITE = 'https://www.nepaldisaster.com';
 
 // Pages that are not public content and must never be listed.
 // 404.html is the not-found page, not content.
-const EXCLUDE = new Set(['adminprashant.html', '404.html']);
+const EXCLUDE = new Set(['adminprashant.html', '404.html', 'offline.html']);   // offline.html: shown by sw.js with no signal
 
 // Public pages that are routes, not *.html files in the root (see vercel.json).
 // [path, files whose last commit dates the entry, changefreq, priority]
