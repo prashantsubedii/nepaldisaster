@@ -4423,3 +4423,9 @@ main > .keep{ padding: 28px 0 36px; border-top: 1px solid var(--line); margin-to
   main > .keep{ padding: 22px 0 28px; }
   .keep__list{ grid-template-columns: 1fr; gap: 8px; }
 }
+
+/* ND logo: the header and footer mark is the same drawing as the app icon,
+   white letters on one fixed red, whatever the theme or alert level */
+.brand__mark, .foot .brand__mark, .foot__brand .brand__mark, :root[data-theme="dark"] .brand__mark{
+  background: #C8102E !important; border-radius: 22% !important; box-shadow: none !important; }
+.brand__mark svg, .foot__brand .brand__mark svg{ width: 100% !important; height: 100% !important; display: block; }
