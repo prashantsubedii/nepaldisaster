@@ -4195,7 +4195,7 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
   .hx__tabs svg{ fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .hx__tabs a[aria-current="page"], .hx__tabs button[data-current], .hx__tabs button[aria-expanded="true"]{ color: var(--crimson); }
   /* the panel becomes a sheet that sits on top of the tab bar */
-  .hx__menu{ position: fixed; left: 0; right: 0; top: auto; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); max-height: calc(100dvh - var(--hx-h) - var(--tabbar-h) - 24px); overflow-y: auto; border-top: 1px solid var(--rule); border-bottom: 0; }
+  .hx__menu{ position: fixed; left: 0; right: 0; top: auto; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); max-height: calc(100dvh - var(--hx-menu-top, var(--hx-h)) - var(--tabbar-h) - env(safe-area-inset-bottom) - 8px); overflow-y: auto; border-top: 1px solid var(--rule); border-bottom: 0; }
   .hx__menu-in{ grid-template-columns: 1fr; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
   .hx__col:first-child ul{ grid-template-columns: 1fr; }
   .hx__ph-only{ display: list-item; }

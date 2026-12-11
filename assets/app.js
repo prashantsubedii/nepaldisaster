@@ -3799,7 +3799,12 @@ function wireHxCall(){
 function wireMore(){
   const panel=$("#hxMore"); if(!panel) return;
   const btns=$$("[data-more]");
-  const set=open=>{ panel.hidden=!open; btns.forEach(b=>b.setAttribute("aria-expanded",String(open))); };
+  const set=open=>{
+    // On a phone the menu rises from the bottom; stop it at the header's real bottom edge, which grows with the
+    // warning strip above it and with larger text, so the menu never slides over the header.
+    if(open){ const hx=panel.closest(".hx"); if(hx) panel.style.setProperty("--hx-menu-top",Math.ceil(hx.getBoundingClientRect().bottom)+"px"); }
+    panel.hidden=!open; btns.forEach(b=>b.setAttribute("aria-expanded",String(open)));
+  };
   const visibleBtn=()=>btns.find(b=>b.offsetParent!==null);
   btns.forEach(b=>b.addEventListener("click",e=>{
     e.stopPropagation();

@@ -29,3 +29,7 @@ button edges are darker, and in dark mode the map outline is brighter. The foote
 follows the device's setting through the stylesheet only. tools/test_readable.js now also checks sizes written in
 pages and scripts, capitals in every stylesheet (only the agreed headings keep them), and the contrast of every
 coloured status word.
+
+Phone-test fixes: cards built as page sections (the I'm safe forms and the Missing persons report form) no longer
+show an empty band above their heading. On phones the menu now stops at the bottom of the header, which is taller
+with larger text and the headline strip, so it no longer slides over the header.
