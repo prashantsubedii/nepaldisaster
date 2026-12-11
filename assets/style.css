@@ -4408,3 +4408,18 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
 .foot__pages a[aria-current="page"]{ color: var(--white); }
 @media (max-width: 800px){ .foot__groups{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 540px){ .foot .foot__top{ grid-template-columns: 1fr; } }
+
+/* "Keep going": the next pages to read, at the end of every page */
+main > .keep{ padding: 28px 0 36px; border-top: 1px solid var(--line); margin-top: 24px; }
+.keep__h{ font-size: 1.125rem; margin: 0 0 12px; }
+.keep__list{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.keep__list a{ display: flex; flex-direction: column; gap: 2px; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--paper-2); color: var(--ink); text-decoration: none; }
+.keep__list a:hover, .keep__list a:focus-visible{ border-color: var(--line-strong); background: var(--paper); }
+.keep__list b{ font-weight: 600; }
+.keep__list b::after{ content: " →" / ""; color: var(--muted); }
+.keep__list small{ color: var(--muted); font-size: 0.8125rem; line-height: 1.4; }
+@media (max-width: 560px){
+  main > .keep{ padding: 22px 0 28px; }
+  .keep__list{ grid-template-columns: 1fr; gap: 8px; }
+}
