@@ -1,5 +1,3 @@
-# New ND logo
-
 - The site now uses the ND logo with two signal lines, white on one fixed red, the site crimson (#C8102E), redrawn as clean shapes from Ashish's sketch.
 - Every size shows the two signal lines, the header and browser tab included.
 - The header and footer mark is the same drawing as the app icon and stays red in light and dark mode.
