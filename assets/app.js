@@ -2447,6 +2447,8 @@ function _renderHomeTiles(S){
     src&&src.at ? t("feed.gone").replace("{ago}",_monAgo(src.at)) : LIVE_MON_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></div>`;
   const ago=(src,max)=>_feedAge(src,max)==="old" ? t("feed.last").replace("{ago}",_monAgo(src.at)) : _monAgo(src.at);
   const old=(html,src,max)=>_feedAge(src,max)==="old" ? html.replace('class="tile ','class="tile tile--old ') : html;
+  // No small maps inside the tiles: the status card and the live map below already draw Nepal, and four more
+  // outlines made the page long on a phone. The tiles keep their figures; the full map is one tap away.
   let html="";
   // Rivers
   if(M && M.rivers && M.rivers.items && M.rivers.items.length){
@@ -2467,8 +2469,7 @@ function _renderHomeTiles(S){
     html+=old(tile("alerts.html#monitorRoot",t("mon.rain.h"),
       `${n((top?top.h24:0).toFixed(1))} <small>mm</small>`, hot?"warning":"rain",
       (top?t("home.tile.rain.top").replace("{s}",top.name)+" ":"")+t("home.tile.rain.sub").replace("{w}",n(wet.length)).replace("{n}",n(it.length)).replace("{a}",n(hot)),
-      "DHM · "+ago(M.rain,FEED_MAX.rain),
-      _pvMap(g=>wet.filter(r=>isFinite(r.lat)&&isFinite(r.lng)).map(r=>{ const [x,y]=g.px(r.lng,r.lat); return `<circle cx="${x}" cy="${y}" r="${Math.min(7,1.6+Math.sqrt(r.h24)*1.4).toFixed(1)}" fill="var(--sev-adv)" fill-opacity=".55"/>`; }).join(""),"pv--tile","xMidYMid")),M.rain,FEED_MAX.rain);
+      "DHM · "+ago(M.rain,FEED_MAX.rain)),M.rain,FEED_MAX.rain);
   } else html+=wait(t("mon.rain.h"),M&&M.rain);
   // Earthquake
   if(M && M.quakes && M.quakes.items && M.quakes.items.length){
@@ -2476,9 +2477,7 @@ function _renderHomeTiles(S){
     html+=old(tile("alerts.html#monitorRoot",t("home.tile.eq"),
       `${n(q.mag.toFixed(1))} <small>${M.quakes.backup?"M":"ML"}</small>`,"eq",
       q.place+" · "+_monDate(q.t)+" · "+_monAgo(q.t),
-      (M.quakes.backup?"EMSC":"NSC")+" · "+(_feedAge(M.quakes,FEED_MAX.quakes)==="old"?ago(M.quakes,FEED_MAX.quakes):t("home.tile.eq.note")),
-      isFinite(q.lat)&&isFinite(q.lng)?_pvMap(g=>{ const [x,y]=g.px(q.lng,q.lat), r=(4+q.mag*2.2).toFixed(1);
-        return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--eq)" fill-opacity=".18" stroke="var(--eq)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--eq)"/>`; },"pv--tile","xMidYMid"):""),M.quakes,FEED_MAX.quakes);
+      (M.quakes.backup?"EMSC":"NSC")+" · "+(_feedAge(M.quakes,FEED_MAX.quakes)==="old"?ago(M.quakes,FEED_MAX.quakes):t("home.tile.eq.note"))),M.quakes,FEED_MAX.quakes);
   } else html+=wait(t("home.tile.eq"),M&&M.quakes);
   // Roads: closure notices from the Department of Roads (via BIPAD), never a news headline.
   // No notice is not "all clear" (a road can close before one is published), and a feed
