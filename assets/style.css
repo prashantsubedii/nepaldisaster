@@ -4383,8 +4383,9 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
   .hx__tools{ gap: 6px; min-width: 0; }
   .hxdist{ max-width: 132px; padding: 0 10px; }
   .hx__lang{ padding: 0 10px; }
-  /* the list drops under the header across the screen */
-  .hxcall__list{ position: fixed; left: 8px; right: 8px; top: calc(var(--hx-h) + 4px); width: auto; z-index: 70;
+  /* the list drops under the header across the screen (the header, which is sticky, holds it) */
+  .hxcall{ position: static; }
+  .hxcall__list{ position: absolute; left: 8px; right: 8px; top: calc(100% + 4px); width: auto; z-index: 70;
     max-height: calc(100dvh - var(--hx-h) - var(--tabbar-h) - 12px); overflow-y: auto; }
 }
 @media (max-width: 560px){
