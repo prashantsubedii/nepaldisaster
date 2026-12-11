@@ -1,3 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- NepalDisaster.com tab icon: the logo without the signal lines, which blur at tab size -->
-  <rect width="100" height="100" rx="22" fill="#C8102E"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M20.78 66.9L20.78 33.1L42.62 66.9L42.62 33.1M57.18 33.1L57.18 66.9L62.38 66.9A16.9 16.9 0 0 0 62.38 33.1L57.18 33.1" stroke-width="11.44"/></g></svg>
+  <!-- NepalDisaster.com logo: ND with two signal lines, white on red -->
+  <rect width="100" height="100" rx="22" fill="#C8102E"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 70.25L19.5 37.75L40.5 70.25L40.5 37.75M54.5 37.75L54.5 70.25L59.5 70.25A16.25 16.25 0 0 0 59.5 37.75L54.5 37.75" stroke-width="11"/><path d="M66.81 19.8A13.5 13.5 0 0 1 76.98 29.28M71.7 11.86A22.5 22.5 0 0 1 84.86 24.57" stroke-width="7"/></g></svg>
