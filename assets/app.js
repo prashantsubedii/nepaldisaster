@@ -29,9 +29,11 @@
    runs after first paint and the page would visibly flash the wrong palette on
    every navigation. */
 const THEME_KEY = "nd_theme";
-/* Two choices only, light and dark (owner, 2026-12-01). Default is dark
-   (preview of 8 Dec 2026, to match the photo header; it was light from 2026-09-24). Anyone who had picked the old "follow my device" option
-   keeps whatever their device shows today, saved as light or dark. */
+/* Two choices only, light and dark (owner, 2026-12-01). A choice the reader made with the switch is saved and
+   always wins. With nothing saved, the site follows the phone or computer's own light or dark setting (from
+   11 Dec 2026; dark was forced on everyone from 8 Dec, and older readers found it hard going). assets/theme.js
+   applies the same rule in <head>, before the first paint. Anyone who had picked the old "follow my device"
+   option keeps whatever their device shows today, saved as light or dark. */
 function systemPrefersDark(){
   return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
 }
@@ -41,7 +43,7 @@ function storedTheme(){
     if(v==="light"||v==="dark") return v;
     if(v==="system"){ const m=systemPrefersDark()?"dark":"light"; localStorage.setItem(THEME_KEY,m); return m; }
   }catch(e){}
-  return "dark";
+  return systemPrefersDark() ? "dark" : "light";
 }
 function applyTheme(){
   const cur = storedTheme();
@@ -58,19 +60,36 @@ function toggleTheme(){
   if(typeof toast === "function") toast(t("theme." + next));
 }
 function updateThemeBtn(){
-  const b = document.getElementById("themeBtn");
-  if(!b) return;
   const cur = storedTheme();
-  // The button is in the page markup, so this first runs while the file is still
-  // loading, before the translation table exists. Fall back to the mode name,
-  // and wire() / renderAll() set the translated label as soon as it does.
-  let label = cur;
-  try{ label = t("theme." + cur); }catch(e){}
-  b.setAttribute("aria-label", label);
-  b.setAttribute("title", label);
-  b.dataset.mode = cur;
+  // The buttons are in the page markup, so this first runs while the file is still
+  // loading, before the translation table exists. Fall back to the mode name (or the
+  // English words), and wire() / renderAll() set the translated label as soon as it does.
+  const b = document.getElementById("themeBtn");
+  if(b){
+    let label = cur;
+    try{ label = t("theme." + cur); }catch(e){}
+    b.setAttribute("aria-label", label);
+    b.setAttribute("title", label);
+    b.dataset.mode = cur;
+  }
+  // The switch in the phone menu (tools/frame.js): its words say what a tap does, so they are its name too.
+  const to = cur==="dark" ? "light" : "dark";
+  document.querySelectorAll("[data-theme-switch]").forEach(sw=>{
+    let label = to==="light" ? "Switch to light colours" : "Switch to dark colours";
+    try{ label = t("theme.sw." + to); }catch(e){}
+    sw.dataset.mode = cur;
+    const l = sw.querySelector("[data-theme-label]");
+    if(l) l.textContent = label;
+  });
 }
 applyTheme();
+/* With nothing saved, follow the device when its setting changes (an evening dark mode, for example). */
+try{
+  const mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+  const follow = ()=>{ let saved=null; try{ saved=localStorage.getItem(THEME_KEY); }catch(e){} if(saved!=="light" && saved!=="dark") applyTheme(); };
+  if(mq && mq.addEventListener) mq.addEventListener("change", follow);
+  else if(mq && mq.addListener) mq.addListener(follow);
+}catch(e){}
 
 /* ================== CONNECTION + INTEGRITY MONITORING ==================
    Offline state is shown as a slim status pill in the page chrome, not as a
@@ -3949,6 +3968,7 @@ Object.assign(I18N.en,{
   "npop.dismiss":"Dismiss","npop.auto":"Newest headline · checked every 10 minutes","npop.more":"more new headlines",
   "npop.brief.read":"Read the full report ↗",
   "theme.light":"Light mode · switch to dark","theme.dark":"Dark mode · switch to light",
+  "theme.sw.light":"Switch to light colours","theme.sw.dark":"Switch to dark colours",
   "notif.h":"Alerts","notif.eye":"Signal feed","notif.clear":"Clear all","notif.empty":"No active alerts.","notif.count":"active","notif.enable":"Notify me",
   "fpop.red":"Red · severe","fpop.orange":"Orange · risky","fpop.title":"Flood alert — Nepal",
   "fpop.source":"Source","fpop.report":"View official report ↗",
@@ -4079,6 +4099,7 @@ Object.assign(I18N.ne,{
   "npop.dismiss":"बन्द गर्नुहोस्","npop.auto":"नवीनतम शीर्षक · हरेक १० मिनेटमा जाँच","npop.more":"थप नयाँ शीर्षक",
   "npop.brief.read":"पूरा समाचार पढ्नुहोस् ↗",
   "theme.light":"उज्यालो मोड · अँध्यारोमा बदल्नुहोस्","theme.dark":"अँध्यारो मोड · उज्यालोमा बदल्नुहोस्",
+  "theme.sw.light":"उज्यालो रङमा बदल्नुहोस्","theme.sw.dark":"अँध्यारो रङमा बदल्नुहोस्",
   "notif.h":"अलर्टहरू","notif.eye":"सिग्नल फिड","notif.clear":"सबै हटाउनुहोस्","notif.empty":"कुनै सक्रिय अलर्ट छैन।","notif.count":"सक्रिय","notif.enable":"सूचना पाउनुहोस्",
   "fpop.red":"रातो · गम्भीर","fpop.orange":"सुन्तला · जोखिमपूर्ण","fpop.title":"बाढी अलर्ट — नेपाल",
   "fpop.source":"स्रोत","fpop.report":"आधिकारिक रिपोर्ट हेर्नुहोस् ↗",
@@ -4892,6 +4913,7 @@ function injectChrome(){
   }
   // theme and alerts buttons are in the page markup; attach their behaviour
   const themeBtn=$("#themeBtn"); if(themeBtn){ themeBtn.addEventListener("click", toggleTheme); updateThemeBtn(); }
+  $$("[data-theme-switch]").forEach(sw=>sw.addEventListener("click", toggleTheme)); updateThemeBtn();
   const bell=$("#bell"); if(bell) bell.addEventListener("click", notifOpen);
 
   // panel + scrim

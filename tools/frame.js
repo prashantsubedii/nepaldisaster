@@ -103,7 +103,18 @@ function menu(page) {
       (p.sKey ? '<small data-i18n="' + p.sKey + '">' + p.sEn + '</small>' : '') + '</a></li>').join('');
     return '<div class="hx__col"><p class="hx__h" data-i18n="' + g.menuKey + '">' + g.menuEn + '</p><ul>' + items + '</ul></div>';
   }).join('\n        ');
-  return '<div class="hx__menu" id="hxMore" hidden>\n      <div class="wrap hx__menu-in">\n        ' + cols + '\n      </div>\n    </div>';
+  return '<div class="hx__menu" id="hxMore" hidden>\n      <div class="wrap hx__menu-in">\n        ' + themeSwitch() + '\n        ' + cols + '\n      </div>\n    </div>';
+}
+
+// Light or dark colours, inside the phone menu: on phones the header has no room for the sun/moon button.
+// A real button, 48px tall. assets/app.js wires it to toggleTheme() and writes its words
+// (theme.sw.light / theme.sw.dark, in English and Nepali) in updateThemeBtn(); the words here are the
+// fallback before the script runs. CSS shows it only where the header button is hidden.
+const SUN = '<svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.6 4.6M19.4 19.4l-1.5-1.5M17.9 6.1l1.5-1.5M4.6 19.4l1.5-1.5"/></svg>';
+const MOON = '<svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"/></svg>';
+function themeSwitch() {
+  return '<div class="hx__theme"><button class="hx__themesw" type="button" data-theme-switch data-mode="light">' + SUN + MOON +
+    '<span data-theme-label>Switch to dark colours</span></button></div>';
 }
 
 function tools() {
@@ -215,4 +226,4 @@ if (require.main === module) {
   } else console.log('frame: rewrote ' + stale.length + ' of ' + Object.keys(TAB_OF).length + ' pages');
 }
 
-module.exports = { TAB_OF, TABS, CALLS, GROUPS, KEEP, frame };
+module.exports = { TAB_OF, TABS, CALLS, GROUPS, KEEP, frame, themeSwitch };
