@@ -117,5 +117,14 @@ const call = async (handler, query) => {
   assert.strictEqual(level(river(4 * 60), warn(15)), 'unknown', 'past the 3 h river cutoff the card cannot confirm');
   assert.strictEqual(level(river(10), warn(3 * 60)), 'unknown', 'past the 2 h alert cutoff the card cannot confirm');
 
+  // A past event stops heading every page a month after its last check.
+  const gs = src.indexOf('function _eventGone('), ge = src.indexOf('\n}\n', gs) + 3;
+  assert.ok(gs > 0, '_eventGone not found in app.js');
+  vm.runInContext('const EVENT_HIDE_DAYS = 30;\n' + src.slice(gs, ge) + '\nthis.gone=_eventGone;', ctx);
+  const day = 864e5, upd = '2026-10-11T09:30:00+05:45', ev0 = Date.parse(upd);
+  assert.strictEqual(ctx.gone(upd, ev0 + 10 * day), false, 'a 10-day-old event still shows as a recent event');
+  assert.strictEqual(ctx.gone(upd, ev0 + 61 * day), true, 'a 61-day-old event no longer heads every page');
+  assert.strictEqual(ctx.gone('not a date', ev0), false, 'a bad date never hides a live event');
+
   console.log('feeds: all checks passed');
 })().catch(e => { console.error(e); process.exit(1); });
