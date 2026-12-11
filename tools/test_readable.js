@@ -29,7 +29,9 @@ function smallSizes(css) {
   const out = [];
   const lines = css.split('\n');
   lines.forEach((line, i) => {
-    const decl = /(?:^|[;{\s])font-size:\s*([^;}!]+)/g, short = /(?:^|[;{\s])font:\s*(?:\d{3}\s+|normal\s+|bold\s+|italic\s+)*([\d.]+(?:rem|px))/g;
+    // The value stops at ; } ! or a quote, so the same scan reads a stylesheet, a style="..." attribute and CSS
+    // written inside a JavaScript string.
+    const decl = /(?:^|[;{\s"'`])font-size:\s*([^;}!"'`]+)/g, short = /(?:^|[;{\s"'`])font:\s*(?:\d{3}\s+|normal\s+|bold\s+|italic\s+)*([\d.]+(?:rem|px))/g;
     for (const re of [decl, short]) {
       let m; while ((m = re.exec(line))) {
         const r = rem(m[1]);
@@ -45,6 +47,29 @@ test('no readable text below 0.875rem (14px) in the site stylesheets, except the
     const small = smallSizes(css);
     assert.deepStrictEqual(small, [], name + ' has text below 14px:\n  ' + small.join('\n  '));
   }
+});
+
+// Every page, script and server file that can put text on screen: inline style="font-size:...", <style> blocks,
+// and CSS or style attributes built in JavaScript strings.
+const SOURCES = [
+  ...fs.readdirSync(root).filter(f => f.endsWith('.html')),
+  ...['assets', 'lib', 'api'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.js')).map(f => d + '/' + f)),
+];
+test('no text below 14px in page markup or in scripts (inline styles, <style> blocks, CSS in strings)', () => {
+  assert.ok(SOURCES.includes('relief.html') && SOURCES.includes('assets/app.js') && SOURCES.includes('lib/lite.js'), 'the scan covers pages, scripts and lib');
+  for (const f of SOURCES) {
+    const small = smallSizes(read(f));
+    assert.deepStrictEqual(small, [], f + ' has text below 14px:\n  ' + small.join('\n  '));
+  }
+});
+
+test('words drawn in SVG are 14px, or 12px for labels on a chart (owner stats page) or on the map', () => {
+  for (const f of SOURCES) read(f).split('\n').forEach((line, i) => {
+    for (const m of line.matchAll(/font-size="(\d*\.?\d+)(?:px)?"/g)) {
+      const min = f === 'assets/admin.js' ? 12 : 14;
+      assert.ok(+m[1] >= min, f + ':' + (i + 1) + ' font-size="' + m[1] + '" is below ' + min);
+    }
+  });
 });
 
 test('the allowlist stays short: only text drawn on the map, the map credit and the thumbnail mark', () => {
@@ -155,6 +180,60 @@ test('coloured figures and status words are at least 4.5:1 on cards in both them
     assert.ok(new RegExp('\\.tile--' + k + ' \\.tile__v\\{ color: var\\(--sev-[a-z]+-t\\); \\}').test(STYLE), 'the ' + k + ' reading uses a text colour token');
 });
 
+// Every rule in the site stylesheets that colours text with a severity token. Text takes the --sev-*-t tokens, which
+// are checked on the page and on cards in every theme. The raw --sev-* fills are only allowed
+// as text inside the map popup, which is always Leaflet's white box, and there they must reach 4.5:1 on white.
+test('every rule that colours text with a severity token reads at 4.5:1 or more', () => {
+  const POPUP = /^\.mpop/;
+  let seen = 0;
+  for (const [name, css] of [['style.css', STYLE], ['august.css', AUGUST], ['prepare.css', PREPARE]]) for (const r of rules(css)) {
+    for (const m of r.body.matchAll(/(?:^|[;\s])color:\s*var\((--sev-[a-z]+(-t)?)\)/g)) {
+      seen++;
+      const tok = m[1], where = name + ' ' + r.sel;
+      for (const [tn, t] of [['light', LIGHT], ['dark', DARK], ['dark (device setting)', DARK_DEVICE]]) {
+        if (m[2]) {
+          for (const bg of ['--paper', '--paper-2']) {
+            const c = ratio(t, tok, bg);
+            assert.ok(c >= 4.5, where + ': ' + tok + ' on ' + bg + ' in ' + tn + ' is ' + c.toFixed(2));
+          }
+        } else {
+          assert.ok(r.sel.split(',').every(x => POPUP.test(x.trim())), where + ' colours text with ' + tok + ': use ' + tok + '-t');
+          const c = contrast(val(t, tok), '#FFFFFF');
+          assert.ok(c >= 4.5, where + ': ' + tok + ' on the white popup in ' + tn + ' is ' + c.toFixed(2));
+        }
+      }
+    }
+  }
+  assert.ok(seen >= 10, 'found ' + seen + ' rules');
+});
+
+test('the text-only page (/lite) badges read at 4.5:1 or more in light and dark', () => {
+  const lite = read('lib/lite.js');
+  const tokens = str => Object.fromEntries([...str.matchAll(/(--[\w-]+):(#[0-9A-Fa-f]{6})/g)].map(m => [m[1], m[2]]));
+  const light = tokens(lite.match(/':root\{([^}]*)'\s*\+\s*'([^}]*)\}'/).slice(1).join(''));
+  const dark = Object.assign({}, light, tokens(lite.match(/@media\(prefers-color-scheme:dark\)\{:root\{([^}]*)'\s*\+\s*'([^}]*)\}\}/).slice(1).join('')));
+  const used = [...lite.matchAll(/\.b-[a-z]+\{color:var\((--sev-[a-z]+)\)\}/g)].map(m => m[1]);
+  assert.ok(used.length >= 3, 'badge colours found');
+  for (const [tn, t] of [['light', light], ['dark', dark]]) for (const k of used) for (const bg of ['--b-bg', '--paper']) {
+    const c = contrast(t[k], t[bg]);
+    assert.ok(c >= 4.5, 'lite ' + tn + ': ' + k + ' ' + t[k] + ' on ' + bg + ' is ' + c.toFixed(2));
+  }
+});
+
+test('the light status card: map outline and button edges at least 3:1; footer small print at least 7:1', () => {
+  const r = rules(AUGUST).find(x => x.sel === ':root[data-theme="light"] .now__card:not(.now--warning):not(.now--danger)');
+  const tok = k => r.body.match(new RegExp(k + ':var\\((--[\\w-]+)\\)'))[1];
+  for (const k of ['--agc-land-edge', '--agc-btn']) {
+    for (const bg of ['--paper-2', '--paper-3']) assert.ok(ratio(LIGHT, tok(k), bg) >= 3, k + ' on ' + bg + ' ' + ratio(LIGHT, tok(k), bg).toFixed(2));
+  }
+  const dark = rules(AUGUST).find(x => x.sel === '.now__card').body;
+  const hex = k => dark.match(new RegExp(k + ':(#[0-9a-fA-F]{6})'))[1];
+  assert.ok(contrast(hex('--agc-land-edge'), '#151a23') >= 3, 'dark card map outline ' + contrast(hex('--agc-land-edge'), '#151a23').toFixed(2));
+  const slate = [...STYLE.matchAll(/--slate:\s*(#[0-9A-Fa-f]{6})/g)].map(m => m[1]);
+  assert.ok(slate.length >= 2, 'footer backgrounds found');
+  for (const bg of slate) assert.ok(contrast(LIGHT['--foot-ink-3'], bg) >= 7, '--foot-ink-3 ' + LIGHT['--foot-ink-3'] + ' on ' + bg + ' ' + contrast(LIGHT['--foot-ink-3'], bg).toFixed(2));
+});
+
 /* ---------- light or dark ---------- */
 function themeCode() {
   const a = app.indexOf('const THEME_KEY'), b = app.indexOf('function applyTheme');
@@ -186,6 +265,20 @@ test('storedTheme(): a saved choice wins; with nothing saved it follows the devi
   }
 });
 
+test('the switch still works where the browser refuses to save (private mode): the choice is kept for the visit', () => {
+  const env = fakeEnv(null, false);
+  const ctx = { window: env.window, document: { documentElement: { setAttribute() {} }, querySelector: () => null, getElementById: () => null, querySelectorAll: () => [] },
+    localStorage: { getItem: () => null, setItem() { throw new Error('QuotaExceededError'); } }, t: k => k };
+  vm.createContext(ctx);
+  const a = app.indexOf('function applyTheme'), b = app.indexOf('function updateThemeBtn');
+  vm.runInContext(themeCode() + app.slice(a, b) + 'function updateThemeBtn(){}', ctx);
+  assert.strictEqual(vm.runInContext('storedTheme()', ctx), 'light');
+  vm.runInContext('toggleTheme()', ctx);
+  assert.strictEqual(vm.runInContext('storedTheme()', ctx), 'dark', 'first tap');
+  vm.runInContext('toggleTheme()', ctx);
+  assert.strictEqual(vm.runInContext('storedTheme()', ctx), 'light', 'second tap');
+});
+
 test('assets/theme.js applies the same rule on <html> before the first paint', () => {
   const code = read('assets/theme.js');
   for (const [saved, dev, want] of CASES) {
@@ -213,6 +306,8 @@ test('no page forces dark: no hard-coded data-theme on <html>, and theme.js load
     assert.ok(s > 0, p + ': loads assets/theme.js in <head>');
     assert.ok(s < css, p + ': theme.js comes before style.css');
     assert.ok(head.indexOf('Content-Security-Policy') < s, p + ': after the security policy');
+    const ext = head.search(/<(?:link rel="stylesheet"|script) [^>]*(?:href|src)="https?:/);
+    assert.ok(ext < 0 || s < ext, p + ': theme.js comes before any file from another site, so it never waits on one');
   }
   assert.ok(read('sw.js').includes("'/assets/theme.js'"), 'the offline copy keeps theme.js');
 });
@@ -235,12 +330,29 @@ test('reduced motion still turns animation off everywhere', () => {
 });
 
 /* ---------- labels ---------- */
-test('labels and buttons are not capitals or spaced out; only page titles keep their capitals', () => {
-  for (const r of rules(AUGUST)) {
+// The headings that keep capitals by agreement are listed in DESIGN_RULES.md ("Heading exception"); the status card
+// headline is the home page's title, and the wordmark is the logo. Nothing else may be in capitals or spaced out.
+const RULES_MD = read('DESIGN_RULES.md');
+const CAPS_OK = new Set([...RULES_MD.match(/\*\*Heading exception[^\n]*/)[0].matchAll(/`([^`]+)`/g)].map(m => m[1]).filter(x => /^\./.test(x)));
+test('DESIGN_RULES.md lists the headings that keep capitals', () => {
+  for (const k of ['.pagehead h1', '.sec-head h2', '.acc__t', '.now__h']) assert.ok(CAPS_OK.has(k), k);
+});
+test('labels and buttons are not capitals or spaced out; only page titles and section titles keep their capitals', () => {
+  const heading = x => CAPS_OK.has(x) || CAPS_OK.has(x.replace(/^\.now--calm /, ''));
+  for (const [name, css] of [['style.css', STYLE], ['august.css', AUGUST], ['prepare.css', PREPARE]]) for (const r of rules(css)) {
+    const sels = r.sel.split(',').map(x => x.trim());
     if (/text-transform:\s*uppercase/.test(r.body))
-      assert.ok(/^(\.now__h, \.now--calm \.now__h|\.pagehead h1)$/.test(r.sel), 'capitals on ' + r.sel);
-    const ls = r.body.match(/letter-spacing:\s*(\.\d+|0?\.\d+)em/);
-    assert.ok(!ls, 'wide letter-spacing on ' + r.sel);
+      for (const x of sels) assert.ok(heading(x) || (name === 'style.css' && x === '.brand__name'), name + ': capitals on ' + x);
+    const ls = r.body.match(/letter-spacing:\s*\+?(\d*\.?\d+)em/);
+    if (ls && +ls[1] > 0)
+      assert.ok(+ls[1] <= 0.01 && sels.every(heading), name + ': letter-spacing ' + ls[1] + 'em on ' + r.sel);
+  }
+  // In Nepali the headings are not turned into capitals.
+  for (const x of CAPS_OK) {
+    if (!/[a-z]/.test(x) || x === '.hcard h2') continue;   // .hcard h2 is listed but no longer styled
+    const ne = [...rules(STYLE), ...rules(AUGUST)].some(r => /text-transform:\s*none/.test(r.body) &&
+      r.sel.split(',').map(y => y.trim()).includes('html[lang="ne"] ' + x));
+    assert.ok(ne, 'no Nepali override for ' + x);
   }
   assert.ok(!/class="agt__tag">LIVE</.test(augustJs), 'the strip label is in sentence case');
 });

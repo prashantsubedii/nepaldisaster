@@ -37,11 +37,11 @@
       A warning or danger card stays dark with its amber or red top edge in both modes: that strong band is meant. */
 .now__card{
   --agc-bg:var(--ag-ink-2); --agc-ink:#fff; --agc-ink-2:#E1E5EB; --agc-eye:#BDC4CE; --agc-line:var(--ag-line); --agc-btn:rgba(255,255,255,.45);
-  --agc-land:#232a37; --agc-land-edge:#58637a; --agm-ok:#34d399; --agm-warn:#fbbf24; --agm-danger:#f87171; --agm-old:#8a93a3; --agm-ring:#fff;
+  --agc-land:#232a37; --agc-land-edge:#7a8699; --agm-ok:#34d399; --agm-warn:#fbbf24; --agm-danger:#f87171; --agm-old:#8a93a3; --agm-ring:#fff;
 }
 :root[data-theme="light"] .now__card:not(.now--warning):not(.now--danger){
-  --agc-bg:var(--paper-2); --agc-ink:var(--ink); --agc-ink-2:var(--ink-2); --agc-eye:var(--muted); --agc-line:var(--rule-2); --agc-btn:var(--rule-2);
-  --agc-land:var(--paper-3); --agc-land-edge:var(--rule-2); --agm-ok:var(--sev-safe); --agm-warn:var(--watch); --agm-danger:var(--sev-crit); --agm-old:var(--muted); --agm-ring:var(--paper-2);
+  --agc-bg:var(--paper-2); --agc-ink:var(--ink); --agc-ink-2:var(--ink-2); --agc-eye:var(--muted); --agc-line:var(--rule-2); --agc-btn:var(--muted);
+  --agc-land:var(--paper-3); --agc-land-edge:var(--muted); --agm-ok:var(--sev-safe); --agm-warn:var(--watch); --agm-danger:var(--sev-crit); --agm-old:var(--muted); --agm-ring:var(--paper-2);
 }
 .now__card, .now__card.now--calm{ --ag-state:#34d399; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); grid-template-rows:repeat(4,auto) 1fr; column-gap:32px; row-gap:0; align-content:center; align-items:start; padding:28px 32px !important; background:var(--agc-bg) !important; color:var(--agc-ink); border:1px solid var(--agc-line) !important; border-top:4px solid var(--ag-state) !important; border-radius:16px; }
 .now__card.now--warning{ --ag-state:#fbbf24; } .now__card.now--danger{ --ag-state:#f87171; }
