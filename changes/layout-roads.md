@@ -32,7 +32,7 @@
   - `hw.rc.tonight`: Tonight → आज राति
   - `hw.rc.nofrom`: Choose the district you start from. → कुन जिल्लाबाट निस्कने हो, छान्नुहोस्।
   - `hw.rc.way`: Districts on the way: {list}. → बाटोमा पर्ने जिल्ला: {list}।
-  - `hw.rc.way.note`: This is the main road we expect. If you go another way, the list below has every section. → हामीले अनुमान गरेको मुख्य बाटो यही हो। अर्को बाटो जानुहुन्छ भने तलको सूचीमा सबै खण्ड छन्।
+  - `hw.rc.way.note`: This route is our best guess at the main road, not an official map, so it can be wrong. Trust the official warnings below, and call the traffic police on 103 before you set off. The list further down has every section. → यो बाटो मुख्य सडकको हाम्रो अनुमान मात्र हो, आधिकारिक नक्सा होइन, त्यसैले गलत हुन सक्छ। तलका आधिकारिक चेतावनीमा भर पर्नुहोस्, र निस्कनुअघि ट्राफिक प्रहरीलाई १०३ मा फोन गर्नुहोस्। तलको सूचीमा सबै खण्ड छन्।
   - `hw.rc.noway`: We do not have the road from {from} to {to} on our list, so this shows only notices in those two districts. → {from} देखि {to} सम्मको बाटो हाम्रो सूचीमा छैन, त्यसैले यी दुई जिल्लाका सूचना मात्र देखाइएको छ।
   - `hw.rc.v.blocked`: A section on this route is blocked. → यो बाटोको एउटा खण्ड बन्द छ।
   - `hw.rc.v.slow`: A section on this route is one-way or slow. Allow extra time. → यो बाटोको एउटा खण्ड एकतर्फी वा ढिलो छ। बढी समय लिएर निस्कनुहोस्।
