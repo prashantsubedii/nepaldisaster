@@ -74,6 +74,40 @@ html[lang="ne"] .prep{ font-family: var(--f-np); }
 .prep-num__l b{ font-weight: 500; color: var(--ink); font-size: 1rem; }
 .prep-num__l small{ font-size: 0.875rem; color: var(--muted); }
 
+/* Learn (layout step 8): "5 things to do this week", the During / Before / After parts of each hazard guide,
+   and the "Guides for" row. Ticks use the same rows as the go bag. */
+.prep-sec [id]{ scroll-margin-top: 64px; }
+.prep-week__item{ padding-bottom: 10px; }
+.prep-week__item .prep-check{ padding-bottom: 2px; }
+.prep-week__go{ display: inline-flex; align-items: center; min-height: 44px; padding: 0 0 0 32px; font-size: 0.875rem; font-weight: 500; color: var(--crimson-ink); }
+.prep-week__foot{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; max-width: 70ch; }
+.prep-week__foot .prep-note{ margin: 14px 0 0; }
+.prep-week__reset{ font-size: 0.875rem; min-height: 44px; margin-top: 10px; }
+
+.prep-part{ margin-top: 28px; }
+.prep-part + .prep-part{ border-top: 1px solid var(--rule); padding-top: 24px; }
+.prep-part__h{ font-size: 1.25rem; font-weight: 500; color: var(--ink); margin: 0 0 12px; }
+.prep-h4{ font-size: 1rem; font-weight: 500; color: var(--ink); margin: 22px 0 8px; }
+.prep-lead{ font-size: 1rem; line-height: 1.55; color: var(--ink-2); max-width: 70ch; margin: 0 0 14px; }
+.prep-part .prep-signs{ margin-bottom: 16px; }
+.prep-part .prep-steps + .prep-rows{ margin-top: 16px; }
+.prep-steps--one{ grid-template-columns: minmax(0, 340px); margin-bottom: 16px; }
+.prep-rows a, .prep-for__list a{ color: var(--crimson-ink); font-weight: 500; white-space: nowrap; }
+
+.prep-for__grid{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.prep-for__card{ background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 14px 16px 6px; }
+.prep-for__h{ font-size: 1.125rem; font-weight: 500; color: var(--ink); margin: 0 0 6px; }
+.prep-for__list{ list-style: none; margin: 0; padding: 0; }
+.prep-for__list li{ padding: 10px 0; border-top: 1px solid var(--rule); font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 480px){
+  .prep-for__grid{ grid-template-columns: 1fr; }
+  .prep-part__h{ font-size: 1.125rem; }
+}
+@media print{
+  .prep-week__reset, .prep-week__go{ display: none !important; }
+  .prep-part, .prep-for__card{ break-inside: avoid; }
+}
+
 @media (max-width: 820px){
   .prep-steps, .prep-steps--4{ grid-template-columns: repeat(2, 1fr); }
   .prep-signs{ grid-template-columns: repeat(2, 1fr); }
