@@ -87,7 +87,7 @@
 </div></div>
 
 <main id="main"><section><div class="wrap ppl">
-  <!-- One search over the missing and rescued lists (assets/people.js). Nothing is downloaded until the reader searches. -->
+  <!-- One search over the missing and rescued lists (assets/people.js). The missing list is the one every page already fetches; the rescued saved copy is downloaded on the first search. -->
   <section class="panel ppl__find" aria-labelledby="pplFindH">
     <div class="panel__h"><h2 id="pplFindH" data-i18n="ppl.find.h">Find someone</h2></div>
     <div class="panel__b">
@@ -98,7 +98,7 @@
           <button class="btn btn--primary" type="submit" data-i18n="ppl.find.go">Search</button>
         </div>
       </form>
-      <p class="ppl__hint" data-i18n="ppl.find.note">Searches the NDRRMA missing list and rescued list together. Most names there are written in Nepali, so try the name in Nepali too. Phone numbers are never shown, and for anyone under 18 only the place is shown.</p>
+      <p class="ppl__hint" data-i18n="ppl.find.note">Searches the NDRRMA missing list and rescued list together. Most names there are written in Nepali, so try the name in Nepali too. Phone numbers are never shown, and children under 18 are only counted, never listed.</p>
       <noscript><p class="ppl__hint">Search needs JavaScript. To report someone missing, call Nepal Police on 100. · खोज्न JavaScript चाहिन्छ। कोही बेपत्ता भए नेपाल प्रहरीलाई १०० मा फोन गर्नुहोस्।</p></noscript>
       <div id="pplOut"></div>
     </div>
