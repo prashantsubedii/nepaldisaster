@@ -80,6 +80,21 @@
 
 <main id="main" class="home">
 
+  <!-- 0. CALL FOR HELP: written into the page so it works before (and without) the scripts, 1234 first.
+       1234 is the Home Ministry's toll-free disaster hotline (NDRRMA situation reports: "NEOC Toll-Free: 1234"). -->
+  <nav class="callbar" aria-labelledby="callbarH">
+    <div class="wrap">
+      <h2 class="callbar__h" id="callbarH" data-i18n="cb.h">Call for help</h2>
+      <ul class="callbar__list">
+        <li><a class="callbar__btn callbar__btn--hot" href="tel:1234"><b class="mono" data-i18n="cb.n1234">1234</b><span data-i18n="cb.1234">Disaster</span></a></li>
+        <li><a class="callbar__btn" href="tel:100"><b class="mono" data-i18n="cb.n100">100</b><span data-i18n="cb.100">Police</span></a></li>
+        <li><a class="callbar__btn" href="tel:102"><b class="mono" data-i18n="cb.n102">102</b><span data-i18n="cb.102">Ambulance</span></a></li>
+        <li><a class="callbar__btn" href="tel:1114"><b class="mono" data-i18n="cb.n1114">1114</b><span data-i18n="cb.1114">Armed Police</span></a></li>
+      </ul>
+      <p class="callbar__lite"><a href="/lite" id="liteLink" data-i18n="cb.lite">Weak signal? Open the text-only page</a></p>
+    </div>
+  </nav>
+
   <!-- 1. NEPAL RIGHT NOW: one answer, computed from the live feeds (renderHome in app.js) -->
   <section class="now" id="nowRoot" aria-live="polite" aria-labelledby="nowH">
     <noscript><div class="wrap"><p>This page needs JavaScript. <a href="/lite">Open the lite page →</a> · <a href="/lite?lang=ne" lang="ne">हल्का पेज खोल्नुहोस् →</a></p></div></noscript>
@@ -130,7 +145,15 @@
       <aside class="hhelp" id="helplines" aria-labelledby="hhelpH">
         <h2 id="hhelpH" data-i18n="home.help.h">Need help now?</h2>
         <p class="hhelp__p" data-i18n="home.help.p">Call first. Say where you are, what happened, and how many people need help.</p>
-        <ul class="hhelp__list" id="homeHelp"></ul>
+        <ul class="hhelp__list" id="homeHelp">
+          <li><a class="hhelp__row" href="tel:1234"><span class="hhelp__name">Disaster hotline</span><span class="hhelp__tel mono">1234</span></a></li>
+          <li><a class="hhelp__row" href="tel:100"><span class="hhelp__name">Nepal Police</span><span class="hhelp__tel mono">100</span></a></li>
+          <li><a class="hhelp__row" href="tel:101"><span class="hhelp__name">Fire brigade</span><span class="hhelp__tel mono">101</span></a></li>
+          <li><a class="hhelp__row" href="tel:102"><span class="hhelp__name">Ambulance</span><span class="hhelp__tel mono">102</span></a></li>
+          <li><a class="hhelp__row" href="tel:103"><span class="hhelp__name">Traffic police</span><span class="hhelp__tel mono">103</span></a></li>
+          <li><a class="hhelp__row" href="tel:1114"><span class="hhelp__name">Armed Police Force</span><span class="hhelp__tel mono">1114</span></a></li>
+          <li><a class="hhelp__row" href="tel:1115"><span class="hhelp__name">Health Helpline</span><span class="hhelp__tel mono">1115</span></a></li>
+        </ul>
       </aside>
     </div>
   </section>

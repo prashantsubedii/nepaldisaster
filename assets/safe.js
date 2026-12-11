@@ -21,6 +21,7 @@
       status: 'How are you?',
       st: { safe: 'I\'m safe', safe_away: 'I\'m safe, staying somewhere else', help: 'I need help' },
       helpNow: 'If you need help now, call 1234 (disaster hotline) or 100 (police) first. This page does not send anyone to you.',
+      call1234: 'Call 1234 · Disaster hotline', call100: 'Call 100 · Police',
       district: 'Where you are (optional)', chooseD: 'Choose a district',
       note: 'Short note (optional)', notePh: 'For example: At the school in Dhunche with Ama.',
       left: function (n) { return n + ' characters left'; },
@@ -75,6 +76,7 @@
       status: 'तपाईं कस्तो हुनुहुन्छ?',
       st: { safe: 'म सुरक्षित छु', safe_away: 'म सुरक्षित छु, अर्कै ठाउँमा बसेको छु', help: 'मलाई सहयोग चाहियो' },
       helpNow: 'अहिले नै सहयोग चाहिए पहिले १२३४ (विपद् हटलाइन) वा १०० (प्रहरी) मा फोन गर्नुहोस्। यो पेजले कसैलाई तपाईंकहाँ पठाउँदैन।',
+      call1234: '१२३४ · विपद् हटलाइनमा फोन', call100: '१०० · प्रहरीमा फोन',
       district: 'तपाईं कहाँ हुनुहुन्छ (ऐच्छिक)', chooseD: 'जिल्ला छान्नुहोस्',
       note: 'छोटो टिप्पणी (ऐच्छिक)', notePh: 'जस्तै: धुन्चेको स्कूलमा आमासँग छु।',
       left: function (n) { return n + ' अक्षर बाँकी'; },
@@ -140,6 +142,13 @@
   var asciiDigits = function (s) { return String(s || '').replace(/[०-९]/g, function (d) { return String('०१२३४५६७८९'.indexOf(d)); }); };
 
   var districts = [];
+  // The district this phone chose on the home page (assets/app.js keeps it as "nd.district", the map file's
+  // English name), as the key /api/subscribe lists. Only a starting value: the reader can change or clear it.
+  function savedDistrict() {
+    var n = '';
+    try { n = localStorage.getItem('nd.district') || ''; } catch (e) { n = ''; }
+    return String(n).toLowerCase().replace(/[^a-z]/g, '');
+  }
   var tgBot = '';   // the Telegram bot's @name, from /api/subscribe when the bot is set up
   var pushKey = '';   // the site's web push key, from /api/subscribe when push is set up
   var canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
@@ -301,7 +310,9 @@
       el('div', { class: 'panel__b' }, [
         field('safePhone', t('phone'), phone, t('phoneHint')),
         el('div', { class: 'field' }, [el('p', { class: 'safe__label', id: 'safeStatusL', text: t('status') }), statuses,
-          S.status === 'help' ? el('p', { class: 'safe__help', role: 'note', text: t('helpNow') }) : null]),
+          S.status === 'help' ? el('div', { class: 'safe__help', role: 'note' }, [el('p', { text: t('helpNow') }),
+            el('p', { class: 'safe__calls' }, [el('a', { class: 'btn btn--primary btn--sm', href: 'tel:1234', text: t('call1234') }),
+              el('a', { class: 'btn btn--sm', href: 'tel:100', text: t('call100') })])]) : null]),
         field('safeDistrict', t('district'), sel),
         el('div', { class: 'field' }, [el('label', { for: 'safeNote', text: t('note') }), note, count]),
         field('safePin', t('pin'), pin, t('pinHint')),
@@ -375,6 +386,8 @@
   render();
   fetch('/api/subscribe').then(function (r) { return r.json(); }).then(function (j) {
     districts = (j && j.districts) || [];
+    var mine = savedDistrict();
+    if (!S.district && !S.busy && districts.some(function (d) { return d.key === mine; })) S.district = mine;
     var b = j && j.telegram && j.telegram.bot;
     tgBot = typeof b === 'string' && /^[A-Za-z0-9_]{5,32}$/.test(b) ? b : '';
     var pk = j && j.push && j.push.publicKey;
