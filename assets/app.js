@@ -3676,6 +3676,68 @@ Object.assign(I18N.ne,{
   "keep.h":"यी पनि हेर्नुहोस्","hx.home.s":"अहिलेका चेतावनी, तपाईंको जिल्ला र आजको मौसम",
   "hx.ndinfo.s":"हेल्पलाइन, चेतावनी र राहत एकै ठाउँमा","nav.highway.s":"अहिले कुन-कुन राजमार्ग बन्द वा अवरुद्ध छन्"
 });
+/* ---- The People hub (people.html, layout step 4; the search is assets/people.js) ----
+   The three statuses are the ones assets/safe.js offers (tools/test_people.js checks they match). */
+Object.assign(I18N.en,{
+  "hx.ppl":"Find someone","hx.ppl.s":"Search the missing and rescued lists at once",
+  "ppl.eye":"Family and friends","ppl.h":"Find family, or say you are safe",
+  "ppl.p":"Search the missing and rescued lists in one go, leave a message for your family, and see who to call when someone is missing.",
+  "ppl.find.h":"Find someone","ppl.find.l":"Name, district or phone · searches every list",
+  "ppl.find.ph":"For example: Ram Tamang, or Rasuwa","ppl.find.go":"Search",
+  "ppl.find.note":"Searches the NDRRMA missing list and rescued list together. Most names there are written in Nepali, so try the name in Nepali too. Phone numbers are never shown, and children under 18 are only counted, never listed.",
+  "ppl.loading.m":"Searching the missing list…","ppl.loading.r":"Searching the rescued list…","ppl.short":"Type at least two letters.",
+  "ppl.found.m":"{n} in the missing list","ppl.found.r":"{n} in the rescued list",
+  "ppl.none.m":"No one on the missing list matches.","ppl.none.r":"No one on the rescued list matches.",
+  "ppl.none":"Check the spelling, try the name in Nepali, or search by place.",
+  "ppl.kids":"{n} children under 18 on this list match. For a child, call 100 or 1234.",
+  "ppl.kid1":"1 child under 18 on this list matches. For a child, call 100 or 1234.",
+  "ppl.latest.r":"See the latest full list",
+  "ppl.more":"Load more","ppl.retry":"Retry",
+  "ppl.fail.m":"The missing list did not load. The signal may be weak.","ppl.fail.r":"The rescued list did not load. The signal may be weak.",
+  "ppl.phone.h":"This looks like a phone number",
+  "ppl.phone.p":"The lists have no phone numbers. Messages people leave under their own number are on I'm safe.",
+  "ppl.phone.go":"Look up this number on I'm safe",
+  "ppl.noname":"Name not given","ppl.noplace":"Place not given","ppl.age":"age {n}",
+  "ppl.tag.m":"Missing","ppl.tag.r":"Rescued","ppl.src.m":"NDRRMA missing list","ppl.src.r":"NDRRMA rescued list",
+  "ppl.d.rescued":"rescued {d}","ppl.d.contact":"last contact {d}","ppl.d.asof":"list as of {d}",
+  "ppl.safe.p":"Leave a short message under your phone number. Family anywhere can look it up with that number. Choose one of:",
+  "ppl.st.safe":"I'm safe","ppl.st.safe_away":"I'm safe, staying somewhere else","ppl.st.help":"I need help",
+  "ppl.safe.note":"Plus a short note of up to 100 characters.",
+  "ppl.safe.go":"Leave a message","ppl.safe.look":"Look someone up",
+  "ppl.nrcs":"Nepal Red Cross ↗","ppl.rfl":"ICRC Restoring Family Links ↗",
+  "ppl.lists.h":"Missing and rescued lists","ppl.lists.p":"The full lists, with counts and filters.",
+  "ppl.help.h":"How to help","ppl.rfl.h":"Red Cross family links","ppl.rfl.s":"Helps families who lost touch find each other"
+});
+Object.assign(I18N.ne,{
+  "hx.ppl":"कसैलाई खोज्नुहोस्","hx.ppl.s":"बेपत्ता र उद्धार सूची एकैपटक खोज्नुहोस्",
+  "ppl.eye":"परिवार र आफन्त","ppl.h":"परिवार खोज्नुहोस्, वा आफू सुरक्षित भएको खबर दिनुहोस्",
+  "ppl.p":"बेपत्ता र उद्धार सूची एकैपटक खोज्नुहोस्, परिवारका लागि सन्देश छोड्नुहोस्, र कोही बेपत्ता हुँदा कहाँ फोन गर्ने हेर्नुहोस्।",
+  "ppl.find.h":"कसैलाई खोज्नुहोस्","ppl.find.l":"नाम, जिल्ला वा फोन · सबै सूचीमा खोज्छ",
+  "ppl.find.ph":"जस्तै: राम तामाङ, वा रसुवा","ppl.find.go":"खोज्नुहोस्",
+  "ppl.find.note":"NDRRMA को बेपत्ता सूची र उद्धार सूची एकैसाथ खोज्छ। त्यहाँ धेरैजसो नाम नेपालीमा लेखिएका छन्, त्यसैले नेपालीमा पनि नाम लेखेर खोज्नुहोस्। फोन नम्बर कहिल्यै देखाइँदैन, र १८ वर्षमुनिका बालबालिकाको सङ्ख्या मात्र देखाइन्छ, नाम कहिल्यै देखाइँदैन।",
+  "ppl.loading.m":"बेपत्ता सूचीमा खोजिँदै…","ppl.loading.r":"उद्धार सूचीमा खोजिँदै…","ppl.short":"कम्तीमा दुई अक्षर लेख्नुहोस्।",
+  "ppl.found.m":"बेपत्ता सूचीमा {n}","ppl.found.r":"उद्धार सूचीमा {n}",
+  "ppl.none.m":"बेपत्ता सूचीमा कोही मिलेन।","ppl.none.r":"उद्धार सूचीमा कोही मिलेन।",
+  "ppl.none":"हिज्जे जाँच्नुहोस्, नाम नेपालीमा लेखेर हेर्नुहोस्, वा ठाउँको नामले खोज्नुहोस्।",
+  "ppl.kids":"यस सूचीमा १८ वर्षमुनिका {n} जना बालबालिका मिले। बालबालिकाका लागि १०० वा १२३४ मा फोन गर्नुहोस्।",
+  "ppl.kid1":"यस सूचीमा १८ वर्षमुनिको १ जना बालबालिका मिल्यो। बालबालिकाका लागि १०० वा १२३४ मा फोन गर्नुहोस्।",
+  "ppl.latest.r":"पछिल्लो पूरा सूची हेर्नुहोस्",
+  "ppl.more":"थप देखाउनुहोस्","ppl.retry":"फेरि प्रयास गर्नुहोस्",
+  "ppl.fail.m":"बेपत्ता सूची खुलेन। नेटवर्क कमजोर हुन सक्छ।","ppl.fail.r":"उद्धार सूची खुलेन। नेटवर्क कमजोर हुन सक्छ।",
+  "ppl.phone.h":"यो फोन नम्बर जस्तो देखिन्छ",
+  "ppl.phone.p":"सूचीमा फोन नम्बर हुँदैन। मानिसले आफ्नो नम्बरमा छोडेका सन्देश ‘म सुरक्षित छु’ पृष्ठमा हुन्छन्।",
+  "ppl.phone.go":"यो नम्बर ‘म सुरक्षित छु’ मा हेर्नुहोस्",
+  "ppl.noname":"नाम उल्लेख छैन","ppl.noplace":"ठाउँ उल्लेख छैन","ppl.age":"उमेर {n}",
+  "ppl.tag.m":"बेपत्ता","ppl.tag.r":"उद्धार","ppl.src.m":"NDRRMA बेपत्ता सूची","ppl.src.r":"NDRRMA उद्धार सूची",
+  "ppl.d.rescued":"उद्धार मिति {d}","ppl.d.contact":"अन्तिम सम्पर्क {d}","ppl.d.asof":"{d} सम्मको सूची",
+  "ppl.safe.p":"आफ्नो फोन नम्बरमा छोटो सन्देश छोड्नुहोस्। परिवार जहाँ भए पनि त्यही नम्बरबाट हेर्न सक्छन्। यीमध्ये एउटा छान्नुहोस्:",
+  "ppl.st.safe":"म सुरक्षित छु","ppl.st.safe_away":"म सुरक्षित छु, अर्कै ठाउँमा बसेको छु","ppl.st.help":"मलाई सहयोग चाहियो",
+  "ppl.safe.note":"साथमा १०० अक्षरसम्मको छोटो टिप्पणी।",
+  "ppl.safe.go":"सन्देश छोड्नुहोस्","ppl.safe.look":"कसैको सन्देश हेर्नुहोस्",
+  "ppl.nrcs":"नेपाल रेडक्रस ↗","ppl.rfl":"ICRC पारिवारिक सम्पर्क सेवा ↗",
+  "ppl.lists.h":"बेपत्ता र उद्धार सूची","ppl.lists.p":"पूरा सूची, सङ्ख्या र छान्ने सुविधासहित।",
+  "ppl.help.h":"कसरी सहयोग गर्ने","ppl.rfl.h":"रेडक्रस पारिवारिक सम्पर्क","ppl.rfl.s":"सम्पर्क टुटेका परिवारलाई एकअर्कासँग भेटाउँछ"
+});
 const DC_KEY_NE="nd.district.ne";
 function _hxDistNe(){ try{ return localStorage.getItem(DC_KEY_NE)||""; }catch(_){ return ""; } }
 /* Save the Nepali name beside the English one, once the map's district list is loaded. */
@@ -5360,10 +5422,23 @@ async function _rescueLive(){
   }catch(e){}
   return RESCUE;
 }
+/* The saved copy alone (assets/rescues.json via tools/fetch_rescues.js, about 925 KB, same site). The People hub
+   searches only this one and never starts the 2 MB live list; it links to rescue.html for the latest. One fetch at
+   a time: a second caller while it is on its way gets the same fetch. */
+let _rescueSavedRun=null;
+function loadRescueSaved(){
+  if(RESCUE) return Promise.resolve(RESCUE);
+  if(!_rescueSavedRun){
+    const run=fetch("assets/rescues.json").then(r=>r.ok?r.json():null).then(j=>{ if(j&&!RESCUE) RESCUE=j; return RESCUE; }, ()=>RESCUE);
+    _rescueSavedRun=run;
+    run.then(()=>{ if(_rescueSavedRun===run) _rescueSavedRun=null; });
+  }
+  return _rescueSavedRun;
+}
 async function loadRescue(){
   if(RESCUE) return RESCUE;
-  // saved copy first (assets/rescues.json via tools/fetch_rescues.js): same site, shows in a moment
-  try{ const r=await fetch("assets/rescues.json"); if(r.ok) RESCUE=await r.json(); }catch(e){}
+  // saved copy first: same site, shows in a moment
+  await loadRescueSaved();
   if(!_rescueLiveRun){
     _rescueLiveRun=_rescueLive().catch(()=>{});
     if(RESCUE) _rescueLiveRun.then(()=>{ if(RESCUE&&RESCUE.live&&document.querySelector("#rescueRoot .rescue")) renderRescuePage(); });
@@ -6109,7 +6184,21 @@ async function _srcNDRRMA(){
 // "official registry" panel on the Missing Persons page, alongside the
 // community-submitted entries.
 let OFFICIAL_MISSING=null, OFFICIAL_MISSING_ERR=false;
-async function _srcMissingRegistry(){
+/* liveRefresh() fetches this list on every page. Anyone else who asks while that fetch is on its way (the
+   People hub's search, the Missing page's retry) gets the same fetch, not a second download. */
+let _missingRun=null;
+function _srcMissingRegistry(){
+  if(!_missingRun){
+    const run=_fetchMissingRegistry();
+    _missingRun=run;
+    run.then(()=>{ if(_missingRun===run) _missingRun=null; });
+  }
+  return _missingRun;
+}
+/* The mapping below carries no place: the fields it reads are name, age, gender, nationality, country, remarks,
+   last contact and status, and nothing in this repository shows a place field in the NDRRMA records. So the People
+   hub shows these entries without a place. */
+async function _fetchMissingRegistry(){
   try{
     const r=await fetch("https://ndrrma.gov.np/api/v1/rescues/missing-persons/?limit=-1&_="+Date.now(),{signal:AbortSignal.timeout(15000)});
     if(!r.ok) throw new Error("http "+r.status);
