@@ -20,9 +20,19 @@ const TAB_OF = {
   'alerts.html': 'map',
   'highway-updates.html': 'roads',
   'people.html': 'people', 'safe.html': 'people', 'missing.html': 'people', 'rescue.html': 'people', 'relief.html': 'people',
-  'prepare.html': 'learn', 'history.html': 'learn',
+  'prepare.html': 'learn', 'history.html': 'learn', 'districts.html': 'learn',
   'about-developer.html': null,
 };
+// The 77 district pages (district/<name>.html, written by tools/districts.js) get the same frame, lit on Now:
+// each opens with its district's live status. Their "Keep going" list is their own (neighbouring districts),
+// so this file leaves that block alone on them and tools/districts.js writes it.
+const DISTRICT_DIR = 'district';
+const isDistrict = page => page.startsWith(DISTRICT_DIR + '/');
+const tabOf = page => (page in TAB_OF ? TAB_OF[page] : isDistrict(page) ? 'now' : undefined);
+function districtPages() {
+  const dir = path.join(root, DISTRICT_DIR);
+  return fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.html')).sort().map(f => DISTRICT_DIR + '/' + f) : [];
+}
 
 const SVG = inner => '<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
 const ICON = {
@@ -78,6 +88,7 @@ const GROUPS = [
   { key: 'hx.learn', en: 'Learn', menuKey: 'hx.ref', menuEn: 'Reference', pages: [
     P('prepare.html', 'hx.prep', 'Safety guides', 'hx.prep.s', 'Earthquake, landslide, flood and a go bag · works offline'),
     P('history.html', 'nav.history', 'History', 'hx.hist.s', 'Past floods, landslides and earthquakes'),
+    P('districts.html', 'hx.dists', 'All 77 districts', 'hx.dists.s', 'Rivers, warnings and helplines for each district'),
     P('/lite', 'hx.lite', 'Text-only page', 'hx.lite.s', 'Loads on a weak signal'),
     P('about-developer.html', 'hx.team', 'About the team', 'hx.team.s', 'Who builds this and where the data comes from'),
   ] },
@@ -87,10 +98,10 @@ const MENU_SKIP = new Set(['index.html', 'alerts.html', 'highway-updates.html', 
 
 const cur = (href, page) => (href === page ? ' aria-current="page"' : '');
 // The tab is lit for every page in its section; aria-current only on the tab's own page.
-const lit = (tab, page) => (TAB_OF[page] === tab.id && tab.href !== page ? ' data-current="true"' : '');
+const lit = (tab, page) => (tabOf(page) === tab.id && tab.href !== page ? ' data-current="true"' : '');
 
 function nav(page) {
-  const inTabs = TAB_OF[page] != null;
+  const inTabs = tabOf(page) != null;
   return '<nav class="hx__nav" aria-label="Primary">' +
     TABS.map(t => '<a href="' + t.href + '"' + cur(t.href, page) + lit(t, page) + ' data-i18n="' + t.key + '">' + t.en + '</a>').join('') +
     '<button class="hx__morebtn" type="button" data-more aria-expanded="false" aria-controls="hxMore" aria-haspopup="true"' + (inTabs ? '' : ' data-current="true"') + '><span data-i18n="hx.more">More</span>' + CHEV + '</button></nav>';
@@ -169,6 +180,7 @@ const KEEP = {
   'relief.html': ['stats.html', 'nepal-floods.html', 'people.html', 'missing.html', 'rescue.html', 'news.html'],
   'prepare.html': ['get-alerts.html', 'weather.html', 'alerts.html', 'safe.html', 'history.html', '/lite'],
   'history.html': ['prepare.html', 'nepal-floods.html', 'flood-details.html', 'stats.html', 'get-alerts.html'],
+  'districts.html': ['alerts.html', 'get-alerts.html', 'highway-updates.html', 'safe.html', 'prepare.html', 'history.html'],
   'about-developer.html': ['index.html', 'prepare.html', 'get-alerts.html', 'nepal-disaster.html', '/lite'],
 };
 const PAGE = {};
@@ -198,13 +210,15 @@ const BLOCKS = [
   ['footer', /<div>\s*<h4 data-i18n="foot.sections">[\s\S]*?<\/div>|<nav class="foot__pages"[\s\S]*?<\/div><\/nav>/, footPages],
 ];
 
-function frame(html, page) {
+// opts.keep === false leaves the Keep going section as the page wrote it (the district pages write their own).
+function frame(html, page, opts) {
   // Keep going must sit right before </main>; anything added after it would otherwise get a second copy.
   const keeps = (html.match(/<section class="keep"/g) || []).length;
   if (keeps > 1 || (keeps === 1 && !/<section class="keep"(?:(?!<\/section>)[\s\S])*<\/section>\s*<\/main>/.test(html)))
     throw new Error(page + ': the Keep going section must be the last thing before </main>');
   let out = html;
   for (const [name, re, make] of BLOCKS) {
+    if (name === 'keep' && opts && opts.keep === false) continue;
     const hits = out.match(new RegExp(re.source, 'g')) || [];
     if (hits.length !== 1) throw new Error(page + ': expected one ' + name + ' block, found ' + hits.length);
     out = out.replace(re, () => make(page));
@@ -220,10 +234,18 @@ if (require.main === module) {
     const next = frame(html, page);
     if (next !== html) { stale.push(page); if (!check) fs.writeFileSync(file, next); }
   }
+  const dists = districtPages();
+  for (const page of dists) {
+    const file = path.join(root, page);
+    const html = fs.readFileSync(file, 'utf8');
+    const next = frame(html, page, { keep: false });
+    if (next !== html) { stale.push(page); if (!check) fs.writeFileSync(file, next); }
+  }
+  const total = Object.keys(TAB_OF).length + dists.length;
   if (check) {
     if (stale.length) { console.error('frame: out of date on ' + stale.join(', ') + '. Run node tools/frame.js'); process.exit(1); }
-    console.log('frame: all ' + Object.keys(TAB_OF).length + ' pages match');
-  } else console.log('frame: rewrote ' + stale.length + ' of ' + Object.keys(TAB_OF).length + ' pages');
+    console.log('frame: all ' + total + ' pages match');
+  } else console.log('frame: rewrote ' + stale.length + ' of ' + total + ' pages');
 }
 
-module.exports = { TAB_OF, TABS, CALLS, GROUPS, KEEP, frame, themeSwitch };
+module.exports = { TAB_OF, TABS, CALLS, GROUPS, KEEP, DISTRICT_DIR, districtPages, tabOf, frame, themeSwitch };
