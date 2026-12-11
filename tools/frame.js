@@ -137,7 +137,8 @@ function footPages(page) {
 const BLOCKS = [
   ['nav', /<nav class="hx__nav"[\s\S]*?<\/nav>/, nav],
   ['menu', /<div class="hx__menu" id="hxMore" hidden>[\s\S]*?(?=\s*<div class="hx__tools">)/, menu],
-  ['tools', /<div class="hx__tools">[\s\S]*?\n    <\/div>|<div class="hx__tools">[\s\S]*?<\/button>\s*<\/div>/, tools],
+  // ends at the </div> that sits just before the row's own </div> and </header>, whatever the indent
+  ['tools', /<div class="hx__tools">[\s\S]*?<\/div>(?=\s*<\/div>\s*<\/header>)/, tools],
   ['tabs', /<nav class="hx__tabs"[\s\S]*?<\/nav>/, tabs],
   // the old hand-written "Sections" column, or the list this file wrote
   ['footer', /<div>\s*<h4 data-i18n="foot.sections">[\s\S]*?<\/div>|<nav class="foot__pages"[\s\S]*?<\/div><\/nav>/, footPages],

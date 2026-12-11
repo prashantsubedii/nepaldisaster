@@ -4368,7 +4368,7 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
 .hx .hx__nav a[data-current="true"]{ color: var(--crimson); }
 
 /* More menu: three groups side by side */
-.hx__menu-in{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 901px){ .hx__menu-in{ grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .hx__col:first-child ul{ grid-template-columns: 1fr; }
 .hx__col a[aria-current="page"] b{ color: var(--crimson); }
 
@@ -4384,16 +4384,18 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
   .hxdist{ max-width: 132px; padding: 0 10px; }
   .hx__lang{ padding: 0 10px; }
   /* the list drops under the header across the screen */
-  .hxcall__list{ position: fixed; left: 8px; right: 8px; top: calc(var(--hx-h) + 4px); width: auto; }
+  .hxcall__list{ position: fixed; left: 8px; right: 8px; top: calc(var(--hx-h) + 4px); width: auto; z-index: 70;
+    max-height: calc(100dvh - var(--hx-h) - var(--tabbar-h) - 12px); overflow-y: auto; }
 }
 @media (max-width: 560px){
-  .hx .brand__name{ display: none; }
+  .hx .brand__id{ display: none; }
   .hx__icon#themeBtn{ display: none; }
   .hxcall__btn{ padding: 0 12px; }
 }
 @media (max-width: 380px){
   .hxdist{ max-width: 96px; }
-  .hxcall__btn span{ display: none; }
+  /* label kept for screen readers, hidden from view */
+  .hxcall__btn span{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hxcall__btn{ width: 40px; padding: 0; justify-content: center; }
 }
 

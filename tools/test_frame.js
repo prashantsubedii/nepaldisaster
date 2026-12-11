@@ -127,10 +127,11 @@ test('every label in the frame has English and Nepali', () => {
       html.match(/<nav class="foot__pages"[\s\S]*?<\/div><\/nav>/)[0] + html.match(/<nav class="hx__tabs"[\s\S]*?<\/nav>/)[0];
     for (const m of frameHtml.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g)) keys.add(m[1]);
   }
-  const has = (lang, k) => new RegExp('"' + k.replace(/\./g, '\\.') + '":"').test(app);
+  const DEV = /[\u0900-\u097F]/;
   for (const k of keys) {
-    const n = (app.match(new RegExp('"' + k.replace(/\./g, '\\.') + '":"', 'g')) || []).length;
-    assert.ok(has('en', k) && n >= 2, k + ' needs an English and a Nepali string (found ' + n + ')');
+    const vals = [...app.matchAll(new RegExp('"' + k.replace(/\./g, '\\.') + '":"([^"]*)"', 'g'))].map(m => m[1]);
+    assert.ok(vals.some(v => !DEV.test(v)), k + ' has no English string');
+    assert.ok(vals.some(v => DEV.test(v)), k + ' has no Nepali string');
   }
 });
 
