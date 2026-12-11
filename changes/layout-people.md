@@ -18,3 +18,6 @@
   and Red Cross family links). Everything is in English and Nepali. I'm safe, Missing persons, Rescued and Relief
   fund now list the hub in their "Keep going" links, and it is in the menu, the footer, the sitemap and the offline
   copy.
+
+Phone-test fixes: the People cards no longer show an empty band above their heading, the three I'm safe messages
+read as a short list instead of boxes that looked like buttons, and the page uses the new ND logo.
