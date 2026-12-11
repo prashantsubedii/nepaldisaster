@@ -139,7 +139,8 @@ test('every label in the frame has English and Nepali', () => {
 test('every page ends with five to seven Keep going links, inside its main', () => {
   for (const p of pages) {
     const html = read(p);
-    const m = html.match(/<section class="keep"[\s\S]*?<\/section>\s*<\/main>/g) || [];
+    assert.strictEqual((html.match(/<section class="keep"/g) || []).length, 1, p + ': one Keep going section');
+    const m = html.match(/<section class="keep"(?:(?!<\/section>)[\s\S])*<\/section>\s*<\/main>/g) || [];
     assert.strictEqual(m.length, 1, p + ': one Keep going section, right before </main>');
     const hrefs = [...m[0].matchAll(/<a href="([^"]+)"/g)].map(x => x[1]);
     assert.ok(hrefs.length >= 5 && hrefs.length <= 7, p + ': ' + hrefs.length + ' links');
@@ -147,6 +148,13 @@ test('every page ends with five to seven Keep going links, inside its main', () 
     assert.strictEqual(new Set(hrefs).size, hrefs.length, p + ': no link twice');
     assert.ok(!hrefs.includes(p), p + ': no link to itself');
   }
+});
+
+test('a section added after Keep going is never deleted; the frame stops instead', () => {
+  const html = read('safe.html').replace('</main>', '<section id="added"><p>new</p></section>\n</main>');
+  assert.throws(() => frame(html, 'safe.html'), /Keep going section must be the last thing/);
+  const moved = read('safe.html').replace(/<section class="keep"(?:(?!<\/section>)[\s\S])*<\/section>\s*<\/main>/, '</main>');
+  assert.ok(frame(moved, 'safe.html').includes('<section class="keep"'), 'a page with no section gets one');
 });
 
 test('every Keep going link goes to a page that exists and says why to open it', () => {

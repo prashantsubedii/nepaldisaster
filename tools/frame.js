@@ -136,13 +136,13 @@ function footPages(page) {
 // "Keep going": five to seven next pages at the end of each page, picked by topic.
 // Most useful first. Titles and one-line reasons come from GROUPS, so they stay in step with the menu.
 const KEEP = {
-  'index.html': ['get-alerts.html', 'alerts.html', 'highway-updates.html', 'safe.html', 'prepare.html', 'weather.html', 'history.html'],
+  'index.html': ['get-alerts.html', 'alerts.html', 'highway-updates.html', 'safe.html', 'prepare.html', 'weather.html', 'nepal-floods.html'],
   'weather.html': ['alerts.html', 'get-alerts.html', 'highway-updates.html', 'prepare.html', 'nepal-floods.html', 'history.html'],
   'news.html': ['stats.html', 'nepal-floods.html', 'missing.html', 'rescue.html', 'relief.html', 'alerts.html'],
   'get-alerts.html': ['weather.html', 'alerts.html', 'prepare.html', 'safe.html', '/lite'],
-  'flood-details.html': ['nepal-floods.html', 'stats.html', 'missing.html', 'rescue.html', 'relief.html', 'prepare.html'],
-  'nepal-floods.html': ['stats.html', 'missing.html', 'rescue.html', 'relief.html', 'highway-updates.html', 'flood-details.html', 'history.html'],
-  'stats.html': ['nepal-floods.html', 'missing.html', 'rescue.html', 'relief.html', 'news.html', 'history.html'],
+  'flood-details.html': ['safe.html', 'nepal-floods.html', 'stats.html', 'missing.html', 'rescue.html', 'relief.html', 'prepare.html'],
+  'nepal-floods.html': ['safe.html', 'stats.html', 'missing.html', 'rescue.html', 'relief.html', 'highway-updates.html', 'flood-details.html'],
+  'stats.html': ['nepal-floods.html', 'missing.html', 'rescue.html', 'safe.html', 'relief.html', 'news.html', 'history.html'],
   'nepal-disaster.html': ['alerts.html', 'get-alerts.html', 'safe.html', 'prepare.html', 'relief.html', 'history.html'],
   'alerts.html': ['weather.html', 'get-alerts.html', 'highway-updates.html', 'safe.html', 'prepare.html', 'nepal-floods.html'],
   'highway-updates.html': ['alerts.html', 'weather.html', 'get-alerts.html', 'safe.html', 'prepare.html'],
@@ -176,11 +176,16 @@ const BLOCKS = [
   ['tabs', /<nav class="hx__tabs"[\s\S]*?<\/nav>/, tabs],
   // the old hand-written "Sections" column, or the list this file wrote
   // the Keep going section this file wrote last time, if any, and the page's one </main>
-  ['keep', /(?:<section class="keep"[\s\S]*?<\/section>\s*)?<\/main>/, keep],
+  // (the section holds no other section, so the match stops at its own </section>)
+  ['keep', /(?:<section class="keep"(?:(?!<\/section>)[\s\S])*<\/section>\s*)?<\/main>/, keep],
   ['footer', /<div>\s*<h4 data-i18n="foot.sections">[\s\S]*?<\/div>|<nav class="foot__pages"[\s\S]*?<\/div><\/nav>/, footPages],
 ];
 
 function frame(html, page) {
+  // Keep going must sit right before </main>; anything added after it would otherwise get a second copy.
+  const keeps = (html.match(/<section class="keep"/g) || []).length;
+  if (keeps > 1 || (keeps === 1 && !/<section class="keep"(?:(?!<\/section>)[\s\S])*<\/section>\s*<\/main>/.test(html)))
+    throw new Error(page + ': the Keep going section must be the last thing before </main>');
   let out = html;
   for (const [name, re, make] of BLOCKS) {
     const hits = out.match(new RegExp(re.source, 'g')) || [];
