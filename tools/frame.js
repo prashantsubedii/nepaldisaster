@@ -19,7 +19,7 @@ const TAB_OF = {
   'flood-details.html': 'now', 'nepal-floods.html': 'now', 'stats.html': 'now', 'nepal-disaster.html': 'now',
   'alerts.html': 'map',
   'highway-updates.html': 'roads',
-  'safe.html': 'people', 'missing.html': 'people', 'rescue.html': 'people', 'relief.html': 'people',
+  'people.html': 'people', 'safe.html': 'people', 'missing.html': 'people', 'rescue.html': 'people', 'relief.html': 'people',
   'prepare.html': 'learn', 'history.html': 'learn',
   'about-developer.html': null,
 };
@@ -41,8 +41,8 @@ const TABS = [
   { id: 'now', href: 'index.html', key: 'hx.now', en: 'Now' },
   { id: 'map', href: 'alerts.html', key: 'hx.map', en: 'Map' },
   { id: 'roads', href: 'highway-updates.html', key: 'hx.roads', en: 'Roads' },
-  // People and Learn open these pages until the People hub (step 4) and Learn (step 8) exist.
-  { id: 'people', href: 'safe.html', key: 'hx.people', en: 'People' },
+  // The People tab opens the People hub (step 4). Learn opens the safety guides until Learn (step 8) exists.
+  { id: 'people', href: 'people.html', key: 'hx.people', en: 'People' },
   { id: 'learn', href: 'prepare.html', key: 'hx.learn', en: 'Learn' },
 ];
 
@@ -69,6 +69,7 @@ const GROUPS = [
   { key: 'hx.map', en: 'Map', pages: [P('alerts.html', 'nav.alerts', 'Alert map', 'nav.alerts.s', 'Every warned district, plotted automatically')] },
   { key: 'hx.roads', en: 'Roads', pages: [P('highway-updates.html', 'nav.highway', 'Highway updates', 'nav.highway.s', 'Which highways are closed or blocked now')] },
   { key: 'hx.people', en: 'People', menuKey: 'hx.people', menuEn: 'People', pages: [
+    P('people.html', 'hx.ppl', 'Find someone', 'hx.ppl.s', 'Search the missing and rescued lists at once'),
     P('safe.html', 'hx.safe', "I'm safe", 'hx.safe.s', 'Tell your family you are safe, or look for someone'),
     P('missing.html', 'nav.missing', 'Missing persons', 'nav.missing.s', 'Search the list · how to report'),
     P('rescue.html', 'nav.rescue', 'Rescued', 'nav.rescue.s', 'Named NDRRMA rescue registry'),
@@ -148,10 +149,13 @@ const KEEP = {
   'nepal-disaster.html': ['alerts.html', 'get-alerts.html', 'safe.html', 'prepare.html', 'relief.html', 'history.html'],
   'alerts.html': ['weather.html', 'get-alerts.html', 'highway-updates.html', 'safe.html', 'prepare.html', 'nepal-floods.html'],
   'highway-updates.html': ['alerts.html', 'weather.html', 'get-alerts.html', 'safe.html', 'prepare.html'],
-  'safe.html': ['missing.html', 'rescue.html', 'relief.html', 'get-alerts.html', 'prepare.html'],
-  'missing.html': ['safe.html', 'rescue.html', 'stats.html', 'relief.html', 'nepal-floods.html'],
-  'rescue.html': ['missing.html', 'safe.html', 'stats.html', 'relief.html', 'nepal-floods.html'],
-  'relief.html': ['stats.html', 'nepal-floods.html', 'missing.html', 'rescue.html', 'news.html'],
+  // The People hub already links I'm safe, both lists and the relief fund in its own cards,
+  // so its list carries the pages those cards leave out.
+  'people.html': ['stats.html', 'nepal-floods.html', 'get-alerts.html', 'prepare.html', 'news.html', '/lite'],
+  'safe.html': ['people.html', 'missing.html', 'rescue.html', 'relief.html', 'get-alerts.html', 'prepare.html'],
+  'missing.html': ['people.html', 'safe.html', 'rescue.html', 'stats.html', 'relief.html', 'nepal-floods.html'],
+  'rescue.html': ['people.html', 'missing.html', 'safe.html', 'stats.html', 'relief.html', 'nepal-floods.html'],
+  'relief.html': ['stats.html', 'nepal-floods.html', 'people.html', 'missing.html', 'rescue.html', 'news.html'],
   'prepare.html': ['get-alerts.html', 'weather.html', 'alerts.html', 'safe.html', 'history.html', '/lite'],
   'history.html': ['prepare.html', 'nepal-floods.html', 'flood-details.html', 'stats.html', 'get-alerts.html'],
   'about-developer.html': ['index.html', 'prepare.html', 'get-alerts.html', 'nepal-disaster.html', '/lite'],
