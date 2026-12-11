@@ -4507,3 +4507,7 @@ html[lang="ne"] .ppl__hint, html[lang="ne"] .ppl__where, html[lang="ne"] .ppl__w
 .brand__mark, .foot .brand__mark, .foot__brand .brand__mark, :root[data-theme="dark"] .brand__mark{
   background: #C8102E !important; border-radius: 22% !important; box-shadow: none !important; }
 .brand__mark svg, .foot__brand .brand__mark svg{ width: 100% !important; height: 100% !important; display: block; }
+
+/* A card built as a <section> (I'm safe, Missing persons, People) took the page sections' 40px+ padding,
+   which showed as an empty band above its heading. Cards have their own inner spacing. */
+section.panel{ padding: 0; }
