@@ -38,6 +38,7 @@
      29. Header and navigation: one bar, phone tab bar, More panel
      30. Alert sign-up page (get-alerts.html)
      31. Event pages: one layout for flood-details, nepal-floods and stats
+     32. District pages: one page per district (district/<name>) and the list of all 77 (districts.html)
    ========================================================================= */
 
 /* =========================================================================
@@ -4567,3 +4568,63 @@ html[lang="ne"] .ev__do li{ line-height: 1.65; }
 /* sources: the same list on every event page, at reading size */
 .ev__src .ev__meta{ margin: 0 0 12px; }
 .ev__src .fdet-srclist a{ display: flex; align-items: center; min-height: 48px; font-size: 1rem; }
+
+/* =========================================================================
+   Part 32: District pages (11 Dec 2026)
+   One page per district (district/<name>, written by tools/districts.js) and the list of all 77
+   (districts.html). From the top: the district's name with its Nepali name, province and outline; the status
+   now and the rivers watched (drawn by app.js with the district card's own pieces, .dcard__* and .dcrow);
+   who to call (the card's .dccall rows); main roads and past events where the site has them; people from the
+   district; then Keep going. Phone first: laid out for 360 to 500 px, widens from 700 px. Tokens only.
+   ========================================================================= */
+main > section.dp__head{ padding: 16px 0 18px; background: var(--paper-3); border-bottom: 1px solid var(--rule); }
+.dp__head-in{ display: grid; gap: 12px; }
+.dp__id{ min-width: 0; }
+.dp__back{ display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); font-size: 0.875rem; text-decoration: none; }
+.dp__back:hover span{ text-decoration: underline; text-underline-offset: 3px; }
+.dp__head h1{ margin: 0; font-size: 1.75rem; font-weight: 500; line-height: 1.15; color: var(--ink); overflow-wrap: anywhere; }
+.dp__sub{ margin: 6px 0 0; font-size: 1rem; line-height: 1.4; color: var(--ink-2); }
+.dp__save{ min-height: 44px; margin-top: 12px; font-size: 1rem; }
+.dp__save:disabled{ opacity: 1; cursor: default; color: var(--ink-2); border-color: var(--rule-2); background: transparent; }
+.dp__map{ max-width: 320px; }
+.dp__svg{ max-height: 160px; overflow: hidden; }
+
+main > section.dp__sec{ padding: 24px 0 0; scroll-margin-top: 72px; }
+.dp__h2{ margin: 0 0 10px; font-size: 1.25rem; font-weight: 500; line-height: 1.25; color: var(--ink); }
+.dp__now{ min-height: 4rem; }
+.dp__note{ margin: 0 0 10px; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.dp__more{ margin: 12px 0 0; font-size: 1rem; }
+.dp__more a{ display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline;
+  text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
+.dp__more a:hover{ text-decoration-color: currentColor; }
+.dp__rows{ list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.dp__rows li{ display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.dp__rows b{ font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.dp__rows span{ font-size: 0.875rem; color: var(--muted); }
+.dp__list{ margin-top: 4px; }
+
+/* downstream districts: tap-sized links under the live reading */
+.dp__chips{ list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.dp__chips a{ display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule-2);
+  border-radius: var(--r-pill); background: var(--paper-2); color: var(--ink); font-size: 1rem; text-decoration: none; }
+.dp__chips a:hover{ border-color: var(--ink); }
+
+/* the list of all 77, by province */
+.dp__prov{ padding: 20px 0 0; }
+.dp__prov:first-child{ padding-top: 0; }
+.dp__index{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dp__index a{ display: flex; flex-direction: column; justify-content: center; min-height: 52px; padding: 8px 12px; border: 1px solid var(--rule-2);
+  border-radius: var(--r-sm); background: var(--paper-2); color: var(--ink); text-decoration: none; }
+.dp__index a:hover{ border-color: var(--ink); }
+.dp__index b{ font-weight: 500; overflow-wrap: anywhere; }
+.dp__index small{ font-family: var(--f-np); font-size: 0.875rem; color: var(--muted); }
+
+.dp__back:focus-visible, .dp__more a:focus-visible, .dp__chips a:focus-visible, .dp__index a:focus-visible{ outline: 2px solid var(--ink); outline-offset: 2px; transition: none; }
+html[lang="ne"] .dp__head h1, html[lang="ne"] .dp__h2, html[lang="ne"] .dp__note{ font-family: var(--f-np); }
+
+@media (min-width: 700px){
+  .dp__head-in{ grid-template-columns: minmax(0, 1fr) 320px; align-items: center; }
+  .dp__head h1{ font-size: 2.25rem; }
+  .dp__svg{ max-height: 200px; }
+  .dp__index{ grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+}

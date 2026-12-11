@@ -2404,6 +2404,7 @@ function _topStory(){
       <span class="tstory__m">${_outletMark(g.host,lead)}<span class="mono">${esc(newsDate({ts:g.ts}))}</span></span></span></a></div>`;
 }
 function renderHome(){
+  renderDistrictPage();   // a district page (district/<name>) reads the same feeds; it re-renders with them
   const root=$("#nowRoot"); if(!root) return;
   const S=_homeState(), n=v=>toNepDigits(String(v));
   const names=a=>a.slice(0,3).map(r=>r.name).join(", ")+(a.length>3?" "+t("home.more").replace("{n}",n(a.length-3)):"");
@@ -2821,13 +2822,18 @@ function _dcDoKeys(level,n){
   return ["dc.do.w1",plain?"dc.do.w2.t":"dc.do.w2","dc.do.w3"].concat(plain?[]:["dc.do.ls"]);
 }
 
-function _dcBody(f,D){
-  const name=_dcLabel(f), n=v=>toNepDigits(String(v)), valley=DC_VALLEY.has(_dcKey(f.properties.n));
+/* The card's parts that the district pages (district/<name>) show too: the reasons in words, the status block,
+   and "what's coming" (stations, rain, alerts, road notices, sources). */
+function _dcWhy(f,D){
+  const name=_dcLabel(f), n=v=>toNepDigits(String(v));
   const nm=(a)=>a.slice(0,2).join(", ")+(a.length>2?" "+t("home.more").replace("{n}",n(a.length-2)):"");
-  const why=D.reasons.map(r=>{
+  return D.reasons.map(r=>{
     const k=(r.n===1&&I18N[LANG]&&I18N[LANG][r.key+".one"])?r.key+".one":r.key;
     return t(k).replace("{n}",n(r.n)).replace("{d}",name)+(r.names&&r.names.length?": "+nm(r.names):"");
   });
+}
+function _dcStatus(f,D,why){
+  const name=_dcLabel(f);
   const lvlWord={danger:"dc.lv.danger",warning:"dc.lv.warning",calm:"dc.lv.calm",unknown:"dc.lv.unknown",loading:"dc.lv.loading"}[D.level];
   const shapeOf={danger:"danger",warning:"warning",calm:"normal"}[D.level]||"unknown";
   const head = D.level==="calm" ? t("dc.h.calm").replace("{d}",name)
@@ -2835,12 +2841,19 @@ function _dcBody(f,D){
              : D.level==="loading" ? t("home.loading")
              : why[0];
   const rest = (D.level==="danger"||D.level==="warning") ? why.slice(1) : [];
-
-  /* what is coming */
+  return `<div class="dcard__status">
+      <p class="dcard__eye"><span class="dctag dctag--lv">${_shape(shapeOf,13)} ${esc(t(lvlWord))}</span><span class="dcard__dn">${esc(name)}</span></p>
+      <h3 class="dcard__h">${esc(head)}</h3>
+      ${rest.length?`<ul class="dcard__why">${rest.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    </div>`;
+}
+/* map: false leaves out the small station map (a district page already shows its outline). */
+function _dcComing(f,D,map){
+  const name=_dcLabel(f), n=v=>toNepDigits(String(v));
   let coming="";
   const any=D.own.length||D.up.length||D.near.length;
   if(D.rivOk){
-    coming += any?`<div class="dcard__map">${_dcMap(f,D)}</div>`:"";
+    coming += any&&map!==false?`<div class="dcard__map">${_dcMap(f,D)}</div>`:"";
     coming += _dcGroup(t("dc.g.own").replace("{d}",name), D.own, 5, "");
     coming += _dcGroup(t("dc.g.up"), D.up, 4, t("dc.g.up.note").replace("{d}",name));
     coming += _dcGroup(t("dc.g.near"), D.near, 3, t("dc.g.near.note").replace("{d}",name));
@@ -2869,6 +2882,12 @@ function _dcBody(f,D){
   const srcBits=[];
   if(D.rivAt) srcBits.push(t("dc.src.riv").replace("{ago}",_monAgo(D.rivAt)));
   if(D.wAt) srcBits.push(t("dc.src.warn").replace("{ago}",_monAgo(D.wAt)));
+  return {html:coming, src:srcBits};
+}
+
+function _dcBody(f,D){
+  const name=_dcLabel(f), valley=DC_VALLEY.has(_dcKey(f.properties.n));
+  const why=_dcWhy(f,D), C=_dcComing(f,D), coming=C.html, srcBits=C.src;
 
   /* what to do now */
   const doKeys = _dcDoKeys(D.level, f.properties.n);
@@ -2885,11 +2904,7 @@ function _dcBody(f,D){
   }).join("");
 
   return `<div class="dcard__card dcard--${D.level}">
-    <div class="dcard__status">
-      <p class="dcard__eye"><span class="dctag dctag--lv">${_shape(shapeOf,13)} ${esc(t(lvlWord))}</span><span class="dcard__dn">${esc(name)}</span></p>
-      <h3 class="dcard__h">${esc(head)}</h3>
-      ${rest.length?`<ul class="dcard__why">${rest.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
-    </div>
+    ${_dcStatus(f,D,why)}
     <div class="dcard__cols">
       <div class="dcard__col">
         <h3 class="dcard__h3">${esc(t("dc.s.coming"))}</h3>
@@ -2908,7 +2923,7 @@ function _dcBody(f,D){
     ${(D.level==="danger"||D.level==="warning")?_dcRelay(f,D,why,doKeys.filter(k=>k!=="dc.do.ls").map(k=>t(k).replace("{d}",name))):""}
     <div class="dcard__foot">
       <button type="button" class="btn btn--sm" id="dcShare">${esc(t("dc.share"))}</button>
-      <span class="dcard__links"><a class="dcard__more" href="prepare.html">${esc(t("hx.prep"))} →</a><a class="dcard__more" href="alerts.html">${esc(t("dc.map"))} →</a></span>
+      <span class="dcard__links"><a class="dcard__more" href="district/${esc(_dcSlug(f.properties.n))}">${esc(t("dp.open").replace("{d}",name))} →</a><a class="dcard__more" href="prepare.html">${esc(t("hx.prep"))} →</a><a class="dcard__more" href="alerts.html">${esc(t("dc.map"))} →</a></span>
     </div>
   </div>`;
 }
@@ -3024,6 +3039,94 @@ function wireDistrictCard(){
   });
   renderDistrictCard();
 }
+
+/* =========================================================================
+   DISTRICT PAGES (district/<name>, 11 Dec 2026; written by tools/districts.js)
+   One page per district, for a family far away asking "is my district OK". The live part is the district
+   card's own reading (_dcData) for the page's fixed district: the same feeds, nothing new fetched.
+   - Opening a page never changes the reader's own district (localStorage "nd.district"); only the
+     "Make this my district" button does, through the card's _dcStore.
+   - "Downstream districts" uses the card's upstream rule turned round: a district is downstream when one of
+     this district's river stations counts as upstream of that district's own stations (same river, or a
+     river that flows into it, further north, within 120 km; assets/river-net.js). It needs live stations,
+     so it is worked out here, never at build time, and labelled as a rough guide.
+   - Words written into a page for its one district carry their Nepali in data-ne; _dpSwap switches them.
+   ========================================================================= */
+function _dcSlug(n){ return String(n||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
+let _dpGeo=false, _dpDown={k:"",list:[]};
+function _dpSwap(){
+  $$("[data-ne]").forEach(el=>{ if(el.dataset.en==null) el.dataset.en=el.textContent; el.textContent=LANG==="ne"?el.dataset.ne:el.dataset.en; });
+}
+function _dpSaveBtn(){
+  const b=$("[data-dp-save]"), root=$("#dpRoot"); if(!b||!root) return;
+  const mine=!!_dcStored() && _dcKey(_dcStored())===_dcKey(root.dataset.district);
+  b.hidden=false; b.disabled=mine; b.textContent=t(mine?"dp.saved":"dp.save");
+}
+function _dpDownstream(f,D){
+  if(!D.rivOk||!D.own.length||typeof NDRiver==="undefined") return [];
+  const key=f.properties.n+"|"+D.rivAt;
+  if(_dpDown.k===key) return _dpDown.list;
+  const rivers=(LIVE_MON.rivers.items||[]).filter(r=>isFinite(r.lat)&&isFinite(r.lng));
+  const lp=f.properties.lp||[0,0];
+  const list=_dcList().filter(g=>{
+    if(g===f) return false;
+    const own=rivers.filter(r=>_dcIn(g,r.lat,r.lng)); if(!own.length) return false;
+    const ids=new Set(own.map(r=>r.id)), on=NDRiver.upstreamOf(own), south=Math.min.apply(null,own.map(r=>r.lat)), q=g.properties.lp||[0,0];
+    return D.own.some(s=>!ids.has(s.id)&&on(s)&&s.lat>south&&_dcKm(q[0],q[1],s.lat,s.lng)<=DC_UP_KM);
+  }).sort((a,b)=>{ const pa=a.properties.lp||[0,0], pb=b.properties.lp||[0,0]; return _dcKm(lp[0],lp[1],pa[0],pa[1])-_dcKm(lp[0],lp[1],pb[0],pb[1]); });
+  _dpDown={k:key,list};
+  return list;
+}
+function renderDistrictPage(){
+  _dpSwap();   // also the province headings on districts.html
+  const root=$("#dpRoot"); if(!root) return;
+  _dpSaveBtn();
+  if(!_dcList().length){
+    if(!_dpGeo){ _dpGeo=true; _loadGeo().then(()=>{
+      if(!_dcList().length){ root.innerHTML=`<p class="dcard__note">${esc(t("dc.nogeo"))}</p>`; return; }
+      renderHxDist(); renderDistrictPage(); }); }
+    return;
+  }
+  const f=_dcFind(root.dataset.district); if(!f) return;
+  const D=_dcData(f), name=_dcLabel(f), C=_dcComing(f,D,false);
+  const down=_dpDownstream(f,D);
+  const downHtml=down.length?`<h4 class="dcard__h4">${esc(t("dp.down.h"))}</h4><p class="dcard__note">${esc(t("dp.down.note").replace(/\{d\}/g,name))}</p>
+    <ul class="dp__chips">${down.map(g=>`<li><a href="district/${esc(_dcSlug(g.properties.n))}">${esc(_dcLabel(g))} →</a></li>`).join("")}</ul>`:"";
+  root.innerHTML=`${_dcStatus(f,D,_dcWhy(f,D))}${C.html}${downHtml}${C.src.length?`<p class="dcard__src mono">${esc(C.src.join(" · "))}</p>`:""}`;
+}
+function wireDistrictPage(){
+  const b=$("[data-dp-save]"), root=$("#dpRoot");
+  if(b&&root) b.addEventListener("click",()=>{ _dcStore(root.dataset.district); _dpSaveBtn(); toast(t("dp.saved")); });
+  renderDistrictPage();
+}
+Object.assign(I18N.en,{
+  "dp.h":"{d} district","dp.prov":"{p} Province","dp.all":"All 77 districts",
+  "hx.dists":"All 77 districts","hx.dists.s":"Rivers, warnings and helplines for each district",
+  "dp.idx.h":"All 77 districts","dp.idx.p":"Choose a district to see its live river and rain warnings, its main roads, past disasters there and who to call.",
+  "dp.save":"Make this my district","dp.saved":"This is your district",
+  "dp.down.h":"Downstream districts",
+  "dp.down.note":"Districts with a river station further down the same river as a station in {d}, or on a river it flows into. Water from {d} can reach them later. A rough guide, not a forecast.",
+  "dp.open":"Open the {d} page",
+  "dp.roads.h":"Main roads",
+  "dp.roads.note":"Routes on our Roads page that name {d}, in its list of {on}. For today's status, open the Roads page or call traffic police on 103.",
+  "dp.ppl.h":"People from {d}","dp.ppl.p":"The missing and rescued lists cover all of Nepal. Search them for a name, or for {d}.",
+  "dp.nb":"Neighbouring district",
+  "dp.ev.main":"Primary district affected","dp.ev.warned":"Downstream warnings were issued here"
+});
+Object.assign(I18N.ne,{
+  "dp.h":"{d} जिल्ला","dp.prov":"{p} प्रदेश","dp.all":"सबै ७७ जिल्ला",
+  "hx.dists":"सबै ७७ जिल्ला","hx.dists.s":"हरेक जिल्लाका नदी, चेतावनी र हेल्पलाइन",
+  "dp.idx.h":"सबै ७७ जिल्ला","dp.idx.p":"जिल्लाको प्रत्यक्ष नदी र वर्षा चेतावनी, मुख्य सडक, त्यहाँका विगतका विपद् र कसलाई फोन गर्ने हेर्न जिल्ला छान्नुहोस्।",
+  "dp.save":"यसलाई मेरो जिल्ला बनाउनुहोस्","dp.saved":"यो तपाईंको जिल्ला हो",
+  "dp.down.h":"तल्लो तटका जिल्ला",
+  "dp.down.note":"{d}को मापन केन्द्रभन्दा तल, उही नदी वा त्यो मिसिने नदीमा मापन केन्द्र भएका जिल्ला। {d}को पानी पछि यी जिल्लामा पुग्न सक्छ। यो मोटो अनुमान हो, पूर्वानुमान होइन।",
+  "dp.open":"{d}को पृष्ठ खोल्नुहोस्",
+  "dp.roads.h":"मुख्य सडक",
+  "dp.roads.note":"हाम्रो सडक पृष्ठको {on} को सूचीमा {d}को नाम भएका सडकखण्ड। आजको अवस्थाका लागि सडक पृष्ठ हेर्नुहोस् वा ट्राफिक प्रहरीलाई १०३ मा फोन गर्नुहोस्।",
+  "dp.ppl.h":"{d}का मानिस","dp.ppl.p":"बेपत्ता र उद्धार सूचीमा पूरै नेपाल समेटिएको छ। नाम वा {d} लेखेर खोज्नुहोस्।",
+  "dp.nb":"छिमेकी जिल्ला",
+  "dp.ev.main":"मुख्य प्रभावित जिल्ला","dp.ev.warned":"यहाँ तल्लो तटका लागि चेतावनी जारी गरिएको थियो"
+});
 Object.assign(I18N.en,{
   "dc.h":"Your district","dc.pick":"Choose your district","dc.pick.ph":"Choose a district",
   "dc.gps":"Use my location","dc.gps.busy":"Finding your district…",
@@ -3872,12 +3975,13 @@ function wire(){
   refreshWarnings();
   whileVisible(refreshWarnings, 60000);                           // every minute (was 15 min)
   if($("#homeAlertsBtn")) $("#homeAlertsBtn").addEventListener("click",()=>notifOpen());
-  if($("#monitorRoot") || $("#nowRoot")){                        // alerts page + homepage — river, rain and earthquake readings
+  if($("#monitorRoot") || $("#nowRoot") || $("#dpRoot")){       // alerts page + homepage + district pages — river, rain and earthquake readings
     renderMonitor(); fetchMonitor();
     whileVisible(fetchMonitor, 60000);
     document.addEventListener("visibilitychange",()=>{ if(!document.hidden) fetchMonitor(); });
   }
   if($("#districtRoot")) wireDistrictCard();                    // homepage — district action card (picker, optional location)
+  if($("#dpRoot")) wireDistrictPage();                          // district pages — the card's live reading for one district
   if($("#updRoot")){                                              // homepage — latest official notice from NDRRMA
     fetchUpdates();
     whileVisible(fetchUpdates, 600000);
