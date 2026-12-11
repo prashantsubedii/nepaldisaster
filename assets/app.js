@@ -2403,6 +2403,103 @@ function _topStory(){
       <span class="tstory__t">${esc(g.title)}</span>
       <span class="tstory__m">${_outletMark(g.host,lead)}<span class="mono">${esc(newsDate({ts:g.ts}))}</span></span></span></a></div>`;
 }
+/* =========================================================================
+   HOME IN TWO MODES (layout step 7, 11 Dec 2026)
+   The home card's level (_homeState above) also decides how the page is laid out:
+     alert  (warning, danger)          what someone in danger needs comes first: the status card, the
+                                       call row, "Your district", the helplines; everything else follows.
+     calm   (calm, unknown, loading)   the page as written in index.html, plus a short "This season" card.
+   Nothing is removed or hidden: sections are moved in the DOM (so reading and tab order match what is seen),
+   and the static HTML keeps the calm order, which still makes sense when this script never runs.
+   The status card (#nowRoot) is never moved, because it is a live region.
+   ========================================================================= */
+/* What to watch for, month by month. Source: the site's own season research (layout step 7). Keep the
+   claims general: no figures. Each line links to a page on this site. "always" is added to every month. */
+const HOME_SEASON = {
+  months: {
+    jan: ["cold", "fog"],
+    feb: ["fogend", "firestart"],
+    mar: ["fire"],
+    apr: ["fire"],
+    may: ["storm"],
+    jun: ["monsoon", "roads"],
+    jul: ["monsoon", "roads", "glof"],
+    aug: ["monsoon", "glof", "dengue"],
+    sep: ["monsoon", "roads", "dengue"],
+    oct: ["festival", "lateslide"],
+    nov: ["festival", "lateslide"],
+    dec: ["cold", "fog"],
+  },
+  always: "quake",
+  lines: {
+    cold:      { key: "home.season.cold",      href: "weather.html" },
+    fog:       { key: "home.season.fog",       href: "highway-updates.html" },
+    fogend:    { key: "home.season.fogend",    href: "weather.html" },
+    firestart: { key: "home.season.firestart", href: "alerts.html" },
+    fire:      { key: "home.season.fire",      href: "alerts.html" },
+    storm:     { key: "home.season.storm",     href: "weather.html" },
+    monsoon:   { key: "home.season.monsoon",   href: "prepare.html#flood" },
+    roads:     { key: "home.season.roads",     href: "highway-updates.html" },
+    glof:      { key: "home.season.glof",      href: "alerts.html" },
+    dengue:    { key: "home.season.dengue",    href: "prepare.html#flood" },
+    festival:  { key: "home.season.festival",  href: "highway-updates.html" },
+    lateslide: { key: "home.season.lateslide", href: "prepare.html#landslide" },
+    quake:     { key: "home.season.quake",     href: "prepare.html#earthquake" },
+  },
+};
+const _SEASON_MON = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+/* The month in Nepal (UTC+5:45), 0 = January, whatever the phone's own time zone. */
+function _seasonMonth(ms){ return new Date((ms==null?Date.now():ms) + 345*60000).getUTCMonth(); }
+/* The line ids for a moment: that month's lines, then the line shown every month. */
+function _seasonLines(ms){
+  const ids=(HOME_SEASON.months[_SEASON_MON[_seasonMonth(ms)]]||[]).slice();
+  if(ids.indexOf(HOME_SEASON.always)<0) ids.push(HOME_SEASON.always);
+  return ids;
+}
+/* Which layout a home level gets. */
+function _homeMode(level){ return (level==="warning"||level==="danger") ? "alert" : "calm"; }
+/* The order of the home sections around the status card, for each layout. "keep" (Keep going, written by
+   tools/frame.js) is always last and is not listed. */
+const HOME_SECTIONS = {
+  callbar: ".home > .callbar", upd: "#updRoot", season: "#seasonRoot", district: "#district",
+  tiles: ".home > .tiles", help: ".home > .hmap--help", find: ".home > .find", more: ".home > .hacc",
+};
+function _homeOrder(mode){
+  return mode==="alert"
+    ? { before: [], after: ["callbar","district","help","upd","season","tiles","find","more"] }
+    : { before: ["callbar"], after: ["upd","season","district","tiles","help","find","more"] };
+}
+function _homeSib(el,dir){ let n=el[dir]; while(n && n.tagName==="SCRIPT") n=n[dir]; return n; }
+function _applyHomeMode(level){
+  const main=document.querySelector("main.home"), anchor=$("#nowRoot");
+  if(!main || !anchor) return;
+  const mode=_homeMode(level);
+  main.classList.toggle("home--alert",mode==="alert");
+  main.classList.toggle("home--calm",mode!=="alert");
+  if(main.dataset.mode===mode) return;
+  main.dataset.mode=mode;
+  const O=_homeOrder(mode), pick=k=>document.querySelector(HOME_SECTIONS[k]);
+  const focus=document.activeElement;
+  let prev=anchor;
+  O.after.forEach(k=>{ const el=pick(k); if(!el) return; if(_homeSib(prev,"nextElementSibling")!==el) prev.after(el); prev=el; });
+  let next=anchor;
+  O.before.slice().reverse().forEach(k=>{ const el=pick(k); if(!el) return; if(_homeSib(next,"previousElementSibling")!==el) next.before(el); next=el; });
+  // Moving a section takes focus out of it; put it back where the reader was.
+  if(focus && focus!==document.body && focus!==document.activeElement && document.contains(focus)){ try{ focus.focus({preventScroll:true}); }catch(_){} }
+}
+/* "This season": only in the calm layout. Neutral colours; it is a reminder, not a warning. */
+function _renderSeason(level){
+  const root=$("#seasonRoot"); if(!root) return;
+  if(_homeMode(level)==="alert"){ root.hidden=true; return; }
+  const ids=_seasonLines(), sig=LANG+"|"+ids.join(",");
+  root.hidden=false;
+  if(root.dataset.sig===sig) return;
+  root.dataset.sig=sig;
+  root.innerHTML=`<div class="wrap"><div class="season__card">
+    <h2 class="season__h" id="seasonH">${esc(t("home.season.h"))}</h2>
+    <ul class="season__list">${ids.map(id=>{ const L=HOME_SEASON.lines[id]; return L?`<li><a class="season__row" href="${esc(L.href)}">${esc(t(L.key))} →</a></li>`:""; }).join("")}</ul>
+  </div></div>`;
+}
 function renderHome(){
   const root=$("#nowRoot"); if(!root) return;
   const S=_homeState(), n=v=>toNepDigits(String(v));
@@ -2434,7 +2531,10 @@ function renderHome(){
   }
   const at=_homeAt();
   // assets/now.js may already show the answer from /now. Keep it until this script has readings of its own.
-  if(S.level==="loading" && root.querySelector(".now__card[data-early]")){ _renderHomeTiles(S); _renderHomeHelp(); renderDistrictCard(); return; }
+  if(S.level==="loading" && root.querySelector(".now__card[data-early]")){
+    const early=root.querySelector(".now__card[data-early]").className.match(/now--(danger|warning|calm)/);
+    _applyHomeMode(early?early[1]:"loading"); _renderSeason(early?early[1]:"loading");
+    _renderHomeTiles(S); _renderHomeHelp(); renderDistrictCard(); return; }
   const changed=_homeLast!==null && _homeLast!==S.level && S.level!=="loading"; _homeLast=S.level;
   const play=S.level==="calm" && !_calmPlayed; if(play) _calmPlayed=true;
   root.innerHTML=`<div class="wrap"><div class="now__card now--${S.level}${changed?" now--changed":""}${play?" now--play":""}">
@@ -2443,6 +2543,8 @@ function renderHome(){
     ${p?`<p class="now__p">${esc(p)}</p>`:""}
     ${acts}
   </div></div>${(S.level==="warning"||S.level==="danger")?`<div class="wrap">${_warnScreenHtml(LIVE_WARN,4)}</div>`:""}${_topStory()}`;
+  _applyHomeMode(S.level);
+  _renderSeason(S.level);
   _renderHomeTiles(S);
   _renderHomeHelp();
   renderDistrictCard();
@@ -2589,7 +2691,21 @@ Object.assign(I18N.en,{
   "home.past.h":"Past events","home.past.more":"All history",
   "home.past.bg.w":"11 Oct 2026 · Gorkha","home.past.bg.t":"Budhi Gandaki flash flood",
   "home.past.bk.w":"26 Aug 2026 · Rasuwa to Nawalparasi","home.past.bk.t":"Bhote Koshi–Trishuli glacier flood",
-  "home.past.st.w":"Official figures","home.past.st.t":"Deaths, missing and rescued, 2026 floods"
+  "home.past.st.w":"Official figures","home.past.st.t":"Deaths, missing and rescued, 2026 floods",
+  "home.season.h":"This season",
+  "home.season.cold":"Cold waves in the Terai can make people ill. Keep children and older people warm.",
+  "home.season.fog":"Thick fog in the Terai can delay road travel and flights. Check before you travel.",
+  "home.season.fogend":"Cold mornings and fog are ending. Check the forecast before you travel.",
+  "home.season.firestart":"Forest fire season is starting. Do not leave a fire burning or burn rubbish near a forest.",
+  "home.season.fire":"Forest fire season. Smoke can make the air unhealthy. See fires on the map.",
+  "home.season.storm":"Storms and lightning come before the monsoon. When you hear thunder, go inside and stay away from tall trees.",
+  "home.season.monsoon":"Monsoon rain can bring floods and landslides. Know the way to higher ground before you need it.",
+  "home.season.roads":"Landslides can close highways. Check your road before you travel.",
+  "home.season.glof":"Glacial lake floods can rush down valleys below glaciers. Stay away from riverbanks and watch river levels on the map.",
+  "home.season.dengue":"Dengue season is starting. Empty standing water and sleep under a mosquito net.",
+  "home.season.festival":"Dashain and Tihar travel: mountain roads are busy and can close. Check your route before you go.",
+  "home.season.lateslide":"Landslides can still happen after the monsoon. Know the warning signs.",
+  "home.season.quake":"Earthquakes can happen in any month. Know drop, cover, hold on."
 });
 Object.assign(I18N.ne,{
   "home.eye":"अहिलेको नेपाल","ws.h":"सक्रिय चेतावनी","ws.lvl.danger":"खतरा","ws.lvl.warn":"चेतावनी","ws.mark.w":"चेतावनी","ws.mark.d":"खतरा",
@@ -2621,7 +2737,21 @@ Object.assign(I18N.ne,{
   "home.past.h":"विगतका घटना","home.past.more":"सबै इतिहास",
   "home.past.bg.w":"११ अक्टोबर २०२६ · गोरखा","home.past.bg.t":"बूढीगण्डकी बाढी",
   "home.past.bk.w":"२६ अगस्ट २०२६ · रसुवादेखि नवलपरासीसम्म","home.past.bk.t":"भोटेकोशी–त्रिशूली हिमनदी बाढी",
-  "home.past.st.w":"आधिकारिक तथ्यांक","home.past.st.t":"२०२६ बाढी: मृत्यु, बेपत्ता र उद्धार"
+  "home.past.st.w":"आधिकारिक तथ्यांक","home.past.st.t":"२०२६ बाढी: मृत्यु, बेपत्ता र उद्धार",
+  "home.season.h":"यो मौसम",
+  "home.season.cold":"तराईमा शीतलहरले मानिस बिरामी पर्न सक्छन्। बालबालिका र वृद्धवृद्धालाई न्यानो राख्नुहोस्।",
+  "home.season.fog":"तराईमा बाक्लो हुस्सुले सडक यात्रा र उडान ढिलो हुन सक्छ। यात्राअघि जाँच गर्नुहोस्।",
+  "home.season.fogend":"बिहानको चिसो र हुस्सु घट्दै छ। यात्राअघि मौसमको पूर्वानुमान हेर्नुहोस्।",
+  "home.season.firestart":"वन डढेलोको मौसम सुरु हुँदै छ। बलिरहेको आगो छोडेर नजानुहोस्, जङ्गल नजिक फोहोर नजलाउनुहोस्।",
+  "home.season.fire":"वन डढेलोको मौसम। धुवाँले हावा अस्वस्थ हुन सक्छ। नक्सामा डढेलो हेर्नुहोस्।",
+  "home.season.storm":"मनसुनअघि आँधी र चट्याङ आउन सक्छ। गर्जन सुन्नेबित्तिकै घरभित्र जानुहोस् र अग्ला रूखबाट टाढा रहनुहोस्।",
+  "home.season.monsoon":"मनसुनको वर्षाले बाढी र पहिरो ल्याउन सक्छ। आवश्यक पर्नुअघि नै अग्लो ठाउँ जाने बाटो थाहा पाउनुहोस्।",
+  "home.season.roads":"पहिरोले राजमार्ग बन्द हुन सक्छ। यात्राअघि आफ्नो सडक जाँच गर्नुहोस्।",
+  "home.season.glof":"हिमताल फुटेर आउने बाढी हिमनदीमुनिका उपत्यकामा पुग्न सक्छ। नदी किनारबाट टाढा रहनुहोस् र नक्सामा नदीको सतह हेर्नुहोस्।",
+  "home.season.dengue":"डेङ्गुको मौसम सुरु हुँदै छ। जमेको पानी फाल्नुहोस् र झुल ओढेर सुत्नुहोस्।",
+  "home.season.festival":"दसैं-तिहारको यात्रा: पहाडी सडकमा भीड हुन्छ र सडक बन्द हुन सक्छ। जानुअघि आफ्नो बाटो जाँच गर्नुहोस्।",
+  "home.season.lateslide":"मनसुनपछि पनि पहिरो जान सक्छ। चेतावनीका संकेत चिन्नुहोस्।",
+  "home.season.quake":"भूकम्प जुनसुकै महिनामा आउन सक्छ। घुँडा टेक्ने, शिर छोप्ने र समात्ने तरिका जान्नुहोस्।"
 });
 
 /* =========================================================================
