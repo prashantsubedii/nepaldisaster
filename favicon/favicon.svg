@@ -1,13 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Red rounded square background -->
-  <rect width="64" height="64" rx="12" ry="12" fill="#C8102E"/>
-  <!-- White shield outline -->
-  <path d="M32 10 L46 16 C46 29 40 40 32 46 C24 40 18 29 18 16 Z" fill="white" opacity="0.18"/>
-  <!-- White shield filled -->
-  <path d="M32 12 L44 17.5 C44 29.5 39 39 32 44.5 C25 39 20 29.5 20 17.5 Z" fill="white"/>
-  <!-- Crimson exclamation body inside shield -->
-  <rect x="29.5" y="20" width="5" height="13" rx="2.5" ry="2.5" fill="#C8102E"/>
-  <!-- Crimson exclamation dot inside shield -->
-  <circle cx="32" cy="37.5" r="2.8" fill="#C8102E"/>
+  <!-- NepalDisaster.com icon: ND with two signal lines, white on the site red -->
+  <rect width="64" height="64" rx="14" fill="#D92D20"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1 3)">
+    <g stroke-width="6.5"><path d="M13 45V20l14 25V20"/><path d="M35 20v25h4.5a12.5 12.5 0 0 0 0-25Z"/></g>
+    <g stroke-width="4"><path d="M46.1 10.5A13 13 0 0 1 51.5 15.9"/><path d="M49.8 5.1A19.5 19.5 0 0 1 56.9 12.3"/></g>
+  </g>
 </svg>
