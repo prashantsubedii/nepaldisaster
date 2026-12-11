@@ -1,0 +1,170 @@
+// Run: node tools/frame.js           rewrites the shared frame (header, tab bar, menu, footer page list) on every page
+//      node tools/frame.js --check   changes nothing; exits 1 and names the pages whose frame is out of date
+//
+// Why: the header, the phone tab bar, the "More" menu and the footer's page list were copied by hand into 17 pages
+// and had drifted apart (one page's menu lacked the safety guides). Now they come from this one file. Edit the
+// lists below, run this, and commit the pages it changed. tools/test_frame.js runs --check.
+//
+// The frame (layout step 2): five tabs (Now, Map, Roads, People, Learn), the reader's saved district in the
+// header, a Call button that lists the emergency numbers and works before any script loads, and a footer that
+// lists every page.
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..');
+const check = process.argv.includes('--check');
+
+// Which tab each page belongs to. A page here gets the frame; 404 and the admin page do not.
+const TAB_OF = {
+  'index.html': 'now', 'weather.html': 'now', 'news.html': 'now', 'get-alerts.html': 'now',
+  'flood-details.html': 'now', 'nepal-floods.html': 'now', 'stats.html': 'now', 'nepal-disaster.html': 'now',
+  'alerts.html': 'map',
+  'highway-updates.html': 'roads',
+  'safe.html': 'people', 'missing.html': 'people', 'rescue.html': 'people', 'relief.html': 'people',
+  'prepare.html': 'learn', 'history.html': 'learn',
+  'about-developer.html': null,
+};
+
+const SVG = inner => '<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+const ICON = {
+  now: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  map: '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>',
+  roads: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+  people: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  learn: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  menu: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
+};
+const CHEV = '<svg class="hx__chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+const TABS = [
+  { id: 'now', href: 'index.html', key: 'hx.now', en: 'Now' },
+  { id: 'map', href: 'alerts.html', key: 'hx.map', en: 'Map' },
+  { id: 'roads', href: 'highway-updates.html', key: 'hx.roads', en: 'Roads' },
+  // People and Learn open these pages until the People hub (step 4) and Learn (step 8) exist.
+  { id: 'people', href: 'safe.html', key: 'hx.people', en: 'People' },
+  { id: 'learn', href: 'prepare.html', key: 'hx.learn', en: 'Learn' },
+];
+
+// Same numbers and order as HELPLINES.national in assets/app.js (tools/test_frame.js checks this).
+const CALLS = [
+  ['1234', 'hx.c.1234', 'Disaster hotline'], ['100', 'hx.c.100', 'Police'], ['101', 'hx.c.101', 'Fire brigade'],
+  ['102', 'hx.c.102', 'Ambulance'], ['103', 'hx.c.103', 'Traffic police'], ['1114', 'hx.c.1114', 'Armed Police Force'],
+  ['1115', 'hx.c.1115', 'Health helpline'],
+];
+
+// The menu (desktop "More", phone menu button) and the footer list share these groups.
+const P = (href, key, en, sKey, sEn) => ({ href, key, en, sKey, sEn });
+const GROUPS = [
+  { key: 'hx.now', en: 'Now', menuKey: 'hx.latest', menuEn: 'Latest flood', pages: [
+    P('index.html', 'nav.home', 'Home'),
+    P('flood-details.html', 'hx.bg', 'Budhi Gandaki flood report', 'hx.bg.s', '11 Oct 2026 · full report and safety'),
+    P('nepal-floods.html', 'nav.fl.ov', 'Flood overview', 'nav.fl.ov.s', 'Cause, timeline & affected districts'),
+    P('stats.html', 'nav.fl.stats', 'Situation details', 'nav.stats.s', 'Deaths, missing, rescued — official figures'),
+    P('news.html', 'nav.news', 'Live news', 'hx.news.s', 'Latest reports from Nepali news sites'),
+    P('weather.html', 'hx.weather.full', 'Weather and rain warning', 'nav.wx.fc.s', '5-day forecast · DHM warning · live wind'),
+    P('get-alerts.html', 'hx.getal', 'Get warnings', 'hx.getal.s', 'Sign up for warnings for your district or river'),
+    P('nepal-disaster.html', 'hx.ndinfo', 'Nepal disaster information'),
+  ] },
+  { key: 'hx.map', en: 'Map', pages: [P('alerts.html', 'nav.alerts', 'Alert map')] },
+  { key: 'hx.roads', en: 'Roads', pages: [P('highway-updates.html', 'nav.highway', 'Highway updates')] },
+  { key: 'hx.people', en: 'People', menuKey: 'hx.people', menuEn: 'People', pages: [
+    P('safe.html', 'hx.safe', "I'm safe", 'hx.safe.s', 'Tell your family you are safe, or look for someone'),
+    P('missing.html', 'nav.missing', 'Missing persons', 'nav.missing.s', 'Search the list · how to report'),
+    P('rescue.html', 'nav.rescue', 'Rescued', 'nav.rescue.s', 'Named NDRRMA rescue registry'),
+    P('relief.html', 'nav.relief', 'Relief fund', 'nav.relief.s', 'Donate to the PM Disaster Relief Fund'),
+  ] },
+  { key: 'hx.learn', en: 'Learn', menuKey: 'hx.ref', menuEn: 'Reference', pages: [
+    P('prepare.html', 'hx.prep', 'Safety guides', 'hx.prep.s', 'Earthquake, landslide, flood and a go bag · works offline'),
+    P('history.html', 'nav.history', 'History', 'hx.hist.s', 'Past floods, landslides and earthquakes'),
+    P('/lite', 'hx.lite', 'Text-only page', 'hx.lite.s', 'Loads on a weak signal'),
+    P('about-developer.html', 'hx.team', 'About the team', 'hx.team.s', 'Who builds this and where the data comes from'),
+  ] },
+];
+// Pages the menu lists (the three tab pages are left out: the tabs already reach them).
+const MENU_SKIP = new Set(['index.html', 'alerts.html', 'highway-updates.html', 'nepal-disaster.html']);
+
+const cur = (href, page) => (href === page ? ' aria-current="page"' : '');
+// The tab is lit for every page in its section; aria-current only on the tab's own page.
+const lit = (tab, page) => (TAB_OF[page] === tab.id && tab.href !== page ? ' data-current="true"' : '');
+
+function nav(page) {
+  const inTabs = TAB_OF[page] != null;
+  return '<nav class="hx__nav" aria-label="Primary">' +
+    TABS.map(t => '<a href="' + t.href + '"' + cur(t.href, page) + lit(t, page) + ' data-i18n="' + t.key + '">' + t.en + '</a>').join('') +
+    '<button class="hx__morebtn" type="button" data-more aria-expanded="false" aria-controls="hxMore" aria-haspopup="true"' + (inTabs ? '' : ' data-current="true"') + '><span data-i18n="hx.more">More</span>' + CHEV + '</button></nav>';
+}
+
+function menu(page) {
+  const cols = GROUPS.filter(g => g.menuKey).map(g => {
+    const items = g.pages.filter(p => !MENU_SKIP.has(p.href)).map(p =>
+      '<li><a href="' + p.href + '"' + cur(p.href, page) + '><b data-i18n="' + p.key + '">' + p.en + '</b>' +
+      (p.sKey ? '<small data-i18n="' + p.sKey + '">' + p.sEn + '</small>' : '') + '</a></li>').join('');
+    return '<div class="hx__col"><p class="hx__h" data-i18n="' + g.menuKey + '">' + g.menuEn + '</p><ul>' + items + '</ul></div>';
+  }).join('\n        ');
+  return '<div class="hx__menu" id="hxMore" hidden>\n      <div class="wrap hx__menu-in">\n        ' + cols + '\n      </div>\n    </div>';
+}
+
+function tools() {
+  const calls = CALLS.map(([n, k, en]) =>
+    '<li><a href="tel:' + n + '"><span class="hxcall__n mono" data-num="' + n + '">' + n + '</span><span data-i18n="' + k + '">' + en + '</span></a></li>').join('');
+  return '<div class="hx__tools">\n' +
+    '      <span class="hx__time mono" data-clock-hm title="Nepal time">--:-- NPT</span>\n' +
+    '      <a class="hxdist" href="index.html#district" data-hxdist>' + SVG(ICON.pin) + '<span class="hxdist__n" data-hxdist-name>Your district</span></a>\n' +
+    '      <button class="hx__lang" id="langBtn" type="button" lang="ne">नेपाली</button>\n' +
+    '      <details class="hxcall" data-hxcall><summary class="hxcall__btn">' + SVG(ICON.phone) + '<span data-i18n="hx.call">Call</span></summary>' +
+    '<ul class="hxcall__list" aria-labelledby="hxcallH"><li class="hxcall__h" id="hxcallH" data-i18n="hx.call.h">Tap a number to call</li>' + calls + '</ul></details>\n' +
+    '      <button class="hx__icon" id="themeBtn" type="button" data-mode="light"><svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.1 6.1 4.6 4.6M19.4 19.4l-1.5-1.5M17.9 6.1l1.5-1.5M4.6 19.4l1.5-1.5"/></svg><svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"/></svg></button>\n' +
+    '      <button class="hx__alerts" id="bell" type="button" aria-label="Alerts"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="hx__alerts-l" data-i18n="notif.h">Alerts</span><span class="hx__count mono" id="bellBadge" hidden>0</span></button>\n' +
+    '      <button class="hx__icon hx__menubtn" type="button" data-more aria-expanded="false" aria-controls="hxMore" aria-haspopup="true" data-i18n-aria="hx.menu" aria-label="Menu">' + SVG(ICON.menu) + '</button>\n' +
+    '    </div>';
+}
+
+function tabs(page) {
+  return '<nav class="hx__tabs" aria-label="Sections">' +
+    TABS.map(t => '<a href="' + t.href + '"' + cur(t.href, page) + lit(t, page) + '>' + SVG(ICON[t.id]) + '<span data-i18n="' + t.key + '">' + t.en + '</span></a>').join('') +
+    '</nav>';
+}
+
+function footPages(page) {
+  return '<nav class="foot__pages" aria-labelledby="footPagesH"><h4 id="footPagesH" data-i18n="foot.pages">Every page</h4><div class="foot__groups">' +
+    GROUPS.map(g => '<div><p class="foot__g" data-i18n="' + g.key + '">' + g.en + '</p>' +
+      g.pages.map(p => '<a href="' + p.href + '"' + cur(p.href, page) + ' data-i18n="' + p.key + '">' + p.en + '</a>').join('') + '</div>').join('') +
+    '</div></nav>';
+}
+
+// Each block is found by its opening tag, so running this again replaces what it wrote last time.
+const BLOCKS = [
+  ['nav', /<nav class="hx__nav"[\s\S]*?<\/nav>/, nav],
+  ['menu', /<div class="hx__menu" id="hxMore" hidden>[\s\S]*?(?=\s*<div class="hx__tools">)/, menu],
+  ['tools', /<div class="hx__tools">[\s\S]*?\n    <\/div>|<div class="hx__tools">[\s\S]*?<\/button>\s*<\/div>/, tools],
+  ['tabs', /<nav class="hx__tabs"[\s\S]*?<\/nav>/, tabs],
+  // the old hand-written "Sections" column, or the list this file wrote
+  ['footer', /<div>\s*<h4 data-i18n="foot.sections">[\s\S]*?<\/div>|<nav class="foot__pages"[\s\S]*?<\/div><\/nav>/, footPages],
+];
+
+function frame(html, page) {
+  let out = html;
+  for (const [name, re, make] of BLOCKS) {
+    const hits = out.match(new RegExp(re.source, 'g')) || [];
+    if (hits.length !== 1) throw new Error(page + ': expected one ' + name + ' block, found ' + hits.length);
+    out = out.replace(re, () => make(page));
+  }
+  return out;
+}
+
+if (require.main === module) {
+  const stale = [];
+  for (const page of Object.keys(TAB_OF)) {
+    const file = path.join(root, page);
+    const html = fs.readFileSync(file, 'utf8');
+    const next = frame(html, page);
+    if (next !== html) { stale.push(page); if (!check) fs.writeFileSync(file, next); }
+  }
+  if (check) {
+    if (stale.length) { console.error('frame: out of date on ' + stale.join(', ') + '. Run node tools/frame.js'); process.exit(1); }
+    console.log('frame: all ' + Object.keys(TAB_OF).length + ' pages match');
+  } else console.log('frame: rewrote ' + stale.length + ' of ' + Object.keys(TAB_OF).length + ' pages');
+}
+
+module.exports = { TAB_OF, TABS, CALLS, GROUPS, frame };
