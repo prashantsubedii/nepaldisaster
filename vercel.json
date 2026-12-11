@@ -19,7 +19,8 @@
     { "source": "/api/safe", "destination": "/api/signup?fn=safe" },
     { "source": "/api/logout", "destination": "/api/login?logout=1" },
     { "source": "/adminprashant", "destination": "/adminprashant.html" },
-    { "source": "/lite", "destination": "/api/news?feed=lite" }
+    { "source": "/lite", "destination": "/api/news?feed=lite" },
+    { "source": "/now", "destination": "/api/news?feed=now" }
   ],
   "headers": [
     {
@@ -44,12 +45,6 @@
       "source": "/adminprashant",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
-      ]
-    },
-    {
-      "source": "/assets/fonts/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {

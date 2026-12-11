@@ -103,6 +103,8 @@ module.exports = async (req, res) => {
   if (req.query && req.query.feed === 'updates') return require('../lib/updates')(req, res);
   // /lite is rewritten here (vercel.json): the plain, script-free page for weak signal. See lib/lite.js.
   if (req.query && req.query.feed === 'lite') return require('../lib/lite')(req, res);
+  // /now is rewritten here too: the home card's answer as tiny JSON, shown before the big script loads.
+  if (req.query && req.query.feed === 'now') return require('../lib/lite').now(req, res);
   res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300');
   // 1) serve a warm cache if it's still fresh (1 minute in an emergency, 10 otherwise)
   const ttl = (req.query && req.query.fast === '1') ? TTL_FAST : TTL;
