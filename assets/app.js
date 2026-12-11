@@ -2433,6 +2433,8 @@ function renderHome(){
     acts=`<div class="now__cta"><a class="btn" href="alerts.html">${esc(t("home.cta.map"))}</a><a class="btn" href="#helplines">${esc(t("home.cta.help"))}</a></div>`;
   }
   const at=_homeAt();
+  // assets/now.js may already show the answer from /now. Keep it until this script has readings of its own.
+  if(S.level==="loading" && root.querySelector(".now__card[data-early]")){ _renderHomeTiles(S); _renderHomeHelp(); renderDistrictCard(); return; }
   const changed=_homeLast!==null && _homeLast!==S.level && S.level!=="loading"; _homeLast=S.level;
   const play=S.level==="calm" && !_calmPlayed; if(play) _calmPlayed=true;
   root.innerHTML=`<div class="wrap"><div class="now__card now--${S.level}${changed?" now--changed":""}${play?" now--play":""}">
