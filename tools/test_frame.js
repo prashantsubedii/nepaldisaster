@@ -28,7 +28,8 @@ test('running the frame twice changes nothing', () => {
 test('every html page in the site is either framed or knowingly left out', () => {
   const html = fs.readdirSync(root).filter(f => f.endsWith('.html'));
   const left = html.filter(f => !(f in TAB_OF)).sort();
-  assert.deepStrictEqual(left, ['404.html', 'adminprashant.html']);
+  // offline.html is shown by sw.js only when a page can't load with no signal: no frame, no scripts, not in the sitemap.
+  assert.deepStrictEqual(left, ['404.html', 'adminprashant.html', 'offline.html']);
 });
 
 test('the tab bar has the five tabs, and exactly one tab is the current page or lit for its section', () => {

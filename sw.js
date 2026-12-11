@@ -7,16 +7,20 @@
    What it never does:
    - it never keeps live figures. /api/*, the live-status files and the government sites go straight to
      the network, so an old reading can never be shown as a current one. Without signal the page
-     says it cannot confirm the situation, and shows the last status this device confirmed, with its age. */
-const VERSION = 'nd-v2';
+     says it cannot confirm the situation, and shows the last status this device confirmed, with its age.
+   With no signal, a page that was never saved opens offline.html instead: the emergency numbers to tap and call,
+   the pages saved on this phone, and a "try again" link. Only when the network fails; a page that loads is never
+   swapped for it. */
+const VERSION = 'nd-v3';
 const SHELL = VERSION + '-shell', RUN = VERSION + '-run', TILES = VERSION + '-tiles';
-const PAGES = ['/', '/alerts', '/news', '/weather', '/highway-updates', '/relief', '/missing', '/rescue', '/history', '/stats', '/flood-details', '/prepare', '/safe', '/people'];
+const PAGES = ['/', '/alerts', '/news', '/weather', '/highway-updates', '/relief', '/missing', '/rescue', '/history', '/stats', '/flood-details', '/prepare', '/safe', '/people', '/offline'];
 const CORE = ['/assets/style.css', '/assets/theme.js', '/assets/app.js', '/assets/chart.js', '/assets/warn-normalize.js', '/assets/august.css', '/assets/august.js', '/assets/river-net.js', '/assets/relay.js', '/assets/travel.js', '/assets/prepare.css', '/assets/prepare.js', '/assets/logos/index.json',
   '/assets/geo/nepal-map.json', '/favicon/favicon.svg', '/favicon/site.webmanifest', '/assets/safe.js', '/assets/people.js'];
 const LEAFLET = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 const NEVER = /^\/(api\/|assets\/live_data\.json|lite$)/;   // /lite is built from live figures
 const TILE_HOST = /(^|\.)arcgisonline\.com$/;
 const MAX_TILES = 300;
+const OFFLINE = '/offline';
 
 const key = u => { const p = new URL(u, self.location.origin).pathname.replace(/\.html$/, '').replace(/\/index$/, '/'); return p || '/'; };
 
@@ -82,6 +86,27 @@ async function tile(req) {
   return hit || net;
 }
 
+/* Pages: from the network first, as before; with no answer in 4 seconds the saved copy is shown. A page that was
+   never saved keeps waiting for the network instead of giving up at 4 seconds, and only when the network fails
+   (no signal) is the offline page shown, then the saved home page as before. Any answer from the server, an error
+   page included, is shown as it is. */
+async function page(req) {
+  const k = key(req.url);
+  const net = fetch(req);
+  net.catch(() => {});                      // a late failure after the saved copy was shown is not an error
+  const keep = r => { if (r && r.ok && !r.redirected) { const copy = r.clone(); caches.open(SHELL).then(c => c.put(k, copy)); } return r; };
+  try {
+    return keep(await Promise.race([net, timeout(4000)]));
+  } catch (_) {
+    const hit = await caches.match(k);
+    if (hit) return hit;
+    try { return keep(await net); } catch (__) {
+      const c = await caches.open(SHELL);
+      return (await c.match(OFFLINE)) || (await c.match('/')) || Response.error();
+    }
+  }
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -93,10 +118,7 @@ self.addEventListener('fetch', e => {
   }
   if (NEVER.test(url.pathname)) return;       // live figures: network only
   if (url.pathname === '/sw.js') return;
-  if (req.mode === 'navigate') {
-    e.respondWith(networkFirst(req, SHELL, key(req.url)).catch(async () => (await caches.open(SHELL).then(c => c.match('/'))) || Response.error()));
-    return;
-  }
+  if (req.mode === 'navigate') { e.respondWith(page(req)); return; }
   if (/^\/(assets\/fonts|favicon)\//.test(url.pathname)) { e.respondWith(cacheFirst(req, RUN)); return; }
   if (/\.(js|css|json|png|jpg|jpeg|webp|svg|ico|woff2?)$/.test(url.pathname)) e.respondWith(networkFirst(req, RUN));
 });

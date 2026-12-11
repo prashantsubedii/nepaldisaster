@@ -3214,6 +3214,56 @@ Object.assign(I18N.ne,{
   "map.fire.one":"ताप बिन्दु"
 });
 
+/* SHARE THIS PAGE (layout step 10). A "Share this page" box near the end of the pages people send to family, just
+   above "Keep going". The phone's own share sheet when it has one; otherwise copy the link, WhatsApp, Viber or a
+   text message. What goes out is the page's title and its plain address: the canonical link, never the address
+   bar, so no ?query or #look=... (which can hold a phone number) is ever passed on. Nothing is sent from here:
+   each choice opens the reader's own app. tools/test_offline_share.js checks the list and the links. */
+const SHARE_PAGES=["flood-details","nepal-floods","stats","prepare","highway-updates","safe","people"];
+function _pageShareWhat(){
+  const can=document.querySelector('link[rel="canonical"]');
+  const url=(can&&can.href)||(location.origin+location.pathname);
+  const title=(document.title||"").split(" | ")[0].trim()||"NepalDisaster.com";
+  return {title, url, text:title+"\n"+url};
+}
+function initPageShare(){
+  const page=location.pathname.replace(/\/+$/,"").split("/").pop().replace(/\.html$/,"");
+  const main=$("main"); if(!main||!SHARE_PAGES.includes(page)||$("#pageShare")) return;
+  const native=typeof navigator.share==="function", w=_pageShareWhat(), q=encodeURIComponent(w.text);
+  const box=document.createElement("section");
+  box.className="pshare"; box.id="pageShare"; box.setAttribute("aria-labelledby","pshareH");
+  box.innerHTML=`<div class="wrap">
+    <h2 class="pshare__h" id="pshareH" data-i18n="psh.h">${esc(t("psh.h"))}</h2>
+    <p class="pshare__p" data-i18n="psh.p">${esc(t("psh.p"))}</p>
+    <div class="pshare__btns">
+      ${native?`<button type="button" class="btn btn--sm btn--primary" data-pshare="share" data-i18n="rl.share">${esc(t("rl.share"))}</button>`:""}
+      <button type="button" class="btn btn--sm" data-pshare="copy" data-i18n="psh.copy">${esc(t("psh.copy"))}</button>
+      <span class="pshare__more"${native?" hidden":""}>
+        <a class="btn btn--sm" data-pshare="wa" href="${esc("https://wa.me/?text="+q)}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn--sm" data-pshare="viber" href="${esc("viber://forward?text="+q)}">Viber</a>
+        <a class="btn btn--sm" data-pshare="sms" href="${esc("sms:?&body="+q)}" data-i18n="rl.sms.send">${esc(t("rl.sms.send"))}</a>
+      </span>
+    </div>
+  </div>`;
+  box.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-pshare]"); if(!b) return;
+    if(b.dataset.pshare==="copy") _dcCopy(w.url);
+    else if(b.dataset.pshare==="share") navigator.share({title:w.title, text:w.title, url:w.url}).catch(err=>{
+      // Closed by the reader: nothing to do. Any other failure: show the other ways to send it.
+      if(!err||err.name!=="AbortError"){ const m=box.querySelector(".pshare__more"); if(m) m.hidden=false; }
+    });
+  });
+  const keep=$("main > section.keep");
+  if(keep) main.insertBefore(box,keep); else main.appendChild(box);
+}
+Object.assign(I18N.en,{
+  "psh.h":"Share this page","psh.p":"Send it to family and friends who may need it.","psh.copy":"Copy link"
+});
+Object.assign(I18N.ne,{
+  "psh.h":"यो पृष्ठ सेयर गर्नुहोस्","psh.p":"यो चाहिन सक्ने परिवार र साथीहरूलाई पठाउनुहोस्।","psh.copy":"लिङ्क कपी गर्नुहोस्"
+});
+if(document.readyState!=="loading") initPageShare(); else document.addEventListener("DOMContentLoaded",initPageShare);
+
 /* ---- missing persons ---- */
 const MSTATE={filter:"all",query:""};
 /* --- localStorage hardening ---
