@@ -4471,6 +4471,16 @@ main > .keep{ padding: 28px 0 36px; border-top: 1px solid var(--line); margin-to
   .keep__list{ grid-template-columns: 1fr; gap: 8px; }
 }
 
+/* "Share this page" (initPageShare in assets/app.js): just above "Keep going" on the pages people send to family */
+main > .pshare{ padding: 24px 0 4px; margin-top: 24px; }
+.pshare__h{ font-size: 1.125rem; margin: 0 0 4px; }
+.pshare__p{ margin: 0 0 12px; color: var(--muted); }
+.pshare__btns{ display: flex; flex-wrap: wrap; gap: 8px; }
+.pshare__btns .btn{ min-height: 44px; display: inline-flex; align-items: center; }
+.pshare__more{ display: contents; }
+.pshare__more[hidden]{ display: none; }
+@media print{ main > .pshare{ display: none !important; } }
+
 /* People hub (people.html): one search over both lists, then four cards */
 .ppl{ padding-top: 20px; padding-bottom: 8px; }
 .ppl .panel{ border-radius: var(--r-sm); padding: 0; }  /* a panel is a <section>, which the base rule pads 40px+ */
