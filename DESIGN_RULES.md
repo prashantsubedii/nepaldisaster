@@ -17,13 +17,14 @@ Readers said the 1 December look was too much like any other website and remembe
 August style sits on top of the current layout (`assets/august.css`, `assets/august.js`). Where it and the rules
 below disagree, these exceptions win; everything else below still applies.
 
-- **Dark is the default theme.** The sun and moon button still switches, and a saved choice is kept.
-- **Capitals** on the menu, page headings, the status card headline and small labels, in English only.
+- **Light or dark follows the device** (from 11 Dec 2026; dark was forced from 8 Dec). A choice saved with the sun and moon button, or with the switch in the phone menu, always wins. `assets/theme.js` sets it in `<head>` before the first paint.
+- **Capitals** on page titles and the status card headline only, in English only. Menu items, labels, eyebrows and buttons are sentence case in the text face with normal spacing (easier to read, 11 Dec 2026).
 - **Coloured top or left edge** on the status card and the four live readings. The words still state the status.
-- **A moving LIVE strip** of headlines. It pauses on hover and keyboard focus and stands still with reduced motion.
+- **A LIVE strip** of headlines that stands still: one row the reader can swipe sideways. It never scrolls by itself (11 Dec 2026).
 - **A "Just in" card**, once per visit until closed, never shown during a danger warning.
 - **No photo behind words.** The status card shows a live river map beside the text.
-- Grey text in dark mode uses the brighter values in `august.css`.
+- Grey text in dark mode uses the brighter values (`--muted` #BDC4CE, `--faint` #A3ACB8), now kept in `style.css` with the other dark tokens.
+- **The status card follows the theme**: light in light mode, except while it shows a warning or a danger notice, which keeps the dark card with its amber or red top edge.
 
 ## Never
 
@@ -60,14 +61,14 @@ Use these names. Light values are listed, and dark values are defined beside the
 | Sunken surface | `--paper-3` | `#EDEFF3` |
 | Text | `--ink` | `#0E1218` |
 | Secondary text | `--ink-2` | `#39414D` |
-| Muted text | `--muted` | `#5F6874` |
-| Border | `--rule` / `--rule-2` | `#E3E6EB` / `#CBD1DA` |
+| Muted text | `--muted` / `--faint` | `#535C68` / `#5E6671` (faint is at least 5:1 on `--paper` and `--paper-2` in both themes) |
+| Border | `--rule` / `--rule-2` | `#E3E6EB` / `#CBD1DA` (dark `#3A4452` / `#4E5A6B`, so card edges show) |
 | Brand accent | `--crimson` (fills), `--accent` (text on dark) | `#C8102E` |
 | Text on accent | `--on-accent` | `#FFFFFF` |
 | Dark bands (page heads, footer) | `--navy` | `#0E1218` |
 | Helpline card | `--help-bg`, `--help-ink`, `--help-row`, `--help-tel` | a neutral card (`--paper-2`); only the numbers use `--accent` |
 | Road status | `--st-closed-bg`, `--st-oneway-bg`, `--st-caution-bg`/`--st-caution-ink`, `--st-open-bg`, `--st-on` | AA in both themes |
-| Severity | `--sev-crit`, `--sev-warn`, `--sev-adv`, `--sev-safe` | meaning only |
+| Severity | `--sev-crit`, `--sev-warn`, `--sev-adv`, `--sev-safe` (fills); `--sev-*-t` when the colour is text | meaning only; the `-t` tokens are at least 4.5:1 on cards in both themes |
 | Map layers | `--layer-sat`, `--layer-fire`, `--layer-ls`, `--layer-ls-2` | legend swatches |
 
 - Component colours that predate this file (stat stripes, earthquake purple, map backgrounds, popup text) are tokens too, in the design rules part's token block, with the same value in both themes. Reuse one before adding a new one.
@@ -77,10 +78,10 @@ Use these names. Light values are listed, and dark values are defined beside the
 ### Type
 
 - **Faces:** Anek Latin / Anek Devanagari for headings, IBM Plex Sans / Plex Sans Devanagari for text, IBM Plex Mono for times, sources and figures. All are self-hosted in `assets/fonts`.
-- **Scale:** 12, 14, 16, 18, 20, 24, 32, 40 and 48 px. Write them as rem (0.75, 0.875, 1, 1.125, 1.25, 1.5, 2, 2.5, 3). Nothing goes below 12 px except the map's credit line (Leaflet attribution, 9–10 px).
+- **Scale:** 12, 14, 16, 18, 20, 24, 32, 40 and 48 px. Write them as rem (0.75, 0.875, 1, 1.125, 1.25, 1.5, 2, 2.5, 3). Readable text is never below 14 px (11 Dec 2026). The only exceptions are marked `readable-allow` in `style.css`: names drawn on the map, the map's credit line and the "File photo" mark on small thumbnails, all at 12 px. `tools/test_readable.js` checks this.
 - **Fluid sizes:** large headings may use `clamp()` between two steps of the scale.
 - **Weights:** 400 for text, 500 for headings, labels, buttons, `<b>` and `<strong>`.
-- **Heading exception (agreed with the owner):** Option B page titles and section titles are bold capitals: `.pagehead h1`, `.sec-head h2`, `.hsec__head h2`, `.hhelp h2`, `.hcard h2`, `.histview__t`. They use weight 700, `text-transform: uppercase` and letter-spacing .01em, in English only. In Nepali they are not transformed. Everything below them (card titles, footer columns, drawer titles) is sentence case at 500.
+- **Heading exception (agreed with the owner):** Option B page titles and section titles are bold capitals: `.pagehead h1`, `.sec-head h2`, `.hsec__head h2`, `.hhelp h2`, `.hcard h2`, `.histview__t`, and the home page's fold-out section titles `.acc__t`. The status card headline `.now__h` is the home page's title. They use weight 700, `text-transform: uppercase` and letter-spacing .01em, in English only. In Nepali they are not transformed. Everything below them (card titles, footer columns, drawer titles) is sentence case at 500.
 - **Wordmark:** "NEPALDISASTER.com" is the logo. It keeps its capitals and weight 700.
 
 ### Navigation

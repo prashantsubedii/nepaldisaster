@@ -150,7 +150,7 @@
     for (var g = 0; g <= 3; g++) {
       var gy = padT + (ih / 3) * g;
       grid += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="var(--grid)" stroke-width="1"/>';
-      labY += '<text x="' + (padL - 6) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-size="9" fill="var(--muted)">' + Math.round(max - (max / 3) * g) + '</text>';
+      labY += '<text x="' + (padL - 6) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-size="12" fill="var(--muted)">' + Math.round(max - (max / 3) * g) + '</text>';
     }
     var dots = pts.map(function (p) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.6" fill="var(--crimson)"/>'; }).join('');
     var maPath = '';
@@ -162,7 +162,7 @@
     var xlabels = '';
     rows.forEach(function (r, i) {
       if (n <= 8 || i % Math.ceil(n / 8) === 0 || i === n - 1) {
-        xlabels += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9" fill="var(--muted)">' + xlabel(r[0], gran) + '</text>';
+        xlabels += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12" fill="var(--muted)">' + xlabel(r[0], gran) + '</text>';
       }
     });
     host.innerHTML =
@@ -208,7 +208,7 @@
       var h = (v / max) * 108;
       var col = i === peak ? 'var(--crimson)' : 'var(--accent-2)';
       bars += '<rect x="' + (i * bw + bw * 0.15) + '%" y="' + (120 - h) + '" width="' + (bw * 0.7) + '%" height="' + h.toFixed(1) + '" rx="2" fill="' + col + '"><title>' + (i < 10 ? '0' + i : i) + ':00 — ' + v + ' views</title></rect>';
-      if (i % 3 === 0) lab += '<text x="' + ((i + 0.5) * bw) + '%" y="134" text-anchor="middle" font-size="8" fill="var(--muted)">' + i + '</text>';
+      if (i % 3 === 0) lab += '<text x="' + ((i + 0.5) * bw) + '%" y="134" text-anchor="middle" font-size="12" fill="var(--muted)">' + i + '</text>';
     });
     host.innerHTML = '<svg viewBox="0 0 400 140" preserveAspectRatio="none">' + bars + lab + '</svg>';
   }
@@ -227,7 +227,7 @@
       '<circle r="' + R + '" fill="none" stroke="var(--crimson)" stroke-width="22" ' +
       'stroke-dasharray="' + npLen + ' ' + C.toFixed(1) + '"/></g>' +
       '<text x="90" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)" font-family="Archivo,sans-serif">' + Math.round(npFrac * 100) + '%</text>' +
-      '<text x="90" y="90" text-anchor="middle" font-size="10" fill="var(--muted)">from Nepal</text></svg>';
+      '<text x="90" y="90" text-anchor="middle" font-size="12" fill="var(--muted)">from Nepal</text></svg>';
     var l1 = el('span'); l1.appendChild(Object.assign(document.createElement('i'), { style: 'background:var(--crimson)' }));
     l1.appendChild(document.createTextNode('Nepal · ' + fmt(npv))); leg.appendChild(l1);
     var l2 = el('span'); l2.appendChild(Object.assign(document.createElement('i'), { style: 'background:var(--accent-2)' }));
@@ -245,7 +245,7 @@
     sums.forEach(function (v, i) {
       var h = (v / max) * 74, cx = (i + 0.5) * bw;
       bars += '<rect x="' + (i * bw + bw * 0.18) + '%" y="' + (86 - h) + '" width="' + (bw * 0.64) + '%" height="' + h.toFixed(1) + '" rx="3" fill="var(--accent)"><title>' + names[i] + ': ' + v + '</title></rect>';
-      lab += '<text x="' + cx + '%" y="98" text-anchor="middle" font-size="9" fill="var(--muted)">' + names[i] + '</text>';
+      lab += '<text x="' + cx + '%" y="98" text-anchor="middle" font-size="12" fill="var(--muted)">' + names[i] + '</text>';
     });
     host.innerHTML = '<svg viewBox="0 0 300 104" preserveAspectRatio="none" style="height:120px">' + bars + lab + '</svg>';
   }
