@@ -159,6 +159,14 @@
     msg: '', msgKind: '', busy: false,
     qPhone: '', qPin: '', result: null, qMsg: '', qKind: '', qBusy: false, canDelete: false
   };
+  // A number handed over from the People page (safe.html#look=98XXXXXXXX) fills the look-up box. Only the number:
+  // a PIN is never read from the address, and nothing is looked up until the reader taps Look up. The number is
+  // then taken out of the address bar, so it doesn't stay in the browser's history.
+  var handed = (String(location.hash).match(/^#look=([0-9]{7,15})$/) || [])[1] || '';
+  if (handed) {
+    S.qPhone = handed;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+  }
 
   function api(body) {
     return fetch('/api/safe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -384,6 +392,7 @@
   }
 
   render();
+  if (handed) { var qBox = document.getElementById('safeQPhone'); if (qBox && qBox.scrollIntoView) qBox.scrollIntoView({ block: 'center' }); }
   fetch('/api/subscribe').then(function (r) { return r.json(); }).then(function (j) {
     districts = (j && j.districts) || [];
     var mine = savedDistrict();
