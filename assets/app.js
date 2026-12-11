@@ -2702,7 +2702,7 @@ Object.assign(I18N.en,{
   "home.season.monsoon":"Monsoon rain can bring floods and landslides. Know the way to higher ground before you need it.",
   "home.season.roads":"Landslides can close highways. Check your road before you travel.",
   "home.season.glof":"Glacial lake floods can rush down valleys below glaciers. Stay away from riverbanks and watch river levels on the map.",
-  "home.season.dengue":"Dengue season is starting. Empty standing water and sleep under a mosquito net.",
+  "home.season.dengue":"Dengue spreads at this time of year. Empty standing water and sleep under a mosquito net.",
   "home.season.festival":"Dashain and Tihar travel: mountain roads are busy and can close. Check your route before you go.",
   "home.season.lateslide":"Landslides can still happen after the monsoon. Know the warning signs.",
   "home.season.quake":"Earthquakes can happen in any month. Know drop, cover, hold on."
@@ -2748,7 +2748,7 @@ Object.assign(I18N.ne,{
   "home.season.monsoon":"मनसुनको वर्षाले बाढी र पहिरो ल्याउन सक्छ। आवश्यक पर्नुअघि नै अग्लो ठाउँ जाने बाटो थाहा पाउनुहोस्।",
   "home.season.roads":"पहिरोले राजमार्ग बन्द हुन सक्छ। यात्राअघि आफ्नो सडक जाँच गर्नुहोस्।",
   "home.season.glof":"हिमताल फुटेर आउने बाढी हिमनदीमुनिका उपत्यकामा पुग्न सक्छ। नदी किनारबाट टाढा रहनुहोस् र नक्सामा नदीको सतह हेर्नुहोस्।",
-  "home.season.dengue":"डेङ्गुको मौसम सुरु हुँदै छ। जमेको पानी फाल्नुहोस् र झुल ओढेर सुत्नुहोस्।",
+  "home.season.dengue":"वर्षको यो समयमा डेङ्गु फैलिन्छ। जमेको पानी फाल्नुहोस् र झुल ओढेर सुत्नुहोस्।",
   "home.season.festival":"दसैं-तिहारको यात्रा: पहाडी सडकमा भीड हुन्छ र सडक बन्द हुन सक्छ। जानुअघि आफ्नो बाटो जाँच गर्नुहोस्।",
   "home.season.lateslide":"मनसुनपछि पनि पहिरो जान सक्छ। चेतावनीका संकेत चिन्नुहोस्।",
   "home.season.quake":"भूकम्प जुनसुकै महिनामा आउन सक्छ। घुँडा टेक्ने, शिर छोप्ने र समात्ने तरिका जान्नुहोस्।"
