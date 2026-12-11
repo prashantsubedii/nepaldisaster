@@ -785,6 +785,10 @@ const ALERTS = [
    minimal page — district contacts still reach the same responders via 100. */
 const HELPLINES = {
   national:[
+    // 1234 first: the Home Ministry's disaster hotline, toll-free, routed to the caller's district
+    // emergency operation centre (the National EOC for the Kathmandu Valley). Listed as "NEOC Toll-Free: 1234"
+    // on NDRRMA's situation reports, e.g. ndrrma.gov.np/mediafiles/publications/SitRep_01_Sept24-27_ENG_28.09.2026.pdf
+    {crit:true,  tel:"1234", name:{en:"Disaster hotline",ne:"विपद् हटलाइन"}, desc:{en:"Goes to your district's emergency operation centre",ne:"तपाईंको जिल्लाको आपत्कालीन कार्य सञ्चालन केन्द्रमा जान्छ"}},
     {crit:true,  tel:"100",  name:{en:"Nepal Police",ne:"नेपाल प्रहरी"}, desc:{en:"Emergency",ne:"आपत्काल"}},
     {crit:true,  tel:"101",  name:{en:"Fire brigade",ne:"दमकल"}, desc:{en:"Fire and rescue",ne:"आगलागी र उद्धार"}},
     {crit:true,  tel:"102",  name:{en:"Ambulance",ne:"एम्बुलेन्स"}, desc:{en:"Medical transport",ne:"चिकित्सा यातायात"}},
@@ -858,7 +862,10 @@ const I18N = {
   "foot.sections":"Sections","foot.lite":"Lite page for weak signal →",
   "foot.rights":"Civic information service","foot.verify":"Data provisional · Verify official sources before acting",
   "page.alerts.h":"Alert map","page.alerts.p":"Impact zones and active warnings along the Bhote Koshi–Trishuli corridor, updated {date}. Coordinates are approximate. Live GDACS flood alerts (UN/EC) arrive separately every few minutes — open the bell in the header to read them.",
-  "page.missing.h":"Missing persons","page.missing.p":"Report a missing person and use the official channels to trace people. This site does not maintain its own verified list.",
+  "page.missing.h":"Missing persons","page.missing.p":"To report someone missing, call Nepal Police on 100. This site cannot take a report and keeps no list of its own.",
+  "mr.h":"Report someone missing","mr.p":"Call Nepal Police on 100. Have these ready:","mr.call":"Call Nepal Police · 100",
+  "mr.i1":"Their full name, age and a photo if you have one","mr.i2":"Where and when they were last seen","mr.i3":"What they were wearing, and anything that helps to identify them","mr.i4":"Your own phone number",
+  "mr.trace":"Lost touch with family in a disaster? The Red Cross tracing service helps families find each other.",
   "page.relief.h":"Relief fund","page.relief.p":"Official Prime Minister's relief fund account details, transcribed from the PMO notice. Verify every detail before transferring.",
   "page.history.h":"Disaster history","page.history.p":"Choose any major disaster in Nepal to read a detailed, section-by-section account drawn live from Wikipedia — for record and preparedness.",
   "hist.lives":"Lives lost",
@@ -896,7 +903,10 @@ const I18N = {
   "foot.sections":"खण्डहरू","foot.lite":"कमजोर नेटवर्कका लागि हल्का पेज →",
   "foot.rights":"नागरिक सूचना सेवा","foot.verify":"तथ्यांक प्रारम्भिक · कार्य गर्नुअघि आधिकारिक स्रोत रुजु गर्नुहोस्",
   "page.alerts.h":"चेतावनी नक्सा","page.alerts.p":"भोटेकोशी–त्रिशूली कोरिडोरका प्रभावित क्षेत्र र सक्रिय चेतावनी, {date} मा अद्यावधिक। निर्देशांक अनुमानित। GDACS (संयुक्त राष्ट्र/EC) का प्रत्यक्ष बाढी अलर्ट हरेक केही मिनेटमा छुट्टै आउँछन् — हेडरको घण्टी खोलेर हेर्नुहोस्।",
-  "page.missing.h":"बेपत्ता व्यक्ति","page.missing.p":"बेपत्ता व्यक्तिको जानकारी दिनुहोस् र खोजीका लागि आधिकारिक च्यानल प्रयोग गर्नुहोस्। यो साइटले आफ्नै रुजु सूची राख्दैन।",
+  "page.missing.h":"बेपत्ता व्यक्ति","page.missing.p":"कोही बेपत्ता भएको जानकारी दिन नेपाल प्रहरीलाई १०० मा फोन गर्नुहोस्। यो साइटले जानकारी लिन सक्दैन र आफ्नै सूची राख्दैन।",
+  "mr.h":"बेपत्ता व्यक्तिको जानकारी दिनुहोस्","mr.p":"नेपाल प्रहरीलाई १०० मा फोन गर्नुहोस्। यी कुरा तयार राख्नुहोस्:","mr.call":"नेपाल प्रहरी · १०० मा फोन",
+  "mr.i1":"पूरा नाम, उमेर र भए फोटो","mr.i2":"अन्तिम पटक कहाँ र कहिले देखिएको","mr.i3":"के लगाएको थियो, र चिन्न मद्दत गर्ने अरू कुरा","mr.i4":"तपाईंको आफ्नै फोन नम्बर",
+  "mr.trace":"विपद्मा परिवारसँग सम्पर्क टुट्यो? रेडक्रसको खोजी सेवाले परिवारलाई एकअर्कासँग भेटाउन मद्दत गर्छ।",
   "page.relief.h":"राहत कोष","page.relief.p":"प्रधानमन्त्री कार्यालयको सूचनाबाट सारिएको आधिकारिक राहत कोष खाता विवरण। रकम पठाउनुअघि हरेक विवरण रुजु गर्नुहोस्।",
   "page.history.h":"विपद् इतिहास","page.history.p":"नेपालको कुनै पनि प्रमुख विपद् छानेर विकिपिडियाबाट प्रत्यक्ष रूपमा खण्ड-खण्डको विस्तृत विवरण पढ्नुहोस् — अभिलेख र पूर्वतयारीका लागि।",
   "hist.lives":"ज्यान गुम्यो",
@@ -2507,7 +2517,14 @@ function _renderHomeTiles(S){
     _WARN_LAST ? t("feed.gone").replace("{ago}",_monAgo(_WARN_LAST)) : LIVE_WARN_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></a>`;
   g.innerHTML=html;
 }
+function _liteHref(lang,stored){
+  const k=String(stored||"").toLowerCase().replace(/[^a-z]/g,"");
+  const q=[k&&"d="+k, lang==="ne"&&"lang=ne"].filter(Boolean).join("&");
+  return "/lite"+(q?"?"+q:"");
+}
+function _renderLiteLink(){ const a=$("#liteLink"); if(a) a.setAttribute("href",_liteHref(LANG,_dcStored())); }
 function _renderHomeHelp(){
+  _renderLiteLink();
   const ul=$("#homeHelp"); if(!ul || ul.dataset.lang===LANG) return;
   ul.dataset.lang=LANG;
   ul.innerHTML=HELPLINES.national.map(h=>`<li><a class="hhelp__row" href="tel:${esc(h.tel)}">
@@ -2529,6 +2546,8 @@ Object.assign(I18N.en,{
   "home.unknown.h":"We can't confirm the situation right now","home.last":"Last confirmed on this device: {h} ({ago}).",
   "home.unknown.p":"Our live feeds can't be reached. This does not mean all is clear. Check bipadportal.gov.np, or call 100 in an emergency.",
   "home.cta.report":"Full report","home.cta.map":"Open live map","home.cta.help":"Emergency numbers",
+  "cb.h":"Call for help","cb.1234":"Disaster","cb.100":"Police","cb.102":"Ambulance","cb.1114":"Armed Police",
+  "cb.n1234":"1234","cb.n100":"100","cb.n102":"102","cb.n1114":"1114","cb.lite":"Weak signal? Open the text-only page",
   "home.tile.load":"Loading…","home.tile.off":"Source not reachable right now",
   "feed.last":"Last reading {ago}","feed.gone":"No recent data. Last reading {ago}.",
   "feed.gone.warn":"No recent alert data. Last reading {ago}. This does not mean all is clear.",
@@ -2559,6 +2578,8 @@ Object.assign(I18N.ne,{
   "home.unknown.h":"अहिले अवस्था पुष्टि गर्न सकिएन","home.last":"यो उपकरणमा पछिल्लो पटक पुष्टि भएको: {h} ({ago})।",
   "home.unknown.p":"हाम्रा प्रत्यक्ष स्रोतमा पुग्न सकिएन। यसको अर्थ सबै ठीक छ भन्ने होइन। bipadportal.gov.np हेर्नुहोस्, वा आपत्कालमा १०० मा फोन गर्नुहोस्।",
   "home.cta.report":"पूरा विवरण","home.cta.map":"प्रत्यक्ष नक्सा","home.cta.help":"आपत्कालीन नम्बर",
+  "cb.h":"सहयोगका लागि फोन","cb.1234":"विपद्","cb.100":"प्रहरी","cb.102":"एम्बुलेन्स","cb.1114":"सशस्त्र प्रहरी",
+  "cb.n1234":"१२३४","cb.n100":"१००","cb.n102":"१०२","cb.n1114":"१११४","cb.lite":"सिग्नल कमजोर छ? हल्का पेज खोल्नुहोस्",
   "home.tile.load":"लोड हुँदै…","home.tile.off":"स्रोतमा अहिले पुग्न सकिएन",
   "feed.last":"पछिल्लो मापन {ago}","feed.gone":"हालको डाटा छैन। पछिल्लो मापन {ago}।",
   "feed.gone.warn":"हालको सूचना डाटा छैन। पछिल्लो मापन {ago}। यसको अर्थ सबै ठीक छ भन्ने होइन।",
@@ -2626,7 +2647,7 @@ function _dcKm(a,b,c,d){ const r=Math.PI/180, x=(d-b)*r*Math.cos((a+c)/2*r), y=(
 function _dcAt(lat,lng){ return _dcList().find(f=>_dcIn(f,lat,lng))||null; }
 function _dcLabel(f){ return (LANG==="ne"&&f.properties.ne)?f.properties.ne:f.properties.n; }
 function _dcStored(){ try{ return localStorage.getItem(DC_KEY)||""; }catch(_){ return ""; } }
-function _dcStore(n){ try{ if(n) localStorage.setItem(DC_KEY,n); else localStorage.removeItem(DC_KEY); }catch(_){} }
+function _dcStore(n){ try{ if(n) localStorage.setItem(DC_KEY,n); else localStorage.removeItem(DC_KEY); }catch(_){} _renderLiteLink(); }
 
 /* Everything the card says about one district, worked out from the live feeds. */
 function _dcData(f){
@@ -2758,6 +2779,20 @@ function renderDistrictCard(){
 }
 let _dcJumped=false;
 
+/* WHAT TO DO, BY THE GROUND. On the plains there is no "uphill" and floods, not landslides, are the danger, so a
+   flat Terai district gets flood steps and a raised place to go. The inner Terai valleys (Chitwan, Dang, Nawalpur)
+   have both: flood steps first, then the landslide signs. The hills and mountains keep the landslide signs. */
+const DC_PLAIN=new Set(["Jhapa","Morang","Sunsari","Saptari","Siraha","Dhanusa","Mahottari","Sarlahi","Rautahat",
+  "Bara","Parsa","Nawalparasi West","Rupandehi","Kapilbastu","Banke","Bardiya","Kailali","Kanchanpur"]);
+const DC_INNER=new Set(["Chitwan","Dang","Nawalparasi East"]);
+function _dcPlain(n){ return DC_PLAIN.has(n); }
+function _dcDoKeys(level,n){
+  const plain=DC_PLAIN.has(n), inner=DC_INNER.has(n);
+  if(level==="danger") return [plain?"dc.do.d1.t":"dc.do.d1","dc.do.d2","dc.do.d3"];
+  if(level==="calm") return ["dc.do.c1","dc.do.c2"].concat(plain?["dc.do.fl"]:inner?["dc.do.fl","dc.do.ls"]:["dc.do.ls"]);
+  return ["dc.do.w1",plain?"dc.do.w2.t":"dc.do.w2","dc.do.w3"].concat(plain?[]:["dc.do.ls"]);
+}
+
 function _dcBody(f,D){
   const name=_dcLabel(f), n=v=>toNepDigits(String(v)), valley=DC_VALLEY.has(_dcKey(f.properties.n));
   const nm=(a)=>a.slice(0,2).join(", ")+(a.length>2?" "+t("home.more").replace("{n}",n(a.length-2)):"");
@@ -2808,9 +2843,7 @@ function _dcBody(f,D){
   if(D.wAt) srcBits.push(t("dc.src.warn").replace("{ago}",_monAgo(D.wAt)));
 
   /* what to do now */
-  const doKeys = D.level==="danger" ? ["dc.do.d1","dc.do.d2","dc.do.d3"]
-               : D.level==="calm"   ? ["dc.do.c1","dc.do.c2","dc.do.ls"]
-               : ["dc.do.w1","dc.do.w2","dc.do.w3","dc.do.ls"];
+  const doKeys = _dcDoKeys(D.level, f.properties.n);
   const todo=`<ol class="dcdo">${doKeys.map(k=>`<li>${esc(t(k).replace("{d}",name))}</li>`).join("")}</ol>
     <p class="dcard__note">${esc(t("dc.do.src"))} <a href="${esc(DC_ADVICE_URL)}" target="_blank" rel="noopener">${esc(t("dc.do.src.l"))} ↗</a></p>`;
 
@@ -2839,7 +2872,7 @@ function _dcBody(f,D){
         <h3 class="dcard__h3">${esc(t("dc.s.do"))}</h3>
         ${todo}
         <h3 class="dcard__h3">${esc(t("dc.s.go"))}</h3>
-        <p class="dcard__p">${esc(t("dc.go.p").replace(/\{d\}/g,name))}</p>
+        <p class="dcard__p">${esc(t(_dcPlain(f.properties.n)?"dc.go.p.t":"dc.go.p").replace(/\{d\}/g,name))}</p>
         <h3 class="dcard__h3">${esc(t("dc.s.call"))}</h3>
         <ul class="dccalls">${calls}</ul>
       </div>
@@ -3004,6 +3037,10 @@ Object.assign(I18N.en,{
   "dc.do.ls":"Landslide signs: cracks in land, roads or walls, tilting trees, new or muddy springs, streams that suddenly stop, falling stones. If you see them, move to a safe place away from the slope.",
   "dc.do.c1":"Save 1234 in your phone. It is the disaster hotline, open 24 hours.",
   "dc.do.c2":"Ask your ward office where your community's safe place is, and whether it has a flood early warning system.",
+  "dc.do.fl":"Floods here can start with heavy rain in the hills upstream, even when it is dry where you are. If the river rises fast or turns muddy, or you hear a warning siren, move to higher ground at once.",
+  "dc.do.d1.t":"Move to higher ground now, away from the river and streams: a raised road, a high place, or the upper floor of a strong building.",
+  "dc.do.w2.t":"Know where the nearest higher ground is, away from the river, before you need it.",
+  "dc.go.p.t":"There is no verified list of shelters or safe places for {d} that we can show. In a flood, move to higher ground away from rivers and streams, such as a raised road or the upper floor of a strong building. Ask your ward office, or call 1234, for your community's safe place.",
   "dc.do.src":"Advice from the common messages for disaster risk reduction (Nepal Risk Reduction Consortium, Ministry of Home Affairs).","dc.do.src.l":"Read the messages",
   "dc.go.p":"There is no verified list of shelters or safe places for {d} that we can show. In a flood, go uphill, away from rivers and streams. Ask your ward office, or call 1234, for your community's safe place.",
   "dc.call.1234":"Disaster hotline","dc.call.1234.d":"Goes to {d}'s emergency operation centre, 24 hours","dc.call.1234.v":"Goes to the National Emergency Operation Centre, 24 hours",
@@ -3055,6 +3092,10 @@ Object.assign(I18N.ne,{
   "dc.do.w3":"स्थानीय रेडियो सुन्नुहोस् र स्थानीय निकायका चेतावनीमा ध्यान दिनुहोस्।",
   "dc.do.ls":"पहिरोका संकेत: जमिन, सडक वा पर्खालमा चिरा, ढल्किँदै गरेका रूख, नयाँ वा धमिलो मुहान, अचानक रोकिएको खोला, खस्दै गरेका ढुंगा। यस्तो देखे भिरबाट टाढा सुरक्षित ठाउँमा जानुहोस्।",
   "dc.do.c1":"आफ्नो फोनमा १२३४ सेभ गर्नुहोस्। यो २४ घण्टा खुला विपद् हटलाइन हो।",
+  "dc.do.fl":"यहाँ बाढी माथि पहाडको भारी वर्षाबाट सुरु हुन सक्छ, तपाईं बसेको ठाउँमा पानी नपरे पनि। नदी छिटो बढेमा वा धमिलो भएमा, वा चेतावनीको साइरन सुनेमा, तुरुन्तै अग्लो ठाउँमा जानुहोस्।",
+  "dc.do.d1.t":"अहिले नै नदी र खोलाबाट टाढा अग्लो ठाउँमा जानुहोस्: अग्लो सडक, अग्लो स्थान वा बलियो घरको माथिल्लो तला।",
+  "dc.do.w2.t":"आवश्यक पर्नुअघि नै नदीबाट टाढा नजिकको अग्लो ठाउँ कहाँ छ, थाहा पाउनुहोस्।",
+  "dc.go.p.t":"{d}का लागि हामीले देखाउन मिल्ने प्रमाणित आश्रयस्थल वा सुरक्षित ठाउँको सूची छैन। बाढीमा नदी र खोलाबाट टाढा अग्लो ठाउँमा जानुहोस्, जस्तै अग्लो सडक वा बलियो घरको माथिल्लो तला। आफ्नो समुदायको सुरक्षित ठाउँबारे वडा कार्यालयमा सोध्नुहोस् वा १२३४ मा फोन गर्नुहोस्।",
   "dc.do.c2":"तपाईंको समुदायको सुरक्षित ठाउँ कहाँ छ, र बाढी पूर्वसूचना प्रणाली छ कि छैन, वडा कार्यालयमा सोध्नुहोस्।",
   "dc.do.src":"सल्लाह: विपद् जोखिम न्यूनीकरणका साझा सन्देश (नेपाल जोखिम न्यूनीकरण कन्सोर्टियम, गृह मन्त्रालय)।","dc.do.src.l":"सन्देश पढ्नुहोस् (अंग्रेजी)",
   "dc.go.p":"{d}का लागि हामीले देखाउन मिल्ने प्रमाणित आश्रयस्थल वा सुरक्षित ठाउँको सूची छैन। बाढीमा नदी र खोलाबाट टाढा उकालोतिर जानुहोस्। आफ्नो समुदायको सुरक्षित ठाउँबारे वडा कार्यालयमा सोध्नुहोस् वा १२३४ मा फोन गर्नुहोस्।",
@@ -3839,7 +3880,8 @@ Object.assign(I18N.en,{
   
   
   
-  "page.hw.eye":"Roads & mobility","page.hw.h":"Highway updates","page.hw.p":"Live status of Nepal's major highways — open, closed and one-way sections by province, with the reason, expected reopening and safe detours. Verify locally before you travel.",
+  "page.hw.eye":"Roads & mobility","page.hw.h":"Highway updates","page.hw.p":"Check a road against today's official warnings first. Older road notices are below with their dates. Before you travel, check locally or call the traffic police on 103.",
+  "hw.old.sum":"Older notices: last updated {date}, {n} days ago. Tap to open.",
   "hw.updated":"Updated","hw.refresh":"Refresh","hw.all":"All",
   "hw.stale.tag":"Out of date","hw.stale.h":"This table has not been updated recently",
   "hw.stale.p":"It was last updated on {date}, {n} days ago, and may not match the roads today. Before you travel, check with the traffic police or the live notices below.",
@@ -3889,7 +3931,8 @@ Object.assign(I18N.ne,{
   
   
   
-  "page.hw.eye":"सडक तथा आवागमन","page.hw.h":"राजमार्ग अपडेट","page.hw.p":"नेपालका प्रमुख राजमार्गको प्रत्यक्ष अवस्था — प्रदेश अनुसार खुला, बन्द र एकतर्फी खण्ड, कारण, खुल्ने अनुमानित समय र सुरक्षित वैकल्पिक मार्गसहित। यात्रा गर्नुअघि स्थानीय रूपमा पुष्टि गर्नुहोस्।",
+  "page.hw.eye":"सडक तथा आवागमन","page.hw.h":"राजमार्ग अपडेट","page.hw.p":"पहिले आजका आधिकारिक चेतावनीसँग सडक जाँच गर्नुहोस्। पुराना सडक सूचना मितिसहित तल छन्। यात्रा गर्नुअघि स्थानीय रूपमा बुझ्नुहोस् वा ट्राफिक प्रहरीलाई १०३ मा फोन गर्नुहोस्।",
+  "hw.old.sum":"पुराना सूचना: अन्तिम अद्यावधिक {date}, {n} दिन अघि। खोल्न थिच्नुहोस्।",
   "hw.updated":"अद्यावधिक","hw.refresh":"ताजा गर्नुहोस्","hw.all":"सबै",
   "hw.stale.tag":"पुरानो","hw.stale.h":"यो तालिका हालसालै अद्यावधिक गरिएको छैन",
   "hw.stale.p":"यो अन्तिम पटक {date} मा, {n} दिन अघि अद्यावधिक गरिएको थियो, र आजको सडक अवस्थासँग नमिल्न सक्छ। यात्रा गर्नुअघि ट्राफिक प्रहरी वा तलका प्रत्यक्ष सूचना हेर्नुहोस्।",
@@ -6172,7 +6215,13 @@ function _hwRouteCard(rt, prov){
 /* The route table is curated by hand. When it has not been updated for more than
    two days it must not read as today's roads: say so, with the date and its age,
    above the figures. */
-const _HW_STALE_H=48;
+const _HW_STALE_H=48, _HW_OLD_D=7;
+/* A road notice not confirmed for a week is no longer a road status. It folds under "Older notices" with its date,
+   so the route check above (today's official warnings) is the one answer on the page. */
+function _hwIsOld(updatedAt,now){
+  const ts=Date.parse(updatedAt||""); if(!isFinite(ts)) return false;
+  return (now-ts)/864e5>=_HW_OLD_D;
+}
 function _hwAge(){
   if(!HW_DATA||!HW_DATA.updated_at) return null;
   const ts=Date.parse(HW_DATA.updated_at); if(!isFinite(ts)) return null;
@@ -6319,7 +6368,12 @@ function renderHighways(){
     </div>` : "";
 
   const body=(critical||sections)?(critical+sections):`<p class="hwloading">${esc(t("hw.nolive"))}</p>`;
-  root.innerHTML=_hwStale()+hero+rainAdv+summary+chips+_hwMap(all)+`<div class="hwboard">${body}</div>`+live+precau+legend;
+  const board=hero+summary+chips+_hwMap(all)+`<div class="hwboard">${body}</div>`;
+  if(age && _hwIsOld(HW_DATA.updated_at,Date.now())){
+    const open=root.querySelector("details.hwold"), wasOpen=!!(open&&open.open);
+    root.innerHTML=rainAdv+live+`<details class="hwold"${wasOpen?" open":""}><summary class="hwold__s">${esc(t("hw.old.sum").replace("{date}",age.date).replace("{n}",toNepDigits(String(age.days))))}</summary>`+
+      _hwStale()+board+`</details>`+precau+legend;
+  } else root.innerHTML=_hwStale()+hero+rainAdv+summary+chips+_hwMap(all)+`<div class="hwboard">${body}</div>`+live+precau+legend;
 
   const cap=$("#hwmCap"), pick=g=>{
     const x=all.find(y=>y.rt.name===g.getAttribute("data-hwm")); if(!x||!cap) return;
