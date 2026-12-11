@@ -37,6 +37,7 @@
      28. Design rules (enforces DESIGN_RULES.md over everything above)
      29. Header and navigation: one bar, phone tab bar, More panel
      30. Alert sign-up page (get-alerts.html)
+     31. Event pages: one layout for flood-details, nepal-floods and stats
    ========================================================================= */
 
 /* =========================================================================
@@ -4511,3 +4512,77 @@ html[lang="ne"] .ppl__hint, html[lang="ne"] .ppl__where, html[lang="ne"] .ppl__w
 /* A card built as a <section> (I'm safe, Missing persons, People) took the page sections' 40px+ padding,
    which showed as an empty band above its heading. Cards have their own inner spacing. */
 section.panel{ padding: 0; }
+
+/* =========================================================================
+   Part 31: Event pages (11 Dec 2026)
+   One layout for every disaster event page (flood-details.html, nepal-floods.html, and stats.html as the
+   August flood's figures). From the top: header with a status word, "What to do now" with call buttons, key
+   figures with their source and date, a small section nav, then the page's own sections and the sources.
+   Phone first: everything below is laid out for 360 to 500 px and widens from 700 px. Tokens only.
+   ========================================================================= */
+/* the event sections sit closer together than ordinary page sections */
+main > section.ev__head{ padding: 16px 0 18px; background: var(--paper-3); border-bottom: 1px solid var(--rule); }
+main > section.ev__now{ padding: 16px 0 0; }
+main > section.ev__figs{ padding: 24px 0 0; }
+main > section.ev__src{ padding: 28px 0 8px; }
+
+/* header: event name, date, place, and a status word (the word says it; the colour only repeats it) */
+.ev__head .fdet-back{ margin-bottom: 4px; }
+.ev__name{ margin: 0 0 6px; font-size: 1rem; font-weight: 500; }
+.ev__name a{ color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.ev__when{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; font-size: 1rem; color: var(--ink-2); }
+.ev__tag{ display: inline-flex; align-items: center; min-height: 28px; padding: 2px 12px; border: 1px solid var(--rule-2);
+  border-radius: var(--r-pill); background: var(--paper-2); color: var(--ink-2); font-size: 0.875rem; font-weight: 500; line-height: 1.2; }
+.ev__tag--active{ color: var(--sev-crit-t); border-color: currentColor; }
+.ev__head h1{ margin: 0 0 6px; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.2; letter-spacing: -.01em; color: var(--ink); }
+.ev__where{ margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.ev__lead{ margin: 8px 0 0; max-width: 70ch; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
+html[lang="ne"] .ev__head h1, html[lang="ne"] .ev__where, html[lang="ne"] .ev__lead{ line-height: 1.6; }
+
+/* what to do now: a few short lines, then the numbers to call */
+.ev__box{ padding: 16px; background: var(--paper-2); border: 1px solid var(--rule-2); border-radius: var(--r-lg); }
+.ev__now-h{ margin: 0 0 10px; font-size: 1.25rem; font-weight: 500; line-height: 1.3; color: var(--ink); text-transform: none; }
+.ev__do{ margin: 0; padding-left: 1.25em; display: grid; gap: 8px; }
+.ev__do li{ font-size: 1rem; line-height: 1.5; color: var(--ink); }
+html[lang="ne"] .ev__do li{ line-height: 1.65; }
+.ev__do a{ color: var(--accent); font-weight: 500; white-space: nowrap; }
+.ev__calls{ list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ev__call{ display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 60px; padding: 6px 4px;
+  border: 1px solid var(--rule-2); border-radius: var(--r); background: var(--paper); color: var(--ink); text-align: center; text-decoration: none; }
+.ev__call b{ font-size: 1.25rem; font-weight: 500; line-height: 1.1; color: var(--help-tel); }
+.ev__call span{ font-size: 0.875rem; line-height: 1.25; color: var(--ink-2); }
+.ev__call--main{ background: var(--crimson); border-color: var(--crimson); }
+.ev__call--main b, .ev__call--main span{ color: var(--on-accent); }
+.ev__call:hover{ border-color: var(--ink); }
+.ev__call--main:hover{ border-color: var(--crimson); }
+.ev__call:active{ transform: scale(.97); transition: transform 100ms var(--ease); }
+.ev__call:focus-visible{ outline: 2px solid var(--ink); outline-offset: 2px; transition: none; }
+
+/* key figures: one card, a row per figure on phones, side by side from 700 px */
+.ev__figs .sec-head{ margin-bottom: 12px; }
+.ev__row{ list-style: none; margin: 0; padding: 0; background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); }
+.ev__fig{ display: flex; align-items: baseline; gap: 14px; padding: 12px 16px; }
+.ev__fig + .ev__fig{ border-top: 1px solid var(--rule); }
+.ev__n{ flex: 0 0 auto; min-width: 6ch; font-size: 1.5rem; font-weight: 500; line-height: 1.1; color: var(--ink); }
+.ev__l{ font-size: 1rem; line-height: 1.4; color: var(--ink-2); }
+.ev__meta{ margin: 10px 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
+.ev__figs .fdet-note{ margin-top: 8px; }
+@media (min-width: 700px){
+  .ev__row{ display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .ev__fig{ flex-direction: column; gap: 6px; padding: 16px; }
+  .ev__fig + .ev__fig{ border-top: 0; border-left: 1px solid var(--rule); }
+  .ev__n{ flex: none; font-size: 2rem; }
+}
+
+/* section nav: plain links, big enough to tap */
+.ev__nav{ padding: 18px 0 4px; }
+.ev__nav ul{ list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ev__nav a{ display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule-2);
+  border-radius: var(--r-pill); background: var(--paper-2); color: var(--ink); font-size: 1rem; text-decoration: none; }
+.ev__nav a:hover{ border-color: var(--ink); }
+.ev__nav a[aria-current="page"]{ border-color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.ev__nav a:focus-visible{ outline: 2px solid var(--ink); outline-offset: 2px; transition: none; }
+
+/* sources: the same list on every event page, at reading size */
+.ev__src .ev__meta{ margin: 0 0 12px; }
+.ev__src .fdet-srclist a{ display: flex; align-items: center; min-height: 48px; font-size: 1rem; }

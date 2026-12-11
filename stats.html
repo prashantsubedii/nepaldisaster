@@ -82,16 +82,75 @@
 </header>
 <div class="eas" role="status" aria-live="polite"><div class="eas__inner"><span class="eas__sq" aria-hidden="true"></span><span class="eas__label" data-i18n="eas.label">Active Event</span><span class="eas__msg" data-eas>—</span><span class="eas__time mono" data-elapsed>--:--:-- NPT</span></div></div>
 
-<div class="pagehead"><div class="pagehead__in">
-  <span class="eyebrow" data-event-title>2026 Budhi Gandaki Flood</span>
-  <h1 data-i18n="page.stats.h">Situation — Detailed Figures</h1>
-  <p data-i18n="page.stats.p">Category-wise breakdown from NDRRMA and Nepal Police.</p>
-</div></div>
-
 <main id="main">
-  <!-- LIVE RAINFALL WARNING (second active event; the flood stats below stay the page's subject) -->
+  <!-- EVENT HEADER (shared event layout: "Event pages" in assets/style.css). This page is the Figures part of
+       the August flood; its overview is nepal-floods.html. -->
+  <section class="ev__head" id="overview" aria-labelledby="st-h">
+    <div class="wrap">
+      <p class="ev__name"><a href="nepal-floods.html" data-i18n="ev.aug.name">2026 Bhote Koshi–Trishuli flood</a></p>
+      <p class="ev__when"><span class="ev__tag ev__tag--past" data-i18n="ev.st.past">Past</span><time datetime="2026-08-26" data-i18n="ev.aug.date">26 Aug 2026</time></p>
+      <h1 id="st-h" data-i18n="page.stats.h">Situation — Detailed Figures</h1>
+      <p class="ev__where" data-i18n="ev.aug.place">Rasuwa, Nuwakot, Dhading, Chitwan and Nawalparasi</p>
+      <p class="ev__lead" data-i18n="page.stats.p">Category-wise breakdown from NDRRMA and Nepal Police.</p>
+    </div>
+  </section>
+
+  <!-- WHAT TO DO NOW -->
+  <section class="ev__now" aria-labelledby="ev-now-h">
+    <div class="wrap"><div class="ev__box">
+      <h2 class="ev__now-h" id="ev-now-h" data-i18n="ev.now.h">What to do now</h2>
+      <ul class="ev__do">
+        <li><span data-i18n="ev.aug.do1">Looking for someone? Call Nepal Police on 100, or search the missing and rescued lists.</span> <a href="people.html"><span data-i18n="hx.ppl">Find someone</span> →</a></li>
+        <li><span data-i18n="ev.aug.do2">If you are safe, tell your family.</span> <a href="safe.html"><span data-i18n="hx.safe">I'm safe</span> →</a></li>
+        <li data-i18n="ev.aug.do3">Before you act on a figure or a notice, check it with NDRRMA on the BIPAD Portal.</li>
+      </ul>
+      <ul class="ev__calls" aria-label="Tap a number to call" data-i18n-aria="hx.call.h">
+        <li><a class="ev__call ev__call--main" href="tel:100"><b class="mono" data-num="100">100</b><span data-i18n="hx.c.100">Police</span></a></li>
+        <li><a class="ev__call" href="tel:1234"><b class="mono" data-num="1234">1234</b><span data-i18n="hx.c.1234">Disaster hotline</span></a></li>
+        <li><a class="ev__call" href="tel:102"><b class="mono" data-num="102">102</b><span data-i18n="hx.c.102">Ambulance</span></a></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <!-- KEY FIGURES (as published; the detailed breakdown is on stats.html) -->
+  <section class="ev__figs" id="key-figures" aria-labelledby="ev-figs-h">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 id="ev-figs-h" data-i18n="ev.figs.h">Key figures</h2></div></div>
+      <ul class="ev__row">
+        <li class="ev__fig"><span class="ev__n mono" data-num="1,451">1,451</span><span class="ev__l" data-i18n="ev.f.deaths">Confirmed deaths</span></li>
+        <li class="ev__fig"><span class="ev__n mono" data-num="5,786">5,786</span><span class="ev__l" data-i18n="ev.f.missing">Missing or out of contact</span></li>
+        <li class="ev__fig"><span class="ev__n mono" data-num="13,784">13,784</span><span class="ev__l" data-i18n="ev.f.rescued">Rescued</span></li>
+      </ul>
+      <p class="ev__meta"><span data-i18n="ev.aug.figsrc">Source: NDRRMA</span> · <span data-i18n="ev.aug.asof">As of 20 Sept 2026</span></p>
+    </div>
+  </section>
+
+  <!-- SECTION NAV (the August event's figures are on stats.html) -->
+  <nav class="ev__nav" aria-label="On this page" data-i18n-aria="ev.nav.h"><div class="wrap"><ul>
+    <li><a href="nepal-floods.html" data-i18n="ev.nav.ov">Overview</a></li>
+    <li><a href="stats.html" aria-current="page" data-i18n="ev.nav.figs">Figures</a></li>
+    <li><a href="nepal-floods.html#what-happened" data-i18n="ev.nav.what">What happened</a></li>
+    <li><a href="#sources" data-i18n="ev.nav.src">Sources</a></li>
+  </ul></div></nav>
+
+  <!-- DETAILED FIGURES (rendered by assets/app.js) -->
+  <section id="figures"><div class="wrap"><div id="statsRoot"></div></div></section>
+  <!-- LIVE RAINFALL WARNING (second active event; the flood stats above stay the page's subject) -->
   <section class="rainwarn-sec" aria-label="Heavy rainfall warning"><div class="wrap"><div id="rainWarnRoot" data-compact-when-stale></div></div></section>
-  <section><div class="wrap"><div id="statsRoot"></div></div></section>
+
+  <!-- SOURCES -->
+  <section class="ev__src" id="sources" aria-labelledby="ev-src-h">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow" data-i18n="ev.src.eye">Official sources</span><h2 id="ev-src-h" data-i18n="fdet.src.h">Sources</h2></div></div>
+      <p class="ev__meta" data-i18n="ev.aug.srcp">The deaths, missing and rescued figures come from NDRRMA bulletins. Check them on the official sites below.</p>
+      <ul class="fdet-srclist">
+        <li><a href="https://bipadportal.gov.np" target="_blank" rel="noopener" data-i18n="ev.src.bipad">BIPAD Portal (NDRRMA) ↗</a></li>
+        <li><a href="https://nepalpolice.gov.np" target="_blank" rel="noopener" data-i18n="ev.src.police">Nepal Police ↗</a></li>
+        <li><a href="https://nepalarmy.mil.np" target="_blank" rel="noopener" data-i18n="ev.src.army">Nepal Army ↗</a></li>
+      </ul>
+    </div>
+  </section>
+
 <section class="keep" aria-labelledby="keepH"><div class="wrap"><h2 class="keep__h" id="keepH" data-i18n="keep.h">Keep going</h2><ul class="keep__list"><li><a href="nepal-floods.html"><b data-i18n="nav.fl.ov">Flood overview</b><small data-i18n="nav.fl.ov.s">Cause, timeline & affected districts</small></a></li><li><a href="missing.html"><b data-i18n="nav.missing">Missing persons</b><small data-i18n="nav.missing.s">Search the list · how to report</small></a></li><li><a href="rescue.html"><b data-i18n="nav.rescue">Rescued</b><small data-i18n="nav.rescue.s">Named NDRRMA rescue registry</small></a></li><li><a href="safe.html"><b data-i18n="hx.safe">I'm safe</b><small data-i18n="hx.safe.s">Tell your family you are safe, or look for someone</small></a></li><li><a href="relief.html"><b data-i18n="nav.relief">Relief fund</b><small data-i18n="nav.relief.s">Donate to the PM Disaster Relief Fund</small></a></li><li><a href="news.html"><b data-i18n="nav.news">Live news</b><small data-i18n="hx.news.s">Latest reports from Nepali news sites</small></a></li><li><a href="history.html"><b data-i18n="nav.history">History</b><small data-i18n="hx.hist.s">Past floods, landslides and earthquakes</small></a></li></ul></div></section>
 </main>
 

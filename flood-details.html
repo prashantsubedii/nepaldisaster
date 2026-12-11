@@ -49,32 +49,59 @@
 </header>
 
 <main id="main">
-  <section class="fdet-head" aria-labelledby="fdet-h">
+  <!-- EVENT HEADER (shared event layout: "Event pages" in assets/style.css) -->
+  <section class="ev__head" id="overview" aria-labelledby="fdet-h">
     <div class="wrap">
       <a class="fdet-back" href="index.html">← <span data-i18n="fdet.back">Back to home</span></a>
-      <span class="eyebrow" data-i18n="fdet.eye">Active event · full report</span>
+      <p class="ev__when"><span class="ev__tag ev__tag--active" data-ev-status="rainwarn" data-i18n="ev.st.active">Active</span><time datetime="2026-10-11" data-i18n="ev.bg.date">11 Oct 2026</time></p>
       <h1 id="fdet-h">2026 Budhi Gandaki Flood — Gorkha</h1>
-      <p class="fdet-sub" data-event-region>Gorkha · Chumanubri · Budhi Gandaki corridor · downstream to the Trishuli at Dobhan</p>
+      <p class="ev__where" data-i18n="ev.bg.place">Gorkha · Chumanubri · Budhi Gandaki corridor · downstream to the Trishuli at Dobhan</p>
     </div>
   </section>
 
-  <!-- FULL active-emergency card (no data-compact → renders in full) -->
-  <section class="rainwarn-sec" aria-label="Active emergency">
-    <div class="wrap"><div id="rainWarnRoot"></div></div>
+  <!-- WHAT TO DO NOW -->
+  <section class="ev__now" aria-labelledby="ev-now-h">
+    <div class="wrap"><div class="ev__box">
+      <h2 class="ev__now-h" id="ev-now-h" data-i18n="ev.now.h">What to do now</h2>
+      <ul class="ev__do">
+        <li data-i18n="ev.bg.do1">Stay off the banks of the Budhi Gandaki and its streams, all the way down to Dobhan.</li>
+        <li data-i18n="ev.bg.do2">Move to higher ground. Do not go back for belongings until the police say the water has settled.</li>
+        <li data-i18n="ev.bg.do3">Do not cross the damaged bridges at Kerauja, Machhakhola, Soti or Dobhan. Wait for an official detour.</li>
+      </ul>
+      <ul class="ev__calls" aria-label="Tap a number to call" data-i18n-aria="hx.call.h">
+        <li><a class="ev__call ev__call--main" href="tel:100"><b class="mono" data-num="100">100</b><span data-i18n="hx.c.100">Police</span></a></li>
+        <li><a class="ev__call" href="tel:1234"><b class="mono" data-num="1234">1234</b><span data-i18n="hx.c.1234">Disaster hotline</span></a></li>
+        <li><a class="ev__call" href="tel:102"><b class="mono" data-num="102">102</b><span data-i18n="hx.c.102">Ambulance</span></a></li>
+      </ul>
+    </div></div>
   </section>
 
-  <!-- KEY FACTS (verified) -->
-  <section class="fdet-facts" aria-labelledby="fdet-facts-h">
+  <!-- KEY FIGURES (verified) -->
+  <section class="ev__figs fdet-facts" id="figures" aria-labelledby="fdet-facts-h">
     <div class="wrap">
-      <div class="sec-head"><div><span class="eyebrow" data-i18n="fdet.facts.eye">Verified so far · figures will change</span><h2 id="fdet-facts-h" data-i18n="fdet.facts.h">Key facts</h2></div></div>
-      <div class="fdet-facts__grid">
-        <div class="fdet-fact"><span class="fdet-fact__n mono">35+</span><span class="fdet-fact__l" data-i18n="stat.bgHomes">Homes Swept Away</span></div>
-        <div class="fdet-fact"><span class="fdet-fact__n mono">4+</span><span class="fdet-fact__l" data-i18n="stat.bgBridges">Bridges Destroyed</span></div>
-        <div class="fdet-fact"><span class="fdet-fact__n mono">4</span><span class="fdet-fact__l" data-i18n="stat.bgMarkets">Market Bazaars Hit</span></div>
-        <div class="fdet-fact"><span class="fdet-fact__n mono">0</span><span class="fdet-fact__l" data-i18n="stat.bgDeaths">Deaths Reported</span></div>
-      </div>
+      <div class="sec-head"><div><span class="eyebrow" data-i18n="fdet.facts.eye">Verified so far · figures will change</span><h2 id="fdet-facts-h" data-i18n="ev.figs.h">Key figures</h2></div></div>
+      <ul class="ev__row">
+        <li class="ev__fig"><span class="ev__n mono" data-num="35+">35+</span><span class="ev__l" data-i18n="ev.f.bgHomes">Homes swept away</span></li>
+        <li class="ev__fig"><span class="ev__n mono" data-num="4+">4+</span><span class="ev__l" data-i18n="ev.f.bgBridges">Bridges destroyed</span></li>
+        <li class="ev__fig"><span class="ev__n mono" data-num="4">4</span><span class="ev__l" data-i18n="ev.f.bgMarkets">Market bazaars hit</span></li>
+        <li class="ev__fig"><span class="ev__n mono" data-num="0">0</span><span class="ev__l" data-i18n="ev.f.bgDeaths">Deaths reported</span></li>
+      </ul>
+      <p class="ev__meta"><span data-i18n="ev.bg.figsrc">Source: the news reports listed under Sources</span> · <span data-i18n="ev.bg.asof">As of 11 Oct 2026</span></p>
       <p class="fdet-note" data-i18n="fdet.note">Counts vary between outlets in the first hours of a disaster and will change as damage surveys continue. Verify with Nepal Police and the Gorkha district administration before acting.</p>
     </div>
+  </section>
+
+  <!-- SECTION NAV -->
+  <nav class="ev__nav" aria-label="On this page" data-i18n-aria="ev.nav.h"><div class="wrap"><ul>
+    <li><a href="#overview" data-i18n="ev.nav.ov">Overview</a></li>
+    <li><a href="#figures" data-i18n="ev.nav.figs">Figures</a></li>
+    <li><a href="#what-happened" data-i18n="ev.nav.what">What happened</a></li>
+    <li><a href="#sources" data-i18n="ev.nav.src">Sources</a></li>
+  </ul></div></nav>
+
+  <!-- WHAT HAPPENED: the full event card (no data-compact, so it renders in full) -->
+  <section class="rainwarn-sec" id="what-happened" aria-label="What happened" data-i18n-aria="ev.nav.what">
+    <div class="wrap"><div id="rainWarnRoot"></div></div>
   </section>
 
   <!-- CURRENT SITUATION -->
@@ -86,7 +113,7 @@
   </section>
 
   <!-- SOURCES -->
-  <section class="fdet-src" aria-labelledby="fdet-src-h">
+  <section class="ev__src fdet-src" id="sources" aria-labelledby="fdet-src-h">
     <div class="wrap">
       <div class="sec-head"><div><span class="eyebrow" data-i18n="fdet.src.eye">Published reporting</span><h2 id="fdet-src-h" data-i18n="fdet.src.h">Sources</h2></div></div>
       <ul class="fdet-srclist">
