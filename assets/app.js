@@ -3631,7 +3631,7 @@ function renderAll(){
   renderNews(document.body.dataset.newsLimit?+document.body.dataset.newsLimit:0); renderMedia();
   renderHistory(); renderRelief(); renderAlerts(); renderMissing();
   renderNotifs(); renderNewsPage(); renderStatsPage(); renderMissingSummary(); renderRescuePage(); renderReliefCollected(); renderHighways(); setSync();
-  renderOfficialMissing(); renderMonitor(); renderHome(); renderUpdates();
+  renderOfficialMissing(); renderMonitor(); renderHome(); renderUpdates(); renderEvStatus();
   updateThemeBtn();
 }
 
@@ -5275,6 +5275,69 @@ function renderStatsPage(){
   });
   if(!window.__sdPrint){ window.__sdPrint=true; addEventListener("beforeprint",()=>$$("details.sd").forEach(d=>{ d.open=true; })); }
   if(location.hash){ const el=document.getElementById(location.hash.slice(1)); if(el){ if(el.matches("details.sd")) el.open=true; setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),120); } }
+}
+
+/* =========================================================================
+   EVENT PAGES (layout step: one event template)
+   flood-details.html, nepal-floods.html and stats.html share one layout: a header with a status word, "What to
+   do now" with call buttons, key figures with their source and date, a small section nav, and sources at the
+   end. The markup is static; these are its words. The figures themselves stay in the pages, as published.
+   The status word on the Budhi Gandaki page follows the site's own rule for that event (RAINWARN_STALE): it
+   says Active while the event is re-confirmed, and Past once it is not.
+   ========================================================================= */
+Object.assign(I18N.en,{
+  "ev.st.active":"Active","ev.st.past":"Past",
+  "ev.now.h":"What to do now","ev.figs.h":"Key figures",
+  "ev.nav.h":"On this page","ev.nav.ov":"Overview","ev.nav.figs":"Figures","ev.nav.what":"What happened","ev.nav.src":"Sources",
+  "ev.src.eye":"Official sources",
+  "ev.src.bipad":"BIPAD Portal (NDRRMA) ↗","ev.src.police":"Nepal Police ↗","ev.src.army":"Nepal Army ↗",
+  "ev.src.nrcs":"Nepal Red Cross ↗","ev.src.icrc":"ICRC Restoring Family Links ↗",
+  "ev.bg.date":"11 Oct 2026",
+  "ev.bg.place":"Gorkha · Chumanubri · Budhi Gandaki corridor · downstream to the Trishuli at Dobhan",
+  "ev.bg.do1":"Stay off the banks of the Budhi Gandaki and its streams, all the way down to Dobhan.",
+  "ev.bg.do2":"Move to higher ground. Do not go back for belongings until the police say the water has settled.",
+  "ev.bg.do3":"Do not cross the damaged bridges at Kerauja, Machhakhola, Soti or Dobhan. Wait for an official detour.",
+  "ev.f.bgHomes":"Homes swept away","ev.f.bgBridges":"Bridges destroyed","ev.f.bgMarkets":"Market bazaars hit","ev.f.bgDeaths":"Deaths reported",
+  "ev.bg.figsrc":"Source: the news reports listed under Sources","ev.bg.asof":"As of 11 Oct 2026",
+  "ev.aug.name":"2026 Bhote Koshi–Trishuli flood","ev.aug.date":"26 Aug 2026",
+  "ev.aug.place":"Rasuwa, Nuwakot, Dhading, Chitwan and Nawalparasi",
+  "ev.aug.do1":"Looking for someone? Call Nepal Police on 100, or search the missing and rescued lists.",
+  "ev.aug.do2":"If you are safe, tell your family.",
+  "ev.aug.do3":"Before you act on a figure or a notice, check it with NDRRMA on the BIPAD Portal.",
+  "ev.f.deaths":"Confirmed deaths","ev.f.missing":"Missing or out of contact","ev.f.rescued":"Rescued",
+  "ev.aug.figsrc":"Source: NDRRMA","ev.aug.asof":"As of 20 Sept 2026",
+  "ev.aug.srcp":"The deaths, missing and rescued figures come from NDRRMA bulletins. Check them on the official sites below."
+});
+Object.assign(I18N.ne,{
+  "ev.st.active":"सक्रिय","ev.st.past":"विगतको",
+  "ev.now.h":"अहिले के गर्ने","ev.figs.h":"मुख्य तथ्यांक",
+  "ev.nav.h":"यस पृष्ठमा","ev.nav.ov":"सारांश","ev.nav.figs":"तथ्यांक","ev.nav.what":"के भयो","ev.nav.src":"स्रोतहरू",
+  "ev.src.eye":"आधिकारिक स्रोत",
+  "ev.src.bipad":"BIPAD पोर्टल (NDRRMA) ↗","ev.src.police":"नेपाल प्रहरी ↗","ev.src.army":"नेपाली सेना ↗",
+  "ev.src.nrcs":"नेपाल रेडक्रस सोसाइटी ↗","ev.src.icrc":"ICRC पारिवारिक सम्पर्क पुनर्स्थापना ↗",
+  "ev.bg.date":"११ अक्टोबर २०२६",
+  "ev.bg.place":"गोरखा · चुमनुव्री · बुढीगण्डकी कोरिडोर · तल त्रिशूली (डोभान) सम्म",
+  "ev.bg.do1":"बुढीगण्डकी र यसका खोलाको किनारबाट डोभानसम्मै टाढा रहनुहोस्।",
+  "ev.bg.do2":"अग्लो ठाउँमा सर्नुहोस्। पानी शान्त भयो भनी प्रहरीले नभनेसम्म सामान लिन नफर्कनुहोस्।",
+  "ev.bg.do3":"केराउजा, माछाखोला, सोती वा डोभानका भत्किएका पुल नतर्नुहोस्। आधिकारिक वैकल्पिक बाटो कुर्नुहोस्।",
+  "ev.f.bgHomes":"बगेका घर","ev.f.bgBridges":"भत्किएका पुल","ev.f.bgMarkets":"प्रभावित बजार","ev.f.bgDeaths":"खबर आएका मृत्यु",
+  "ev.bg.figsrc":"स्रोत: तल स्रोतहरूमा दिइएका समाचार","ev.bg.asof":"११ अक्टोबर २०२६ सम्मको",
+  "ev.aug.name":"२०२६ को भोटेकोशी–त्रिशूली बाढी","ev.aug.date":"२६ अगस्ट २०२६",
+  "ev.aug.place":"रसुवा, नुवाकोट, धादिङ, चितवन र नवलपरासी",
+  "ev.aug.do1":"कसैलाई खोज्दै हुनुहुन्छ? नेपाल प्रहरीलाई १०० मा फोन गर्नुहोस्, वा बेपत्ता र उद्धार गरिएकाको सूची खोज्नुहोस्।",
+  "ev.aug.do2":"तपाईं सुरक्षित हुनुहुन्छ भने परिवारलाई खबर गर्नुहोस्।",
+  "ev.aug.do3":"कुनै तथ्यांक वा सूचनाका आधारमा कदम चाल्नुअघि BIPAD पोर्टलमा NDRRMA सँग रुजु गर्नुहोस्।",
+  "ev.f.deaths":"पुष्टि भएका मृत्यु","ev.f.missing":"बेपत्ता वा सम्पर्कविहीन","ev.f.rescued":"उद्धार गरिएका",
+  "ev.aug.figsrc":"स्रोत: NDRRMA","ev.aug.asof":"२० सेप्टेम्बर २०२६ सम्मको",
+  "ev.aug.srcp":"मृत्यु, बेपत्ता र उद्धारका तथ्यांक NDRRMA का बुलेटिनबाट लिइएका हुन्। तलका आधिकारिक साइटमा रुजु गर्नुहोस्।"
+});
+function renderEvStatus(){
+  const past = !RAINWARN.active || RAINWARN_STALE;
+  $$('[data-ev-status="rainwarn"]').forEach(el=>{
+    const k = past ? "ev.st.past" : "ev.st.active";
+    el.setAttribute("data-i18n", k); el.textContent = t(k);
+    el.classList.toggle("ev__tag--past", past); el.classList.toggle("ev__tag--active", !past);
+  });
 }
 
 /* =========================================================================
