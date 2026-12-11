@@ -52,7 +52,6 @@ nepaldisaster/
 │   ├── chart.js                # River and rain charts
 │   ├── warn-normalize.js       # Turns BIPAD alerts into district warnings (shared with api/)
 │   ├── admin.js                # Admin page logic
-│   ├── fonts/                  # Self-hosted Anek and IBM Plex (SIL Open Font License)
 │   ├── geo/                    # Nepal outline/districts and the landslide overlay (with licences)
 │   └── *.json                  # Data baselines and caches refreshed by tools/ and the workflows
 ├── api/                        # Vercel serverless functions (one per endpoint, e.g. /api/warnings)
@@ -79,7 +78,7 @@ nepaldisaster/
 - **Relief fund data** — OnlineKhabar, OPMCM (27 Aug snapshot)
 - **Alerts & incidents** — Nepal Army, Armed Police, Nepal Police, NDRRMA situation reports
 - **Maps** — Leaflet.js + Esri satellite imagery
-- **Fonts** — Anek and IBM Plex, self-hosted (SIL Open Font License)
+- **Fonts** — the phone's own system fonts; no font files are downloaded
 - **Design** — Mobile-first responsive, WCAG 2.1 AA accessibility
 - **Developer** — Prashant Subedi ([prashantsubedi.info.np](https://prashantsubedi.info.np)) — AI/ML Engineer & Researcher, Lumbini ICT Campus
 

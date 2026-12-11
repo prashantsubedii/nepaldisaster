@@ -70,7 +70,6 @@ decision as an ADR in [../architecture/decisions/](../architecture/decisions/).
 | Satellite rain (GPM IMERG), fire hotspots (FIRMS) | NASA | NASA open data policy | Map attribution and layer note |
 | Icons: navigation and buttons | Lucide contributors | ISC | Inline in each page |
 | Icons: GitHub, LinkedIn, X | Simple Icons contributors | CC0 1.0 | Inline in `about-developer.html` |
-| Fonts (Anek, IBM Plex) | Their foundries | SIL Open Font License 1.1 | Self-hosted in `assets/fonts` |
 
 The open item that matters most for government adoption is written permission to reuse BIPAD data.
 It is the first request in DATA_SOURCES.md.
