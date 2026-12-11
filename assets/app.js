@@ -4044,17 +4044,55 @@ Object.assign(I18N.en,{
   
   "page.hw.eye":"Roads & mobility","page.hw.h":"Highway updates","page.hw.p":"Check a road against today's official warnings first. Older road notices are below with their dates. Before you travel, check locally or call the traffic police on 103.",
   "hw.old.sum":"Older notices: last updated {date}, {n} days ago. Tap to open.",
-  "hw.updated":"Updated","hw.refresh":"Refresh","hw.all":"All",
+  "hw.updated":"Updated","hw.refresh":"Refresh",
   "hw.stale.tag":"Out of date","hw.stale.h":"This table has not been updated recently",
   "hw.stale.p":"It was last updated on {date}, {n} days ago, and may not match the roads today. Before you travel, check with the traffic police or the live notices below.",
   "hw.stale.call":"Call traffic police · 103",
   "hw.st.closed":"Closed","hw.st.oneway":"One-way","hw.st.caution":"Caution","hw.st.open":"Open",
-  "hw.eta":"Est. reopening","hw.detour":"Detour","hw.route":"route",
+  "hw.eta":"Est. reopening","hw.detour":"Detour",
   "hw.hero":"Road command","hw.hero.closed":"highways closed","hw.hero.line":"{o} one-way · {c} on caution · {open} open · {t} routes monitored",
-  "hw.critical":"Critical — closed & restricted","hw.critical.sub":"Plan around these before you travel","hw.other":"Other routes by province",
-  "hw.allclear":"No highways are fully closed right now — travel with normal monsoon caution.","hw.call":"Call",
+  "hw.call":"Call",
   "hw.summary":"National overview","hw.live":"Live road bulletins","hw.livesrc":"Auto-updating · Google News (road/traffic filter)","hw.nolive":"No new road bulletins on the wire right now.",
-  "hw.precau":"Travel precautions","hw.precau1":"Travel in daylight; avoid hill highways after dark and during heavy rain.","hw.precau2":"Keep 2–3x normal travel time in hand and carry fuel, water and a power bank.","hw.precau3":"Never cross a flooded road or an active landslide — wait for clearance.","hw.precau4":"Confirm the section with the local traffic office (dial 103) before you set off.",
+  "hw.rc.h":"Check my route",
+  "hw.rc.p":"Pick where you start and where you are going. You see the road sections on the way, worst first, with where each notice came from and when it was checked, then the official warnings out now.",
+  "hw.rc.from":"From",
+  "hw.rc.to":"To",
+  "hw.rc.pick":"Choose your district",
+  "hw.rc.cities":"Cities",
+  "hw.rc.districts":"Districts",
+  "hw.rc.when":"Leaving",
+  "hw.rc.now":"Now",
+  "hw.rc.tonight":"Tonight",
+  "hw.rc.nofrom":"Choose the district you start from.",
+  "hw.rc.way":"Districts on the way: {list}.",
+  "hw.rc.way.note":"This is the main road we expect. If you go another way, the list below has every section.",
+  "hw.rc.noway":"We do not have the road from {from} to {to} on our list, so this shows only notices in those two districts.",
+  "hw.rc.v.blocked":"A section on this route is blocked.",
+  "hw.rc.v.slow":"A section on this route is one-way or slow. Allow extra time.",
+  "hw.rc.v.open":"The sections we list on this route are open.",
+  "hw.rc.v.old":"No notice on this route has been confirmed in the last 7 days.",
+  "hw.rc.v.none":"We have no road notices for this route.",
+  "hw.rc.call":"This does not mean the road is safe. Before you set off, call the traffic police on 103.",
+  "hw.rc.warn.h":"Official warnings now",
+  "hw.rc.wload":"Checking warnings…",
+  "hw.rc.unplaced":"{n} notices in a province on your way could not be placed on a district: {list}. They are in the list below.",
+  "hw.rc.same":"From and To are the same district. Choose where you are going.",
+  "hw.g.blocked":"Blocked",
+  "hw.g.slow":"One-way or slow",
+  "hw.g.open":"Open",
+  "hw.g.open.n":"Open: {n} sections",
+  "hw.checked":"checked {time}",
+  "hw.src":"Source: {src}",
+  "hw.older":"Older notices: not confirmed in 7 days",
+  "hw.list.h":"Every road section, worst first",
+  "hw.nofresh":"No road section has been confirmed in the last 7 days. Older notices are below with their dates. Before you travel, call the traffic police on 103.",
+  "hw.bt.h":"Before you travel",
+  "hw.bt.1":"Travel in daylight if you can. Avoid hill roads at night, above all in heavy rain.",
+  "hw.bt.2":"Some hill roads have been closed at night after heavy rain. Before you take a night bus, ask the bus company or call the traffic police on 103.",
+  "hw.bt.3":"If stones or mud are falling onto the road, stop well back and wait. More can fall.",
+  "hw.bt.4":"Watch for landslide signs: new cracks in the road, trees or poles starting to lean, a stream that suddenly turns muddy. Never cross a flooded road or a fresh landslide.",
+  "hw.bt.5":"Carry water, a torch and a charged phone.",
+  "hw.bt.more":"All landslide warning signs",
   "hw.loading":"Loading highway status…","hw.hero.asof":"closed on {date}","hw.map.alt":"Schematic map of Nepal with each highway drawn in its status colour","hw.map.hint":"Tap a route to see what is wrong with it.","hw.map.note":"Schematic: lines show roughly where each route runs, not its exact path.","hw.legend":"Statuses are compiled from published reports and may lag real conditions.","hw.count.closed":"closed","hw.count.oneway":"one-way"
 });
 Object.assign(I18N.ne,{
@@ -4095,17 +4133,55 @@ Object.assign(I18N.ne,{
   
   "page.hw.eye":"सडक तथा आवागमन","page.hw.h":"राजमार्ग अपडेट","page.hw.p":"पहिले आजका आधिकारिक चेतावनीसँग सडक जाँच गर्नुहोस्। पुराना सडक सूचना मितिसहित तल छन्। यात्रा गर्नुअघि स्थानीय रूपमा बुझ्नुहोस् वा ट्राफिक प्रहरीलाई १०३ मा फोन गर्नुहोस्।",
   "hw.old.sum":"पुराना सूचना: अन्तिम अद्यावधिक {date}, {n} दिन अघि। खोल्न थिच्नुहोस्।",
-  "hw.updated":"अद्यावधिक","hw.refresh":"ताजा गर्नुहोस्","hw.all":"सबै",
+  "hw.updated":"अद्यावधिक","hw.refresh":"ताजा गर्नुहोस्",
   "hw.stale.tag":"पुरानो","hw.stale.h":"यो तालिका हालसालै अद्यावधिक गरिएको छैन",
   "hw.stale.p":"यो अन्तिम पटक {date} मा, {n} दिन अघि अद्यावधिक गरिएको थियो, र आजको सडक अवस्थासँग नमिल्न सक्छ। यात्रा गर्नुअघि ट्राफिक प्रहरी वा तलका प्रत्यक्ष सूचना हेर्नुहोस्।",
   "hw.stale.call":"ट्राफिक प्रहरीलाई फोन · १०३",
   "hw.st.closed":"बन्द","hw.st.oneway":"एकतर्फी","hw.st.caution":"सावधानी","hw.st.open":"खुला",
-  "hw.eta":"खुल्ने अनुमान","hw.detour":"वैकल्पिक मार्ग","hw.route":"मार्ग",
+  "hw.eta":"खुल्ने अनुमान","hw.detour":"वैकल्पिक मार्ग",
   "hw.hero":"सडक कमाण्ड","hw.hero.closed":"राजमार्ग बन्द","hw.hero.line":"{o} एकतर्फी · {c} सावधानी · {open} खुला · {t} मार्ग निगरानीमा",
-  "hw.critical":"जोखिम — बन्द र नियन्त्रित","hw.critical.sub":"यात्रा गर्नुअघि यीलाई ध्यान दिनुहोस्","hw.other":"अन्य मार्ग (प्रदेश अनुसार)",
-  "hw.allclear":"अहिले कुनै राजमार्ग पूर्ण बन्द छैन — सामान्य मनसुन सावधानीसहित यात्रा गर्नुहोस्।","hw.call":"फोन",
+  "hw.call":"फोन",
   "hw.summary":"राष्ट्रिय अवलोकन","hw.live":"प्रत्यक्ष सडक बुलेटिन","hw.livesrc":"स्वतः अद्यावधिक · गुगल न्युज (सडक/ट्राफिक फिल्टर)","hw.nolive":"अहिले नयाँ सडक बुलेटिन छैन।",
-  "hw.precau":"यात्रा सावधानी","hw.precau1":"दिउँसो यात्रा गर्नुहोस्; अँध्यारो र भारी वर्षामा पहाडी राजमार्ग नजानुहोस्।","hw.precau2":"सामान्यभन्दा २–३ गुणा बढी समय राख्नुहोस्; इन्धन, पानी र पावर बैंक बोक्नुहोस्।","hw.precau3":"बाढी आएको सडक वा सक्रिय पहिरो कहिल्यै नकाट्नुहोस् — सफा नभएसम्म पर्खनुहोस्।","hw.precau4":"निस्कनुअघि स्थानीय ट्राफिक कार्यालय (१०३) मा खण्ड पुष्टि गर्नुहोस्।",
+  "hw.rc.h":"मेरो बाटो जाँच्नुहोस्",
+  "hw.rc.p":"कहाँबाट कहाँ जाने छान्नुहोस्। बाटोमा पर्ने सडक खण्ड, सबैभन्दा खराब पहिले, हरेक सूचनाको स्रोत र जाँचेको समयसहित देख्नुहुन्छ। त्यसपछि अहिले जारी आधिकारिक चेतावनी देख्नुहुन्छ।",
+  "hw.rc.from":"कहाँबाट",
+  "hw.rc.to":"कहाँसम्म",
+  "hw.rc.pick":"आफ्नो जिल्ला छान्नुहोस्",
+  "hw.rc.cities":"सहर",
+  "hw.rc.districts":"जिल्ला",
+  "hw.rc.when":"कहिले निस्कने",
+  "hw.rc.now":"अहिले",
+  "hw.rc.tonight":"आज राति",
+  "hw.rc.nofrom":"कुन जिल्लाबाट निस्कने हो, छान्नुहोस्।",
+  "hw.rc.way":"बाटोमा पर्ने जिल्ला: {list}।",
+  "hw.rc.way.note":"हामीले अनुमान गरेको मुख्य बाटो यही हो। अर्को बाटो जानुहुन्छ भने तलको सूचीमा सबै खण्ड छन्।",
+  "hw.rc.noway":"{from} देखि {to} सम्मको बाटो हाम्रो सूचीमा छैन, त्यसैले यी दुई जिल्लाका सूचना मात्र देखाइएको छ।",
+  "hw.rc.v.blocked":"यो बाटोको एउटा खण्ड बन्द छ।",
+  "hw.rc.v.slow":"यो बाटोको एउटा खण्ड एकतर्फी वा ढिलो छ। बढी समय लिएर निस्कनुहोस्।",
+  "hw.rc.v.open":"यो बाटोमा हामीले राखेका खण्ड खुला छन्।",
+  "hw.rc.v.old":"यो बाटोको कुनै सूचना पछिल्ला ७ दिनमा पुष्टि भएको छैन।",
+  "hw.rc.v.none":"यो बाटोका लागि हामीसँग कुनै सडक सूचना छैन।",
+  "hw.rc.call":"यसको अर्थ बाटो सुरक्षित छ भन्ने होइन। निस्कनुअघि ट्राफिक प्रहरीको १०३ मा फोन गर्नुहोस्।",
+  "hw.rc.warn.h":"अहिलेका आधिकारिक चेतावनी",
+  "hw.rc.wload":"चेतावनी जाँच्दै…",
+  "hw.rc.unplaced":"तपाईंको बाटोको प्रदेशका {n} वटा सूचना कुन जिल्लामा पर्छन् भनेर मिलाउन सकिएन: {list}। ती तलको सूचीमा छन्।",
+  "hw.rc.same":"कहाँबाट र कहाँसम्म एउटै जिल्ला छ। कहाँ जाने हो, छान्नुहोस्।",
+  "hw.g.blocked":"बन्द",
+  "hw.g.slow":"एकतर्फी वा ढिलो",
+  "hw.g.open":"खुला",
+  "hw.g.open.n":"खुला: {n} खण्ड",
+  "hw.checked":"{time} मा जाँचिएको",
+  "hw.src":"स्रोत: {src}",
+  "hw.older":"पुराना सूचना: ७ दिनभित्र पुष्टि नभएका",
+  "hw.list.h":"सबै सडक खण्ड, सबैभन्दा खराब पहिले",
+  "hw.nofresh":"पछिल्ला ७ दिनमा कुनै सडक खण्डको अवस्था पुष्टि भएको छैन। पुराना सूचना मितिसहित तल छन्। यात्रा गर्नुअघि ट्राफिक प्रहरीको १०३ मा फोन गर्नुहोस्।",
+  "hw.bt.h":"यात्रा गर्नुअघि",
+  "hw.bt.1":"सकेसम्म दिउँसो यात्रा गर्नुहोस्। राति, खास गरी भारी वर्षामा, पहाडी सडकमा नजानुहोस्।",
+  "hw.bt.2":"भारी वर्षापछि केही पहाडी सडक राति बन्द गरिएका छन्। रातको बस चढ्नुअघि बस कम्पनीलाई सोध्नुहोस् वा ट्राफिक प्रहरीको १०३ मा फोन गर्नुहोस्।",
+  "hw.bt.3":"सडकमा ढुङ्गा वा माटो खस्दै छ भने धेरै पर रोकिनुहोस् र पर्खनुहोस्। फेरि खस्न सक्छ।",
+  "hw.bt.4":"पहिरोका संकेत हेर्नुहोस्: सडकमा नयाँ चिरा, रूख वा खम्बा ढल्किन थाल्नु, खोला अचानक धमिलो हुनु। पानी बगेको सडक वा भर्खरको पहिरो कहिल्यै पार नगर्नुहोस्।",
+  "hw.bt.5":"पानी, टर्च र चार्ज भएको फोन साथमा राख्नुहोस्।",
+  "hw.bt.more":"पहिरोका सबै चेतावनी संकेत",
   "hw.loading":"राजमार्ग अवस्था लोड हुँदै…","hw.hero.asof":"{date} मा बन्द","hw.map.alt":"प्रत्येक राजमार्गलाई अवस्थाको रङमा देखाइएको नेपालको योजनाबद्ध नक्सा","hw.map.hint":"के समस्या छ हेर्न सडकमा थिच्नुहोस्।","hw.map.note":"योजनाबद्ध: रेखाले सडक करिब कहाँ पर्छ भन्ने देखाउँछ, ठ्याक्कै बाटो होइन।","hw.legend":"अवस्था प्रकाशित प्रतिवेदनबाट संकलित; वास्तविक अवस्थाभन्दा पछाडि हुन सक्छ।","hw.count.closed":"बन्द","hw.count.oneway":"एकतर्फी",
   "news.read":"पूरा बुलेटिन पढ्नुहोस्",
   "npop.eye":"पछिल्लो अद्यावधिक","npop.badge":"भर्खरै","npop.read":"पूरा समाचार पढ्नुहोस् ↗","npop.all":"सबै समाचार",
@@ -6406,7 +6482,7 @@ function setupManualSync(){
    (curated, editable) plus the auto-updating road-bulletin feed from
    /api/highways. Everything below runs only where #hwRoot exists.
    ========================================================================= */
-let HW_DATA=null, HW_NEWS=[], HW_FILTER="all";
+let HW_DATA=null, HW_NEWS=[];
 const HW_STATUS=["closed","oneway","caution","open"];
 function _hwClass(s){ return HW_STATUS.indexOf(s)>=0?s:"open"; }
 function _hwUpdated(){
@@ -6440,8 +6516,9 @@ const _HW_RANK={closed:0,oneway:1,caution:2,open:3};
 function _hwSevRank(s){ return _HW_RANK[s]!=null?_HW_RANK[s]:3; }
 function _telHref(c){ const d=String(c||"").replace(/[^0-9+]/g,""); return d.replace(/[^0-9]/g,"").length>=3?d:""; }
 
-function _hwRouteCard(rt, prov){
-  const st=_hwClass(rt.status);
+/* One road section as a card. s comes from _hwSections(): the route check and this list read the same objects. */
+function _hwRouteCard(s){
+  const rt=s.rt, st=s.st, prov=s.prov?TL(s.prov):"";
   const since=rt.since?TL(rt.since):"";
   const det=rt.detour?TL(rt.detour):"";
   const eta=rt.eta?TL(rt.eta):"";
@@ -6463,6 +6540,7 @@ function _hwRouteCard(rt, prov){
     ${since?`<div class="hwcard__since"><span class="hwcard__sincedot" aria-hidden="true"></span>${esc(since)}</div>`:""}
     <p class="hwcard__reason">${esc(TL(rt.reason))}</p>
     ${rows.length?`<dl class="hwcard__facts">${rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>`:""}
+    <p class="hwcard__src">${esc(_hwSrcLine(s))}</p>
     ${contact?`<div class="hwcard__foot">${contact}</div>`:""}
   </article>`;
 }
@@ -6505,8 +6583,8 @@ function _hwMap(all){
   const prov=(_geo.provinces.features||[]).map(f=>polys(f.geometry).map(p=>ring(p[0])).join("")).join("");
   const order={open:0,caution:1,oneway:2,closed:3};
   const lines=all.filter(x=>_HW_GEO[x.rt.name]).sort((a,b)=>order[a.st]-order[b.st]).map(x=>{
-    const on=HW_FILTER==="all"||HW_FILTER===x.st, w=_HW_GEO[x.rt.name];
-    return `<g class="hwm__r hwm__r--${x.st}${on?"":" is-dim"}" tabindex="0" role="button" data-hwm="${esc(x.rt.name)}" aria-label="${esc(x.rt.name+", "+t("hw.st."+x.st))}">
+    const w=_HW_GEO[x.rt.name];
+    return `<g class="hwm__r hwm__r--${x.st}" tabindex="0" role="button" data-hwm="${esc(x.rt.name)}" aria-label="${esc(x.rt.name+", "+t("hw.st."+x.st))}">
       <polyline class="hwm__hit" points="${pts(w)}"/><polyline class="hwm__l" points="${pts(w)}"/></g>`;
   }).join("");
   return `<figure class="hwm"><svg viewBox="0 0 717 413" role="img" aria-label="${esc(t("hw.map.alt"))}">
@@ -6525,14 +6603,288 @@ function _hwStale(){
     <a class="btn btn--sm" href="tel:103">${esc(t("hw.stale.call"))}</a>
   </div>`;
 }
+/* =========================================================================
+   CHECK MY ROUTE, and the road list below it grouped worst first.
+   Both read the same sections, from _hwSections(HW_DATA): one list of objects, so the route check and the
+   list can never say different things about a section. tools/test_roads.js runs the logic between the
+   two ROUTE CHECK markers in Node.
+   ========================================================================= */
+/* ROUTE CHECK: logic */
+/* Districts each section runs through (keys as in assets/geo/nepal-map.json), placed from the town names in
+   the section and in its notice. A section in highways.json may carry its own "districts" list, which wins.
+   Two sections are not placed, because the district of the places they name could not be confirmed:
+   Chharuwakhola – Nawakhola – Ranigaon and the Ranka section. The route check says how many it could not place. */
+const _HW_DIST={
+  "Mugling – Kathmandu (Krishnabhir)":["dhading","kathmandu"],
+  "Parewabhir (Gajuri) — Malekhu side":["dhading"],
+  "Naubise – Palung – Bhainse – Hetauda":["dhading","makwanpur"],
+  "Narayanghat – Mugling":["chitwan"],
+  "Betrawati – Rasuwagadhi (China border)":["nuwakot","rasuwa"],
+  "Trishuli – Mailung – Syaphrubesi":["nuwakot","rasuwa"],
+  "Khurkot – Nepalthok – Katunjebesi":["kavrepalanchok","sindhuli"],
+  "Kanti Lokpath (Kathmandu – Hetauda)":["lalitpur","makwanpur"],
+  "Tokha – Chhahare":["kathmandu","nuwakot"],
+  "Mugling – Pokhara":["tanahu","kaski"],
+  "Pokhara – Baglung – Beni":["kaski","parbat","baglung","myagdi"],
+  "Beni – Jomsom – Muktinath":["myagdi","mustang"],
+  "Belbagar (Jaimini-8, Baglung)":["baglung"],
+  "Kanabagar (Nisi Khola RM, Baglung)":["baglung"],
+  "Bhadrapur – Ilam – Taplejung":["jhapa","ilam","panchthar","taplejung"],
+  "Dharan – Dhankuta – Hile":["sunsari","dhankuta"],
+  "Itahari – Bardibas (East–West)":["sunsari","saptari","siraha","dhanusa","mahottari"],
+  "Okhaldhunga – Salleri (Solu Khola)":["okhaldhunga","solukhumbu"],
+  "Pathlaiya – Birgunj":["bara","parsa"],
+  "Bardibas – Lahan – Inaruwa (East–West)":["mahottari","dhanusa","siraha","saptari","sunsari"],
+  "Ghartigaun – Kungri (Rolpa)":["rolpa"],
+  "Butwal – Palpa – Tansen":["rupandehi","palpa"],
+  "Butwal – Kohalpur (East–West)":["rupandehi","kapilbastu","dang","banke"],
+  "Bhalubang – Chakchake – Liwang":["rolpa"],
+  "Rukumkot – Rijegad (Rukum West)":["rukumwest"],
+  "Surkhet – Dailekh – Jumla":["surkhet","dailekh","kalikot","jumla"],
+  "Kohalpur – Surkhet":["banke","surkhet"],
+  "Kapurkot – Kharkhola (Salyan)":["salyan"],
+  "Attariya – Dadeldhura – Baitadi":["kailali","dadeldhura","baitadi"],
+  "Dhangadhi – Attariya – Mahendranagar (East–West)":["kailali","kanchanpur"]
+};
+/* Main roads as chains of districts, in the order the road passes them. The route check takes the shortest
+   chain between two districts (by distance between district centres). That is the main road we expect, not
+   a promise that it is the one a bus takes, so the result names the districts it checked. */
+const _HW_ROADS=[
+  "jhapa morang sunsari saptari siraha dhanusa mahottari sarlahi rautahat bara makwanpur chitwan nawalparasieast nawalparasiwest rupandehi kapilbastu dang banke bardiya kailali kanchanpur", // East–West Highway
+  "kathmandu dhading tanahu kaski",                  // Prithvi Highway (it only touches Chitwan at Mugling)
+  "dhading chitwan tanahu",                          // Mugling – Narayanghat
+  "kathmandu lalitpur bhaktapur kathmandu",          // inside the valley
+  "lalitpur makwanpur",                              // Kanti Lokpath
+  "dhading makwanpur",                               // Tribhuvan Highway, Naubise – Hetauda
+  "bara parsa",                                      // Pathlaiya – Birgunj
+  "bhaktapur kavrepalanchok sindhuli mahottari",     // BP Highway
+  "sindhuli ramechhap",
+  "kavrepalanchok sindhupalchok dolakha",            // Araniko Highway, then to Charikot
+  "kathmandu nuwakot rasuwa",                        // Pasang Lhamu Highway
+  "rupandehi palpa syangja kaski",                   // Siddhartha Highway
+  "kaski parbat baglung myagdi mustang",             // Pokhara – Beni – Jomsom
+  "tanahu gorkha", "tanahu lamjung manang",
+  "jhapa ilam panchthar taplejung",                  // Mechi Highway
+  "sunsari dhankuta terhathum sankhuwasabha",        // Koshi Highway
+  "okhaldhunga solukhumbu",
+  "dang rolpa", "dang pyuthan", "dang salyan rukumwest",
+  "banke surkhet dailekh kalikot jumla",             // Ratna and Karnali highways
+  "kailali dadeldhura baitadi darchula",             // Mahakali Highway
+  "kailali doti achham"
+];
+/* Cities offered as "To", each with its district. */
+const _HW_TOWNS=[["Kathmandu","kathmandu"],["Pokhara","kaski"],["Bharatpur","chitwan"],["Biratnagar","morang"],["Birgunj","parsa"],["Butwal","rupandehi"],["Dhangadhi","kailali"],["Nepalgunj","banke"],["Janakpur","dhanusa"],["Hetauda","makwanpur"],["Birendranagar","surkhet"],["Dharan","sunsari"]];
+const _HW_GROUPS=["blocked","slow","open"];
+/* Province names as highways.json writes them, to the province numbers in the map file. */
+const _HW_PROV={koshi:1,madhesh:2,bagmati:3,gandaki:4,lumbini:5,karnali:6,sudurpaschim:7,sudurpashchim:7};
+const _hwKey=s=>String(s||"").toLowerCase().replace(/[^a-z]/g,"");
+function _hwGroupOf(st){ return st==="closed"?"blocked":(st==="oneway"||st==="caution")?"slow":"open"; }
+/* Every section once: its province, status, group, districts, when it was last confirmed and whether that is
+   7 days or more ago (then it is an older notice, not a road status). */
+function _hwSections(data,now){
+  const out=[];
+  ((data&&data.provinces)||[]).forEach(p=>(p.routes||[]).forEach(rt=>{
+    const st=_hwClass(rt.status), at=rt.checked||data.updated_at||"";
+    const d=(Array.isArray(rt.districts)?rt.districts:(_HW_DIST[rt.name]||[])).map(_hwKey);
+    out.push({rt, prov:p.name, st, grp:_hwGroupOf(st), d, at, old:_hwIsOld(at,now), src:rt.source||data.source||""});
+  }));
+  return out;
+}
+/* Blocked, then one-way or slow, then open; worst first inside each group. */
+function _hwGroups(secs){
+  return _HW_GROUPS.map(id=>({id, items:secs.filter(s=>s.grp===id).sort((a,b)=>_hwSevRank(a.st)-_hwSevRank(b.st))}));
+}
+function _hwTownKey(v){ v=String(v||""); if(v.indexOf("c:")!==0) return _hwKey(v); const c=_HW_TOWNS.find(x=>_hwKey(x[0])===v.slice(2)); return c?c[1]:""; }
+/* The districts on the main road from one district to another, in order, or null when we have no road for them.
+   pos(key) gives a district's [lat, lng]. */
+function _hwPath(from,to,pos){
+  from=_hwKey(from); to=_hwKey(to);
+  if(!from||!to) return null;
+  const g={};
+  _HW_ROADS.forEach(line=>{ const a=line.split(" "); for(let i=1;i<a.length;i++){ (g[a[i-1]]=g[a[i-1]]||[]).push(a[i]); (g[a[i]]=g[a[i]]||[]).push(a[i-1]); } });
+  if(from===to) return g[from]?[from]:null;
+  if(!g[from]||!g[to]) return null;
+  const km=(a,b)=>{ const p=pos&&pos(a), q=pos&&pos(b); if(!p||!q) return 1;
+    const r=Math.PI/180, x=(q[1]-p[1])*r*Math.cos((p[0]+q[0])/2*r), y=(q[0]-p[0])*r; return Math.sqrt(x*x+y*y)*6371; };
+  const dist={}, prev={}, done={}; dist[from]=0;
+  for(;;){
+    let u=null; Object.keys(dist).forEach(k=>{ if(!done[k]&&(u===null||dist[k]<dist[u])) u=k; });
+    if(u===null) return null;
+    if(u===to) break;
+    done[u]=true;
+    g[u].forEach(v=>{ const d=dist[u]+km(u,v); if(dist[v]==null||d<dist[v]){ dist[v]=d; prev[v]=u; } });
+  }
+  const out=[to]; while(out[0]!==from) out.unshift(prev[out[0]]);
+  return out;
+}
+/* The answer for one trip. A section counts when every district it runs through is on the route. With no road
+   on our list between the two districts, only sections in the start or end district count. */
+function _hwRouteCheck(secs,from,to,pos,provOf){
+  const path=_hwPath(from,to,pos), keys=path||[_hwKey(from),_hwKey(to)].filter((k,i,a)=>k&&a.indexOf(k)===i), on={};
+  keys.forEach(k=>{ on[k]=true; });
+  const hit=secs.filter(s=>s.d.length && (path?s.d.every(k=>on[k]):s.d.some(k=>on[k])));
+  const groups=_hwGroups(hit.filter(s=>!s.old)), older=_hwGroups(hit.filter(s=>s.old));
+  const n=id=>groups.find(g=>g.id===id).items.length, nOld=older.reduce((a,g)=>a+g.items.length,0);
+  const verdict=n("blocked")?"blocked":n("slow")?"slow":n("open")?"open":(nOld?"old":"none");
+  // Sections not placed on a district are named only when the route passes through their province.
+  const provs={}; keys.forEach(k=>{ const p=provOf&&provOf(k); if(p) provs[p]=true; });
+  const unplaced=secs.filter(s=>!s.d.length && (!provOf || provs[_HW_PROV[_hwKey(s.prov&&s.prov.en||s.prov)]]));
+  return {path, keys, groups, older, verdict, unplaced};
+}
+/* ROUTE CHECK: end of logic */
+
+/* Nepal time, as "27 Sept 2026, 14:00" / "२७ सेप्टेम्बर २०२६, १४:००". */
+const _HW_MON=["Jan","Feb","Mar","Apr","May","June","July","Aug","Sept","Oct","Nov","Dec"];
+function _hwWhen(v){
+  const ms=typeof v==="number"?v:Date.parse(v||""); if(!isFinite(ms)||ms<=0) return "";
+  const d=new Date(ms+(5*60+45)*60000), p=n=>String(n).padStart(2,"0"), hm=p(d.getUTCHours())+":"+p(d.getUTCMinutes());
+  if(LANG==="ne"){ const iso=_updIsoFromMs(ms); return _updDay(iso)+" "+toNepDigits(iso.slice(0,4))+", "+toNepDigits(hm); }
+  return d.getUTCDate()+" "+_HW_MON[d.getUTCMonth()]+" "+d.getUTCFullYear()+", "+hm;
+}
+function _hwDay(ms){
+  try{
+    if(LANG==="ne"){ const iso=_updIsoFromMs(ms); return _updDay(iso)+" "+toNepDigits(iso.slice(0,4)); }
+    return new Date(ms).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kathmandu"});
+  }catch(_){ return ""; }
+}
+function _hwSrcLine(s){
+  const w=_hwWhen(s.at), a=[];
+  if(s.src) a.push(t("hw.src").replace("{src}",s.src));
+  if(w) a.push(t("hw.checked").replace("{time}",w));
+  return a.join(" · ");
+}
+const _hwNum=n=>LANG==="ne"?toNepDigits(String(n)):String(n);
+/* The open/closed state of folded parts survives a refresh. */
+function _hwKeepOpen(root,html){
+  const open={}; root.querySelectorAll("details[open][data-k]").forEach(d=>{ open[d.getAttribute("data-k")]=true; });
+  root.innerHTML=html;
+  root.querySelectorAll("details[data-k]").forEach(d=>{ if(open[d.getAttribute("data-k")]) d.open=true; });
+}
+function _hwGroupsHtml(list,pre){
+  return _hwGroups(list).map(g=>{
+    const n=g.items.length; if(!n) return "";
+    const cards=`<div class="hwgrid">${g.items.map(_hwRouteCard).join("")}</div>`;
+    if(g.id==="open"){
+      const w=_hwWhen(Math.max.apply(null,g.items.map(s=>Date.parse(s.at)||0)));
+      return `<details class="hwsection hwgrp hwgrp--open" data-k="${pre}open"><summary class="hwgrp__sum">${esc(t("hw.g.open.n").replace("{n}",_hwNum(n)))}${w?` · ${esc(t("hw.checked").replace("{time}",w))}`:""}</summary>${cards}</details>`;
+    }
+    return `<section class="hwsection hwgrp hwgrp--${g.id}"><h3 class="hwsection__t">${esc(t("hw.g."+g.id))}<span class="hwsection__n mono">${_hwNum(n)}</span></h3>${cards}</section>`;
+  }).join("");
+}
+
+/* ---- Check my route ---- */
+let HW_RC={from:null, to:"c:kathmandu", when:""}, _hwRcIdx=null, _hwRcSig="", _hwRcT=0, _hwRcTick=0;
+function _hwDistricts(){
+  if(!_hwRcIdx && _geo && _geo.districts){ _hwRcIdx={}; (_geo.districts.features||[]).forEach(f=>{ _hwRcIdx[_hwKey(f.properties.n)]=f.properties; }); }
+  return _hwRcIdx||{};
+}
+const _hwPos=k=>{ const p=_hwDistricts()[k]; return p&&p.lp; };
+/* "From" starts on the district saved for the header district chip (DC_KEY, "nd.district"). Changing it here
+   does not change the saved district. */
+function _hwSaved(){ try{ return _hwKey(localStorage.getItem(DC_KEY)||""); }catch(_){ return ""; } }
+/* Headline words for the news match: the roads in travel.js that lie on this route, and the highways of its sections. */
+function _hwWords(rc,on){
+  const set={}, add=w=>{ w=String(w||"").replace(/\(.*?\)/g,"").trim(); if(w.length>2) set[w]=true; };
+  (window.NDTravel?NDTravel.ROUTES:[]).forEach(r=>{ if(r.d.every(k=>on[k])) r.k.forEach(add); });
+  rc.groups.concat(rc.older).forEach(g=>g.items.forEach(s=>add(s.rt.highway)));
+  return Object.keys(set);
+}
+function _hwWarnHtml(rc,now){
+  if(!window.NDTravel) return "";
+  const head=`<h3 class="asu__h">${esc(t("hw.rc.warn.h"))}</h3>`;
+  if(!LIVE_WARN && !LIVE_WARN_TRIED){
+    return head+`<p class="asu__note" aria-live="polite">${esc(t("hw.rc.wload"))}</p>`;
+  }
+  const T=NDTravel.T[LANG==="ne"?"ne":"en"], on={}; rc.keys.forEach(k=>{ on[k]=true; });
+  const c=NDTravel.check({d:rc.keys, k:_hwWords(rc,on)}, LIVE_WARN, {items:HW_NEWS}, HW_RC.when, now);
+  const sub=c.verdict==="unknown"?T.why.unknown : c.verdict==="wait"?(c.night?T.why.wait:T.why.waitDay) : c.verdict==="clear"?T.why.clear : (c.night?T.night:"");
+  let h=head+`<p class="trv__verdict trv__verdict--${c.verdict}">${esc(T.v[c.verdict])}</p>`+(sub?`<p class="asu__note">${esc(sub)}</p>`:"");
+  if(c.hits.length) h+=`<h4 class="asu__h">${esc(T.hitsH)}</h4><div class="asu__list">${c.hits.map(x=>
+    `<div class="asu__row"><span class="asu__name">${esc(LANG==="ne"?x.ne:x.name)}</span><span class="asu__st asu__st--${x.crit||x.road?"danger":"warning"}">${esc(T.kinds(x))}</span></div>`).join("")}</div>`;
+  if(c.roads.length) h+=`<h4 class="asu__h">${esc(T.roadsH)}</h4><ul class="asu__rules">${c.roads.slice(0,5).map(x=>
+    `<li>${esc([x.place||x.station,x.district].filter(Boolean).join(", ")+(x.reason?": "+x.reason:"")+(x.ts?" ("+_hwWhen(x.ts)+")":""))}</li>`).join("")}</ul>`;
+  if(c.news.length) h+=`<h4 class="asu__h">${esc(T.newsH)}</h4><ul class="asu__rules">${c.news.map(n=>
+    `<li><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.title)}</a> · ${esc((n.source||"")+", "+_hwWhen(n.ts))}</li>`).join("")}</ul>`;
+  if(c.at) h+=`<p class="asu__note trv__src">${esc(T.asof(_hwWhen(c.at),_hwNum(c.windowH))+" "+T.whole)}</p>`;
+  return h;
+}
+function _hwRcRow(s){
+  return `<li class="hwrc__row"><span class="hwbadge hwbadge--${s.st}"><span class="hwbadge__dot" aria-hidden="true"></span>${esc(t("hw.st."+s.st))}</span>
+    <div class="hwrc__b"><span class="hwrc__n">${esc(s.rt.name)}</span>${s.rt.highway?` <span class="hwcard__hw">${esc(s.rt.highway)}</span>`:""}
+      <p class="hwrc__r">${esc(TL(s.rt.reason))}</p><p class="hwrc__src">${esc(_hwSrcLine(s))}</p></div></li>`;
+}
+function renderRouteCheck(){
+  const root=$("#hwCheck"); if(!root) return;
+  // The district warnings load on every page (fetchDistrictWarnings); look again until they have answered,
+  // then once a minute, so the block follows them. Nothing is redrawn unless something changed.
+  if(!LIVE_WARN && !LIVE_WARN_TRIED && !_hwRcT) _hwRcT=setTimeout(()=>{ _hwRcT=0; renderRouteCheck(); },800);
+  if(!_hwRcTick) _hwRcTick=setInterval(()=>{ if(!document.hidden) renderRouteCheck(); },60000);
+  const D=_hwDistricts(), keys=Object.keys(D), now=Date.now();
+  const night=!!(window.NDTravel&&NDTravel.nightIn(now));
+  const sig=JSON.stringify([LANG,HW_RC,keys.length,HW_DATA&&HW_DATA.updated_at,HW_NEWS.length,LIVE_WARN&&LIVE_WARN.at,LIVE_WARN_TRIED,night,Math.floor(now/864e5)]);
+  if(sig===_hwRcSig && root.firstElementChild) return;
+  const head=`<div class="panel__h"><h2 id="hwrcH">${esc(t("hw.rc.h"))}</h2></div>`;
+  if(!HW_DATA || !keys.length){
+    root.innerHTML=`<section class="panel asu__panel hwrc" aria-labelledby="hwrcH">${head}<div class="panel__b"><p class="hwloading">${esc(t("hw.loading"))}</p></div></section>`;
+    return;
+  }
+  _hwRcSig=sig;
+  if(HW_RC.from===null){ const k=_hwSaved(); HW_RC.from=D[k]?k:""; }
+  if(!HW_RC.when) HW_RC.when=night?"tonight":"now";
+  const name=k=>{ const p=D[k]; return p?((LANG==="ne"&&p.ne)||p.n):k; };
+  const dists=keys.slice().sort((a,b)=>name(a).localeCompare(name(b),LANG));
+  const opt=(v,label,sel)=>`<option value="${esc(v)}"${sel?" selected":""}>${esc(label)}</option>`;
+  const towns=_HW_TOWNS.map(x=>{ const c=(typeof _CITIES!=="undefined"?_CITIES:[]).find(y=>y[0]===x[0]); return ["c:"+_hwKey(x[0]), (LANG==="ne"&&c)?c[1]:x[0]]; });
+  const radio=v=>`<label class="trv__when"><input type="radio" name="hwrcWhen" value="${v}"${HW_RC.when===v?" checked":""}> ${esc(t("hw.rc."+v))}</label>`;
+  const form=`<div class="hwrc__form">
+      <div class="hwrc__f"><label class="asu__h" for="hwrcFrom">${esc(t("hw.rc.from"))}</label>
+        <select id="hwrcFrom">${opt("",t("hw.rc.pick"),!HW_RC.from)}${dists.map(k=>opt(k,name(k),k===HW_RC.from)).join("")}</select></div>
+      <div class="hwrc__f"><label class="asu__h" for="hwrcTo">${esc(t("hw.rc.to"))}</label>
+        <select id="hwrcTo"><optgroup label="${esc(t("hw.rc.cities"))}">${towns.map(x=>opt(x[0],x[1],x[0]===HW_RC.to)).join("")}</optgroup><optgroup label="${esc(t("hw.rc.districts"))}">${dists.map(k=>opt(k,name(k),k===HW_RC.to)).join("")}</optgroup></select></div>
+    </div>
+    <fieldset class="trv__whenset"><legend class="asu__h">${esc(t("hw.rc.when"))}</legend>${radio("now")}${radio("tonight")}</fieldset>`;
+  let out="";
+  const to=_hwTownKey(HW_RC.to);
+  if(!HW_RC.from) out=`<p class="asu__note">${esc(t("hw.rc.nofrom"))}</p>`;
+  else {
+    const rc=_hwRouteCheck(_hwSections(HW_DATA,now),HW_RC.from,to,_hwPos,k=>(D[k]||{}).p), v=rc.verdict;
+    const way=rc.path?t("hw.rc.way").replace("{list}",rc.path.map(name).join(" → "))
+      : t("hw.rc.noway").replace("{from}",name(HW_RC.from)).replace("{to}",name(to));
+    const badge={blocked:"closed",slow:"oneway",open:"open"}[v];
+    out+=`<p class="hwrc__v">${badge?`<span class="hwbadge hwbadge--${badge}"><span class="hwbadge__dot" aria-hidden="true"></span>${esc(t("hw.g."+v))}</span> `:""}${esc(t("hw.rc.v."+v))}</p>`;
+    if(v!=="blocked") out+=`<p class="asu__note">${esc(t("hw.rc.call"))}</p>`;
+    out+=`<p><a class="btn btn--sm" href="tel:103">${esc(t("hw.stale.call"))}</a></p>`;
+    out+=`<p class="asu__note">${esc(way)}${rc.path&&rc.path.length>1?" "+esc(t("hw.rc.way.note")):""}${HW_RC.from===to?" "+esc(t("hw.rc.same")):""}</p>`;
+    rc.groups.forEach(g=>{
+      const n=g.items.length; if(!n) return;
+      const rows=`<ul class="hwrc__list">${g.items.map(_hwRcRow).join("")}</ul>`;
+      if(g.id==="open"){
+        const w=_hwWhen(Math.max.apply(null,g.items.map(s=>Date.parse(s.at)||0)));
+        out+=`<details class="hwrc__open" data-k="rc-open"><summary class="hwgrp__sum">${esc(t("hw.g.open.n").replace("{n}",_hwNum(n)))}${w?` · ${esc(t("hw.checked").replace("{time}",w))}`:""}</summary>${rows}</details>`;
+      } else out+=`<h3 class="asu__h">${esc(t("hw.g."+g.id))} <span class="mono">${_hwNum(n)}</span></h3>${rows}`;
+    });
+    const old=[].concat.apply([],rc.older.map(g=>g.items));
+    if(old.length) out+=`<details class="hwold hwrc__old" data-k="rc-old"><summary class="hwold__s">${esc(t("hw.older"))} <span class="mono">${_hwNum(old.length)}</span></summary><ul class="hwrc__list">${old.map(_hwRcRow).join("")}</ul></details>`;
+    if(rc.unplaced.length) out+=`<p class="asu__note">${esc(t("hw.rc.unplaced").replace("{n}",_hwNum(rc.unplaced.length)).replace("{list}",rc.unplaced.map(s=>s.rt.name).join(", ")))}</p>`;
+    out+=_hwWarnHtml(rc,now);
+  }
+  const f=document.activeElement, fid=f&&root.contains(f)?(f.id||(f.name==="hwrcWhen"?"when:"+f.value:"")):"";
+  _hwKeepOpen(root,`<section class="panel asu__panel hwrc" aria-labelledby="hwrcH">${head}<div class="panel__b">
+    <p class="asu__note">${esc(t("hw.rc.p"))}</p>${form}<div class="trv__out" aria-live="polite">${out}</div></div></section>`);
+  const re=()=>{ _hwRcSig=""; renderRouteCheck(); };
+  const from=$("#hwrcFrom"), toS=$("#hwrcTo");
+  if(from) from.addEventListener("change",()=>{ HW_RC.from=from.value; re(); });
+  if(toS) toS.addEventListener("change",()=>{ HW_RC.to=toS.value; re(); });
+  root.querySelectorAll('input[name="hwrcWhen"]').forEach(i=>i.addEventListener("change",()=>{ HW_RC.when=i.value; re(); }));
+  if(fid){ const n=fid.indexOf("when:")===0?root.querySelector('input[name="hwrcWhen"][value="'+fid.slice(5)+'"]'):document.getElementById(fid); if(n) n.focus(); }
+}
+
 function renderHighways(){
+  renderRouteCheck();
   const root=$("#hwRoot"); if(!root) return;
   if(!HW_DATA){ root.innerHTML=`<p class="hwloading">${esc(t("hw.loading"))}</p>`; return; }
-  const provs=HW_DATA.provinces||[];
-  // Flatten every route once, tagged with its province, so we can build a
-  // cross-province "critical" board and severity-sorted province sections.
-  const all=[];
-  provs.forEach(p=>(p.routes||[]).forEach(r=>{ all.push({rt:r, prov:TL(p.name), st:_hwClass(r.status)}); }));
+  const now=Date.now(), all=_hwSections(HW_DATA,now);
+  const fresh=all.filter(s=>!s.old), older=all.filter(s=>s.old);
   const nC=all.filter(x=>x.st==="closed").length;
   const nO=all.filter(x=>x.st==="oneway").length;
   const nCau=all.filter(x=>x.st==="caution").length;
@@ -6561,44 +6913,11 @@ function renderHighways(){
   /* ---- national overview / situation report ---- */
   const summary=HW_DATA.summary?`<div class="hwsum"><span class="hwsum__eye">${esc(t("hw.summary"))}</span><p>${esc(TL(HW_DATA.summary))}</p>${HW_DATA.source?`<div class="hwsum__src">${esc(HW_DATA.source)}</div>`:""}</div>`:"";
 
-  /* ---- filter chips ---- */
-  const chip=(f,label,n,cls)=>`<button class="hwchip${cls?" hwchip--"+cls:""}${HW_FILTER===f?" is-on":""}" data-hwf="${f}"><span class="hwchip__l">${esc(label)}</span>${n!=null?`<span class="hwchip__n mono">${n}</span>`:""}</button>`;
-  const chips=`<div class="hwchips" role="group" aria-label="Filter by status">
-    ${chip("all",t("hw.all"),total,"")}
-    ${chip("closed",t("hw.count.closed"),nC,"closed")}
-    ${chip("oneway",t("hw.count.oneway"),nO,"oneway")}
-    ${chip("caution",t("hw.st.caution"),nCau,"caution")}
-    ${chip("open",t("hw.st.open"),nOpen,"open")}
-  </div>`;
-
-  const show=st=>HW_FILTER==="all"||HW_FILTER===st;
   if(!_geo&&!_geoP) _loadGeo().then(()=>{ if($("#hwRoot")) renderHighways(); });
 
-  /* ---- critical board: closed + one-way, cross-province, worst first ---- */
-  let critical="";
-  const crit=all.filter(x=>(x.st==="closed"||x.st==="oneway") && show(x.st))
-                .sort((a,b)=>_hwSevRank(a.st)-_hwSevRank(b.st));
-  if(crit.length){
-    critical=`<section class="hwsection hwsection--crit">
-      <div class="hwsection__h"><h3 class="hwsection__t">${esc(t("hw.critical"))}<span class="hwsection__n mono">${crit.length}</span></h3><span class="hwsection__sub">${esc(t("hw.critical.sub"))}</span></div>
-      <div class="hwgrid hwgrid--crit">${crit.map(x=>_hwRouteCard(x.rt,x.prov)).join("")}</div>
-    </section>`;
-  } else if(HW_FILTER==="all"){
-    critical=`<div class="hwallclear"><span class="hwallclear__ic" aria-hidden="true">✓</span>${esc(t("hw.allclear"))}</div>`;
-  }
-
-  /* ---- province sections: caution + open, grouped, severity-sorted ---- */
-  let sections="";
-  if(HW_FILTER==="all"||HW_FILTER==="caution"||HW_FILTER==="open"){
-    sections=provs.map(p=>{
-      const cards=(p.routes||[])
-        .filter(r=>{ const s=_hwClass(r.status); return (s==="caution"||s==="open") && show(s); })
-        .sort((a,b)=>_hwSevRank(_hwClass(a.status))-_hwSevRank(_hwClass(b.status)));
-      if(!cards.length) return "";
-      return `<section class="hwprov"><h3 class="hwprov__h">${esc(TL(p.name))}<span class="hwprov__n mono">${cards.length} ${esc(t("hw.route"))}</span></h3><div class="hwgrid">${cards.map(r=>_hwRouteCard(r)).join("")}</div></section>`;
-    }).filter(Boolean).join("");
-    if(sections) sections=`<div class="hwsection__h hwsection__h--prov"><h3 class="hwsection__t">${esc(t("hw.other"))}</h3></div>`+sections;
-  }
+  /* ---- every section, grouped worst first: blocked, one-way or slow, open (folded) ---- */
+  const list=`<h2 class="hwlist__h">${esc(t("hw.list.h"))}</h2><div class="hwboard">`+
+    (fresh.length?_hwGroupsHtml(fresh,""):`<p class="hwnofresh">${esc(t("hw.nofresh"))}</p>`)+`</div>`;
 
   /* ---- live wire bulletins ---- */
   let live="";
@@ -6610,7 +6929,9 @@ function renderHighways(){
     live=`<div class="hwlive"><div class="hwlive__h"><span class="hwsum__eye">${esc(t("hw.live"))}</span><span class="hwlive__src mono">${esc(t("hw.livesrc"))}</span></div>${items}</div>`;
   }
 
-  const precau=`<div class="hwprecau"><h3 class="hwprecau__h">${esc(t("hw.precau"))}</h3><ul><li>${esc(t("hw.precau1"))}</li><li>${esc(t("hw.precau2"))}</li><li>${esc(t("hw.precau3"))}</li><li>${esc(t("hw.precau4"))}</li></ul></div>`;
+  /* ---- before you travel: general advice only (landslide signs as on prepare.html, from IFRC) ---- */
+  const before=`<div class="hwprecau hwbt"><h3 class="hwprecau__h">${esc(t("hw.bt.h"))}</h3><ul>${[1,2,3,4,5].map(i=>`<li>${esc(t("hw.bt."+i))}</li>`).join("")}</ul>
+    <p class="hwbt__more"><a href="prepare.html#landslide">${esc(t("hw.bt.more"))}</a></p></div>`;
   const legend=`<p class="hwlegendnote">${esc(t("hw.legend"))}</p>`;
 
   // Rain advisory — surfaces the live DHM heavy-rain warning at the top of the
@@ -6624,24 +6945,26 @@ function renderHighways(){
       <a class="btn btn--sm" href="weather.html">${esc(t("rw.forecast"))}</a>
     </div>` : "";
 
-  const body=(critical||sections)?(critical+sections):`<p class="hwloading">${esc(t("hw.nolive"))}</p>`;
-  const board=hero+summary+chips+_hwMap(all)+`<div class="hwboard">${body}</div>`;
-  if(age && _hwIsOld(HW_DATA.updated_at,Date.now())){
-    const open=root.querySelector("details.hwold"), wasOpen=!!(open&&open.open);
-    root.innerHTML=rainAdv+live+`<details class="hwold"${wasOpen?" open":""}><summary class="hwold__s">${esc(t("hw.old.sum").replace("{date}",age.date).replace("{n}",toNepDigits(String(age.days))))}</summary>`+
-      _hwStale()+board+`</details>`+precau+legend;
-  } else root.innerHTML=_hwStale()+hero+rainAdv+summary+chips+_hwMap(all)+`<div class="hwboard">${body}</div>`+live+precau+legend;
+  /* A notice not confirmed for 7 days folds under "Older notices" with its date. When the whole table is that
+     old, its national picture (hero, overview, map) folds with it. */
+  const nat=hero+summary+_hwMap(all);
+  const tableOld=age && _hwIsOld(HW_DATA.updated_at,now);
+  let olderHtml="";
+  if(older.length){
+    const newest=Math.max.apply(null,older.map(s=>Date.parse(s.at)||0)), days=Math.floor((now-newest)/864e5);
+    olderHtml=`<details class="hwold" data-k="old"><summary class="hwold__s">${esc(t("hw.old.sum").replace("{date}",_hwDay(newest)).replace("{n}",toNepDigits(String(days))))}</summary>`+
+      (tableOld?_hwStale()+nat:"")+`<div class="hwboard">${_hwGroupsHtml(older,"old-")}</div></details>`;
+  }
+  _hwKeepOpen(root, rainAdv+(tableOld?"":_hwStale())+list+(tableOld?"":nat)+olderHtml+before+live+legend);
 
   const cap=$("#hwmCap"), pick=g=>{
     const x=all.find(y=>y.rt.name===g.getAttribute("data-hwm")); if(!x||!cap) return;
     root.querySelectorAll(".hwm__r.is-sel").forEach(e=>e.classList.remove("is-sel")); g.classList.add("is-sel");
-    cap.innerHTML=`<b>${esc(x.rt.name)}</b> · ${esc(t("hw.st."+x.st))} · ${esc(x.prov)}<br>${esc(TL(x.rt.reason))}`;
+    cap.innerHTML=`<b>${esc(x.rt.name)}</b> · ${esc(t("hw.st."+x.st))} · ${esc(TL(x.prov))}<br>${esc(TL(x.rt.reason))}`;
   };
   root.querySelectorAll(".hwm__r").forEach(g=>{ g.addEventListener("click",()=>pick(g)); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(g); } }); });
-  root.querySelectorAll("[data-hwf]").forEach(b=>b.addEventListener("click",()=>{ const f=b.getAttribute("data-hwf"); HW_FILTER=(HW_FILTER===f&&f!=="all")?"all":f; renderHighways(); }));
   const rf=$("#hwRefresh"); if(rf) rf.addEventListener("click",()=>{ rf.disabled=true; Promise.all([fetchHighways(),fetchHighwayNews()]).finally(()=>{ toast(LANG==="ne"?"राजमार्ग अवस्था अद्यावधिक भयो।":"Highway status refreshed.","crim"); }); });
 }
-
 
 if(document.readyState!=="loading") wire(); else document.addEventListener("DOMContentLoaded",wire);
 
