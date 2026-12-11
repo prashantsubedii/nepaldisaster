@@ -4287,3 +4287,38 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
 
 /* A past event's strip and page kicker are hidden a month after its last check (renderEvent). */
 .eas[hidden], [data-event-title][hidden]{ display: none !important; }
+
+/* =========================================================================
+   EMERGENCY TEST FIXES (Dec 2026). Call row on the first screen of home, the
+   "report someone missing" box, the call buttons on I'm safe, and road notices
+   older than a week folded under "Older notices".
+   ========================================================================= */
+.callbar{ padding: 12px 0 4px; }
+.callbar__h{ margin: 0 0 8px; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.callbar__list{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.callbar__btn{ display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 4px;
+  border: 1px solid var(--rule-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); text-decoration: none; text-align: center; }
+.callbar__btn b{ font-size: 1.125rem; font-weight: 700; line-height: 1.1; }
+.callbar__btn span{ font-size: 0.75rem; line-height: 1.2; color: var(--muted); }
+.callbar__btn--hot{ background: var(--crimson); border-color: var(--crimson); color: #fff; }
+.callbar__btn--hot span{ color: #fff; }
+.callbar__btn:focus-visible{ outline: 2px solid var(--crimson); outline-offset: 2px; }
+.callbar__lite{ margin: 8px 0 0; font-size: 0.875rem; }
+.callbar__lite a{ display: inline-block; min-height: 44px; line-height: 44px; color: var(--crimson-ink); }
+@media (max-width: 360px){ .callbar__list{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.mreport{ margin: 0 0 20px; }
+.mreport__list{ margin: 8px 0 12px; padding-left: 20px; }
+.mreport__list li{ margin: 4px 0; }
+.mreport__acts{ display: flex; flex-wrap: wrap; gap: 8px; }
+.mreport__trace{ margin: 12px 0 0; font-size: 0.875rem; color: var(--muted); }
+
+.safe__calls{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.safe__calls a{ min-height: 44px; }
+
+.hwold{ margin: 16px 0; border: 1px solid var(--rule-2); border-radius: 12px; background: var(--paper-2); }
+.hwold__s{ min-height: 44px; padding: 12px 16px; cursor: pointer; font-weight: 600; color: var(--ink); }
+.hwold[open] > .hwold__s{ border-bottom: 1px solid var(--rule); }
+.hwold > :not(summary){ margin-left: 12px; margin-right: 12px; }
+.mreport .panel__h h2{ font-size: 1.125rem; font-weight: 500; margin: 0; }
+.safe__help > p{ margin: 0; }

@@ -1,12 +1,23 @@
 /* AUGUST STYLE: the LIVE strip of headlines, the river map in the status card and the "Just in" card, fed by the
-   same stories and readings as the rest of the page. It moves nothing on the page. */
+   same stories and readings as the rest of the page. It moves nothing on the page, and shows neither the strip
+   nor the card while a warning is up. */
 (function(){
   const ne=()=>typeof LANG!=="undefined"&&LANG==="ne";
   const stories=()=>{ try{ return _mediaStories().filter(g=>g.title&&g.url); }catch(e){ return []; } };
   const outlet=g=>g.lead||(g.outlets&&g.outlets[0])||"";
   let sig="";
+  // While the status card shows a warning or a danger notice, the screen holds still: no moving headline strip and
+  // no "Just in" card over the page. Both come back once the warning is gone.
+  const warnUp=()=>!!document.querySelector("#nowRoot .now--danger, #nowRoot .now--warning");
+  function calm(){
+    if(!warnUp()) return false;
+    const bar=document.querySelector(".agt"); if(bar){ bar.remove(); sig=""; }
+    const card=document.querySelector(".agj"); if(card) card.remove();
+    return true;
+  }
 
   function strip(){
+    if(calm()) return;
     const list=stories().slice(0,10); if(!list.length) return;
     const s=list.map(g=>g.url).join("|")+ne(); if(s===sig) return; sig=s;
     let bar=document.querySelector(".agt");
@@ -35,13 +46,13 @@
 
   function watchCard(){
     const hero=document.getElementById("nowRoot"); if(!hero) return;
-    new MutationObserver(riverMap).observe(hero,{childList:true});
+    new MutationObserver(()=>{ riverMap(); calm(); }).observe(hero,{childList:true});
     [300,1500,4000,9000].forEach(ms=>setTimeout(riverMap,ms));
   }
 
   function justIn(){
     if(!document.getElementById("nowRoot") || sessionStorage.getItem("ag_justin")) return;
-    if(document.querySelector(".now--danger")) return;          // never cover a danger notice
+    if(calm()) return;                                          // never cover a warning or danger notice
     const g=stories()[0]; if(!g) return;
     // the top story card already shows this headline: don't repeat it in a card over the page
     const top=document.querySelector(".tstory__t");
