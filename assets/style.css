@@ -4484,10 +4484,10 @@ main > .keep{ padding: 28px 0 36px; border-top: 1px solid var(--line); margin-to
 @media (min-width: 760px){ .ppl__grid{ grid-template-columns: 1fr 1fr; } }
 .ppl__card.mreport{ margin: 0; }
 .ppl__card .panel__b > p:first-child{ margin-top: 0; }
-.ppl__sts{ list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
-.ppl__sts li{ display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-sm);
-  background: var(--paper); color: var(--ink); }
-.ppl__sts .ppl__st--help{ border-color: var(--crimson); }
+/* the three messages are listed, not drawn as boxes, so nobody takes them for buttons */
+.ppl__sts{ margin: 8px 0 0; padding-left: 1.25em; list-style: disc; }
+.ppl__sts li{ margin: 4px 0; color: var(--ink); }
+.ppl__sts .ppl__st--help{ font-weight: 600; }
 .ppl__acts{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .ppl__links{ list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .ppl__hint + .ppl__links{ margin-top: 10px; }
