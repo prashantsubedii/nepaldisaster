@@ -15,9 +15,5 @@
   shows a warning or a danger notice. tools/test_readable.js checks the text sizes, the contrast of the grey
   text and card edges in both themes, the device-following default, the still strip and the phone switch.
 
-New icon. The red shield with an exclamation mark is replaced by "ND" in white on the site's red, the idea from
-the logo sheet, drawn again as one simple shape with no font: the header and footer mark, the browser tab icon
-and the home-screen and sharing icons. The big sizes (96px and up) add two short signal lines; the tab-size icons
-leave them out so the letters stay sharp. The icon links carry ?v=20261211 so browsers fetch the new one. The
-web app manifest's icon paths and start page were relative to /favicon/ and pointed at /favicon/favicon/...;
+The web app manifest's icon paths and start page were relative to /favicon/ and so pointed at /favicon/favicon/...;
 they now start with / so phones that add the site to the home screen find the icons and open the home page.
