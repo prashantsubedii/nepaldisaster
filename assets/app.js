@@ -2631,6 +2631,9 @@ function renderHome(){
       ${S.manual?`<a class="btn btn--primary" href="flood-details.html">${esc(t("home.cta.report"))}</a>`:""}
       <a class="btn ${S.manual?"":"btn--primary"}" href="alerts.html">${esc(t("home.cta.map"))}</a>
       <a class="btn" href="nepal-emergency-numbers.html" data-open-call>${esc(t("home.cta.help"))}</a></div>`;
+  } else if(S.level==="calm"){
+    // Calm: no "Emergency numbers" button here. The red Call button in the header is on every page.
+    acts=`<div class="now__cta"><a class="btn" href="alerts.html">${esc(t("home.cta.map"))}</a></div>`;
   } else if(S.level!=="loading"){
     acts=`<div class="now__cta"><a class="btn" href="alerts.html">${esc(t("home.cta.map"))}</a><a class="btn" href="nepal-emergency-numbers.html" data-open-call>${esc(t("home.cta.help"))}</a></div>`;
   }
@@ -3038,7 +3041,9 @@ function renderDistrictCard(){
   const sel=$("#dcSel"); if(sel && sel.value!==_dcName) sel.value=_dcName;
   const body=$("#dcBody"); if(!body) return;
   const f=_dcFind(_dcName);
-  if(!f){ body.innerHTML=`<p class="dcard__intro">${esc(t("dc.intro"))}</p>`; return; }
+  // Before a district is chosen, the label above the picker says what choosing one gives you
+  const lab=root.querySelector(".dcard__lab"); if(lab) lab.textContent=t(f?"dc.pick":"dc.intro");
+  if(!f){ body.innerHTML=""; return; }
   body.innerHTML=_dcBody(f,_dcData(f));
   if(!_dcJumped && location.hash==="#relay"){ const r=document.getElementById("relay"); if(r){ _dcJumped=true; setTimeout(()=>r.scrollIntoView({block:"start"}),60); } }
 }
