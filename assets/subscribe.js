@@ -34,7 +34,7 @@
       needPick: 'Choose at least one district or river station first.',
       working: 'Working…', failed: 'That did not work. Check your connection and try again.',
       tgH: 'Telegram', tgP: 'Open the bot and press Start. You can also type /district Sindhuli or /river 123 there. Send /stop to end.',
-      tgFollow: function (n) { return 'Follow ' + n + ' in Telegram'; }, tgNotReady: 'The Telegram bot is not switched on yet.',
+      tgFollow: function (n) { return 'Follow ' + n + ' in Telegram'; },
       w1: 'A message only when an official warning or danger level is crossed for a place you follow: DHM river and rain stations, published through the BIPAD Portal (NDRRMA).',
       w2: 'No "all clear" is ever sent. No message does not mean it is safe.',
       w3: 'At most one message every few minutes and 10 a day.',
@@ -62,7 +62,7 @@
       needPick: 'पहिले कम्तीमा एउटा जिल्ला वा नदी केन्द्र छान्नुहोस्।',
       working: 'हुँदैछ…', failed: 'भएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।',
       tgH: 'टेलिग्राम', tgP: 'बट खोलेर Start थिच्नुहोस्। त्यहाँ /district Sindhuli वा /river 123 पनि लेख्न सक्नुहुन्छ। बन्द गर्न /stop पठाउनुहोस्।',
-      tgFollow: function (n) { return n + ' टेलिग्राममा पछ्याउनुहोस्'; }, tgNotReady: 'टेलिग्राम बट अहिलेसम्म सुरु गरिएको छैन।',
+      tgFollow: function (n) { return n + ' टेलिग्राममा पछ्याउनुहोस्'; },
       w1: 'तपाईंले पछ्याएको ठाउँमा आधिकारिक चेतावनी वा खतराको तह पार भएमा मात्र सन्देश आउँछ: जल तथा मौसम विज्ञान विभागका नदी र वर्षा केन्द्र, बिपद पोर्टल (राष्ट्रिय विपद् जोखिम न्यूनीकरण तथा व्यवस्थापन प्राधिकरण) मार्फत।',
       w2: '"सबै ठीक छ" भन्ने सन्देश कहिल्यै पठाइँदैन। सन्देश नआउनुको अर्थ सुरक्षित छ भन्ने होइन।',
       w3: 'केही मिनेटमा बढीमा एक र दिनमा बढीमा १० सन्देश।',
@@ -238,9 +238,11 @@
     }
     if (pushMsg) pushBody.push(el('p', { class: 'asu__msg' + (pushMsgKind ? ' asu__msg--' + pushMsgKind : ''), role: 'status', text: pushMsg }));
 
-    var tgBody = [el('p', { class: 'asu__note', text: t('tgP') })];
-    if (!cfg.telegram) tgBody.push(el('p', { class: 'asu__note', text: t('tgNotReady') }));
-    else {
+    // Telegram shows only once the bot is switched on; until then the page
+    // offers just the one way that works.
+    var tgBody = [];
+    if (cfg.telegram) {
+      tgBody.push(el('h3', { class: 'asu__h', text: t('tgH') }), el('p', { class: 'asu__note', text: t('tgP') }));
       var base = 'https://t.me/' + encodeURIComponent(cfg.telegram.bot);
       var links = chosen.length ? chosen.map(function (tp) {
         return el('a', { class: 'asu__tg', href: base + '?start=' + L + '_' + tp.replace(':', '_'), target: '_blank', rel: 'noopener', text: t('tgFollow')(nameOf(tp)) + ' ↗' });
@@ -250,7 +252,7 @@
 
     root.appendChild(el('section', { class: 'panel asu__panel' }, [
       el('div', { class: 'panel__h' }, [el('h2', { text: t('how') })]),
-      el('div', { class: 'panel__b' }, [el('h3', { class: 'asu__h', text: t('pushH') })].concat(pushBody, [el('h3', { class: 'asu__h', text: t('tgH') })], tgBody))
+      el('div', { class: 'panel__b' }, [el('h3', { class: 'asu__h', text: t('pushH') })].concat(pushBody, tgBody))
     ]));
 
     // 3. What we send
