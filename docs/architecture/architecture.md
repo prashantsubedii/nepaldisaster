@@ -59,7 +59,7 @@ Top quality goals, in order:
 |---|---|---|
 | Pages | `*.html` | One page per topic, each with a crawler-readable headline |
 | Header and navigation | markup in every `*.html`; `wireMore()` in `assets/app.js` | One bar, phone tab bar, More panel ([ADR-0007](decisions/0007-one-bar-navigation-and-phone-tab-bar.md)) |
-| Official notices | `lib/updates.js` (served as `/api/news?feed=updates`), `assets/updates_en.json`, `renderUpdates()` in `assets/app.js` | Latest official update card ([ADR-0008](decisions/0008-official-notices-and-reviewed-english.md)) |
+| Official notices | `lib/updates.js` (served as `/api/news?feed=updates`), `assets/updates_en.json`, `renderUpdates()` in `assets/app.js` | "From the government" section on the home page ([ADR-0008](decisions/0008-official-notices-and-reviewed-english.md)) |
 | Front-end script | `assets/app.js` | Rendering, translations (`I18N`), map, live refresh, analytics beacon |
 | Charts | `assets/chart.js` | River and rain station charts |
 | Warning normaliser | `assets/warn-normalize.js` | One parser for warnings, shared by server and browser |
