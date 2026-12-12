@@ -4,6 +4,8 @@ Alert sign-up (`/get-alerts`, ADR-0011) is built but switched off until these ke
 for the project owner. Never commit a key; put each one in Vercel → Project → Settings → Environment
 Variables (Production and Preview), then redeploy.
 
+How the alerts behave once they're on (levels, timing, limits) is in [../how-alerts-work.md](../how-alerts-work.md).
+
 ## 1. Storage
 
 Alerts use the Upstash Redis store the site already has (`KV_REST_API_URL`, `KV_REST_API_TOKEN`).
