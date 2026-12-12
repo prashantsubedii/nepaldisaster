@@ -2549,13 +2549,13 @@ function _homeMode(level){ return (level==="warning"||level==="danger") ? "alert
 /* The order of the home sections around the status card, for each layout. "keep" (Keep going, written by
    tools/frame.js) is always last and is not listed. */
 const HOME_SECTIONS = {
-  callbar: ".home > .callbar", upd: "#updRoot", season: "#seasonRoot", district: "#district",
-  tiles: ".home > .tiles", help: ".home > .hmap--help", find: ".home > .find", more: ".home > .hacc",
+  lite: ".home > .homelite", upd: "#updRoot", season: "#seasonRoot", district: "#district",
+  tiles: ".home > .tiles", find: ".home > .find", more: ".home > .hacc",
 };
 function _homeOrder(mode){
   return mode==="alert"
-    ? { before: [], after: ["callbar","district","help","upd","season","tiles","find","more"] }
-    : { before: ["callbar"], after: ["upd","season","district","tiles","help","find","more"] };
+    ? { before: [], after: ["lite","district","upd","season","tiles","find","more"] }
+    : { before: ["lite"], after: ["upd","season","district","tiles","find","more"] };
 }
 function _homeSib(el,dir){ let n=el[dir]; while(n && n.tagName==="SCRIPT") n=n[dir]; return n; }
 function _applyHomeMode(level){
@@ -2615,9 +2615,9 @@ function renderHome(){
     acts=`<div class="now__cta">
       ${S.manual?`<a class="btn btn--primary" href="flood-details.html">${esc(t("home.cta.report"))}</a>`:""}
       <a class="btn ${S.manual?"":"btn--primary"}" href="alerts.html">${esc(t("home.cta.map"))}</a>
-      <a class="btn" href="#helplines">${esc(t("home.cta.help"))}</a></div>`;
+      <a class="btn" href="nepal-emergency-numbers.html" data-open-call>${esc(t("home.cta.help"))}</a></div>`;
   } else if(S.level!=="loading"){
-    acts=`<div class="now__cta"><a class="btn" href="alerts.html">${esc(t("home.cta.map"))}</a><a class="btn" href="#helplines">${esc(t("home.cta.help"))}</a></div>`;
+    acts=`<div class="now__cta"><a class="btn" href="alerts.html">${esc(t("home.cta.map"))}</a><a class="btn" href="nepal-emergency-numbers.html" data-open-call>${esc(t("home.cta.help"))}</a></div>`;
   }
   const at=_homeAt();
   // assets/now.js may already show the answer from /now. Keep it until this script has readings of its own.
@@ -2752,13 +2752,7 @@ function _liteHref(lang,stored){
   return "/lite"+(q?"?"+q:"");
 }
 function _renderLiteLink(){ const a=$("#liteLink"); if(a) a.setAttribute("href",_liteHref(LANG,_dcStored())); }
-function _renderHomeHelp(){
-  _renderLiteLink();
-  const ul=$("#homeHelp"); if(!ul || ul.dataset.lang===LANG) return;
-  ul.dataset.lang=LANG;
-  ul.innerHTML=HELPLINES.national.map(h=>`<li><a class="hhelp__row" href="tel:${esc(h.tel)}">
-      <span class="hhelp__name">${esc(TL(h.name))}</span><span class="hhelp__tel mono">${esc(toNepDigits(h.tel))}</span></a></li>`).join("");
-}
+function _renderHomeHelp(){ _renderLiteLink(); }
 Object.assign(I18N.en,{
   "home.eye":"Nepal right now","ws.h":"Active warnings","ws.lvl.danger":"Danger","ws.lvl.warn":"Warning","ws.mark.w":"warning","ws.mark.d":"danger",
   "ws.lapse":"Reading ends {t} unless renewed","ws.lapsed":"Not renewed since {t}",
@@ -3766,7 +3760,7 @@ function renderRainWarn(){
         <p class="rwarn__lead">${esc(TL(W.brief||W.lead))}</p>
         <div class="rwarn__cta">
           <a class="btn btn--primary btn--sm" href="flood-details.html">${esc(t("rw.details"))}</a>
-          <a class="btn btn--sm" href="#helplines">${esc(t("hero.help"))}</a>
+          <a class="btn btn--sm" href="nepal-emergency-numbers.html" data-open-call>${esc(t("hero.help"))}</a>
           <a class="btn btn--sm" href="alerts.html">${esc(t("rw.map"))}</a>
         </div>
       </div>
@@ -4196,6 +4190,14 @@ function wireHxCall(){
   // the call list and the More menu never sit open on top of each other
   d.addEventListener("toggle",()=>{ if(d.open){ const m=$("#hxMore"); if(m&&!m.hidden){ m.hidden=true; $$("[data-more]").forEach(b=>b.setAttribute("aria-expanded","false")); } } });
   $$("[data-more]").forEach(b=>b.addEventListener("click",()=>{ d.open=false; }));
+  // "Emergency numbers" buttons in the page open this list instead of repeating the numbers; without the
+  // header (or before this script runs) they go to the emergency numbers page.
+  document.addEventListener("click",e=>{
+    const a=e.target.closest("[data-open-call]"); if(!a) return;
+    e.preventDefault(); e.stopPropagation();
+    d.open=true; const s=d.querySelector("summary"); if(s) s.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
 }
 function wireMore(){
   const panel=$("#hxMore"); if(!panel) return;

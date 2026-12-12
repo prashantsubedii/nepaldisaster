@@ -38,8 +38,8 @@ function makeDom(order) {
     els[id] = el; main.children.push(el);
   }
   const SEL = {
-    'main.home': main, '#nowRoot': els.now, '.home > .callbar': els.callbar, '#updRoot': els.upd, '#seasonRoot': els.season,
-    '#district': els.district, '.home > .tiles': els.tiles, '.home > .hmap--help': els.help, '.home > .find': els.find,
+    'main.home': main, '#nowRoot': els.now, '.home > .homelite': els.lite, '#updRoot': els.upd, '#seasonRoot': els.season,
+    '#district': els.district, '.home > .tiles': els.tiles, '.home > .find': els.find,
     '.home > .hacc': els.more,
   };
   const document = { querySelector: s => SEL[s] || null, activeElement: null, body: {}, contains: () => true };
@@ -133,7 +133,7 @@ test('mode: warning and danger get the alert layout; calm, unknown and loading t
   for (const lv of ['calm', 'unknown', 'loading', undefined]) assert.strictEqual(A._homeMode(lv), 'calm', String(lv));
 });
 
-test('mode: each layout lists every section once; alert puts the call row, your district and helplines first', () => {
+test('mode: each layout lists every section once; alert puts the weak-signal link and your district first', () => {
   const all = Object.keys(A.HOME_SECTIONS).sort();
   for (const mode of ['alert', 'calm']) {
     const O = A._homeOrder(mode), ids = O.before.concat(O.after);
@@ -141,16 +141,16 @@ test('mode: each layout lists every section once; alert puts the call row, your 
   }
   const a = A._homeOrder('alert');
   assert.deepStrictEqual(a.before, [], 'nothing above the status card');
-  assert.deepStrictEqual(a.after.slice(0, 3), ['callbar', 'district', 'help']);
-  for (const late of ['find', 'more']) assert.ok(a.after.indexOf(late) > a.after.indexOf('help'), late + ' after the helplines');
+  assert.deepStrictEqual(a.after.slice(0, 2), ['lite', 'district']);
+  for (const late of ['find', 'more']) assert.ok(a.after.indexOf(late) > a.after.indexOf('district'), late + ' after your district');
 });
 
 test('index.html: the written order is the calm layout, with the season card waiting (hidden) before your district', () => {
   const main = index.slice(index.indexOf('<main id="main" class="home">'), index.indexOf('</main>'));
   const at = {
-    callbar: main.indexOf('<nav class="callbar"'), now: main.indexOf('id="nowRoot"'), upd: main.indexOf('id="updRoot"'),
+    lite: main.indexOf('<p class="homelite"'), now: main.indexOf('id="nowRoot"'), upd: main.indexOf('id="updRoot"'),
     season: main.indexOf('<section class="season" id="seasonRoot" aria-labelledby="seasonH" hidden>'),
-    district: main.indexOf('id="district"'), tiles: main.indexOf('<section class="tiles"'), help: main.indexOf('class="hmap hmap--help"'),
+    district: main.indexOf('id="district"'), tiles: main.indexOf('<section class="tiles"'),
     find: main.indexOf('<section class="find"'), more: main.indexOf('<section class="hacc"'), keep: main.indexOf('<section class="keep"'),
   };
   for (const [k, v] of Object.entries(at)) assert.ok(v > 0, k + ' is in the page');
@@ -159,14 +159,14 @@ test('index.html: the written order is the calm layout, with the season card wai
 });
 
 test('_applyHomeMode: moves sections into the alert order and back, never moves the status card', () => {
-  const START = ['callbar', 'now', 'script', 'upd', 'season', 'district', 'tiles', 'help', 'find', 'more', 'keep'];
+  const START = ['lite', 'now', 'script', 'upd', 'season', 'district', 'tiles', 'find', 'more', 'keep'];
   const dom = makeDom(START), B = load(dom);
   B._applyHomeMode('loading');
   assert.deepStrictEqual(dom.ids(), START, 'calm: nothing moves');
   assert.ok(dom.cls.has('home--calm') && !dom.cls.has('home--alert'));
   B._applyHomeMode('danger');
   assert.deepStrictEqual(dom.ids().filter(x => x !== 'script'),
-    ['now', 'callbar', 'district', 'help', 'upd', 'season', 'tiles', 'find', 'more', 'keep']);
+    ['now', 'lite', 'district', 'upd', 'season', 'tiles', 'find', 'more', 'keep']);
   assert.ok(dom.cls.has('home--alert') && !dom.cls.has('home--calm'));
   assert.strictEqual(dom.els.now.moves, 0, 'the status card (a live region) stays put');
   assert.strictEqual(dom.els.keep.moves, 0, 'Keep going stays last');
