@@ -9,8 +9,19 @@
 (function () {
   var root = document.getElementById('nowRoot');
   if (!root || !window.fetch || !window.JSON) return;
-  var lang = 'en';
-  try { if (localStorage.getItem('nd_lang') === 'ne') lang = 'ne'; } catch (e) {}
+  // Same rule as pickLang() in assets/app.js: ?lang= in the address, then the saved choice, then the
+  // first Nepali or English entry in the phone's language list, then English.
+  var lang = 'en', stored = null, langs = [], q = null, i, v;
+  try { q = /(?:^|[?&])lang=(ne|en)(?:&|$)/.exec(location.search || ''); } catch (e) {}
+  try { stored = localStorage.getItem('nd_lang'); } catch (e) {}
+  try { langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language]; } catch (e) {}
+  if (q) lang = q[1];
+  else if (stored === 'ne' || stored === 'en') lang = stored;
+  else for (i = 0; i < langs.length; i++) {
+    v = String(langs[i] || '').toLowerCase();
+    if (/^ne(-|$)/.test(v)) { lang = 'ne'; break; }
+    if (/^en(-|$)/.test(v)) break;
+  }
   var DIG = '०१२३४५६७८९';
   var n = function (s) { return lang === 'ne' ? String(s).replace(/[0-9]/g, function (x) { return DIG[x]; }) : String(s); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
