@@ -54,7 +54,7 @@ function applyTheme(){
   document.documentElement.setAttribute("data-theme", cur);
   // Keep the browser UI (address bar, form controls) in step.
   const meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute("content", cur==="dark" ? "#161B23" : "#FFFFFF");
+  if(meta) meta.setAttribute("content", cur==="dark" ? "#1C2027" : "#FFFFFF");
   updateThemeBtn();
 }
 function toggleTheme(){
@@ -1839,7 +1839,7 @@ function _loadGeo(){
 }
 function _baseColors(){
   const d=_isDark();
-  return { mask:d?"#0E1218":"#F4F5F7", maskOp:d?.78:.72, outline:d?"#ECEFF3":"#0E1218", prov:d?"#9AA0A6":"#5F6874", dist:d?"#5A626C":"#AEB4BC" };
+  return { mask:d?"#14171C":"#F4F5F7", maskOp:d?.78:.72, outline:d?"#ECEFF3":"#0E1218", prov:d?"#9AA0A6":"#5F6874", dist:d?"#5A626C":"#AEB4BC" };
 }
 function _drawBase(){
   if(!_map || !_geo) return;
