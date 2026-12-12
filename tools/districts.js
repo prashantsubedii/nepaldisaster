@@ -7,7 +7,6 @@
 //   - names (English and Nepali), provinces, shapes:  assets/geo/nepal-map.json
 //   - neighbouring districts: worked out here from the shapes (districts that share a border)
 //   - main roads: assets/highways.json, the routes whose name, highway or contact names the district
-//   - helplines: HELPLINES and the district card's wording in assets/app.js (no other number is ever written)
 //   - every word, English and Nepali: the dictionary in assets/app.js
 // The live part (status now, rivers watched, downstream districts) is drawn in the browser by assets/app.js
 // from the feeds every page already reads; nothing here needs a server function.
@@ -47,11 +46,8 @@ function constant(name, open, close) {
   const ctx = {}; vm.createContext(ctx);
   return vm.runInContext('(' + app.slice(o, b) + ')', ctx);
 }
-const HELPLINES = constant('HELPLINES', '{', '};');
 const HISTORY = constant('HISTORY', '[', '];');
 const DC_PROV = constant('DC_PROV', '{', '};');
-const DC_CALL = constant('DC_CALL', '[', '];');
-const DC_VALLEY = new Set(constant('DC_VALLEY', '[', ']'));
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
@@ -162,25 +158,6 @@ function page(f) {
     '  <p class="dp__more"><a href="/lite?d=' + liteKey(en) + '">' + i18n('span', 'hx.lite') + ' · ' + i18n('span', 'hx.lite.s') + ' →</a></p>\n' +
     '</div></section>');
 
-  // 3. who to call: the district card's numbers, in its order and words (1234 goes to this district's operation centre)
-  const valley = DC_VALLEY.has(liteKey(en));
-  const calls = DC_CALL.map(tel => {
-    let nm, desc;
-    if (tel === '1234') {
-      const d = str(valley ? 'dc.call.1234.v' : 'dc.call.1234.d');
-      nm = i18n('span', 'dc.call.1234', 'class="dccall__n"');
-      desc = bi('span', { en: fill(d.en, { d: en }), ne: fill(d.ne, { d: ne }) }, 'class="dccall__d"');
-    } else {
-      const h = HELPLINES.national.find(x => x.tel === tel);
-      if (!h) throw new Error('no helpline ' + tel + ' in HELPLINES');
-      nm = bi('span', h.name, 'class="dccall__n"'); desc = bi('span', h.desc, 'class="dccall__d"');
-    }
-    return '<li><a class="dccall" href="tel:' + tel + '"><span class="dccall__t">' + nm + desc + '</span><span class="dccall__tel mono" data-num="' + tel + '">' + tel + '</span></a></li>';
-  }).join('');
-  parts.push('<section class="dp__sec" id="call" aria-labelledby="dpCallH"><div class="wrap">\n' +
-    '  ' + i18n('h2', 'dc.s.call', 'class="dp__h2" id="dpCallH"') + '\n' +
-    '  <ul class="dccalls dp__calls">' + calls + '</ul>\n' +
-    '</div></section>');
 
   // 4. main roads: only where the Roads page lists a route that names the district
   if (rd.length) {
@@ -222,7 +199,7 @@ function page(f) {
   const ogtitle = en + ' district (' + ne + '): floods, landslides and alerts';
   const what = ['Live river and rain warnings', 'the rivers watched upstream'].concat(rd.length ? ['main roads'] : [], ev.length ? ['past disasters'] : []);
   const desc = 'Is ' + en + ' district (' + ne + ', ' + provWords.en + ') OK right now? ' +
-    what.join(', ') + ' and who to call in ' + en + ', in English and Nepali.';
+    what.slice(0, -1).join(', ') + ' and ' + what[what.length - 1] + ' for ' + en + ', in English and Nepali.';
   const ld = {
     '@context': 'https://schema.org', '@graph': [
       { '@type': 'WebPage', '@id': url + '#webpage', url, name: en + ' district: floods, landslides and alerts', description: desc,

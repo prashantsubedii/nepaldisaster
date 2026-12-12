@@ -3608,7 +3608,7 @@ html[lang="ne"] .upd__h, .upd [lang="ne"]{ font-family: var(--f-np); }
 
 /* =========================================================================
    District action card (home page, 4 Dec 2026)
-   One card for one district: status, what is coming, what to do, where to go, who to call.
+   One card for one district: status, what is coming, what to do, where to go.
    Built like .upd: one surface, rows divided by 1px rules, status as a shape plus a word. Tokens only.
    ========================================================================= */
 .dcard{ padding: 0 0 8px; scroll-margin-top: 72px; }
@@ -3616,7 +3616,7 @@ html[lang="ne"] .upd__h, .upd [lang="ne"]{ font-family: var(--f-np); }
 .dcard__lab{ font-size: 0.875rem; font-weight: 500; color: var(--ink-2); }
 .dcard__ctl{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .dcard__sel{ flex: 1 1 240px; min-width: 0; max-width: 360px; height: 44px; padding: 0 12px; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper-2); border: 1px solid var(--rule-2); border-radius: var(--r); }
-.dcard__sel:focus-visible, .dcard__gps:focus-visible, .dccall:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.dcard__sel:focus-visible, .dcard__gps:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 .dcard__gps{ min-height: 44px; }
 .dcard__priv{ margin: 0; max-width: 62ch; font-size: 0.875rem; color: var(--muted); line-height: 1.5; }
 .dcard__msg{ margin: 0; font-size: 0.875rem; color: var(--ink-2); }
@@ -3643,7 +3643,7 @@ html[lang="ne"] .upd__h, .upd [lang="ne"]{ font-family: var(--f-np); }
 .dcm{ display: block; width: 100%; height: auto; max-height: 200px; }
 .dcm__n{ fill: none; stroke: var(--rule-2); stroke-width: .8; stroke-linejoin: round; }
 .dcm__d{ fill: var(--paper-3); stroke: var(--ink-2); stroke-width: 1.2; stroke-linejoin: round; }
-.dcrows, .dcfacts, .dccalls{ list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.dcrows, .dcfacts{ list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .dcrow{ padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .dcrow__top{ display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .dcrow__n{ min-width: 0; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
@@ -3655,12 +3655,6 @@ html[lang="ne"] .upd__h, .upd [lang="ne"]{ font-family: var(--f-np); }
 .dcfact__v{ color: var(--ink); overflow-wrap: anywhere; }
 .dcdo{ margin: 0; padding: 0 0 0 20px; color: var(--ink); line-height: 1.6; }
 .dcdo li + li{ margin-top: 8px; }
-.dccall{ display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 10px 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
-.dccall:hover .dccall__n{ text-decoration: underline; text-underline-offset: 3px; }
-.dccall__t{ display: flex; flex-direction: column; min-width: 0; }
-.dccall__n{ font-weight: 500; }
-.dccall__d{ font-size: 0.875rem; color: var(--muted); }
-.dccall__tel{ font-family: var(--b-head); font-size: 1.25rem; font-weight: 500; white-space: nowrap; }
 .dcard__links{ display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .dcard__foot{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 0.875rem; font-weight: 500; }
 html[lang="ne"] .dcard, html[lang="ne"] .dcard__h, html[lang="ne"] .dctag{ font-family: var(--f-np); }
@@ -4589,7 +4583,7 @@ html[lang="ne"] .ev__do li{ line-height: 1.65; }
    One page per district (district/<name>, written by tools/districts.js) and the list of all 77
    (districts.html). From the top: the district's name with its Nepali name, province and outline; the status
    now and the rivers watched (drawn by app.js with the district card's own pieces, .dcard__* and .dcrow);
-   who to call (the card's .dccall rows); main roads and past events where the site has them; people from the
+   main roads and past events where the site has them; people from the
    district; then Keep going. Phone first: laid out for 360 to 500 px, widens from 700 px. Tokens only.
    ========================================================================= */
 main > section.dp__head{ padding: 16px 0 18px; background: var(--paper-3); border-bottom: 1px solid var(--rule); }
