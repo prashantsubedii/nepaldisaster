@@ -6,11 +6,13 @@
    dark setting unless it shows a warning or a danger notice. Page titles keep their bold capitals. */
 :root{ --ag-ink:#0b0e14; --ag-ink-2:#151a23; --ag-red:#c8102e; --ag-line:rgba(255,255,255,.14); --ag-soft:rgba(255,255,255,.80); --ag-head:"Anek Latin","Anek Devanagari",system-ui,sans-serif; }
 
-/* 1. LIVE strip: the latest headlines in one still row. It never moves by itself; on a narrow screen the reader
-      swipes (or scrolls) it sideways, and each headline is a link. */
+/* 1. LIVE strip: the latest headlines in one row that glides slowly to the left (assets/august.js moves its scroll
+      position; no animation here). It stops under the pointer or a finger and for a reader who asked for less
+      motion, can be swiped sideways, and each headline is a link. No scroll bar under it. */
 .agt{ display:flex; align-items:stretch; background:var(--ag-ink); color:var(--ag-soft); font:500 .875rem/1.3 var(--b-text, system-ui, sans-serif); min-height:44px; overflow:hidden; }
 .agt__tag{ flex:none; display:flex; align-items:center; padding:0 14px; background:var(--ag-red); color:#fff; font-weight:700; }
-.agt__v{ flex:1; min-width:0; overflow-x:auto; overflow-y:hidden; display:flex; align-items:center; scrollbar-width:thin; -webkit-overflow-scrolling:touch; }
+.agt__v{ flex:1; min-width:0; overflow-x:auto; overflow-y:hidden; display:flex; align-items:center; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.agt__v::-webkit-scrollbar{ display:none; }
 .agt__run{ display:flex; flex:none; width:max-content; white-space:nowrap; }
 .agt__run a{ flex:none; display:flex; align-items:center; min-height:44px; color:inherit; text-decoration:none; padding:0 18px; }
 .agt__run a + a{ border-left:1px solid var(--ag-line); }
