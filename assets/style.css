@@ -3264,6 +3264,9 @@ main > section{ padding: clamp(26px, 4vw, 46px) 0; }
 a.tile:hover{ border-color: var(--rule-2); }
 a.tile:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 .tile__l{ font-weight: 500; color: var(--ink-2); }
+/* The status card at the top already draws every river station with its counts, so the River levels tile would
+   say the same thing a second time. It hides while that map is on the page and comes back if the map is missing. */
+body:has(#nowRoot .agm) #homeTiles [data-k="riv"]{ display: none; }
 .tile__v{ font-size: 2rem; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .tile__v small{ font-size: 0.875rem; font-weight: 500; color: var(--ink-2); }
 .tile__t{ font-size: 1rem; font-weight: 500; line-height: 1.4; }
