@@ -21,6 +21,9 @@ const TAB_OF = {
   'highway-updates.html': 'roads',
   'people.html': 'people', 'safe.html': 'people', 'missing.html': 'people', 'rescue.html': 'people', 'relief.html': 'people',
   'prepare.html': 'learn', 'history.html': 'learn', 'districts.html': 'learn',
+  // Topic pages for the four things people search for most (changes/seo-search-pages-v2.md).
+  'nepal-flood-warning.html': 'now',
+  'nepal-earthquake.html': 'learn', 'nepal-landslide.html': 'learn', 'nepal-emergency-numbers.html': 'learn',
   'about-developer.html': null,
 };
 // The 77 district pages (district/<name>.html, written by tools/districts.js) get the same frame, lit on Now:
@@ -75,6 +78,7 @@ const GROUPS = [
     P('weather.html', 'hx.weather.full', 'Weather and rain warning', 'nav.wx.fc.s', '5-day forecast · DHM warning · live wind'),
     P('get-alerts.html', 'hx.getal', 'Get warnings', 'hx.getal.s', 'Sign up for warnings for your district or river'),
     P('nepal-disaster.html', 'hx.ndinfo', 'Nepal disaster information', 'hx.ndinfo.s', 'Helplines, warnings and relief in one place'),
+    P('nepal-flood-warning.html', 'hx.flw', 'Flood warnings', 'hx.flw.s', 'River levels now and what to do in a flood'),
   ] },
   { key: 'hx.map', en: 'Map', pages: [P('alerts.html', 'nav.alerts', 'Alert map', 'nav.alerts.s', 'Every warned district, plotted automatically')] },
   { key: 'hx.roads', en: 'Roads', pages: [P('highway-updates.html', 'nav.highway', 'Highway updates', 'nav.highway.s', 'Which highways are closed or blocked now')] },
@@ -87,6 +91,9 @@ const GROUPS = [
   ] },
   { key: 'hx.learn', en: 'Learn', menuKey: 'hx.ref', menuEn: 'Reference', pages: [
     P('prepare.html', 'hx.prep', 'Safety guides', 'hx.prep.s', 'Earthquake, landslide, flood and a go bag · works offline'),
+    P('nepal-earthquake.html', 'hx.eq', 'Earthquakes in Nepal', 'hx.eq.s', 'The latest quakes and what to do'),
+    P('nepal-landslide.html', 'hx.ls', 'Landslides', 'hx.ls.s', 'Warning signs, rain and road closures'),
+    P('nepal-emergency-numbers.html', 'hx.nums', 'Emergency numbers', 'hx.nums.s', 'Police, ambulance, fire and the disaster hotline'),
     P('history.html', 'nav.history', 'History', 'hx.hist.s', 'Past floods, landslides and earthquakes'),
     P('districts.html', 'hx.dists', 'All 77 districts', 'hx.dists.s', 'Rivers, warnings and helplines for each district'),
     P('/lite', 'hx.lite', 'Text-only page', 'hx.lite.s', 'Loads on a weak signal'),
@@ -182,6 +189,10 @@ const KEEP = {
   'history.html': ['prepare.html', 'nepal-floods.html', 'flood-details.html', 'stats.html', 'get-alerts.html'],
   'districts.html': ['alerts.html', 'get-alerts.html', 'highway-updates.html', 'safe.html', 'prepare.html', 'history.html'],
   'about-developer.html': ['index.html', 'prepare.html', 'get-alerts.html', 'nepal-disaster.html', '/lite'],
+  'nepal-flood-warning.html': ['alerts.html', 'get-alerts.html', 'weather.html', 'highway-updates.html', 'safe.html', 'nepal-floods.html'],
+  'nepal-earthquake.html': ['nepal-emergency-numbers.html', 'prepare.html', 'safe.html', 'alerts.html', 'history.html', 'get-alerts.html'],
+  'nepal-landslide.html': ['weather.html', 'highway-updates.html', 'alerts.html', 'get-alerts.html', 'nepal-emergency-numbers.html', 'prepare.html'],
+  'nepal-emergency-numbers.html': ['safe.html', 'people.html', 'prepare.html', 'nepal-earthquake.html', 'nepal-flood-warning.html', '/lite'],
 };
 const PAGE = {};
 for (const g of GROUPS) for (const p of g.pages) PAGE[p.href] = p;
