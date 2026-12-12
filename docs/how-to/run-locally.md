@@ -29,6 +29,7 @@ loading or "last heard" states. That is enough for layout, text and translation 
 - `node tools/test_monitor.js`: parser tests for rivers, rain and earthquakes.
 - `node tools/test_bs.js`: Nepali (Bikram Sambat) dates. Checks the month table against known New Year days and checked dates in 2083, and that no BS date shows outside the table.
 - `node tools/test_alerts.js`: alert sign-up tests. Every outside service is faked, so nothing is sent.
+- `node tools/test_privacy.js`: the privacy page. Checks its days and limits match what the code keeps, and that every page links to it.
 - `node tools/test_relay.js`: relay kit texts. Checks every SMS fits (one in English, two in Nepali) and names the level, district, time and 1234.
 - `node tools/test_safe.js`: "I'm safe" message board tests (phone numbers, PINs, limits), with the KV store faked.
 - `node tools/test_sources.js`: the "Official" and "News report" words in front of sources, and that the highway table (official notices mixed with news) gets neither.
