@@ -2708,13 +2708,13 @@ function _tileSub(sub){
 function _renderHomeTiles(S){
   const g=$("#homeTiles"); if(!g) return;
   const n=v=>toNepDigits(String(v)), M=LIVE_MON;
-  const tile=(href,label,big,cls,sub,src,pv)=>`<a class="tile tile--${cls}" href="${href}">
+  const tile=(href,label,big,cls,sub,src,pv,k)=>`<a class="tile tile--${cls}" href="${href}"${k?` data-k="${k}"`:""}>
       <span class="tile__l">${esc(label)}</span>
       <span class="tile__v">${big}</span>
       <span class="tile__s">${_tileSub(sub)}</span>${pv||""}
       <span class="tile__src">${kindTag("official")} · ${esc(src)}</span></a>`;
   // A source that has not answered shows its last reading with its age; past the feed's cutoff it says so.
-  const wait=(label,src)=>`<div class="tile tile--wait"><span class="tile__l">${esc(label)}</span><span class="tile__s">${esc(
+  const wait=(label,src,k)=>`<div class="tile tile--wait"${k?` data-k="${k}"`:""}><span class="tile__l">${esc(label)}</span><span class="tile__s">${esc(
     src&&src.at ? t("feed.gone").replace("{ago}",_monAgo(src.at)) : LIVE_MON_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></div>`;
   const ago=(src,max)=>_feedAge(src,max)==="old" ? t("feed.last").replace("{ago}",_monAgo(src.at)) : _monAgo(src.at);
   const old=(html,src,max)=>_feedAge(src,max)==="old" ? html.replace('class="tile ','class="tile tile--old ') : html;
@@ -2730,8 +2730,8 @@ function _renderHomeTiles(S){
       `${n(c.normal)} <small>${esc(t("home.tile.riv.of").replace("{n}",n(it.length)))}</small>`,cls,
       t("home.tile.riv.sub").replace("{w}",n(c.warning)).replace("{d}",n(c.danger)).replace("{o}",n(c.old)),
       "DHM · "+ago(M.rivers,FEED_MAX.rivers),
-      _pvBar([{n:c.normal,c:"var(--sev-safe)"},{n:c.warning,c:"var(--sev-warn)"},{n:c.danger,c:"var(--sev-crit)"},{n:c.old,c:"var(--rule-2)"}])),M.rivers,FEED_MAX.rivers);
-  } else html+=wait(t("mon.riv.h"),M&&M.rivers);
+      _pvBar([{n:c.normal,c:"var(--sev-safe)"},{n:c.warning,c:"var(--sev-warn)"},{n:c.danger,c:"var(--sev-crit)"},{n:c.old,c:"var(--rule-2)"}]),"riv"),M.rivers,FEED_MAX.rivers);
+  } else html+=wait(t("mon.riv.h"),M&&M.rivers,"riv");
   // Rain
   if(M && M.rain && M.rain.items && M.rain.items.length){
     const it=M.rain.items.filter(r=>!r.old), wet=it.filter(r=>r.h24>0).sort((a,b)=>b.h24-a.h24);
