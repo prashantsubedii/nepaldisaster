@@ -313,7 +313,7 @@ test('no page forces dark: no hard-coded data-theme on <html>, and theme.js load
 });
 
 /* ---------- the headline strip ---------- */
-test('the LIVE strip has no animation and no looping second copy; its headlines stay links', () => {
+test('the LIVE strip has no CSS animation and no looping second copy; it glides from script, still for less motion', () => {
   const agt = rules(AUGUST).filter(r => /\.agt/.test(r.sel));
   assert.ok(agt.length > 0, 'strip rules found');
   for (const r of agt) assert.ok(!/animation|transition/.test(r.body), r.sel + ' still moves: ' + r.body.trim());
@@ -322,6 +322,9 @@ test('the LIVE strip has no animation and no looping second copy; its headlines 
   const strip = augustJs.slice(augustJs.indexOf('function strip()'), augustJs.indexOf('function riverMap()'));
   assert.ok(!/aria-hidden|--agt-s|tabindex="-1"/.test(strip), 'no hidden duplicate for a loop');
   assert.ok(/<a href="\$\{esc\(safeUrl\(g\.url\)\)\}"/.test(strip), 'each headline is a link to its story');
+  const glide = augustJs.slice(augustJs.indexOf('function glide('), augustJs.indexOf('function riverMap()'));
+  assert.ok(/prefers-reduced-motion: reduce/.test(augustJs) && /if\(tick\|\|still\(\)\) return;/.test(glide), 'no motion for a reader who asked for less');
+  assert.ok(/mouseenter/.test(glide) && /focusin/.test(glide) && /touchstart/.test(glide), 'it holds still under the pointer, on focus and after a touch');
 });
 
 test('reduced motion still turns animation off everywhere', () => {
