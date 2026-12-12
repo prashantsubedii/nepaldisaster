@@ -4412,6 +4412,8 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
 .foot__groups{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
 .foot__g{ margin: 0 0 4px; font-size: 0.875rem !important; color: var(--foot-ink-3); }
 .foot__pages a[aria-current="page"]{ color: var(--white); }
+.foot__contact{ margin-top: 16px; font-size: 0.875rem; color: var(--foot-ink-3); }
+.foot__contact a{ display: inline; overflow-wrap: anywhere; }
 @media (max-width: 800px){ .foot__groups{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 540px){ .foot .foot__top{ grid-template-columns: 1fr; } }
 

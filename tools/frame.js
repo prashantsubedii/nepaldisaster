@@ -187,11 +187,15 @@ function tabs(page) {
     '</nav>';
 }
 
+// The one address for questions, corrections and security reports (also in /.well-known/security.txt and SECURITY.md).
+const CONTACT = 'mailnepaldisaster@gmail.com';
+
 function footPages(page) {
   return '<nav class="foot__pages" aria-labelledby="footPagesH"><h4 id="footPagesH" data-i18n="foot.pages">Every page</h4><div class="foot__groups">' +
     GROUPS.map(g => '<div><p class="foot__g" data-i18n="' + g.key + '">' + g.en + '</p>' +
       g.pages.map(p => '<a href="' + p.href + '"' + cur(p.href, page) + ' data-i18n="' + p.key + '">' + p.en + '</a>').join('') + '</div>').join('') +
-    '</div></nav>';
+    '</div><div class="foot__contact"><span data-i18n="foot.contact">Questions, corrections or a security problem:</span> ' +
+    '<a href="mailto:' + CONTACT + '">' + CONTACT + '</a></div></nav>';
 }
 
 // "Keep going": five to seven next pages at the end of each page, picked by topic.
@@ -291,4 +295,4 @@ if (require.main === module) {
   } else console.log('frame: rewrote ' + stale.length + ' of ' + total + ' pages');
 }
 
-module.exports = { TAB_OF, TABS, CALLS, GROUPS, KEEP, MENU_ICON, MENU_SKIP, DISTRICT_DIR, districtPages, tabOf, frame, themeSwitch };
+module.exports = { TAB_OF, TABS, CALLS, GROUPS, KEEP, MENU_ICON, MENU_SKIP, CONTACT, DISTRICT_DIR, districtPages, tabOf, frame, themeSwitch };
