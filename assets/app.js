@@ -3333,7 +3333,7 @@ function wireDistrictPage(){
 Object.assign(I18N.en,{
   "dp.h":"{d} district","dp.prov":"{p} Province","dp.all":"All 77 districts",
   "hx.dists":"All 77 districts","hx.dists.s":"Rivers and warnings for each district",
-  "dp.idx.h":"All 77 districts","dp.idx.p":"Choose a district to see its live river and rain warnings, its main roads and past disasters there.",
+  "dp.idx.h":"All 77 districts","dp.find.l":"Find a district","dp.find.ph":"Find a district, for example Rasuwa","dp.find.none":"No district by that name. Check the spelling, or look through the list.","dp.idx.p":"Choose a district to see its live river and rain warnings, its main roads and past disasters there.",
   "dp.save":"Make this my district","dp.saved":"This is your district",
   "dp.down.h":"Downstream districts",
   "dp.down.note":"Districts with a river station further down the same river as a station in {d}, or on a river it flows into. Water from {d} can reach them later. A rough guide, not a forecast.",
@@ -3349,7 +3349,7 @@ Object.assign(I18N.en,{
 Object.assign(I18N.ne,{
   "dp.h":"{d} जिल्ला","dp.prov":"{p} प्रदेश","dp.all":"सबै ७७ जिल्ला",
   "hx.dists":"सबै ७७ जिल्ला","hx.dists.s":"हरेक जिल्लाका नदी र चेतावनी",
-  "dp.idx.h":"सबै ७७ जिल्ला","dp.idx.p":"जिल्लाको प्रत्यक्ष नदी र वर्षा चेतावनी, मुख्य सडक र त्यहाँका विगतका विपद् हेर्न जिल्ला छान्नुहोस्।",
+  "dp.idx.h":"सबै ७७ जिल्ला","dp.find.l":"जिल्ला खोज्नुहोस्","dp.find.ph":"जिल्ला खोज्नुहोस्, जस्तै रसुवा","dp.find.none":"यो नामको जिल्ला भेटिएन। हिज्जे जाँच्नुहोस्, वा सूचीमा हेर्नुहोस्।","dp.idx.p":"जिल्लाको प्रत्यक्ष नदी र वर्षा चेतावनी, मुख्य सडक र त्यहाँका विगतका विपद् हेर्न जिल्ला छान्नुहोस्।",
   "dp.save":"यसलाई मेरो जिल्ला बनाउनुहोस्","dp.saved":"यो तपाईंको जिल्ला हो",
   "dp.down.h":"तल्लो तटका जिल्ला",
   "dp.down.note":"{d}को मापन केन्द्रभन्दा तल, उही नदी वा त्यो मिसिने नदीमा मापन केन्द्र भएका जिल्ला। {d}को पानी पछि यी जिल्लामा पुग्न सक्छ। यो मोटो अनुमान हो, पूर्वानुमान होइन।",
@@ -7409,3 +7409,24 @@ if(document.readyState!=="loading") wire(); else document.addEventListener("DOMC
 if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
   window.addEventListener("load",()=>{ navigator.serviceWorker.register("/sw.js").catch(()=>{}); });
 }
+
+/* All 77 districts: type to narrow the list. Matches the English or the Nepali name anywhere in it,
+   hides provinces left empty, and says so when nothing matches. */
+function wireDistrictFind(){
+  const q=document.getElementById("dpFind"); if(!q) return;
+  const none=document.getElementById("dpNone");
+  const norm=v=>String(v||"").toLowerCase().replace(/\s+/g," ").trim();
+  q.addEventListener("input",()=>{
+    const v=norm(q.value); let shown=0;
+    document.querySelectorAll(".dp__prov").forEach(sec=>{
+      let n=0;
+      sec.querySelectorAll(".dp__index li").forEach(li=>{
+        const ok=!v || norm(li.textContent).includes(v);
+        li.hidden=!ok; if(ok) n++;
+      });
+      sec.hidden=n===0; shown+=n;
+    });
+    if(none) none.hidden=shown>0;
+  });
+}
+if(document.readyState!=="loading") wireDistrictFind(); else document.addEventListener("DOMContentLoaded",wireDistrictFind);
