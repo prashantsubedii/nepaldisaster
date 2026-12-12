@@ -3282,16 +3282,6 @@ a.tile:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 .hsec__head h2{ margin: 0; font-size: 1.25rem; }
 .hsec__more{ font-size: 0.875rem; font-weight: 500; color: var(--accent); }
 /* The home page no longer has a map (11 Dec 2026): the helplines card stands on its own, at reading width. */
-.hmap--help{ padding: 8px 0 16px; }
-.hmap--help .hhelp{ max-width: 40rem; }
-.hhelp{ flex: 1 1 300px; min-width: 0; color: var(--white); border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-.hhelp h2{ margin: 0; font-size: 1.25rem; color: var(--white); }
-.hhelp__p{ margin: 0; font-size: 0.875rem; line-height: 1.5; }
-.hhelp__list{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.hhelp__row{ display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 10px 14px; border-radius: var(--r); text-decoration: none; }
-.hhelp__row:focus-visible{ outline: 2px solid var(--white); outline-offset: 2px; }
-.hhelp__name{ font-size: 1rem; }
-.hhelp__tel{ font-size: 1.25rem; font-weight: 500; }
 
 /* Home in two modes (layout step 7, 11 Dec 2026). The layout follows the status card's level (_applyHomeMode in
    app.js): home--alert puts the status card, the call row, "Your district" and the helplines first; home--calm
@@ -3305,7 +3295,6 @@ a.tile:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 .season__row:hover{ color: var(--ink); text-decoration-color: currentColor; }
 .season__row:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; transition: none; }
 html[lang="ne"] .season{ font-family: var(--f-np); }
-.home--alert > .callbar{ padding-top: 0; }
 @media (max-width: 500px){ .season__card{ padding: 16px; } }
 
 /* =========================================================================
@@ -3368,7 +3357,6 @@ html[lang="ne"] .acc__t, html[lang="ne"] .find__n{ line-height: 1.5; }
 }
 @media (max-width: 640px){
   .now__card{ padding: 20px 18px; }
-  .hhelp{ padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce){ .now--changed{ animation: none; } .tile{ transition: none; } }
 
@@ -3424,8 +3412,8 @@ html[lang="ne"] h1, html[lang="ne"] h2, html[lang="ne"] h3, html[lang="ne"] .now
    stops English readers downloading the Nepali font files for one word. */
 .lang button{ font-family: system-ui,-apple-system,"Segoe UI",sans-serif !important; }
 /* Short titles in capitals, like the August site; the status line and warnings stay in sentence case. */
-.hsec__head h2, .hhelp h2, .mcard__h{ text-transform: none; letter-spacing: 0; font-weight: 500; }
-html[lang="ne"] .hsec__head h2, html[lang="ne"] .hhelp h2, html[lang="ne"] .mcard__h{ text-transform: none; }
+.hsec__head h2, .mcard__h{ text-transform: none; letter-spacing: 0; font-weight: 500; }
+html[lang="ne"] .hsec__head h2, html[lang="ne"] .mcard__h{ text-transform: none; }
 .now__h{ font-weight: 500; letter-spacing: -.005em; }
 .brand, .brand__name{ color: var(--hd-ink) !important; }
 .brand__name{ letter-spacing: 0 !important; }
@@ -3459,7 +3447,6 @@ html[lang="ne"] .hsec__head h2, html[lang="ne"] .hhelp h2, html[lang="ne"] .mcar
 a:focus-visible, button:focus-visible{ outline-color: var(--accent); }
 
 /* homepage pieces in Option B */
-.hhelp__tel{ font-family: var(--b-head); }
 .now__card, .tile, .hmap__map, .mcard{ border-radius: 18px; }
 .now__card{ border-left-width: 1px; border-top: 5px solid var(--rule-2); }
 .now--calm{ border-top-color: var(--sev-safe); }
@@ -3766,10 +3753,10 @@ b, strong, th, dt, legend, optgroup, h1, h2, h3, h4, h5, h6{ font-weight: 500; }
 .leaflet-control-zoom a{ font-weight: 400 !important; }
 /* Exception (agreed with the owner): Option B page titles and section titles
    stay bold capitals, in English only. Nothing else is capitalised. */
-.pagehead h1, .sec-head h2, .hsec__head h2, .hhelp h2, .histview__t, .acc__t{
+.pagehead h1, .sec-head h2, .hsec__head h2, .histview__t, .acc__t{
   text-transform: uppercase !important; font-weight: 700 !important; letter-spacing: .01em !important;
 }
-html[lang="ne"] .pagehead h1, html[lang="ne"] .sec-head h2, html[lang="ne"] .hsec__head h2, html[lang="ne"] .hhelp h2, html[lang="ne"] .histview__t, html[lang="ne"] .acc__t{ text-transform: none !important; letter-spacing: 0 !important; }
+html[lang="ne"] .pagehead h1, html[lang="ne"] .sec-head h2, html[lang="ne"] .hsec__head h2, html[lang="ne"] .histview__t, html[lang="ne"] .acc__t{ text-transform: none !important; letter-spacing: 0 !important; }
 /* The wordmark is the logo, not a heading: it keeps its capitals. */
 .brand__name{ text-transform: uppercase !important; font-weight: 700 !important; }
 /* Labels read as text, not as stamped code: sentence case in the text face.
@@ -3816,15 +3803,6 @@ html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ font-family: var(--f-np) !i
 /* ---------- colours that were raw hex in Option B, now tokens ---------- */
 .nav a{ color: var(--nav-ink); }
 .nav a:hover{ color: var(--nav-ink-hover); }
-.hhelp{ background: var(--help-bg); border: 1px solid var(--rule); align-self: flex-start; }
-.hhelp h2{ color: var(--ink); }
-.hhelp__p{ color: var(--help-ink); }
-.hhelp__list{ gap: 0; }
-.hhelp__list li + li{ border-top: 1px solid var(--rule); }
-.hhelp__row{ background: var(--help-row) !important; color: var(--help-row-ink) !important; margin: 0 -12px; padding: 10px 12px; border-radius: var(--r-sm); }
-.hhelp__row:hover{ background: var(--help-row-hover) !important; }
-.hhelp__row:focus-visible{ outline: 2px solid var(--accent); outline-offset: 0; }
-.hhelp__tel{ color: var(--help-tel); }
 .pagehead .eyebrow, main .pagehead .eyebrow{ color: var(--pagehead-eye) !important; }
 .foot [style*="color:var(--crimson)"]{ color: var(--pagehead-eye) !important; }
 .hwsection__n{ color: var(--on-accent) !important; background: var(--road-closed); }
@@ -4331,19 +4309,9 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
    "report someone missing" box, the call buttons on I'm safe, and road notices
    older than a week folded under "Older notices".
    ========================================================================= */
-.callbar{ padding: 12px 0 4px; }
-.callbar__h{ margin: 0 0 8px; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
-.callbar__list{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.callbar__btn{ display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 4px;
   border: 1px solid var(--rule-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); text-decoration: none; text-align: center; }
-.callbar__btn b{ font-size: 1.125rem; font-weight: 700; line-height: 1.1; }
-.callbar__btn span{ font-size: 0.875rem; line-height: 1.2; color: var(--muted); }
-.callbar__btn--hot{ background: var(--crimson); border-color: var(--crimson); color: #fff; }
-.callbar__btn--hot span{ color: #fff; }
-.callbar__btn:focus-visible{ outline: 2px solid var(--crimson); outline-offset: 2px; }
-.callbar__lite{ margin: 8px 0 0; font-size: 0.875rem; }
-.callbar__lite a{ display: inline-block; min-height: 44px; line-height: 44px; color: var(--crimson-ink); }
-@media (max-width: 360px){ .callbar__list{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.homelite{ margin: 0; padding: 4px 0 0; font-size: 0.875rem; }
+.homelite a{ display: inline-block; min-height: 44px; line-height: 44px; color: var(--crimson-ink); }
 
 .mreport{ margin: 0 0 20px; padding: 0; }
 .mreport__list{ margin: 8px 0 12px; padding-left: 20px; }

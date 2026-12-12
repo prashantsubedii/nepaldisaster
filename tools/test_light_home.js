@@ -16,9 +16,9 @@ test('home: no live map and no map library', () => {
   assert.ok(!/leaflet/i.test(index), 'no Leaflet');
   assert.ok(!/id="map"/.test(index) && !/id="mapLayers"/.test(index), 'no map or layer switches');
 });
-test('home: the helplines are still written into the page', () => {
-  assert.ok(/<aside class="hhelp" id="helplines"/.test(index));
-  assert.ok((index.match(/class="hhelp__row" href="tel:/g) || []).length >= 7);
+test('home: the helplines are still written into the page, in the header Call button', () => {
+  const call = index.slice(index.indexOf('data-hxcall'), index.indexOf('</details>', index.indexOf('data-hxcall')));
+  assert.ok((call.match(/href="tel:/g) || []).length >= 7);
 });
 test('home: the early answer loads before the big script, without blocking the page', () => {
   const n = index.indexOf('<script src="assets/now.js" async></script>'), a = index.indexOf('<script src="assets/app.js"');
@@ -83,7 +83,7 @@ const fresh = Object.assign(answer(feeds(riv(40))), {});
   let c = await runNow(answer(feeds(riv(3).concat(riv(2, 'warning')))), 'now__card now--loading');
   test('now.js: fills the waiting card', () => {
     assert.strictEqual(c.className, 'now__card now--warning');
-    assert.ok('data-early' in c.attrs && c.innerHTML.includes('2 rivers above warning level') && c.innerHTML.includes('href="#helplines"'));
+    assert.ok('data-early' in c.attrs && c.innerHTML.includes('2 rivers above warning level') && c.innerHTML.includes('href="nepal-emergency-numbers.html" data-open-call'));
   });
   c = await runNow(fresh, 'now__card now--loading', { nd_lang: 'ne' });
   test('now.js: Nepali with Nepali digits', () => { assert.ok(/[०-९]/.test(c.innerHTML) && !/All 40/.test(c.innerHTML)); });

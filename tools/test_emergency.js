@@ -14,11 +14,26 @@ const test = (name, fn) => { fn(); passed++; };
 const index = read('index.html');
 const app = read('assets/app.js');
 
-test('home: call buttons are in the page itself, 1234 first, before the status card', () => {
-  const bar = index.indexOf('class="callbar"'), now = index.indexOf('id="nowRoot"');
-  assert.ok(bar > 0 && bar < now, 'call row comes before the status card');
-  const tels = index.slice(bar, now).match(/href="tel:(\d+)"/g).map(x => x.match(/\d+/)[0]);
-  assert.deepStrictEqual(tels, ['1234', '100', '102', '1114']);
+test('home: the numbers are in the header Call button, written into the page, 1234 first, before the status card', () => {
+  const call = index.indexOf('data-hxcall'), now = index.indexOf('id="nowRoot"');
+  assert.ok(call > 0 && call < now, 'the Call button comes before the status card');
+  const tels = index.slice(call, index.indexOf('</details>', call)).match(/href="tel:(\d+)"/g).map(x => x.match(/\d+/)[0]);
+  assert.strictEqual(tels[0], '1234');
+});
+
+test('home: the page body does not repeat the numbers the Call button already lists', () => {
+  const main = index.slice(index.indexOf('<main id="main" class="home">'), index.indexOf('</main>'));
+  assert.ok(!/href="tel:/.test(main), 'no tel: links in the home page body');
+  assert.ok(!/class="callbar"|id="helplines"|id="homeHelp"/.test(main), 'no call row and no helpline list');
+});
+
+test('"Emergency numbers" buttons open the Call list, and go to the numbers page without the script', () => {
+  const now = read('assets/now.js');
+  assert.ok(!/#helplines/.test(app) && !/#helplines/.test(now), 'nothing points at the old helpline list');
+  assert.strictEqual((app.match(/href="nepal-emergency-numbers\.html" data-open-call/g) || []).length, 3);
+  assert.ok(now.includes('href="nepal-emergency-numbers.html" data-open-call'));
+  const w = app.slice(app.indexOf('function wireHxCall(){'), app.indexOf('\n}\n', app.indexOf('function wireHxCall(){')));
+  assert.ok(/closest\("\[data-open-call\]"\)[\s\S]*preventDefault\(\)[\s\S]*d\.open=true/.test(w), 'opens the Call list');
 });
 
 test('home: the text-only page is linked on the first screen, not only in the footer', () => {
@@ -26,8 +41,8 @@ test('home: the text-only page is linked on the first screen, not only in the fo
   assert.ok(lite > 0 && lite < now);
 });
 
-test('home: the helpline list is written into the page with 1234 first, in the same order the script uses', () => {
-  const m = index.match(/<ul class="hhelp__list" id="homeHelp">([\s\S]*?)<\/ul>/);
+test('the header Call button lists every national helpline the script knows, in the same order, 1234 first', () => {
+  const m = index.match(/<ul class="hxcall__list"[^>]*>([\s\S]*?)<\/ul>/);
   assert.ok(m, 'list found');
   const html = m[1].match(/tel:(\d+)/g).map(x => x.slice(4));
   const a = app.indexOf('const HELPLINES = {'), b = app.indexOf('};', a) + 2;
