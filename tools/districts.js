@@ -158,6 +158,7 @@ function page(f) {
   parts.push('<section class="dp__sec" id="now" aria-labelledby="dpNowH"><div class="wrap">\n' +
     '  ' + i18n('h2', 'sit.h', 'class="dp__h2" id="dpNowH"') + '\n' +
     '  <div class="dp__now" id="dpRoot" data-district="' + esc(en) + '" aria-live="polite">' + i18n('p', 'mon.loading', 'class="dcard__note"') + '</div>\n' +
+    '  <div class="dp__chart" id="dpChart" hidden></div>\n' +
     '  <p class="dp__more"><a href="/lite?d=' + liteKey(en) + '">' + i18n('span', 'hx.lite') + ' · ' + i18n('span', 'hx.lite.s') + ' →</a></p>\n' +
     '</div></section>');
 
