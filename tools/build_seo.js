@@ -67,6 +67,11 @@ const META = {
   'nepal-disaster.html':  ['weekly',  '0.7'],
   'history.html':         ['monthly', '0.6'],
   'districts.html':       ['monthly', '0.6'],
+  // Topic pages for the four things people search for most (changes/seo-search-pages-v2.md).
+  'nepal-earthquake.html':        ['hourly',  '0.8'],
+  'nepal-emergency-numbers.html': ['monthly', '0.8'],
+  'nepal-flood-warning.html':     ['monthly', '0.7'],
+  'nepal-landslide.html':         ['monthly', '0.7'],
   'about-developer.html': ['monthly', '0.3'],
 };
 const DEFAULT = ['weekly', '0.5'];

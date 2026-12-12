@@ -11,11 +11,12 @@
    With no signal, a page that was never saved opens offline.html instead: the emergency numbers to tap and call,
    the pages saved on this phone, and a "try again" link. Only when the network fails; a page that loads is never
    swapped for it. */
-const VERSION = 'nd-v3';
+const VERSION = 'nd-v4';
 const SHELL = VERSION + '-shell', RUN = VERSION + '-run', TILES = VERSION + '-tiles';
-const PAGES = ['/', '/alerts', '/news', '/weather', '/highway-updates', '/relief', '/missing', '/rescue', '/history', '/stats', '/flood-details', '/prepare', '/safe', '/people', '/offline'];
+const PAGES = ['/', '/alerts', '/news', '/weather', '/highway-updates', '/relief', '/missing', '/rescue', '/history', '/stats', '/flood-details', '/prepare', '/safe', '/people', '/offline',
+  '/nepal-emergency-numbers', '/nepal-earthquake', '/nepal-flood-warning', '/nepal-landslide'];
 const CORE = ['/assets/style.css', '/assets/theme.js', '/assets/app.js', '/assets/chart.js', '/assets/warn-normalize.js', '/assets/august.css', '/assets/august.js', '/assets/river-net.js', '/assets/relay.js', '/assets/travel.js', '/assets/prepare.css', '/assets/prepare.js', '/assets/logos/index.json',
-  '/assets/geo/nepal-map.json', '/favicon/favicon.svg', '/favicon/site.webmanifest', '/assets/safe.js', '/assets/people.js'];
+  '/assets/geo/nepal-map.json', '/favicon/favicon.svg', '/favicon/site.webmanifest', '/assets/safe.js', '/assets/people.js', '/assets/quakes.js'];
 const LEAFLET = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 const NEVER = /^\/(api\/|assets\/live_data\.json|lite$)/;   // /lite is built from live figures
 const TILE_HOST = /(^|\.)arcgisonline\.com$/;
