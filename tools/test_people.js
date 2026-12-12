@@ -399,6 +399,25 @@ test('every label on the people page and in its search has English and Nepali', 
   }
 });
 
+test('relief: "Other ways to help" lists only official channels, each label in English and Nepali', () => {
+  const relief = read('relief.html');
+  const sec = relief.slice(relief.indexOf('<section class="relief-help"'), relief.indexOf('<section class="keep"'));
+  assert.ok(sec.length > 100, 'the section sits before Keep going');
+  // Checked on the organisations' own sites (Dec 2026): nrcs.org links donation.nrcs.org and its volunteer page,
+  // and ifrc.org runs the 2026 floods appeal. Add a channel only with its own official page.
+  const ext = [...sec.matchAll(/href="(https:[^"]+)"/g)].map(m => m[1]);
+  assert.deepStrictEqual(ext, ['https://donation.nrcs.org/', 'https://www.ifrc.org/emergency/nepal-flash-floods-2026',
+    'https://nrcs.org/get-involved/volunteer/']);
+  assert.ok(sec.includes('href="highway-updates.html"'));
+  const keys = [...sec.matchAll(/data-i18n="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(keys.length >= 10);
+  for (const k of keys) {
+    const v = vals(k);
+    assert.strictEqual(v.length, 2, k + ' is defined once in each language');
+    assert.ok(v.some(x => !DEV.test(x)) && v.some(x => DEV.test(x)), k);
+  }
+});
+
 Promise.all(pending).then(() => {
   if (!failed) console.log('people: all ' + passed + ' checks passed');
 });
