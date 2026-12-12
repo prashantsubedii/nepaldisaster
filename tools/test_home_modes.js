@@ -39,7 +39,7 @@ function makeDom(order) {
   }
   const SEL = {
     'main.home': main, '#nowRoot': els.now, '.home > .homelite': els.lite, '#updRoot': els.upd, '#seasonRoot': els.season,
-    '#district': els.district, '.home > .tiles': els.tiles, '.home > .find': els.find,
+    '#district': els.district, '.home > .tiles': els.tiles,
     '.home > .hacc': els.more,
   };
   const document = { querySelector: s => SEL[s] || null, activeElement: null, body: {}, contains: () => true };
@@ -142,7 +142,11 @@ test('mode: each layout lists every section once; alert puts the weak-signal lin
   const a = A._homeOrder('alert');
   assert.deepStrictEqual(a.before, [], 'nothing above the status card');
   assert.deepStrictEqual(a.after.slice(0, 2), ['lite', 'district']);
-  for (const late of ['find', 'more']) assert.ok(a.after.indexOf(late) > a.after.indexOf('district'), late + ' after your district');
+  assert.ok(a.after.indexOf('more') > a.after.indexOf('district'), 'the fold-out sections after your district');
+});
+
+test('index.html: no "Find what you need" grid (the menu has every page)', () => {
+  assert.ok(!/class="find"|data-i18n="find\.h"/.test(index));
 });
 
 test('index.html: the written order is the calm layout, with the season card waiting (hidden) before your district', () => {
@@ -151,7 +155,7 @@ test('index.html: the written order is the calm layout, with the season card wai
     lite: main.indexOf('<p class="homelite"'), now: main.indexOf('id="nowRoot"'), upd: main.indexOf('id="updRoot"'),
     season: main.indexOf('<section class="season" id="seasonRoot" aria-labelledby="seasonH" hidden>'),
     district: main.indexOf('id="district"'), tiles: main.indexOf('<section class="tiles"'),
-    find: main.indexOf('<section class="find"'), more: main.indexOf('<section class="hacc"'), keep: main.indexOf('<section class="keep"'),
+    more: main.indexOf('<section class="hacc"'), keep: main.indexOf('<section class="keep"'),
   };
   for (const [k, v] of Object.entries(at)) assert.ok(v > 0, k + ' is in the page');
   const calm = A._homeOrder('calm'), want = calm.before.concat('now', calm.after, 'keep');
@@ -159,14 +163,14 @@ test('index.html: the written order is the calm layout, with the season card wai
 });
 
 test('_applyHomeMode: moves sections into the alert order and back, never moves the status card', () => {
-  const START = ['lite', 'now', 'script', 'upd', 'season', 'district', 'tiles', 'find', 'more', 'keep'];
+  const START = ['lite', 'now', 'script', 'upd', 'season', 'district', 'tiles', 'more', 'keep'];
   const dom = makeDom(START), B = load(dom);
   B._applyHomeMode('loading');
   assert.deepStrictEqual(dom.ids(), START, 'calm: nothing moves');
   assert.ok(dom.cls.has('home--calm') && !dom.cls.has('home--alert'));
   B._applyHomeMode('danger');
   assert.deepStrictEqual(dom.ids().filter(x => x !== 'script'),
-    ['now', 'lite', 'district', 'upd', 'season', 'tiles', 'find', 'more', 'keep']);
+    ['now', 'lite', 'district', 'upd', 'season', 'tiles', 'more', 'keep']);
   assert.ok(dom.cls.has('home--alert') && !dom.cls.has('home--calm'));
   assert.strictEqual(dom.els.now.moves, 0, 'the status card (a live region) stays put');
   assert.strictEqual(dom.els.keep.moves, 0, 'Keep going stays last');

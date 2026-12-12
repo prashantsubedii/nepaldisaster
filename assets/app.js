@@ -2550,12 +2550,12 @@ function _homeMode(level){ return (level==="warning"||level==="danger") ? "alert
    tools/frame.js) is always last and is not listed. */
 const HOME_SECTIONS = {
   lite: ".home > .homelite", upd: "#updRoot", season: "#seasonRoot", district: "#district",
-  tiles: ".home > .tiles", find: ".home > .find", more: ".home > .hacc",
+  tiles: ".home > .tiles", more: ".home > .hacc",
 };
 function _homeOrder(mode){
   return mode==="alert"
-    ? { before: [], after: ["lite","district","upd","season","tiles","find","more"] }
-    : { before: ["lite"], after: ["upd","season","district","tiles","find","more"] };
+    ? { before: [], after: ["lite","district","upd","season","tiles","more"] }
+    : { before: ["lite"], after: ["upd","season","district","tiles","more"] };
 }
 function _homeSib(el,dir){ let n=el[dir]; while(n && n.tagName==="SCRIPT") n=n[dir]; return n; }
 function _applyHomeMode(level){
@@ -5273,17 +5273,11 @@ Object.assign(I18N.ne,{
   "upd.stale":"NDRRMA को केही स्रोतबाट अन्तिम पटक {ago} जानकारी आयो। नयाँ जानकारीका लागि ndrrma.gov.np हेर्नुहोस्।"
 });
 Object.assign(I18N.en,{
-  "find.h":"Find what you need","find.map":"Map and warnings","find.map.d":"Rivers, rain, earthquakes, fires and landslide risk",
-  "find.roads":"Roads and travel","find.roads.d":"Which highways are open, one-way or closed. Confirm your route with the traffic police on 103.",
-  "find.news.d":"Headlines and bulletins from national and international outlets",
   "media.h":"Media reports","media.hint":"Not official. Check the source.","media.note":"News reports, not official notices. Check the source before acting.",
   "media.all":"All","topic.flood":"Floods","topic.landslide":"Landslides","topic.road":"Roads","topic.quake":"Earthquakes",
   "media.count":"{n} stories","media.more":"Show {n} more","media.less":"Show fewer","media.none":"No reports on this topic right now."
 });
 Object.assign(I18N.ne,{
-  "find.h":"तपाईंलाई चाहिएको खोज्नुहोस्","find.map":"नक्सा र चेतावनी","find.map.d":"नदी, वर्षा, भूकम्प, आगलागी र पहिरोको जोखिम",
-  "find.roads":"सडक र यात्रा","find.roads.d":"कुन राजमार्ग खुला, एकतर्फी वा बन्द छन्। यात्रा गर्नुअघि ट्राफिक प्रहरी १०३ मा बाटो पुष्टि गर्नुहोस्।",
-  "find.news.d":"राष्ट्रिय र अन्तर्राष्ट्रिय सञ्चारमाध्यमका शीर्षक र बुलेटिन",
   "media.h":"समाचार रिपोर्ट","media.hint":"आधिकारिक होइन। स्रोत जाँच गर्नुहोस्।","media.note":"समाचार प्रतिवेदन हुन्, आधिकारिक सूचना होइनन्। कदम चाल्नुअघि स्रोत जाँच गर्नुहोस्।",
   "media.all":"सबै","topic.flood":"बाढी","topic.landslide":"पहिरो","topic.road":"सडक","topic.quake":"भूकम्प",
   "media.count":"{n} समाचार","media.more":"{n} थप देखाउनुहोस्","media.less":"कम देखाउनुहोस्","media.none":"यो विषयमा अहिले कुनै रिपोर्ट छैन।"
