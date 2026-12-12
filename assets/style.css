@@ -3897,6 +3897,17 @@ div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px;
 .media__row .media__m{ grid-column: 2; grid-row: 2; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.875rem; }
 .media__row .media__d{ margin-left: auto; font-size: 0.875rem; color: var(--muted); }
 @media (max-width: 599px){ .media__row{ grid-template-columns: 76px minmax(0, 1fr); gap: 4px 12px; } .pic--row{ width: 76px; height: 56px; } }
+/* News page on a phone: the newest story keeps its big picture; every story after it is a row with a small
+   picture beside the headline, so a screen shows four or five stories instead of one. */
+@media (max-width: 599px){
+  .newsindex{ gap: 12px; }
+  .newsindex .news--live:not(:first-child){ display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px; }
+  .newsindex .news--live:not(:first-child) .pic--card,
+  .newsindex .news--live:not(:first-child) .pic--card.pic--tile{ width: 112px; height: auto; aspect-ratio: 4 / 3; border: 0; border-radius: var(--r-sm); }
+  .newsindex .news--live:not(:first-child) .pic__art{ width: 32px; }
+  .newsindex .news--live:not(:first-child) .news__body{ padding: 0; gap: 6px; }
+  .newsindex .news--live:not(:first-child) h3{ font-size: 1rem; line-height: 1.35; }
+}
 
 /* =========================================================================
    Calm "Nepal right now" card (3 Dec 2026)
