@@ -3895,7 +3895,8 @@ function _wxRainClass(mm){ return mm>=100?"is-extreme":mm>=50?"is-heavy":mm>=10?
 function renderWeather(){
   const root=$("#weatherRoot"); if(!root) return;
   const W=RAINWARN;
-  const warnBlock = W.active && RAINWARN_STALE ? _rwBrief("precautions") : W.active ? `
+  // A month after its last check the past event leaves this page too (RAINWARN_GONE), so the forecast comes first.
+  const warnBlock = W.active && RAINWARN_GONE ? "" : W.active && RAINWARN_STALE ? _rwBrief("precautions") : W.active ? `
     <div class="wx-warn wx-warn--${esc(rwLevel())}" id="precautions">
       <div class="wx-warn__head">
         <span class="rwarn__badge">${XTRI}<span>${esc(rwBadge())}</span></span>
@@ -4348,7 +4349,7 @@ Object.assign(I18N.en,{
   "wx.loading":"Loading the live forecast…","wx.fail":"The live forecast could not be reached right now. Follow the DHM warning above and check dhm.gov.np.",
   "wx.forecast.eye":"5-day forecast · live","wx.forecast.h":"Forecast for flood-hit & at-risk districts",
   "wx.attrib":"Live data from Open-Meteo, refreshed every 15 minutes. Rainfall totals are per day; \"Chance\" is the peak probability of precipitation. Treat as guidance and defer to DHM (dhm.gov.np) for official warnings.",
-  "page.weather.h":"Weather & rainfall warning","page.weather.p":"The live DHM heavy-rain warning and a 5-day forecast for the flood-hit corridor and the provinces named in today's alert.",
+  "page.weather.h":"Weather & rainfall warning","page.weather.p":"A 5-day rain forecast for eight towns across Nepal, and DHM's heavy-rain warning whenever one is out.",
   });
 Object.assign(I18N.ne,{
   "map.alerts":"सूचना","map.alert":"सूचना","map.none":"हालको अवधिमा कुनै जिल्ला चेतावनी छैन।","map.list":"चेतावनी भएका जिल्ला",
@@ -4373,7 +4374,7 @@ Object.assign(I18N.ne,{
   "wx.loading":"प्रत्यक्ष पूर्वानुमान लोड हुँदै…","wx.fail":"अहिले प्रत्यक्ष पूर्वानुमान प्राप्त हुन सकेन। माथिको DHM चेतावनी पालना गर्नुहोस् र dhm.gov.np हेर्नुहोस्।",
   "wx.forecast.eye":"५ दिने पूर्वानुमान · प्रत्यक्ष","wx.forecast.h":"बाढी प्रभावित र जोखिमयुक्त जिल्लाको पूर्वानुमान",
   "wx.attrib":"Open-Meteo बाट प्रत्यक्ष तथ्यांक, हरेक १५ मिनेटमा अद्यावधिक। वर्षा प्रतिदिनको हो; \"सम्भावना\" वर्षाको उच्चतम प्रतिशत हो। यसलाई मार्गदर्शन मान्नुहोस् र आधिकारिक चेतावनीका लागि DHM (dhm.gov.np) हेर्नुहोस्।",
-  "page.weather.h":"मौसम तथा वर्षा चेतावनी","page.weather.p":"DHM को प्रत्यक्ष भारी वर्षा चेतावनी र बाढी प्रभावित कोरिडोर तथा आजको चेतावनीमा उल्लिखित प्रदेशहरूको ५ दिने पूर्वानुमान।",
+  "page.weather.h":"मौसम तथा वर्षा चेतावनी","page.weather.p":"नेपालभरका आठ सहरको ५ दिने वर्षा पूर्वानुमान, र DHM ले भारी वर्षा चेतावनी जारी गरेको बेला त्यो चेतावनी।",
   });
 
 /* =========================================================================
