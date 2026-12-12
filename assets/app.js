@@ -4128,7 +4128,7 @@ Object.assign(I18N.en,{
   "ppl.safe.go":"Leave a message","ppl.safe.look":"Look someone up",
   "ppl.nrcs":"Nepal Red Cross ↗","ppl.rfl":"ICRC Restoring Family Links ↗",
   "ppl.lists.h":"Missing and rescued lists","ppl.lists.p":"The full lists, with counts and filters.",
-  "ppl.help.h":"How to help","ppl.rfl.h":"Red Cross family links","ppl.rfl.s":"Helps families who lost touch find each other"
+  "ppl.help.h":"How to help"
 });
 Object.assign(I18N.ne,{
   "hx.ppl":"कसैलाई खोज्नुहोस्","hx.ppl.s":"बेपत्ता र उद्धार सूची एकैपटक खोज्नुहोस्",
@@ -4158,7 +4158,7 @@ Object.assign(I18N.ne,{
   "ppl.safe.go":"सन्देश छोड्नुहोस्","ppl.safe.look":"कसैको सन्देश हेर्नुहोस्",
   "ppl.nrcs":"नेपाल रेडक्रस ↗","ppl.rfl":"ICRC पारिवारिक सम्पर्क सेवा ↗",
   "ppl.lists.h":"बेपत्ता र उद्धार सूची","ppl.lists.p":"पूरा सूची, सङ्ख्या र छान्ने सुविधासहित।",
-  "ppl.help.h":"कसरी सहयोग गर्ने","ppl.rfl.h":"रेडक्रस पारिवारिक सम्पर्क","ppl.rfl.s":"सम्पर्क टुटेका परिवारलाई एकअर्कासँग भेटाउँछ"
+  "ppl.help.h":"कसरी सहयोग गर्ने"
 });
 const DC_KEY_NE="nd.district.ne";
 function _hxDistNe(){ try{ return localStorage.getItem(DC_KEY_NE)||""; }catch(_){ return ""; } }
