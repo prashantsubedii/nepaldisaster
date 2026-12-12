@@ -954,7 +954,31 @@ const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 // tel/mailto and relative URLs only, so a poisoned feed can't slip in a
 // javascript: link.
 const safeUrl = u=>{ const s=String(u==null?"":u).trim(); return /^[a-z][a-z0-9+.-]*:/i.test(s) && !/^(https?|tel|mailto):/i.test(s) ? "#" : s; };
-let LANG = (()=>{ try{return localStorage.getItem("nd_lang")||"en";}catch(e){return "en";} })();
+/* Which language to open in. Same rule as assets/now.js:
+   1. ?lang=ne or ?lang=en in the address (the lite page's links use it), kept as the choice;
+   2. a choice saved with the नेपाली / English button;
+   3. the phone or computer's own language list: the first entry that is Nepali or English decides;
+   4. English.
+   Only 1 and the button save a choice, so a phone switched to Nepali later still gets Nepali. */
+function pickLang(search, stored, langs){
+  const q=/(?:^|[?&])lang=(ne|en)(?:&|$)/.exec(search||"");
+  if(q) return {lang:q[1], save:true};
+  if(stored==="ne"||stored==="en") return {lang:stored, save:false};
+  for(const l of (langs||[])){
+    const v=String(l||"").toLowerCase();
+    if(/^ne(-|$)/.test(v)) return {lang:"ne", save:false};
+    if(/^en(-|$)/.test(v)) return {lang:"en", save:false};
+  }
+  return {lang:"en", save:false};
+}
+let LANG = (()=>{
+  let stored=null, langs=[];
+  try{ stored=localStorage.getItem("nd_lang"); }catch(e){}
+  try{ langs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language]; }catch(e){}
+  const p=pickLang(location.search, stored, langs);
+  if(p.save){ try{ localStorage.setItem("nd_lang",p.lang); }catch(e){} }
+  return p.lang;
+})();
 const t = k => (I18N[LANG] && I18N[LANG][k]) || (I18N.en[k]||k);
 const TL = o => (o && (o[LANG]||o.en)) || "";
 
@@ -974,9 +998,9 @@ function applyTokens(s){
   catch(_){ d=nptNow().toDateString(); }
   return s.replace(/\{date\}/g, d);
 }
-function setLang(lang){
+function setLang(lang,save){
   LANG = (lang==="ne")?"ne":"en";
-  try{localStorage.setItem("nd_lang",LANG);}catch(e){}
+  if(save){ try{localStorage.setItem("nd_lang",LANG);}catch(e){} }
   document.documentElement.setAttribute("lang",LANG);
   $$("[data-i18n]").forEach(el=>{ el.textContent = applyTokens(t(el.getAttribute("data-i18n"))); });
   $$("[data-i18n-ph]").forEach(el=>{ el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
@@ -4118,7 +4142,7 @@ function wireMore(){
 
 function wire(){
   // language: one button that switches to the other language
-  const langBtn=$("#langBtn"); if(langBtn) langBtn.addEventListener("click",()=>setLang(LANG==="ne"?"en":"ne"));
+  const langBtn=$("#langBtn"); if(langBtn) langBtn.addEventListener("click",()=>setLang(LANG==="ne"?"en":"ne",true));
   // copy buttons (relief bank details and any [data-copy])
   document.addEventListener("click",e=>{
     const cb=e.target.closest("[data-copy]"); if(cb){copy(cb.getAttribute("data-copy"));}
