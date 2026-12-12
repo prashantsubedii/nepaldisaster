@@ -3602,7 +3602,6 @@ html[lang="ne"] .upd__h, .upd [lang="ne"]{ font-family: var(--f-np); }
   .upd__card{ padding: 18px; }
   .upd__h{ font-size: 1.25rem; }
 }
-}
 
 /* =========================================================================
    Tile previews (home page, 3 Dec 2026)
@@ -4244,6 +4243,8 @@ html[lang="ne"] .news h3{ line-height: 1.5; }
 .tile .pv{ margin-top: 8px; }
 .tile__src{ padding-top: 6px; }
 .tile__s{ text-wrap: pretty; }
+
+/* =========================================================================
    Part 30: Alert sign-up page (get-alerts.html, assets/subscribe.js)
    Built from the existing .panel, .field and .btn parts; only layout,
    rows and the status word are new.
@@ -4315,13 +4316,13 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
    "report someone missing" box, the call buttons on I'm safe, and road notices
    older than a week folded under "Older notices".
    ========================================================================= */
-  border: 1px solid var(--rule-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); text-decoration: none; text-align: center; }
 /* A quiet line, not a red link: it is a way out on a slow phone, not the first thing to read. It only shows when
    the page is slow: after 8 seconds without the live status (CSS alone, so it still appears if the scripts never
    arrive), or at once on a phone that says it is on 2G or saving data. When the status loads in time, app.js marks
-   it data-ok and it never shows. The menu and the footer keep the link to the text-only page at all times. The
-   negative margin takes back most of the home's 32px gap so the line sits with the status card below it. */
-.homelite{ margin: 0; padding: 0; font-size: 0.875rem; max-height: 0; overflow: hidden; visibility: hidden;
+   it data-ok and it never shows. The menu and the footer keep the link to the text-only page at all times. While
+   hidden, the -32px bottom margin takes back the home's 32px gap, so the hidden line leaves no empty band above the
+   status card. When shown, the negative margins take back most of the gap so the line sits with the card below it. */
+.homelite{ margin: 0 0 -32px; padding: 0; font-size: 0.875rem; max-height: 0; overflow: hidden; visibility: hidden;
   animation: homelite-in 1ms 8s forwards; }
 @keyframes homelite-in { to { max-height: 64px; visibility: visible; margin: -12px 0 -20px; } }
 .homelite[data-ok]{ animation: none; }
