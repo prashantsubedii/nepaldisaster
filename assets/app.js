@@ -5281,7 +5281,8 @@ async function fetchWiki(title){
 
 
 Object.assign(I18N.en,{
-  "upd.label":"Latest official update","upd.src":"NDRRMA","upd.read":"Read the notice","upd.all":"All official updates",
+  "upd.label":"From the government","upd.src":"NDRRMA","upd.read":"Read the notice","upd.all":"All notices",
+  "upd.what":"Notices from NDRRMA, Nepal's disaster authority. Not news.","upd.new":"New",
   "upd.k.press":"press note","upd.k.bulletin":"daily bulletin","upd.k.notice":"homepage notice",
   "upd.today":"today","upd.yday":"yesterday","upd.earlier":"Earlier official notices","upd.stage":"Stage",
   "upd.ne":"Nepali only","upd.tr":"Official notices are in Nepali. The English here is our translation.",
@@ -5289,7 +5290,8 @@ Object.assign(I18N.en,{
   "upd.stale":"Last heard from part of NDRRMA's feed {ago}. Check ndrrma.gov.np for anything newer."
 });
 Object.assign(I18N.ne,{
-  "upd.label":"पछिल्लो आधिकारिक जानकारी","upd.src":"NDRRMA","upd.read":"सूचना पढ्नुहोस्","upd.all":"सबै आधिकारिक जानकारी",
+  "upd.label":"सरकारको सूचना","upd.src":"NDRRMA","upd.read":"सूचना पढ्नुहोस्","upd.all":"सबै सूचना",
+  "upd.what":"नेपालको विपद् प्राधिकरण NDRRMA का सूचना। समाचार होइन।","upd.new":"नयाँ",
   "upd.k.press":"प्रेस विज्ञप्ति","upd.k.bulletin":"दैनिक बुलेटिन","upd.k.notice":"मुख्य पृष्ठको सूचना",
   "upd.today":"आज","upd.yday":"हिजो","upd.earlier":"अघिल्ला आधिकारिक सूचना","upd.stage":"चरण",
   "upd.ne":"नेपालीमा मात्र",
@@ -5359,8 +5361,17 @@ function _updView(it){
   return {it, en, date, title, nepaliOnly, translated:!ne&&!!(en&&en.title)&&!it.title_en,
           kindLabel:t("upd.k."+it.kind), seenOnly:!it.date&&!(en&&en.date)};
 }
-// The section's own title, the same style as "Your district", so each part of the home page starts the same way.
-function _updHead(){ return `<div class="hsec__head"><h2 id="updH">${esc(t("upd.label"))}</h2></div>`; }
+// The section's own title, the same style as "Your district", with the link to every notice on its right and one
+// line under it that says what this is: the government's own notices, not news (the news is in the top story and
+// Media reports).
+function _updHead(){
+  return `<div class="hsec__head upd__head"><h2 id="updH">${esc(t("upd.label"))}</h2>
+    <a class="upd__all" href="https://ndrrma.gov.np/np/news" target="_blank" rel="noopener">${esc(t("upd.all"))} ↗</a></div>
+    <p class="upd__what">${kindTag("official")} · ${esc(t("upd.what"))}</p>`;
+}
+/* "From the government" (12 Dec 2026): one timeline of NDRRMA's notices, newest first. Each row is a date block, a
+   small line (kind, how long ago) and the title; the newest notice also shows its one-sentence summary. The daily
+   bulletin comes every day, so only the newest one is listed, as the last row, and it never pushes a notice out. */
 function renderUpdates(){
   const root=$("#updRoot"); if(!root) return;
   const items=(LIVE_UPD&&LIVE_UPD.items)||[];
@@ -5373,37 +5384,34 @@ function renderUpdates(){
   }
   const views=items.map(_updView).filter(v=>v.date);
   views.sort((a,b)=>b.date.localeCompare(a.date));
-  const lead=views.find(v=>v.it.kind!=="bulletin")||views[0];
-  // Earlier notices: the newest bulletin once, not every day's.
+  const notices=views.filter(v=>v.it.kind!=="bulletin");
   const bul=views.find(v=>v.it.kind==="bulletin");
-  const rest=views.filter(v=>v!==lead && (v.it.kind!=="bulletin"||v===bul)).slice(0,4);
-  const ne=LANG==="ne", L=lead, en=L.en;
-  const src=t("upd.src");
-  const srcLine=`${esc(src)} · ${esc(L.kindLabel)} · ${esc(_updDay(L.date))} ${esc(toNepDigits(L.date.slice(0,4)))} · ${esc(_updDaysAgo(L.date))}`;
-  const steps=(en&&en.steps)?`<ul class="upd__steps" aria-label="${esc(t("upd.stage"))}">${en.steps.map(s=>
-      `<li class="upd__step${s.now?" upd__step--now":""}">${esc(ne?s.ne:s.en)} · ${esc(_updDay(s.date))}</li>`).join("")}</ul>`:"";
-  const summary=(!ne&&en&&en.summary)?`<p class="upd__p">${esc(en.summary)}</p>`:"";
-  const linkLabel=(!ne&&en&&en.linkLabel)||t("upd.read");
-  const links=`<p class="upd__links">${L.it.url?`<a href="${esc(safeUrl(L.it.url))}" target="_blank" rel="noopener">${esc(linkLabel)} ↗</a>`:""}<a href="https://ndrrma.gov.np/np/news" target="_blank" rel="noopener">${esc(t("upd.all"))} ↗</a></p>`;
+  const list=(notices.length?notices:views).slice(0,bul&&notices.length?3:4);
+  if(bul && notices.length) list.push(bul);
+  const ne=LANG==="ne", lead=list[0];
   const nepaliTag=v=>v.nepaliOnly?` <span class="upd__tag">${esc(t("upd.ne"))}</span>`:"";
-  // Earlier notices: one row each, the date and source on a small line above the title, the whole row a link.
+  const fresh=v=>{ const m=String(v.date).match(/^(\d{4})-(\d{2})-(\d{2})$/); if(!m) return false;
+    const n=nptNow(); return (Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(+m[1],+m[2]-1,+m[3]))/86400000<=2; };
   const row=v=>{
-    const inner=`<span class="upd__m mono">${esc(_updDay(v.date))} · ${esc(src)} · ${esc(v.kindLabel)}</span>
-        <span class="upd__t"${v.nepaliOnly?' lang="ne"':""}>${esc(v.title)}${v.it.url?" ↗":""}${nepaliTag(v)}</span>`;
+    const m=String(v.date).match(/^\d{4}-(\d{2})-(\d{2})$/);
+    const day=m?toNepDigits(String(+m[2])):"", mon=m?_UPD_MON[ne?"ne":"en"][+m[1]-1]:"";
+    const sum=(v===lead&&!ne&&v.en&&v.en.summary)?`<span class="upd__s">${esc(v.en.summary)}</span>`:"";
+    const label=(v===lead&&!ne&&v.en&&v.en.linkLabel&&v.it.url)?`<span class="upd__go">${esc(v.en.linkLabel)} ↗</span>`:"";
+    const inner=`<span class="upd__date" aria-hidden="true"><b>${esc(day)}</b><small>${esc(mon)}</small></span>
+      <span class="upd__body">
+        <span class="upd__m">${fresh(v)?`<span class="upd__new">${esc(t("upd.new"))}</span> `:""}${esc(v.kindLabel)} · ${esc(_updDaysAgo(v.date))}<span class="sr"> · ${esc(_updDay(v.date))}</span></span>
+        <span class="upd__t"${v.nepaliOnly?' lang="ne"':""}>${esc(v.title)}${v.it.url&&!label?" ↗":""}${nepaliTag(v)}</span>${sum}${label}
+      </span>`;
     return v.it.url?`<a class="upd__row" href="${esc(safeUrl(v.it.url))}" target="_blank" rel="noopener">${inner}</a>`:`<div class="upd__row">${inner}</div>`;
   };
-  const earlier=rest.length?`<h4 class="upd__sub" id="updEarlierH">${esc(t("upd.earlier"))}</h4>
-    <ul class="upd__earlier" aria-labelledby="updEarlierH">${rest.map(v=>`<li>${row(v)}</li>`).join("")}</ul>`:"";
   // Honest freshness: say so when a source has stopped answering.
   const bad=Object.entries((LIVE_UPD&&LIVE_UPD.sources)||{}).filter(([,s])=>!s.ok);
   const stale=bad.length?`<p class="upd__note upd__note--warn">${esc(t("upd.stale").replace("{ago}",_monAgo(Math.min(...bad.map(([,s])=>s.at||0)))||t("upd.long")))}</p>`:"";
-  const needsNote=views.some(v=>v.translated)||L.translated;
-  const note=(!ne&&needsNote)?`<p class="upd__note">${esc(t("upd.tr"))}</p>`:"";
+  const note=(!ne&&list.some(v=>v.translated))?`<p class="upd__note">${esc(t("upd.tr"))}</p>`:"";
   root.hidden=false;
   root.innerHTML=`<div class="wrap">${_updHead()}<div class="upd__card">
-    <p class="upd__top upd__src mono">${srcLine}</p>
-    <h3 class="upd__h"${L.nepaliOnly?' lang="ne"':""}>${esc(L.title)}${nepaliTag(L)}</h3>
-    ${steps}${summary}${links}${earlier}${stale}${note}
+    <ol class="upd__list" aria-labelledby="updH">${list.map(v=>`<li class="upd__item${v===lead?" upd__item--lead":""}">${row(v)}</li>`).join("")}</ol>
+    ${stale}${note}
   </div></div>`;
 }
 

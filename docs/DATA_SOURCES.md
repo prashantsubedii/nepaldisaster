@@ -45,7 +45,7 @@ seconds, and its Nepal results were mostly off-topic). See ADR-0009.
 | NDRRMA `/api/v1/bulletin/bulletins/` | The daily disaster bulletin: English and Nepali title, date, PDF | Public JSON, no key | One a day |
 | NDRRMA `/api/v1/website/popup/` | The notice pinned on NDRRMA's homepage (title, PDF) | Public JSON, no key | **No date and no id**, and NDRRMA has changed both its file name and its title since 1 Dec. We identify it by a phrase from its title, remember when we first saw it, and take its date from `assets/updates_en.json` |
 
-Used by `/api/news?feed=updates` and the "Latest official update" card on the home page. NDRRMA's browser pages call
+Used by `/api/news?feed=updates` and the "From the government" section on the home page. NDRRMA's browser pages call
 the same endpoints. Reuse terms are not published, so this is covered by the data-reuse request already listed below.
 
 ## District action card (added 4 Dec 2026)
