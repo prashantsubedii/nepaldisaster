@@ -476,14 +476,11 @@ html[lang="ne"] .histsec__h { text-transform: none; font-family: var(--f-np); }
 
 @media (max-width: 780px) {
   .histwrap { grid-template-columns: 1fr; gap: 18px; }
-  .histpick { position: static; flex-direction: row; flex-wrap: wrap; }
-  .histpick__lbl { width: 100%; }
-  .histpick__b { width: auto; flex: 1 1 46%; }
+  /* On a phone the picture strip above already picks a disaster, so the same nine names in a second list only
+     pushed the account down. The list stays on wider screens, where it sits beside the account. */
+  .histpick { display: none; }
   .histview { padding: 18px; }
   .histview__fig { float: none; width: 100%; max-width: 100%; margin: 0 0 16px; }
-}
-@media (max-width: 460px) {
-  .histpick__b { flex-basis: 100%; }
 }
 
 /* ---------- missing persons ---------- */
