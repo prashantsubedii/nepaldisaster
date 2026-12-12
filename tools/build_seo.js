@@ -74,6 +74,7 @@ const META = {
   'nepal-landslide.html':         ['monthly', '0.7'],
   'about-developer.html': ['monthly', '0.3'],
   'privacy.html':         ['yearly',  '0.3'],
+  'status.html':          ['daily',   '0.3'],
 };
 const DEFAULT = ['weekly', '0.5'];
 // One page per district (district/<name>.html, served at /district/<name>). Their live part is drawn in the
