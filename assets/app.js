@@ -3752,6 +3752,12 @@ function renderRainWarn(){
   const W=RAINWARN;
   // Compact brief for the homepage (root carries data-compact); the full account
   // renders on the details page, where the root has no data-compact flag.
+  // Past a month the warning is history: the figures page drops the card (and its empty band) instead of showing
+  // an old warning there. Its own report page, which has no data-compact-when-stale, keeps it.
+  if(root.hasAttribute("data-compact-when-stale") && RAINWARN_GONE){
+    root.innerHTML=""; const sec=root.closest(".rainwarn-sec"); if(sec) sec.hidden=true; return;
+  }
+  { const sec=root.closest(".rainwarn-sec"); if(sec) sec.hidden=false; }
   if(root.hasAttribute("data-compact-when-stale") && RAINWARN_STALE){ root.innerHTML=_rwBrief(); return; }
   if(root.hasAttribute("data-compact")){
     root.innerHTML=`
