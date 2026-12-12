@@ -74,7 +74,8 @@ html[lang="ne"] .prep{ font-family: var(--f-np); }
 .prep-check input:checked + span{ color: var(--muted); }
 
 /* Emergency numbers */
-.prep-nums{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+/* one number per row on a phone so each name reads in full; two or more side by side from a tablet */
+.prep-nums{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 10px; }
 .prep-num{ display: flex; align-items: center; gap: 14px; padding: 12px 16px; min-height: 64px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); text-decoration: none; }
 .prep-num:hover{ border-color: var(--rule-2); }
 .prep-num__n{ font-size: 1.5rem; font-weight: 500; color: var(--accent); min-width: 3.2em; }
