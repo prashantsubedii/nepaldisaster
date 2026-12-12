@@ -972,7 +972,45 @@ function applyTokens(s){
   let d;
   try{ d=nptNow().toLocaleDateString(LANG==="ne"?"ne-NP":"en-GB",{day:"numeric",month:"long",year:"numeric"}); }
   catch(_){ d=nptNow().toDateString(); }
+  d=withBs(Date.now(),d);
   return s.replace(/\{date\}/g, d);
+}
+/* ---- Bikram Sambat (the Nepali calendar) ----
+   Month lengths per BS year, 2078 to 2090. 1 Baisakh 2078 = 14 April 2021. The two widely used open-source
+   tables (nepali-date-converter, bikram-sambat) agree on every year here, and 2083 was checked month by month
+   against Hamro Patro and the Vedic Marga panchang (26 Mangsir 2083 = 12 December 2026). Years after 2084 are
+   the published projection and may be revised by the calendar committee; outside 2078 to 2090 no BS date is shown.
+   tools/test_bs.js checks the table. */
+const BS_Y0=2078, BS_D0=Date.UTC(2021,3,14);
+const BS_MONTHS=[
+  [31,31,31,32,31,31,30,29,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,30],
+  [31,32,31,32,31,30,30,30,29,30,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],
+  [31,31,32,31,31,30,30,30,29,30,30,30],[31,32,31,32,30,31,30,30,29,30,30,30],[30,32,31,32,31,30,30,30,29,30,30,30],
+  [31,31,32,31,31,31,30,30,29,30,30,30],[30,31,32,32,30,31,30,30,29,30,30,30],[30,32,31,32,31,30,30,30,29,30,30,30],
+  [30,32,31,32,31,30,30,30,29,30,30,30]];
+const BS_MON={en:["Baisakh","Jestha","Asar","Shrawan","Bhadra","Asoj","Kartik","Mangsir","Poush","Magh","Falgun","Chaitra"],
+  ne:["बैशाख","जेठ","असार","साउन","भदौ","असोज","कार्तिक","मंसिर","पुष","माघ","फागुन","चैत"]};
+/* The BS day of a moment, on Nepal's calendar: {y,m,d} with m from 1, or null outside the table. */
+function bsFromMs(ms){
+  const n=new Date(ms+(5*60+45)*60000);
+  let days=Math.round((Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-BS_D0)/86400000);
+  if(!(days>=0)) return null;
+  for(let i=0;i<BS_MONTHS.length;i++){
+    const yr=BS_MONTHS[i];
+    for(let m=0;m<12;m++){ if(days<yr[m]) return {y:BS_Y0+i,m:m+1,d:days+1}; days-=yr[m]; }
+  }
+  return null;
+}
+/* "26 Mangsir 2083" / "२६ मंसिर २०८३", or "" when the date is outside the table. */
+function bsDate(ms){
+  const b=bsFromMs(ms); if(!b) return "";
+  return toNepDigits(b.d+" "+BS_MON[LANG==="ne"?"ne":"en"][b.m-1]+" "+b.y);
+}
+/* An English-calendar date with its BS date beside it. English page: "12 December 2026 (26 Mangsir 2083)".
+   Nepali page: BS first, "२६ मंसिर २०८३ (१२ डिसेम्बर २०२६)". */
+function withBs(ms,adText){
+  const b=bsDate(ms); if(!b||!adText) return adText||"";
+  return LANG==="ne" ? b+" ("+adText+")" : adText+" ("+b+")";
 }
 function setLang(lang){
   LANG = (lang==="ne")?"ne":"en";
@@ -1100,7 +1138,7 @@ function renderEvent(){
   }
   // A recent (stale) event shows its own date, not today's.
   if(!NATIONAL.normal && RAINWARN_STALE){ $$("[data-event-date]").forEach(e=>{e.textContent=toNepDigits(RAINWARN.window);}); return; }
-  $$("[data-event-date]").forEach(e=>{e.textContent=nptNow().toLocaleDateString(LANG==="ne"?"ne-NP":"en-GB",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});});
+  $$("[data-event-date]").forEach(e=>{e.textContent=withBs(Date.now(),nptNow().toLocaleDateString(LANG==="ne"?"ne-NP":"en-GB",{weekday:"short",day:"2-digit",month:"short",year:"numeric"}));});
 }
 function renderStats(){
   const wrap=$("#heroStats"); if(!wrap) return;
@@ -5079,7 +5117,7 @@ function openWarningsPopup(){
         <div class="fpop__top">
           <span class="fpop__chip">${esc(stale?t("warn.stale.badge"):t("warn.live.badge"))}</span>
           ${stale?"":`<span class="fpop__pulse"><span class="fpop__dot"></span>${esc(t("fpop.live"))}</span>`}
-          <span class="wdate mono">${esc(nptNow().toLocaleDateString(LANG==="ne"?"ne-NP":"en-GB",{day:"numeric",month:"short",year:"numeric"}))}</span>
+          <span class="wdate mono">${esc(withBs(Date.now(),nptNow().toLocaleDateString(LANG==="ne"?"ne-NP":"en-GB",{day:"numeric",month:"short",year:"numeric"})))}</span>
         </div>
         <div class="fpop__eye">${esc(t("warn.eye"))}</div>
         <h3 class="fpop__h" id="fpopH">${esc(title)}</h3>
@@ -6858,6 +6896,7 @@ function _hwAge(){
   let date=""; try{
     if(LANG==="ne"){ const iso=_updIsoFromMs(ts); date=_updDay(iso)+" "+toNepDigits(iso.slice(0,4)); }
     else date=new Date(ts).toLocaleDateString(loc,{day:"numeric",month:"long",year:"numeric"});
+    date=withBs(ts,date);
   }catch(_){ date=HW_DATA.updated_at; }
   return {days,date};
 }
@@ -7036,8 +7075,8 @@ function _hwWhen(v){
 }
 function _hwDay(ms){
   try{
-    if(LANG==="ne"){ const iso=_updIsoFromMs(ms); return _updDay(iso)+" "+toNepDigits(iso.slice(0,4)); }
-    return new Date(ms).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kathmandu"});
+    if(LANG==="ne"){ const iso=_updIsoFromMs(ms); return withBs(ms,_updDay(iso)+" "+toNepDigits(iso.slice(0,4))); }
+    return withBs(ms,new Date(ms).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kathmandu"}));
   }catch(_){ return ""; }
 }
 function _hwSrcLine(s){
