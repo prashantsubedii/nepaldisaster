@@ -4386,10 +4386,14 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
 .hx__col:first-child ul{ grid-template-columns: 1fr; }
 .hx__col a[aria-current="page"] b{ color: var(--crimson); }
 
-/* fit the extra header items before the bar wraps */
-@media (max-width: 1280px){ .hx__time{ display: none; } }
+/* Room in the header on a computer. The row sits inside the page width (1200px at most), not the window, so on
+   a laptop the logo line, six tabs, the Nepal clock and five tools did not fit: "Your district" was cut to
+   "Your..." and Alerts ran off the edge. The clock and the line under the logo are left out of the header (the
+   line is in the footer), and the gaps are a little tighter. */
+.hx__time, .hx .brand__sub{ display: none; }
+@media (min-width: 901px){ .hx__row{ gap: 20px; } .hxdist{ flex: none; } }
 @media (max-width: 1180px){ .hx__alerts-l{ display: none; } .hx__alerts{ width: 36px; padding: 0; justify-content: center; } .hx__count{ position: absolute; top: -6px; right: -6px; min-width: 18px; line-height: 18px; padding: 0 5px; } }
-@media (max-width: 1060px){ .hx .brand__sub{ display: none; } .hx__row{ gap: 16px; } }
+@media (max-width: 1060px) and (min-width: 901px){ .hx .brand__id{ display: none; } .hx__row{ gap: 16px; } }
 
 @media (max-width: 900px){
   .hx__menubtn{ display: grid; }
