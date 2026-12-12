@@ -14,10 +14,18 @@ html[lang="ne"] .prep{ font-family: var(--f-np); }
 /* Jump links under the page head */
 .prep-jump{ background: var(--paper-2); border-bottom: 1px solid var(--rule); }
 .prep-jump__in{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 10px; padding-bottom: 10px; }
-.prep-jump ul{ list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.prep-jump a{ display: inline-block; padding: 6px 0; font-size: 0.875rem; font-weight: 500; color: var(--ink); text-decoration: none; }
-.prep-jump a:hover{ color: var(--crimson-ink); text-decoration: underline; }
+.prep-jump ul{ list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.prep-jump a{ display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper); font-size: 0.875rem; font-weight: 500; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.prep-jump a:hover{ border-color: var(--ink-2); }
 .prep-print{ font-size: 0.875rem; }
+/* Phones: one row of chips that scrolls sideways, so the guides start on the
+   first screen. */
+@media (max-width: 640px){
+  .prep-jump__in{ padding-right: 0; }
+  .prep-jump ul{ flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; padding-right: 16px; }
+  .prep-jump ul::-webkit-scrollbar{ display: none; }
+  .prep-jump li{ flex: none; }
+}
 
 /* Sections */
 .prep-sec{ padding: clamp(24px, 4vw, 40px) 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 64px; }
