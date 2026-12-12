@@ -99,7 +99,7 @@ Use these names. Light values are listed, and dark values are defined beside the
 
 ### Shape
 
-- **Home sections start the same way** (12 Dec 2026): Latest official update, This season and Your district each open with a `.hsec__head h2` title above their card, so the eye can find where one part ends and the next begins. Inside a card, a list of links is rows with no underline: a small muted line (date, source) above the title, or an icon, the title and →. The title is underlined on hover.
+- **Home sections start the same way** (12 Dec 2026): From the government, This season and Your district each open with a `.hsec__head h2` title above their card, so the eye can find where one part ends and the next begins. Inside a card, a list of links is rows with no underline: a small muted line (date, source) above the title, or an icon, the title and →. The title is underlined on hover.
 - **One way to call, not two (12 Dec 2026).** The red Call button in the header is on every page, so a calm status card has no "Emergency numbers" button, only "Open live map". During a warning, a danger notice or when the feeds can't be confirmed, the card keeps its red "Emergency numbers" button. Red is for that button only, never for the map.
 - **Radii:** 5, 8, 10, 12, 16 and 18 px (`--r-xs`, `--r-sm`, `--r`, `--r-lg`, `--r-xl`; 18 px on home cards), plus 999 px for pills (`--r-pill`).
 - **Borders:** 1 px, `--rule` or `--rule-2`.
