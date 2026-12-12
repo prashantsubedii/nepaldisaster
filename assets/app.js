@@ -2069,6 +2069,32 @@ async function _monMountCharts(){
   _monDrawn.add(key);
   src.textContent=(j.source||"")+" · "+(j.stale?t("mon.src.quiet").replace("{ago}",_monAgo(j.at)):_monAgo(j.at));
 }
+/* District page: the last 24 hours of water level at the district's own river station (the one most at risk),
+   or, with none in the district, the nearest one, labelled as nearest. Same /api/history and NDChart as the map
+   page. It has its own box after #dpRoot, so the minute refresh redraws it from the 2-minute cache, not the network. */
+let _dpChartSig="";
+async function renderDistrictChart(){
+  const box=$("#dpChart"), root=$("#dpRoot"); if(!box||!root||!window.NDChart||!_dcList().length) return;
+  const f=_dcFind(root.dataset.district); if(!f) return;
+  const D=_dcData(f); if(!D.rivOk) return;
+  const own=!!D.own.length, st=own?D.own[0]:D.near[0];
+  if(!st){ box.hidden=true; box.innerHTML=""; _dpChartSig=""; return; }
+  const sig=LANG+"|"+st.id, key="river:"+st.id+":24";
+  if(sig===_dpChartSig && box.querySelector("svg") && _monHist[key] && Date.now()-_monHist[key].got<120000) return;
+  _dpChartSig=sig;
+  box.hidden=false;
+  box.innerHTML=`<h3 class="dp__h3">${esc(t(own?"dp.ch.h":"dp.ch.near").replace("{s}",st.name))}</h3>
+    <div class="mchart"><div class="mchart__box"><p class="mchart__msg">${esc(t("mon.ch.load"))}</p></div><p class="mchart__src"></p></div>
+    <p class="dp__more"><a href="alerts.html?station=${encodeURIComponent(st.id)}">${esc(t("dp.ch.more"))} →</a></p>`;
+  const j=await _monLoadHist("river",st.id,24);
+  const cb=box.querySelector(".mchart__box"), src=box.querySelector(".mchart__src");
+  if(!cb||!cb.isConnected||_dpChartSig!==sig) return;   // redrawn for another station or language while we waited
+  if(!j){ cb.innerHTML=`<p class="mchart__msg">${esc(t("mon.ch.off"))}</p>`; return; }
+  NDChart.river(cb,j,{digits:toNepDigits, noAnim:_monDrawn.has(key), labels:{warning:t("mon.ch.warn"), danger:t("mon.ch.dngr"),
+    summary:t("mon.ch.sum.riv"), keys:t("mon.ch.keys"), latest:t("mon.ch.latest")}});
+  _monDrawn.add(key);
+  src.textContent=(j.source||"")+" · "+(j.stale?t("mon.src.quiet").replace("{ago}",_monAgo(j.at)):_monAgo(j.at));
+}
 const MON_SOURCE_OLD=30*60000;   // a source silent for 30 min gets a visible note
 /* LAST GOOD READING. When a government source or our own endpoint does not answer, the page shows the
    last reading it had, with its time ("Last reading 40 min ago"), instead of an error. This device keeps
@@ -2502,6 +2528,7 @@ function _renderSeason(level){
 }
 function renderHome(){
   renderDistrictPage();   // a district page (district/<name>) reads the same feeds; it re-renders with them
+  renderDistrictChart();
   const root=$("#nowRoot"); if(!root) return;
   const S=_homeState(), n=v=>toNepDigits(String(v));
   const names=a=>a.slice(0,3).map(r=>r.name).join(", ")+(a.length>3?" "+t("home.more").replace("{n}",n(a.length-3)):"");
@@ -3241,7 +3268,9 @@ Object.assign(I18N.en,{
   "dp.roads.note":"Routes on our Roads page that name {d}, in its list of {on}. For today's status, open the Roads page or call traffic police on 103.",
   "dp.ppl.h":"People from {d}","dp.ppl.p":"The missing and rescued lists cover all of Nepal. Search them for a name, or for {d}.",
   "dp.nb":"Neighbouring district",
-  "dp.ev.main":"Primary district affected","dp.ev.warned":"Downstream warnings were issued here"
+  "dp.ev.main":"Primary district affected","dp.ev.warned":"Downstream warnings were issued here",
+  "dp.ch.h":"Water level, last 24 hours: {s}","dp.ch.near":"Nearest river station, last 24 hours: {s}",
+  "dp.ch.more":"See this station on the map"
 });
 Object.assign(I18N.ne,{
   "dp.h":"{d} जिल्ला","dp.prov":"{p} प्रदेश","dp.all":"सबै ७७ जिल्ला",
@@ -3255,7 +3284,9 @@ Object.assign(I18N.ne,{
   "dp.roads.note":"हाम्रो सडक पृष्ठको {on} को सूचीमा {d}को नाम भएका सडकखण्ड। आजको अवस्थाका लागि सडक पृष्ठ हेर्नुहोस् वा ट्राफिक प्रहरीलाई १०३ मा फोन गर्नुहोस्।",
   "dp.ppl.h":"{d}का मानिस","dp.ppl.p":"बेपत्ता र उद्धार सूचीमा पूरै नेपाल समेटिएको छ। नाम वा {d} लेखेर खोज्नुहोस्।",
   "dp.nb":"छिमेकी जिल्ला",
-  "dp.ev.main":"मुख्य प्रभावित जिल्ला","dp.ev.warned":"यहाँ तल्लो तटका लागि चेतावनी जारी गरिएको थियो"
+  "dp.ev.main":"मुख्य प्रभावित जिल्ला","dp.ev.warned":"यहाँ तल्लो तटका लागि चेतावनी जारी गरिएको थियो",
+  "dp.ch.h":"पानीको सतह, पछिल्ला २४ घण्टा: {s}","dp.ch.near":"नजिकको नदी मापन केन्द्र, पछिल्ला २४ घण्टा: {s}",
+  "dp.ch.more":"यो मापन केन्द्र नक्सामा हेर्नुहोस्"
 });
 Object.assign(I18N.en,{
   "dc.h":"Your district","dc.pick":"Choose your district","dc.pick.ph":"Choose a district",

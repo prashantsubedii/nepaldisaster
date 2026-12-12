@@ -219,4 +219,22 @@ test('the styles are phone-first and readable: tap targets of 44px or more, no t
   assert.ok(!/box-shadow|gradient|text-transform: ?uppercase|font-weight: ?[6-9]00/.test(part), 'design rules');
 });
 
+test('every district page has the 24-hour river chart: its box after the live status, and chart.js before app.js', () => {
+  const dir = path.join(root, 'district');
+  for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(dir, f), 'utf8');
+    const r = html.indexOf('id="dpRoot"'), c = html.indexOf('<div class="dp__chart" id="dpChart" hidden></div>');
+    assert.ok(r > 0 && c > r, f + ': chart box after #dpRoot');
+    const ch = html.indexOf('<script src="assets/chart.js"></script>'), a = html.indexOf('<script src="assets/app.js"></script>');
+    assert.ok(ch > 0 && ch < a, f + ': chart.js loads before app.js');
+  }
+  // Drawn with every refresh of the district status, from the same history as the map page's station chart.
+  assert.ok(/renderDistrictPage\(\);[^\n]*\n\s*renderDistrictChart\(\);/.test(app));
+  const fn = app.slice(app.indexOf('async function renderDistrictChart'), app.indexOf('const MON_SOURCE_OLD'));
+  assert.ok(fn.includes('_monLoadHist("river",st.id,24)') && fn.includes('NDChart.river('));
+  assert.ok(fn.includes('D.own[0]:D.near[0]') && fn.includes('"dp.ch.near"'), 'a nearest station is labelled as nearest');
+  for (const k of ['dp.ch.h', 'dp.ch.near', 'dp.ch.more'])
+    assert.strictEqual((app.match(new RegExp('"' + k.replace(/\./g, '\\.') + '":"(?!dp\\.)', 'g')) || []).length, 2, k + ' in English and Nepali');
+});
+
 if (!process.exitCode) console.log('districts: all ' + passed + ' checks passed');

@@ -4637,6 +4637,9 @@ main > section.dp__head{ padding: 16px 0 18px; background: var(--paper-3); borde
 .dp__save{ min-height: 44px; margin-top: 12px; font-size: 1rem; }
 .dp__save:disabled{ opacity: 1; cursor: default; color: var(--ink-2); border-color: var(--rule-2); background: transparent; }
 .dp__map{ max-width: 320px; }
+/* 24-hour river chart under the live status (renderDistrictChart in app.js) */
+.dp__chart{ margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.dp__h3{ margin: 0; font-size: 1rem; font-weight: 500; color: var(--ink); }
 .dp__svg{ max-height: 160px; overflow: hidden; }
 
 main > section.dp__sec{ padding: 24px 0 0; scroll-margin-top: 72px; }
