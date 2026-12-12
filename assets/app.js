@@ -2872,10 +2872,8 @@ Object.assign(I18N.ne,{
      guessing.
    ========================================================================= */
 const DC_KEY="nd.district", DC_UP_KM=120, DC_NEAR_KM=40;
-const DC_VALLEY=new Set(["kathmandu","lalitpur","bhaktapur"]);
 const DC_PROV={1:{en:"Koshi",ne:"कोशी"},2:{en:"Madhesh",ne:"मधेश"},3:{en:"Bagmati",ne:"बागमती"},4:{en:"Gandaki",ne:"गण्डकी"},5:{en:"Lumbini",ne:"लुम्बिनी"},6:{en:"Karnali",ne:"कर्णाली"},7:{en:"Sudurpashchim",ne:"सुदूरपश्चिम"}};
 const DC_ADVICE_URL="https://www.dpnet.org.np/public/uploads/files/Common%20Messages%20for%20Disaster%20Risk%20Reduction%20in%20Nepal_English%20Version%202020-02-04%2006-37-37.pdf";
-const DC_CALL=["1234","100","102","1114","101"];
 let _dcName=null, _dcInit=false, _dcMsg="", _dcBusy=false;
 const _dcKey=s=>String(s||"").toLowerCase().replace(/[^a-z]/g,"");
 function _dcList(){ return (_geo&&_geo.districts&&_geo.districts.features)||[]; }
@@ -3109,7 +3107,7 @@ function _dcComing(f,D,map){
 }
 
 function _dcBody(f,D){
-  const name=_dcLabel(f), valley=DC_VALLEY.has(_dcKey(f.properties.n));
+  const name=_dcLabel(f);
   const why=_dcWhy(f,D), C=_dcComing(f,D), coming=C.html, srcBits=C.src;
 
   /* what to do now */
@@ -3117,14 +3115,6 @@ function _dcBody(f,D){
   const todo=`<ol class="dcdo">${doKeys.map(k=>`<li>${esc(t(k).replace("{d}",name))}</li>`).join("")}</ol>
     <p class="dcard__note">${esc(t("dc.do.src"))} <a href="${esc(DC_ADVICE_URL)}" target="_blank" rel="noopener">${esc(t("dc.do.src.l"))} ↗</a></p>`;
 
-  /* who to call */
-  const hl=tel=>HELPLINES.national.find(h=>h.tel===tel);
-  const calls=DC_CALL.map(tel=>{
-    let nameT, desc;
-    if(tel==="1234"){ nameT=t("dc.call.1234"); desc=t(valley?"dc.call.1234.v":"dc.call.1234.d").replace("{d}",name); }
-    else { const h=hl(tel); if(!h) return ""; nameT=TL(h.name); desc=TL(h.desc); }
-    return `<li><a class="dccall" href="tel:${esc(tel)}"><span class="dccall__t"><span class="dccall__n">${esc(nameT)}</span><span class="dccall__d">${esc(desc)}</span></span><span class="dccall__tel mono">${esc(toNepDigits(tel))}</span></a></li>`;
-  }).join("");
 
   return `<div class="dcard__card dcard--${D.level}">
     ${_dcStatus(f,D,why)}
@@ -3139,8 +3129,6 @@ function _dcBody(f,D){
         ${todo}
         <h3 class="dcard__h3">${esc(t("dc.s.go"))}</h3>
         <p class="dcard__p">${esc(t(_dcPlain(f.properties.n)?"dc.go.p.t":"dc.go.p").replace(/\{d\}/g,name))}</p>
-        <h3 class="dcard__h3">${esc(t("dc.s.call"))}</h3>
-        <ul class="dccalls">${calls}</ul>
       </div>
     </div>
     ${(D.level==="danger"||D.level==="warning")?_dcRelay(f,D,why,doKeys.filter(k=>k!=="dc.do.ls").map(k=>t(k).replace("{d}",name))):""}
@@ -3324,8 +3312,8 @@ function wireDistrictPage(){
 }
 Object.assign(I18N.en,{
   "dp.h":"{d} district","dp.prov":"{p} Province","dp.all":"All 77 districts",
-  "hx.dists":"All 77 districts","hx.dists.s":"Rivers, warnings and helplines for each district",
-  "dp.idx.h":"All 77 districts","dp.idx.p":"Choose a district to see its live river and rain warnings, its main roads, past disasters there and who to call.",
+  "hx.dists":"All 77 districts","hx.dists.s":"Rivers and warnings for each district",
+  "dp.idx.h":"All 77 districts","dp.idx.p":"Choose a district to see its live river and rain warnings, its main roads and past disasters there.",
   "dp.save":"Make this my district","dp.saved":"This is your district",
   "dp.down.h":"Downstream districts",
   "dp.down.note":"Districts with a river station further down the same river as a station in {d}, or on a river it flows into. Water from {d} can reach them later. A rough guide, not a forecast.",
@@ -3340,8 +3328,8 @@ Object.assign(I18N.en,{
 });
 Object.assign(I18N.ne,{
   "dp.h":"{d} जिल्ला","dp.prov":"{p} प्रदेश","dp.all":"सबै ७७ जिल्ला",
-  "hx.dists":"सबै ७७ जिल्ला","hx.dists.s":"हरेक जिल्लाका नदी, चेतावनी र हेल्पलाइन",
-  "dp.idx.h":"सबै ७७ जिल्ला","dp.idx.p":"जिल्लाको प्रत्यक्ष नदी र वर्षा चेतावनी, मुख्य सडक, त्यहाँका विगतका विपद् र कसलाई फोन गर्ने हेर्न जिल्ला छान्नुहोस्।",
+  "hx.dists":"सबै ७७ जिल्ला","hx.dists.s":"हरेक जिल्लाका नदी र चेतावनी",
+  "dp.idx.h":"सबै ७७ जिल्ला","dp.idx.p":"जिल्लाको प्रत्यक्ष नदी र वर्षा चेतावनी, मुख्य सडक र त्यहाँका विगतका विपद् हेर्न जिल्ला छान्नुहोस्।",
   "dp.save":"यसलाई मेरो जिल्ला बनाउनुहोस्","dp.saved":"यो तपाईंको जिल्ला हो",
   "dp.down.h":"तल्लो तटका जिल्ला",
   "dp.down.note":"{d}को मापन केन्द्रभन्दा तल, उही नदी वा त्यो मिसिने नदीमा मापन केन्द्र भएका जिल्ला। {d}को पानी पछि यी जिल्लामा पुग्न सक्छ। यो मोटो अनुमान हो, पूर्वानुमान होइन।",
@@ -3361,7 +3349,7 @@ Object.assign(I18N.en,{
   "dc.gps.ok":"Found: {d}.","dc.gps.out":"Your location is not inside a district of Nepal. Choose a district from the list.",
   "dc.gps.denied":"Location is turned off for this site. Choose your district from the list instead.",
   "dc.gps.fail":"Couldn't get your location. Choose your district from the list.",
-  "dc.intro":"Choose your district to see the rivers upstream, what to do now and who to call.",
+  "dc.intro":"Choose your district to see the rivers upstream and what to do now.",
   "dc.nogeo":"The district list couldn't load. In an emergency, call 1234 or 100.",
   "dc.lv.danger":"Danger","dc.lv.warning":"Warning","dc.lv.calm":"No warnings now","dc.lv.unknown":"Live data unavailable","dc.lv.loading":"Checking",
   "dc.h.calm":"No river or rain warnings for {d} right now.",
@@ -3376,7 +3364,7 @@ Object.assign(I18N.en,{
   "dc.r.nearW":"{n} stations near {d} are above warning level","dc.r.nearW.one":"A station near {d} is above warning level",
   "dc.r.alertW":"{n} official river and rain alerts for {d}","dc.r.alertW.one":"An official river or rain alert for {d}",
   "dc.r.rainW":"Rain at {n} stations in {d} is at warning level","dc.r.rainW.one":"Rain at a station in {d} is at warning level",
-  "dc.s.coming":"What's coming","dc.s.do":"What to do now","dc.s.go":"Where to go","dc.s.call":"Who to call",
+  "dc.s.coming":"What's coming","dc.s.do":"What to do now","dc.s.go":"Where to go",
   "dc.g.own":"River stations in {d}","dc.g.up":"Upstream",
   "dc.g.up.note":"The same river, or a river that flows into it, further north. Water here can reach {d} later. A rough guide, not a forecast.",
   "dc.g.near":"Nearest river stations",
@@ -3401,7 +3389,6 @@ Object.assign(I18N.en,{
   "dc.go.p.t":"There is no verified list of shelters or safe places for {d} that we can show. In a flood, move to higher ground away from rivers and streams, such as a raised road or the upper floor of a strong building. Ask your ward office, or call 1234, for your community's safe place.",
   "dc.do.src":"Advice from the common messages for disaster risk reduction (Nepal Risk Reduction Consortium, Ministry of Home Affairs).","dc.do.src.l":"Read the messages",
   "dc.go.p":"There is no verified list of shelters or safe places for {d} that we can show. In a flood, go uphill, away from rivers and streams. Ask your ward office, or call 1234, for your community's safe place.",
-  "dc.call.1234":"Disaster hotline","dc.call.1234.d":"Goes to {d}'s emergency operation centre, 24 hours","dc.call.1234.v":"Goes to the National Emergency Operation Centre, 24 hours",
   "dc.share":"Copy link to this card","dc.map":"Open the live map",
   "rl.h":"Pass it on","rl.p":"Many people in {d} won't see this page. Send it to family and neighbours, your ward chair or a local FM station. A text message reaches any phone, with no internet.",
   "rl.sms.h":"Text message","rl.count.1":"{c} characters, 1 SMS.","rl.count.n":"{c} characters, {p} SMS.",
@@ -3417,7 +3404,7 @@ Object.assign(I18N.ne,{
   "dc.gps.ok":"भेटियो: {d}।","dc.gps.out":"तपाईंको स्थान नेपालको कुनै जिल्लाभित्र परेन। सूचीबाट जिल्ला छान्नुहोस्।",
   "dc.gps.denied":"यो साइटका लागि स्थान बन्द छ। बरु सूचीबाट आफ्नो जिल्ला छान्नुहोस्।",
   "dc.gps.fail":"तपाईंको स्थान पाउन सकिएन। सूचीबाट आफ्नो जिल्ला छान्नुहोस्।",
-  "dc.intro":"माथिल्लो भेगका नदी, अहिले के गर्ने र कसलाई फोन गर्ने हेर्न आफ्नो जिल्ला छान्नुहोस्।",
+  "dc.intro":"माथिल्लो भेगका नदी र अहिले के गर्ने हेर्न आफ्नो जिल्ला छान्नुहोस्।",
   "dc.nogeo":"जिल्ला सूची खुल्न सकेन। आपत्कालमा १२३४ वा १०० मा फोन गर्नुहोस्।",
   "dc.lv.danger":"खतरा","dc.lv.warning":"चेतावनी","dc.lv.calm":"अहिले चेतावनी छैन","dc.lv.unknown":"प्रत्यक्ष तथ्यांक उपलब्ध छैन","dc.lv.loading":"जाँच्दै",
   "dc.h.calm":"{d}का लागि अहिले नदी वा वर्षाको चेतावनी छैन।",
@@ -3432,7 +3419,7 @@ Object.assign(I18N.ne,{
   "dc.r.nearW":"{d} नजिकका {n} मापन केन्द्र चेतावनी तहमाथि छन्","dc.r.nearW.one":"{d} नजिकको एउटा मापन केन्द्र चेतावनी तहमाथि छ",
   "dc.r.alertW":"{d}का लागि {n} आधिकारिक नदी र वर्षा सूचना","dc.r.alertW.one":"{d}का लागि एउटा आधिकारिक नदी वा वर्षा सूचना",
   "dc.r.rainW":"{d}का {n} केन्द्रमा वर्षा चेतावनी तहमा छ","dc.r.rainW.one":"{d}को एउटा केन्द्रमा वर्षा चेतावनी तहमा छ",
-  "dc.s.coming":"के आउँदैछ","dc.s.do":"अहिले के गर्ने","dc.s.go":"कहाँ जाने","dc.s.call":"कसलाई फोन गर्ने",
+  "dc.s.coming":"के आउँदैछ","dc.s.do":"अहिले के गर्ने","dc.s.go":"कहाँ जाने",
   "dc.g.own":"{d}का नदी मापन केन्द्र","dc.g.up":"माथिल्लो भेग",
   "dc.g.up.note":"उही नदी, वा त्यसमा मिसिने नदी, अझ उत्तरमा। यहाँको पानी पछि {d} पुग्न सक्छ। यो मोटो अनुमान हो, पूर्वानुमान होइन।",
   "dc.g.near":"नजिकका नदी मापन केन्द्र",
@@ -3457,7 +3444,6 @@ Object.assign(I18N.ne,{
   "dc.do.c2":"तपाईंको समुदायको सुरक्षित ठाउँ कहाँ छ, र बाढी पूर्वसूचना प्रणाली छ कि छैन, वडा कार्यालयमा सोध्नुहोस्।",
   "dc.do.src":"सल्लाह: विपद् जोखिम न्यूनीकरणका साझा सन्देश (नेपाल जोखिम न्यूनीकरण कन्सोर्टियम, गृह मन्त्रालय)।","dc.do.src.l":"सन्देश पढ्नुहोस् (अंग्रेजी)",
   "dc.go.p":"{d}का लागि हामीले देखाउन मिल्ने प्रमाणित आश्रयस्थल वा सुरक्षित ठाउँको सूची छैन। बाढीमा नदी र खोलाबाट टाढा उकालोतिर जानुहोस्। आफ्नो समुदायको सुरक्षित ठाउँबारे वडा कार्यालयमा सोध्नुहोस् वा १२३४ मा फोन गर्नुहोस्।",
-  "dc.call.1234":"विपद् हटलाइन","dc.call.1234.d":"{d}को आपत्कालीन कार्य सञ्चालन केन्द्रमा जान्छ, २४ घण्टा","dc.call.1234.v":"राष्ट्रिय आपत्कालीन कार्य सञ्चालन केन्द्रमा जान्छ, २४ घण्टा",
   "dc.share":"यो कार्डको लिङ्क कपी गर्नुहोस्","dc.map":"प्रत्यक्ष नक्सा खोल्नुहोस्",
   "rl.h":"अरूलाई पनि भन्नुहोस्","rl.p":"{d}का धेरै मानिसले यो पेज देख्दैनन्। परिवार र छिमेकी, वडाध्यक्ष वा स्थानीय एफएम रेडियोलाई पठाउनुहोस्। एसएमएस इन्टरनेटबिना जुनसुकै फोनमा पुग्छ।",
   "rl.sms.h":"एसएमएस","rl.count.1":"{c} अक्षर, १ एसएमएस।","rl.count.n":"{c} अक्षर, {p} एसएमएस।",

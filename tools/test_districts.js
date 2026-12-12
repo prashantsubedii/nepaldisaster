@@ -1,7 +1,7 @@
 // Run: node tools/test_districts.js
 // Checks the district pages (changes/layout-districts.md): one page per district, 77 in all, written by
 // tools/districts.js from one template and one data file; each in the same frame as every other page, with its
-// own title, description and canonical address; only the national helplines the site already uses, as tel: links;
+// own title, description and canonical address; no phone numbers in the page body (the header's Call button holds them);
 // links that work from the district/ folder; listed in the sitemap; and no new server function.
 // Plain node, no dependencies.
 const assert = require('assert');
@@ -27,7 +27,6 @@ const NATIONAL = (() => {
   const a = app.indexOf('const HELPLINES'), o = app.indexOf('{', a), b = app.indexOf('};', o) + 1;
   const ctx = {}; vm.createContext(ctx); return vm.runInContext('(' + app.slice(o, b) + ')', ctx).national.map(h => h.tel);
 })();
-const DC_CALL = JSON.parse(app.match(/const DC_CALL=(\[[^\]]*\]);/)[1]);
 
 test('77 districts, one page each, with distinct addresses and nothing else in district/', () => {
   assert.strictEqual(NAMES.length, 77);
@@ -79,20 +78,17 @@ test('each page has its own title, description, canonical address, Nepali name a
   assert.strictEqual(titles.size, 77); assert.strictEqual(descs.size, 77);
 });
 
-test('who to call: the district card\'s national numbers as tel: links, and no other number anywhere on the page', () => {
-  assert.deepStrictEqual(DC_CALL, ['1234', '100', '102', '1114', '101']);
+test('no call list on the district pages: the numbers are in the header\'s Call button, and no other number is on the page', () => {
+  assert.ok(!/const DC_CALL=/.test(app) && !/dc\.call\./.test(app), 'app.js: the district card\'s call list is gone');
   for (const p of pages) {
     const h = html(p), m = mainOf(h);
-    const tels = [...m.matchAll(/href="tel:([^"]+)"/g)].map(x => x[1]);
-    assert.deepStrictEqual(tels, DC_CALL, p.file + ': ' + tels.join(','));
+    assert.ok(!/href="tel:/.test(m), p.file + ': a tel: link in the page body');
+    assert.ok(!/id="call"/.test(m), p.file + ': a Who to call section');
     for (const t of [...h.matchAll(/href="tel:([^"]+)"/g)].map(x => x[1])) assert.ok(NATIONAL.includes(t), p.file + ': tel:' + t + ' is not a national helpline');
     // no phone-like number in the page's own words (outlines and structured data left out)
     const words = m.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ');
     const phone = words.match(/(?:\+?977[-\s]?)?\b0?\d{1,3}[-\s]?\d{5,8}\b/);
     assert.ok(!phone, p.file + ': phone-like number "' + (phone && phone[0]) + '"');
-    assert.ok(/data-i18n="dc\.call\.1234"/.test(m) && /[Ee]mergency [Oo]peration [Cc]entre, 24 hours/.test(m), p.file + ': 1234 in the card\'s words');
-    // the Kathmandu Valley's 1234 goes to the National EOC, as on the district card
-    assert.strictEqual(/National Emergency Operation Centre/.test(m), ['Kathmandu', 'Lalitpur', 'Bhaktapur'].includes(p.n), p.file + ': valley wording');
   }
 });
 

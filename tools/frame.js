@@ -97,7 +97,7 @@ const GROUPS = [
     P('nepal-landslide.html', 'hx.ls', 'Landslides', 'hx.ls.s', 'Warning signs, rain and road closures'),
     P('nepal-emergency-numbers.html', 'hx.nums', 'Emergency numbers', 'hx.nums.s', 'Police, ambulance, fire and the disaster hotline'),
     P('history.html', 'nav.history', 'History', 'hx.hist.s', 'Past floods, landslides and earthquakes'),
-    P('districts.html', 'hx.dists', 'All 77 districts', 'hx.dists.s', 'Rivers, warnings and helplines for each district'),
+    P('districts.html', 'hx.dists', 'All 77 districts', 'hx.dists.s', 'Rivers and warnings for each district'),
     P('/lite', 'hx.lite', 'Text-only page', 'hx.lite.s', 'Loads on a weak signal'),
     P('about-developer.html', 'hx.team', 'About the team', 'hx.team.s', 'Who builds this and where the data comes from'),
     P('privacy.html', 'hx.priv', 'Privacy', 'hx.priv.s', 'What this site keeps, and for how long'),
