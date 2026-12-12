@@ -10,7 +10,7 @@ const app = fs.readFileSync(path.join(__dirname, '..', 'assets/app.js'), 'utf8')
 let passed = 0;
 const test = (name, fn) => { try { fn(); passed++; } catch (e) { console.error('FAIL ' + name); throw e; } };
 
-const start = app.indexOf('/* ---- what kind of source'), end = app.indexOf('/* ---- phone icon ---- */');
+const start = app.indexOf('/* ---- what kind of source'), end = app.indexOf("/* A tile's detail line is short facts");
 assert.ok(start > 0 && end > start, 'kindTag block found');
 const ctx = { LANG: 'en' };
 vm.createContext(ctx);

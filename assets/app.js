@@ -1011,16 +1011,6 @@ function elapsedStr(){
 }
 function tickClocks(){const d=nptNow();$$("[data-clock]").forEach(e=>e.textContent=fmt(d));$$("[data-clock-hm]").forEach(e=>e.textContent=fmt(d).slice(0,5)+" NPT");$$("[data-elapsed]").forEach(e=>e.textContent=elapsedStr());}
 
-/* ---- what kind of source a figure comes from ----
-   Every live figure on the site is from an official source (ADR-0001), and says so with the word "Official"
-   in front of its source and age. News headlines are reports by newspapers and TV, not official figures, and
-   say "News report". The missing-persons form keeps its own "Unverified · Community report" line.
-   The word carries the meaning; the colour only repeats it (ADR-0005). */
-const KIND_TAG={official:["Official","आधिकारिक"],news:["News report","समाचार रिपोर्ट"]};
-function kindTag(k){
-  const L=KIND_TAG[k]; if(!L) return "";
-  return `<span class="vbadge${k==="news"?" un":""}">${esc(L[LANG==="ne"?1:0])}</span>`;
-}
 /* ---- phone icon ---- */
 const PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"/></svg>';
 
@@ -2592,6 +2582,16 @@ function _pvMap(draw,cls,align){
 function _pvBar(parts){
   const total=parts.reduce((a,x)=>a+x.n,0)||1;
   return `<span class="pv" aria-hidden="true"><span class="pv__bar">${parts.filter(x=>x.n).map(x=>`<i style="width:${(x.n/total*100).toFixed(2)}%;background:${x.c}"></i>`).join("")}</span></span>`;
+}
+/* ---- what kind of source a figure comes from ----
+   Every live figure on the site is from an official source (ADR-0001), and says so with the word "Official"
+   in front of its source and age. News headlines are reports by newspapers and TV, not official figures, and
+   say "News report". The missing-persons form keeps its own "Unverified · Community report" line.
+   The word carries the meaning; the colour only repeats it (ADR-0005). */
+const KIND_TAG={official:["Official","आधिकारिक"],news:["News report","समाचार रिपोर्ट"]};
+function kindTag(k){
+  const L=KIND_TAG[k]; if(!L) return "";
+  return `<span class="vbadge${k==="news"?" un":""}">${esc(L[LANG==="ne"?1:0])}</span>`;
 }
 /* A tile's detail line is short facts joined by " · ". On a phone it wraps, so keep each short fact
    ("24 Nov", "10 days ago", "0 at alert level") on one line and never start a line with the dot. */
