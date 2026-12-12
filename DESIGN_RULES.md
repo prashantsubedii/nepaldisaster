@@ -23,6 +23,7 @@ below disagree, these exceptions win; everything else below still applies.
 - **A LIVE strip** of headlines that stands still: one row the reader can swipe sideways. It never scrolls by itself (11 Dec 2026).
 - **A "Just in" card**, once per visit until closed, never shown during a danger warning.
 - **No photo behind words.** The status card shows a live river map beside the text.
+- **Dark mode is charcoal, not near-black** (12 Dec 2026): page `#14171C`, cards and header `#1C2027`, dark bands `#101318`, so cards stand clear of the page. The status card and page heads use the card colour in dark mode.
 - Grey text in dark mode uses the brighter values (`--muted` #BDC4CE, `--faint` #A3ACB8), now kept in `style.css` with the other dark tokens.
 - **The status card follows the theme**: light in light mode, except while it shows a warning or a danger notice, which keeps the dark card with its amber or red top edge.
 
@@ -62,7 +63,7 @@ Use these names. Light values are listed, and dark values are defined beside the
 | Text | `--ink` | `#0E1218` |
 | Secondary text | `--ink-2` | `#39414D` |
 | Muted text | `--muted` / `--faint` | `#535C68` / `#5E6671` (faint is at least 5:1 on `--paper` and `--paper-2` in both themes) |
-| Border | `--rule` / `--rule-2` | `#E3E6EB` / `#CBD1DA` (dark `#3A4452` / `#4E5A6B`, so card edges show) |
+| Border | `--rule` / `--rule-2` | `#E3E6EB` / `#CBD1DA` (dark `#3F4550` / `#58606D`, so card edges show) |
 | Brand accent | `--crimson` (fills), `--accent` (text on dark) | `#C8102E` |
 | Text on accent | `--on-accent` | `#FFFFFF` |
 | Dark bands (page heads, footer) | `--navy` | `#0E1218` |
