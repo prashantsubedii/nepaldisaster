@@ -4065,6 +4065,7 @@ Object.assign(I18N.en,{
   "hx.news.s":"Latest reports from Nepali news sites","hx.getal":"Get warnings","hx.getal.s":"Sign up for warnings for your district or river",
   "hx.ndinfo":"Nepal disaster information","hx.lite":"Text-only page","hx.lite.s":"Loads on a weak signal",
   "foot.pages":"Every page",
+  "foot.contact":"Questions, corrections or a security problem:",
   "keep.h":"Keep going","hx.home.s":"Warnings now, your district and today's weather",
   "hx.ndinfo.s":"Helplines, warnings and relief in one place","nav.highway.s":"Which highways are closed or blocked now"
 });
@@ -4078,6 +4079,7 @@ Object.assign(I18N.ne,{
   "hx.news.s":"नेपाली समाचार साइटका पछिल्ला खबर","hx.getal":"चेतावनी पाउनुहोस्","hx.getal.s":"आफ्नो जिल्ला वा नदीको चेतावनीका लागि दर्ता गर्नुहोस्",
   "hx.ndinfo":"नेपाल विपद् जानकारी","hx.lite":"सादा पाठ पृष्ठ","hx.lite.s":"कमजोर नेटमा पनि खुल्छ",
   "foot.pages":"सबै पृष्ठ",
+  "foot.contact":"प्रश्न, सच्याउनुपर्ने कुरा वा सुरक्षा समस्या:",
   "keep.h":"यी पनि हेर्नुहोस्","hx.home.s":"अहिलेका चेतावनी, तपाईंको जिल्ला र आजको मौसम",
   "hx.ndinfo.s":"हेल्पलाइन, चेतावनी र राहत एकै ठाउँमा","nav.highway.s":"अहिले कुन-कुन राजमार्ग बन्द वा अवरुद्ध छन्"
 });

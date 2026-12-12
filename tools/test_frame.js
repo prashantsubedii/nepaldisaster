@@ -109,8 +109,22 @@ test('the footer lists every framed page and the text-only page, once each', () 
   for (const p of pages) {
     const f = read(p).match(/<nav class="foot__pages"[\s\S]*?<\/div><\/nav>/);
     assert.ok(f, p + ': footer list');
-    assert.strictEqual((f[0].match(/<a href=/g) || []).length, listed.length, p);
+    assert.strictEqual((f[0].match(/<a href="(?!mailto:)/g) || []).length, listed.length, p);
   }
+});
+
+test('the footer gives the contact and security address on every framed page, and security.txt names the same one', () => {
+  const { CONTACT } = require('./frame.js');
+  assert.ok(/^[^@\s]+@[^@\s]+\.[a-z]+$/.test(CONTACT), 'a plain address');
+  for (const p of pages) {
+    const f = read(p).match(/<div class="foot__contact">[\s\S]*?<\/div>/);
+    assert.ok(f && f[0].includes('href="mailto:' + CONTACT + '"') && /data-i18n="foot\.contact"/.test(f[0]), p + ': contact line');
+  }
+  const sec = read('.well-known/security.txt');
+  assert.ok(sec.includes('Contact: mailto:' + CONTACT), 'security.txt Contact');
+  const exp = new Date(sec.match(/^Expires: (.+)$/m)[1]);
+  assert.ok(exp > new Date() && exp - new Date() < 400 * 864e5, 'security.txt Expires within a year (renew it before ' + exp.toISOString().slice(0, 10) + ')');
+  assert.ok(read('SECURITY.md').includes(CONTACT), 'SECURITY.md');
 });
 
 test('the menu reaches every page the tabs do not', () => {

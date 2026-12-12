@@ -1,0 +1,5 @@
+Contact: mailto:mailnepaldisaster@gmail.com
+Expires: 2027-12-12T00:00:00.000Z
+Preferred-Languages: en, ne
+Canonical: https://www.nepaldisaster.com/.well-known/security.txt
+Policy: https://github.com/prashantsubedii/nepaldisaster/blob/main/SECURITY.md
