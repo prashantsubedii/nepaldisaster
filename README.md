@@ -30,7 +30,7 @@ Open http://localhost:8000/index.html for the pages. For live data and the admin
 ## File Structure
 ```
 nepaldisaster/
-├── index.html                  # Home: "Nepal right now", live readings, map, helplines
+├── index.html                  # Home: "Nepal right now", your district, live readings (numbers are in the header Call button)
 ├── alerts.html                 # Full alert map: district warnings, rivers, rain, quakes, extra layers
 ├── weather.html                # Forecast and DHM rainfall warning
 ├── news.html                   # Live bulletins

@@ -40,6 +40,6 @@
     card.innerHTML = '<p class="now__eye"><span>' + esc(EYE[lang]) + '</span></p>' +
       '<div class="now__head"><h1 id="nowH" class="now__h">' + esc(n(t.h)) + '</h1></div>' +
       (t.p ? '<p class="now__p">' + esc(n(t.p)) + '</p>' : '') +
-      '<div class="now__cta"><a class="btn" href="#helplines">' + esc(HELP[lang]) + '</a></div>';
+      '<div class="now__cta"><a class="btn" href="nepal-emergency-numbers.html" data-open-call>' + esc(HELP[lang]) + '</a></div>';
   }).catch(function () {});
 })();
