@@ -5586,6 +5586,18 @@ Object.assign(I18N.en,{
   "msum.note":"Provisional (NDRRMA). Foreign nationals missing or out of contact. Names are released through Nepal Police and NDRRMA — trace individuals via the official channels below.",
   "relief.qr.h":"Scan a QR to donate","relief.qr.p":"Scan any of these official Fonepay QR codes for the PM Disaster Relief Fund with your banking or wallet app.",
   
+  "relief.help.h":"Other ways to help",
+  "relief.help.p":"Give only through official channels like these. This site never asks for or collects money.",
+  "relief.help.nrcs":"Nepal Red Cross Society ↗",
+  "relief.help.nrcs.s":"Donate on the Red Cross's own donation site",
+  "relief.help.ifrc":"Red Cross appeal for the 2026 floods ↗",
+  "relief.help.ifrc.s":"International Red Cross appeal MDRNP022, passed to the Nepal Red Cross",
+  "relief.help.vol":"Volunteer with the Nepal Red Cross ↗",
+  "relief.help.vol.s":"Sign up through the Red Cross, not through this site",
+  "relief.help.roads":"Check the roads first",
+  "relief.help.roads.s":"Closures and Travel tonight, before you drive supplies in",
+  "relief.help.goods":"Sending goods? Ask the ward office or the District Administration Office what is needed first, so what you send gets used.",
+  "relief.help.scam":"An appeal on social media can be fake. Check that the account belongs to the organisation before you pay.",
   "relief.portal.btn":"Open official PMDRF portal ↗","relief.banks.h":"Bank account details","relief.tab.banks":"Bank details"
 });
 Object.assign(I18N.ne,{
@@ -5610,6 +5622,18 @@ Object.assign(I18N.ne,{
   "msum.note":"प्रारम्भिक (NDRRMA)। बेपत्ता वा सम्पर्कविहीन विदेशी नागरिक। नाम नेपाल प्रहरी र NDRRMA मार्फत सार्वजनिक हुन्छन् — तलका आधिकारिक स्रोतबाट खोजी गर्नुहोस्।",
   "relief.qr.h":"स्क्यान गरी दान गर्नुहोस्","relief.qr.p":"प्रधानमन्त्री विपद् राहत कोषका यी आधिकारिक फोनपे QR कुनै पनि बैंकिङ वा वालेट एपबाट स्क्यान गर्नुहोस्।",
   
+  "relief.help.h":"सहयोग गर्ने अन्य तरिका",
+  "relief.help.p":"यस्ता आधिकारिक माध्यमबाट मात्र सहयोग गर्नुहोस्। यो साइटले कहिल्यै पैसा माग्दैन वा उठाउँदैन।",
+  "relief.help.nrcs":"नेपाल रेडक्रस सोसाइटी ↗",
+  "relief.help.nrcs.s":"रेडक्रसकै दान साइटमा दान गर्नुहोस्",
+  "relief.help.ifrc":"२०२६ को बाढीका लागि रेडक्रसको अपिल ↗",
+  "relief.help.ifrc.s":"अन्तर्राष्ट्रिय रेडक्रसको अपिल MDRNP022, नेपाल रेडक्रसमार्फत खर्च हुने",
+  "relief.help.vol":"नेपाल रेडक्रसमा स्वयंसेवक बन्नुहोस् ↗",
+  "relief.help.vol.s":"यो साइटमार्फत होइन, रेडक्रसमार्फत दर्ता गर्नुहोस्",
+  "relief.help.roads":"पहिले सडक जाँच्नुहोस्",
+  "relief.help.roads.s":"सामग्री लिएर जानुअघि बन्द सडक र आज राति यात्रा हेर्नुहोस्",
+  "relief.help.goods":"सामान पठाउँदै हुनुहुन्छ? पठाएको सामान काम लागोस् भनेर पहिले वडा कार्यालय वा जिल्ला प्रशासन कार्यालयमा के चाहिन्छ सोध्नुहोस्।",
+  "relief.help.scam":"सामाजिक सञ्जालका अपिल नक्कली हुन सक्छन्। पैसा पठाउनुअघि खाता त्यही संस्थाको हो कि होइन जाँच्नुहोस्।",
   "relief.portal.btn":"आधिकारिक PMDRF पोर्टल खोल्नुहोस् ↗","relief.banks.h":"बैंक खाता विवरण","relief.tab.banks":"बैंक विवरण"
 });
 
