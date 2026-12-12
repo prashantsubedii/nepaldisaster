@@ -27,6 +27,7 @@
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var EYE = { en: 'Nepal right now', ne: 'अहिलेको नेपाल' };
   var HELP = { en: 'Emergency numbers', ne: 'आपत्कालीन नम्बर' };
+  var MAP = { en: 'Open live map', ne: 'प्रत्यक्ष नक्सा' };
   fetch('/now', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
     var card = root.querySelector('.now__card');
     if (!a || !card || !card.classList.contains('now--loading')) return;   // app.js got there first
@@ -40,6 +41,8 @@
     card.innerHTML = '<p class="now__eye"><span>' + esc(EYE[lang]) + '</span></p>' +
       '<div class="now__head"><h1 id="nowH" class="now__h">' + esc(n(t.h)) + '</h1></div>' +
       (t.p ? '<p class="now__p">' + esc(n(t.p)) + '</p>' : '') +
-      '<div class="now__cta"><a class="btn" href="nepal-emergency-numbers.html" data-open-call>' + esc(HELP[lang]) + '</a></div>';
+      // calm: the map only (the header's Call button is on every page); warning or danger: emergency numbers
+      (lv === 'calm' ? '<div class="now__cta"><a class="btn" href="alerts.html">' + esc(MAP[lang]) + '</a></div>'
+        : '<div class="now__cta"><a class="btn" href="nepal-emergency-numbers.html" data-open-call>' + esc(HELP[lang]) + '</a></div>');
   }).catch(function () {});
 })();
