@@ -5,6 +5,9 @@ Every endpoint is a Vercel serverless function in `api/`. All responses carry
 uses Upstash Redis (`lib/kv.js`). When a source fails, the last good copy is served with its
 original time, never an empty "all clear".
 
+For researchers and other apps reading the public feeds, [open-data.md](open-data.md) lists their fields,
+the fair-use limits and whose data each one is.
+
 ## Public data
 
 | Endpoint | Returns | Source | Server cache |
