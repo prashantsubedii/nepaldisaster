@@ -1,4 +1,4 @@
-/* AUGUST STYLE: the LIVE strip of headlines (a still row since 11 Dec 2026; it never scrolls by itself), the river map in the status card and the "Just in" card, fed by the
+/* AUGUST STYLE: the LIVE strip of headlines (a still row on 11 Dec 2026; it glides slowly again since 12 Dec), the river map in the status card and the "Just in" card, fed by the
    same stories and readings as the rest of the page. It moves nothing on the page, and shows neither the strip
    nor the card while a warning is up. */
 (function(){
@@ -26,6 +26,41 @@
     // scrolls it sideways on a narrow screen, and every headline is a link.
     const links=list.map(g=>`<a href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener"><b>${esc(outlet(g))}</b>${esc(g.title)}</a>`).join("");
     bar.innerHTML=`<span class="agt__tag">${esc(typeof t==="function"?t("agt.live"):"Live")}</span><div class="agt__v"><div class="agt__run">${links}</div></div>`;
+    glide(bar);
+  }
+
+  /* The row glides slowly to the left by itself (the reader asked for it to move again, 12 Dec 2026). It moves the
+     row's own scroll position, one copy of the headlines and no CSS animation, so it can still be swiped. It holds
+     still while the pointer is on it, while a headline has focus, for a few seconds after a touch, at each end for
+     a moment, while the tab is hidden, and always for a reader who has asked for less motion. */
+  let tick=0, pos=0, hold=0, last=0, wait=0;
+  const still=()=>window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function glide(bar){
+    if(!bar.dataset.held){
+      bar.dataset.held="1";
+      const on=()=>{ hold++; }, off=()=>{ hold=Math.max(0,hold-1); const v=bar.querySelector(".agt__v"); if(v) pos=v.scrollLeft; };
+      bar.addEventListener("mouseenter",on); bar.addEventListener("mouseleave",off);
+      bar.addEventListener("focusin",on); bar.addEventListener("focusout",off);
+      bar.addEventListener("touchstart",()=>{ on(); setTimeout(off,4000); },{passive:true});
+    }
+    const v=bar.querySelector(".agt__v"); if(v){ v.scrollLeft=0; pos=0; wait=1500; }
+    if(tick||still()) return;
+    const step=ts=>{
+      const v=document.querySelector(".agt__v");
+      if(!v){ tick=0; last=0; return; }                    // the strip was taken away (a warning is up)
+      const dt=last?Math.min(ts-last,100):0; last=ts;
+      if(!hold && !document.hidden && dt){
+        const max=v.scrollWidth-v.clientWidth;
+        if(wait>0) wait-=dt;
+        else if(max>0){
+          pos+=dt*0.04;                                    // 40 px a second: easy to read as it passes
+          if(pos>=max){ pos=max; wait=2500; setTimeout(()=>{ pos=0; v.scrollLeft=0; wait=1500; },2500); }
+          v.scrollLeft=pos;
+        }
+      }
+      tick=requestAnimationFrame(step);
+    };
+    tick=requestAnimationFrame(step);
   }
 
   /* the picture in the status card: every river station on the outline of Nepal, from the same live feed */
