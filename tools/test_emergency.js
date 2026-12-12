@@ -141,4 +141,17 @@ test('the text-only page puts 1234 first and a call row right under the status',
   }
 });
 
-console.log(`emergency fixes: ${passed}/10 passed`);
+test('1166, the national mental health and suicide prevention line, is on both pages with its sources', () => {
+  // Checked on WHO's page about the helpline (run by the government at the Mental Hospital, Lagankhel, 24 hours)
+  // and Ncell's notice that it is free from Ncell. Add no other mental health number without an official source.
+  for (const f of ['nepal-emergency-numbers.html', 'prepare.html']) {
+    const html = read(f);
+    assert.ok(html.includes('href="tel:1166"'), f + ': 1166 to tap');
+    assert.ok(html.includes('who.int/southeastasia/news/feature-stories/detail/nepal-suicide-prevention-helpline'), f + ': WHO source');
+    assert.ok(html.includes('ncell.com.np/en/about/media-room/press-release/national-suicide-prevention-helpline-1166'), f + ': Ncell source');
+  }
+  const nums = read('nepal-emergency-numbers.html');
+  assert.ok(nums.indexOf('id="mind"') < nums.indexOf('id="family"'), 'the section sits before "Find family"');
+});
+
+console.log(`emergency fixes: ${passed}/11 passed`);
