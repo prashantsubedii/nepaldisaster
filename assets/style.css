@@ -4636,6 +4636,11 @@ main > section.dp__sec{ padding: 24px 0 0; scroll-margin-top: 72px; }
 /* the list of all 77, by province */
 .dp__prov{ padding: 20px 0 0; }
 .dp__prov:first-child{ padding-top: 0; }
+.dp__find{ margin: 0 0 20px; }
+.dp__find input{ width: 100%; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule-2); border-radius: var(--r); background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem; }
+.dp__find input:focus-visible{ outline: 2px solid var(--ink); outline-offset: 2px; }
+.dp__none{ color: var(--ink-2); margin: 0 0 20px; }
+.dp__prov[hidden], .dp__index li[hidden], .dp__none[hidden]{ display: none; }
 .dp__index{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .dp__index a{ display: flex; flex-direction: column; justify-content: center; min-height: 52px; padding: 8px 12px; border: 1px solid var(--rule-2);
   border-radius: var(--r-sm); background: var(--paper-2); color: var(--ink); text-decoration: none; }
