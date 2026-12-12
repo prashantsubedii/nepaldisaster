@@ -1416,7 +1416,7 @@ function renderNews(limit){
         <div class="news__meta"><span class="tagsq tagsq--${n.sev}">${esc(TL(n.tag))}</span><span class="news__time mono">${esc(n.time)}</span></div>
         <h3>${esc(TL(n.title))}</h3>
         <p>${esc(TL(n.body))}</p>
-        <div class="news__src">${esc(n.src)}</div>
+        <div class="news__src">${kindTag("news")} · ${esc(n.src)}</div>
         <div class="news__read">${esc(t("news.read"))} →</div>
       </div>
     </article>`;}).join("");
@@ -2215,7 +2215,7 @@ function _monSrcLine(src){
   if(!src) return "";
   if(!src.at) return `<p class="mon__src mon__src--off">${esc(t("mon.src.off"))}</p>`;
   const quiet = src.stale || (Date.now()-src.at > MON_SOURCE_OLD);
-  return `<p class="mon__src${quiet?" mon__src--off":""}">${esc(src.source)} · ${esc(quiet?t("mon.src.quiet").replace("{ago}",_monAgo(src.at)):t("mon.src.ok").replace("{ago}",_monAgo(src.at)))}</p>`;
+  return `<p class="mon__src${quiet?" mon__src--off":""}">${kindTag("official")} · ${esc(src.source)} · ${esc(quiet?t("mon.src.quiet").replace("{ago}",_monAgo(src.at)):t("mon.src.ok").replace("{ago}",_monAgo(src.at)))}</p>`;
 }
 const _monRank=s=>s==="danger"?3:s==="warning"?2:s==="normal"?1:0;
 function _monRiverRow(r){
@@ -2645,6 +2645,16 @@ function _pvBar(parts){
   const total=parts.reduce((a,x)=>a+x.n,0)||1;
   return `<span class="pv" aria-hidden="true"><span class="pv__bar">${parts.filter(x=>x.n).map(x=>`<i style="width:${(x.n/total*100).toFixed(2)}%;background:${x.c}"></i>`).join("")}</span></span>`;
 }
+/* ---- what kind of source a figure comes from ----
+   Every live figure on the site is from an official source (ADR-0001), and says so with the word "Official"
+   in front of its source and age. News headlines are reports by newspapers and TV, not official figures, and
+   say "News report". The missing-persons form keeps its own "Unverified · Community report" line.
+   The word carries the meaning; the colour only repeats it (ADR-0005). */
+const KIND_TAG={official:["Official","आधिकारिक"],news:["News report","समाचार रिपोर्ट"]};
+function kindTag(k){
+  const L=KIND_TAG[k]; if(!L) return "";
+  return `<span class="vbadge${k==="news"?" un":""}">${esc(L[LANG==="ne"?1:0])}</span>`;
+}
 /* A tile's detail line is short facts joined by " · ". On a phone it wraps, so keep each short fact
    ("24 Nov", "10 days ago", "0 at alert level") on one line and never start a line with the dot. */
 function _tileSub(sub){
@@ -2657,7 +2667,7 @@ function _renderHomeTiles(S){
       <span class="tile__l">${esc(label)}</span>
       <span class="tile__v">${big}</span>
       <span class="tile__s">${_tileSub(sub)}</span>${pv||""}
-      <span class="tile__src">${esc(src)}</span></a>`;
+      <span class="tile__src">${kindTag("official")} · ${esc(src)}</span></a>`;
   // A source that has not answered shows its last reading with its age; past the feed's cutoff it says so.
   const wait=(label,src)=>`<div class="tile tile--wait"><span class="tile__l">${esc(label)}</span><span class="tile__s">${esc(
     src&&src.at ? t("feed.gone").replace("{ago}",_monAgo(src.at)) : LIVE_MON_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></div>`;
@@ -3101,7 +3111,7 @@ function _dcBody(f,D){
       <div class="dcard__col">
         <h3 class="dcard__h3">${esc(t("dc.s.coming"))}</h3>
         ${coming}
-        ${srcBits.length?`<p class="dcard__src mono">${esc(srcBits.join(" · "))}</p>`:""}
+        ${srcBits.length?`<p class="dcard__src mono">${kindTag("official")} · ${esc(srcBits.join(" · "))}</p>`:""}
       </div>
       <div class="dcard__col">
         <h3 class="dcard__h3">${esc(t("dc.s.do"))}</h3>
@@ -3284,7 +3294,7 @@ function renderDistrictPage(){
   const down=_dpDownstream(f,D);
   const downHtml=down.length?`<h4 class="dcard__h4">${esc(t("dp.down.h"))}</h4><p class="dcard__note">${esc(t("dp.down.note").replace(/\{d\}/g,name))}</p>
     <ul class="dp__chips">${down.map(g=>`<li><a href="district/${esc(_dcSlug(g.properties.n))}">${esc(_dcLabel(g))} →</a></li>`).join("")}</ul>`:"";
-  root.innerHTML=`${_dcStatus(f,D,_dcWhy(f,D))}${C.html}${downHtml}${C.src.length?`<p class="dcard__src mono">${esc(C.src.join(" · "))}</p>`:""}`;
+  root.innerHTML=`${_dcStatus(f,D,_dcWhy(f,D))}${C.html}${downHtml}${C.src.length?`<p class="dcard__src mono">${kindTag("official")} · ${esc(C.src.join(" · "))}</p>`:""}`;
 }
 function wireDistrictPage(){
   const b=$("[data-dp-save]"), root=$("#dpRoot");
@@ -3701,7 +3711,7 @@ function renderRainWarn(){
               <a class="btn btn--sm" href="highway-updates.html">${esc(t("rw.highway"))}</a>
               <a class="btn btn--sm" href="nepal-floods.html">${esc(t("nstat.recovery"))}</a>
             </div>
-            <p class="rwarn__src">${esc(t("fpop.source"))} · ${esc(NATIONAL.source)}</p>
+            <p class="rwarn__src">${kindTag("official")} · ${esc(t("fpop.source"))} · ${esc(NATIONAL.source)}</p>
           </div>
         </div>`;
       return;
@@ -3759,7 +3769,7 @@ function renderRainWarn(){
           <a class="btn btn--sm" href="weather.html">${esc(t("rw.view"))}</a>
           ${W.url?`<a class="btn btn--sm" href="${esc(safeUrl(W.url))}" target="_blank" rel="noopener">${esc(t("fpop.report"))}</a>`:""}
         </div>
-        <p class="rwarn__src">${esc(t("fpop.source"))} · ${esc(W.source)}</p>
+        <p class="rwarn__src">${kindTag("official")} · ${esc(t("fpop.source"))} · ${esc(W.source)}</p>
       </div>
     </div>`;
 }
@@ -3872,7 +3882,7 @@ function renderWeather(){
       <span class="eyebrow">${esc(t("rw.precautions"))}</span>
       <ul class="wx-warn__prec">${W.precautions.map(p=>`<li>${esc(TL(p))}</li>`).join("")}</ul>
       <p class="wx-warn__hwy">${esc(TL(W.highway))}</p>
-      <p class="rwarn__src">${esc(t("fpop.source"))} · ${esc(W.source)}${W.url?` · <a href="${esc(safeUrl(W.url))}" target="_blank" rel="noopener">${esc(t("fpop.report"))}</a>`:""}</p>
+      <p class="rwarn__src">${kindTag("official")} · ${esc(t("fpop.source"))} · ${esc(W.source)}${W.url?` · <a href="${esc(safeUrl(W.url))}" target="_blank" rel="noopener">${esc(t("fpop.report"))}</a>`:""}</p>
     </div>` : "";
 
   let cards;
@@ -5425,7 +5435,7 @@ function renderNotifs(){
     <div class="nrow nrow--${n.sev}">
       <div class="nrow__t"><span class="nrow__tag">${esc(TL(n.tag))}</span><span class="nrow__time mono">${esc(n.time)}</span></div>
       <div class="nrow__msg">${esc(TL(n.msg))}</div>
-      <div class="nrow__src">${esc(n.src)}${n.url?` · <a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" style="color:var(--crimson)">${esc(t("news.source"))}</a>`:""}</div>
+      <div class="nrow__src">${kindTag("news")} · ${esc(n.src)}${n.url?` · <a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" style="color:var(--crimson)">${esc(t("news.source"))}</a>`:""}</div>
     </div>`;
   list.innerHTML=(live.length?live.map(row).join(""):`<div class="nrow nrow--empty">${esc(t("notif.empty"))}</div>`)
     // The September 2026 flood notices are three months old and describe a situation that has moved on
