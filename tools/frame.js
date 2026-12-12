@@ -25,6 +25,7 @@ const TAB_OF = {
   'nepal-flood-warning.html': 'now',
   'nepal-earthquake.html': 'learn', 'nepal-landslide.html': 'learn', 'nepal-emergency-numbers.html': 'learn',
   'about-developer.html': null,
+  'privacy.html': null,
 };
 // The 77 district pages (district/<name>.html, written by tools/districts.js) get the same frame, lit on Now:
 // each opens with its district's live status. Their "Keep going" list is their own (neighbouring districts),
@@ -98,6 +99,7 @@ const GROUPS = [
     P('districts.html', 'hx.dists', 'All 77 districts', 'hx.dists.s', 'Rivers, warnings and helplines for each district'),
     P('/lite', 'hx.lite', 'Text-only page', 'hx.lite.s', 'Loads on a weak signal'),
     P('about-developer.html', 'hx.team', 'About the team', 'hx.team.s', 'Who builds this and where the data comes from'),
+    P('privacy.html', 'hx.priv', 'Privacy', 'hx.priv.s', 'What this site keeps, and for how long'),
   ] },
 ];
 // Pages the menu lists (the three tab pages are left out: the tabs already reach them).
@@ -189,6 +191,7 @@ const KEEP = {
   'history.html': ['prepare.html', 'nepal-floods.html', 'flood-details.html', 'stats.html', 'get-alerts.html'],
   'districts.html': ['alerts.html', 'get-alerts.html', 'highway-updates.html', 'safe.html', 'prepare.html', 'history.html'],
   'about-developer.html': ['index.html', 'prepare.html', 'get-alerts.html', 'nepal-disaster.html', '/lite'],
+  'privacy.html': ['safe.html', 'get-alerts.html', 'about-developer.html', 'prepare.html', 'index.html'],
   'nepal-flood-warning.html': ['alerts.html', 'get-alerts.html', 'weather.html', 'highway-updates.html', 'safe.html', 'nepal-floods.html'],
   'nepal-earthquake.html': ['nepal-emergency-numbers.html', 'prepare.html', 'safe.html', 'alerts.html', 'history.html', 'get-alerts.html'],
   'nepal-landslide.html': ['weather.html', 'highway-updates.html', 'alerts.html', 'get-alerts.html', 'nepal-emergency-numbers.html', 'prepare.html'],
