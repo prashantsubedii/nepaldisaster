@@ -2563,7 +2563,7 @@ const HOME_SECTIONS = {
 function _homeOrder(mode){
   return mode==="alert"
     ? { before: [], after: ["lite","district","upd","season","tiles","more"] }
-    : { before: ["lite"], after: ["upd","season","district","tiles","more"] };
+    : { before: ["lite"], after: ["district","upd","season","tiles","more"] };
 }
 function _homeSib(el,dir){ let n=el[dir]; while(n && n.tagName==="SCRIPT") n=n[dir]; return n; }
 function _applyHomeMode(level){
