@@ -2520,19 +2520,19 @@ const HOME_SEASON = {
   },
   always: "quake",
   lines: {
-    cold:      { key: "home.season.cold",      href: "weather.html" },
-    fog:       { key: "home.season.fog",       href: "highway-updates.html" },
-    fogend:    { key: "home.season.fogend",    href: "weather.html" },
-    firestart: { key: "home.season.firestart", href: "alerts.html" },
-    fire:      { key: "home.season.fire",      href: "alerts.html" },
-    storm:     { key: "home.season.storm",     href: "weather.html" },
-    monsoon:   { key: "home.season.monsoon",   href: "prepare.html#flood" },
-    roads:     { key: "home.season.roads",     href: "highway-updates.html" },
-    glof:      { key: "home.season.glof",      href: "alerts.html" },
-    dengue:    { key: "home.season.dengue",    href: "prepare.html#flood" },
-    festival:  { key: "home.season.festival",  href: "highway-updates.html" },
-    lateslide: { key: "home.season.lateslide", href: "prepare.html#landslide" },
-    quake:     { key: "home.season.quake",     href: "prepare.html#earthquake" },
+    cold:      { key: "home.season.cold",      href: "weather.html", icon: "snow" },
+    fog:       { key: "home.season.fog",       href: "highway-updates.html", icon: "fog" },
+    fogend:    { key: "home.season.fogend",    href: "weather.html", icon: "sun" },
+    firestart: { key: "home.season.firestart", href: "alerts.html", icon: "fire" },
+    fire:      { key: "home.season.fire",      href: "alerts.html", icon: "fire" },
+    storm:     { key: "home.season.storm",     href: "weather.html", icon: "storm" },
+    monsoon:   { key: "home.season.monsoon",   href: "prepare.html#flood", icon: "rain" },
+    roads:     { key: "home.season.roads",     href: "highway-updates.html", icon: "road" },
+    glof:      { key: "home.season.glof",      href: "alerts.html", icon: "mountain" },
+    dengue:    { key: "home.season.dengue",    href: "prepare.html#flood", icon: "bug" },
+    festival:  { key: "home.season.festival",  href: "highway-updates.html", icon: "bus" },
+    lateslide: { key: "home.season.lateslide", href: "prepare.html#landslide", icon: "mountain" },
+    quake:     { key: "home.season.quake",     href: "prepare.html#earthquake", icon: "quake" },
   },
 };
 const _SEASON_MON = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
@@ -2576,6 +2576,22 @@ function _applyHomeMode(level){
   if(focus && focus!==document.body && focus!==document.activeElement && document.contains(focus)){ try{ focus.focus({preventScroll:true}); }catch(_){} }
 }
 /* "This season": only in the calm layout. Neutral colours; it is a reminder, not a warning. */
+// One small outline icon per season line (Lucide shapes, stroke follows the text colour), so the eye can pick a
+// line out before reading it. Decorative only: the words say everything.
+const SEASON_ICON = {
+  snow: '<path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/>',
+  fog: '<path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M16 17H7M17 21H9"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
+  fire: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  storm: '<path d="M6 16.3A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 1.3 8.8"/><path d="m13 12-3 5h4l-3 5"/>',
+  rain: '<path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M16 14v6M8 14v6M12 16v6"/>',
+  road: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+  mountain: '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+  bug: '<path d="m8 2 1.9 1.9M14.1 3.9 16 2M9 7.1V6a3 3 0 1 1 6 0v1.1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6M12 20v-9M6.5 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4"/>',
+  bus: '<path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
+  quake: '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+};
+function _seasonIcon(k){ const p=SEASON_ICON[k]; return p?`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">${p}</svg>`:""; }
 function _renderSeason(level){
   const root=$("#seasonRoot"); if(!root) return;
   if(_homeMode(level)==="alert"){ root.hidden=true; return; }
@@ -2583,9 +2599,8 @@ function _renderSeason(level){
   root.hidden=false;
   if(root.dataset.sig===sig) return;
   root.dataset.sig=sig;
-  root.innerHTML=`<div class="wrap"><div class="season__card">
-    <h2 class="season__h" id="seasonH">${esc(t("home.season.h"))}</h2>
-    <ul class="season__list">${ids.map(id=>{ const L=HOME_SEASON.lines[id]; return L?`<li><a class="season__row" href="${esc(L.href)}">${esc(t(L.key))} →</a></li>`:""; }).join("")}</ul>
+  root.innerHTML=`<div class="wrap"><div class="hsec__head"><h2 id="seasonH">${esc(t("home.season.h"))}</h2></div><div class="season__card">
+    <ul class="season__list">${ids.map(id=>{ const L=HOME_SEASON.lines[id]; return L?`<li><a class="season__row" href="${esc(L.href)}"><span class="season__ico" aria-hidden="true">${_seasonIcon(L.icon)}</span><span class="season__t">${esc(t(L.key))}</span><span class="season__go" aria-hidden="true">→</span></a></li>`:""; }).join("")}</ul>
   </div></div>`;
 }
 function renderHome(){
@@ -5321,14 +5336,16 @@ function _updView(it){
   return {it, en, date, title, nepaliOnly, translated:!ne&&!!(en&&en.title)&&!it.title_en,
           kindLabel:t("upd.k."+it.kind), seenOnly:!it.date&&!(en&&en.date)};
 }
+// The section's own title, the same style as "Your district", so each part of the home page starts the same way.
+function _updHead(){ return `<div class="hsec__head"><h2 id="updH">${esc(t("upd.label"))}</h2></div>`; }
 function renderUpdates(){
   const root=$("#updRoot"); if(!root) return;
   const items=(LIVE_UPD&&LIVE_UPD.items)||[];
   if(!items.length){
     if(!UPD_TRIED){ root.hidden=true; return; }
     root.hidden=false;
-    root.innerHTML=`<div class="wrap"><div class="upd__card"><div class="upd__top"><span class="upd__lab">${esc(t("upd.label"))}</span></div>
-      <p class="upd__p">${esc(t("upd.none"))} <a href="https://ndrrma.gov.np" target="_blank" rel="noopener">ndrrma.gov.np</a></p></div></div>`;
+    root.innerHTML=`<div class="wrap">${_updHead()}<div class="upd__card">
+      <p class="upd__p upd__p--first">${esc(t("upd.none"))} <a href="https://ndrrma.gov.np" target="_blank" rel="noopener">ndrrma.gov.np</a></p></div></div>`;
     return;
   }
   const views=items.map(_updView).filter(v=>v.date);
@@ -5344,21 +5361,25 @@ function renderUpdates(){
       `<li class="upd__step${s.now?" upd__step--now":""}">${esc(ne?s.ne:s.en)} · ${esc(_updDay(s.date))}</li>`).join("")}</ul>`:"";
   const summary=(!ne&&en&&en.summary)?`<p class="upd__p">${esc(en.summary)}</p>`:"";
   const linkLabel=(!ne&&en&&en.linkLabel)||t("upd.read");
-  const links=`<p class="upd__links">${L.it.url?`<a href="${esc(safeUrl(L.it.url))}" target="_blank" rel="noopener">${esc(linkLabel)}</a>`:""}<a href="https://ndrrma.gov.np/np/news" target="_blank" rel="noopener">${esc(t("upd.all"))}</a></p>`;
+  const links=`<p class="upd__links">${L.it.url?`<a href="${esc(safeUrl(L.it.url))}" target="_blank" rel="noopener">${esc(linkLabel)} ↗</a>`:""}<a href="https://ndrrma.gov.np/np/news" target="_blank" rel="noopener">${esc(t("upd.all"))} ↗</a></p>`;
   const nepaliTag=v=>v.nepaliOnly?` <span class="upd__tag">${esc(t("upd.ne"))}</span>`:"";
-  const earlier=rest.length?`<ul class="upd__earlier" aria-label="${esc(t("upd.earlier"))}">${rest.map(v=>
-      `<li><span class="upd__d mono">${esc(_updDay(v.date))}</span>
-        <span class="upd__t"${v.nepaliOnly?' lang="ne"':""}>${v.it.url?`<a href="${esc(safeUrl(v.it.url))}" target="_blank" rel="noopener">${esc(v.title)}</a>`:esc(v.title)}${nepaliTag(v)}</span>
-        <span class="upd__s mono">${esc(src)} · ${esc(v.kindLabel)}</span></li>`).join("")}</ul>`:"";
+  // Earlier notices: one row each, the date and source on a small line above the title, the whole row a link.
+  const row=v=>{
+    const inner=`<span class="upd__m mono">${esc(_updDay(v.date))} · ${esc(src)} · ${esc(v.kindLabel)}</span>
+        <span class="upd__t"${v.nepaliOnly?' lang="ne"':""}>${esc(v.title)}${v.it.url?" ↗":""}${nepaliTag(v)}</span>`;
+    return v.it.url?`<a class="upd__row" href="${esc(safeUrl(v.it.url))}" target="_blank" rel="noopener">${inner}</a>`:`<div class="upd__row">${inner}</div>`;
+  };
+  const earlier=rest.length?`<h4 class="upd__sub" id="updEarlierH">${esc(t("upd.earlier"))}</h4>
+    <ul class="upd__earlier" aria-labelledby="updEarlierH">${rest.map(v=>`<li>${row(v)}</li>`).join("")}</ul>`:"";
   // Honest freshness: say so when a source has stopped answering.
   const bad=Object.entries((LIVE_UPD&&LIVE_UPD.sources)||{}).filter(([,s])=>!s.ok);
   const stale=bad.length?`<p class="upd__note upd__note--warn">${esc(t("upd.stale").replace("{ago}",_monAgo(Math.min(...bad.map(([,s])=>s.at||0)))||t("upd.long")))}</p>`:"";
   const needsNote=views.some(v=>v.translated)||L.translated;
   const note=(!ne&&needsNote)?`<p class="upd__note">${esc(t("upd.tr"))}</p>`:"";
   root.hidden=false;
-  root.innerHTML=`<div class="wrap"><div class="upd__card">
-    <div class="upd__top"><span class="upd__lab">${esc(t("upd.label"))}</span><span class="upd__src mono">${srcLine}</span></div>
-    <h2 class="upd__h"${L.nepaliOnly?' lang="ne"':""}>${esc(L.title)}${nepaliTag(L)}</h2>
+  root.innerHTML=`<div class="wrap">${_updHead()}<div class="upd__card">
+    <p class="upd__top upd__src mono">${srcLine}</p>
+    <h3 class="upd__h"${L.nepaliOnly?' lang="ne"':""}>${esc(L.title)}${nepaliTag(L)}</h3>
     ${steps}${summary}${links}${earlier}${stale}${note}
   </div></div>`;
 }
