@@ -405,6 +405,12 @@ html[lang="ne"] .copybtn { text-transform: none; letter-spacing: 0; font-family:
 html[lang="ne"] .rbtn { text-transform: none; letter-spacing: 0; font-family: var(--f-np); }
 
 @media (max-width: 880px) { .relief-two { grid-template-columns: 1fr; } }
+/* "Other ways to help": official channels as cards, then two plain tips */
+.relief-help { padding: 8px 0 24px; }
+.relief-help h2 { font-size: 1.25rem; margin: 0 0 8px; }
+.relief-help .verify { margin: 0 0 14px; }
+.relief-tips { margin: 16px 0 0; padding-left: 20px; max-width: 75ch; color: var(--ink-2); line-height: 1.5; }
+.relief-tips li + li { margin-top: 6px; }
 @media (max-width: 540px) {
   .fund th, .fund td { padding: 8px 10px; font-size: 0.875rem; }
   .fund td.bank { width: 38%; }
