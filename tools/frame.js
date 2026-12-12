@@ -97,7 +97,7 @@ const GROUPS = [
     P('nepal-landslide.html', 'hx.ls', 'Landslides', 'hx.ls.s', 'Warning signs, rain and road closures'),
     P('nepal-emergency-numbers.html', 'hx.nums', 'Emergency numbers', 'hx.nums.s', 'Police, ambulance, fire and the disaster hotline'),
     P('history.html', 'nav.history', 'History', 'hx.hist.s', 'Past floods, landslides and earthquakes'),
-    P('districts.html', 'hx.dists', 'All 77 districts', 'hx.dists.s', 'Rivers, warnings and helplines for each district'),
+    P('districts.html', 'hx.dists', 'All 77 districts', 'hx.dists.s', 'Rivers and warnings for each district'),
     P('/lite', 'hx.lite', 'Text-only page', 'hx.lite.s', 'Loads on a weak signal'),
     P('about-developer.html', 'hx.team', 'About the team', 'hx.team.s', 'Who builds this and where the data comes from'),
     P('privacy.html', 'hx.priv', 'Privacy', 'hx.priv.s', 'What this site keeps, and for how long'),
@@ -106,6 +106,33 @@ const GROUPS = [
 ];
 // Pages the menu lists (the three tab pages are left out: the tabs already reach them).
 const MENU_SKIP = new Set(['index.html', 'alerts.html', 'highway-updates.html', 'nepal-disaster.html']);
+
+// One small icon in front of each page in the menu, so it reads at a glance (it replaced the home page's
+// "Find what you need" grid, which repeated the menu). tools/test_frame.js checks every menu page has one.
+const MENU_ICON = {
+  'flood-details.html': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
+  'nepal-floods.html': '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+  'stats.html': '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  'news.html': '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
+  'weather.html': '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>',
+  'get-alerts.html': '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  'nepal-flood-warning.html': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  'people.html': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  'safe.html': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>',
+  'missing.html': ICON.people,
+  'rescue.html': '<circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/>',
+  'relief.html': '<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/>',
+  'prepare.html': '<path d="M12 11v4"/><path d="M14 13h-4"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M18 6v14"/><path d="M6 6v14"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  'nepal-earthquake.html': '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+  'nepal-landslide.html': '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+  'nepal-emergency-numbers.html': ICON.phone,
+  'history.html': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+  'districts.html': ICON.pin,
+  '/lite': '<path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8" opacity=".35"/><path d="M17 20V8" opacity=".35"/>',
+  'about-developer.html': '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  'privacy.html': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  'status.html': '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+};
 
 const cur = (href, page) => (href === page ? ' aria-current="page"' : '');
 // The tab is lit for every page in its section; aria-current only on the tab's own page.
@@ -121,8 +148,8 @@ function nav(page) {
 function menu(page) {
   const cols = GROUPS.filter(g => g.menuKey).map(g => {
     const items = g.pages.filter(p => !MENU_SKIP.has(p.href)).map(p =>
-      '<li><a href="' + p.href + '"' + cur(p.href, page) + '><b data-i18n="' + p.key + '">' + p.en + '</b>' +
-      (p.sKey ? '<small data-i18n="' + p.sKey + '">' + p.sEn + '</small>' : '') + '</a></li>').join('');
+      '<li><a class="hx__mi" href="' + p.href + '"' + cur(p.href, page) + '>' + SVG(MENU_ICON[p.href]) + '<span><b data-i18n="' + p.key + '">' + p.en + '</b>' +
+      (p.sKey ? '<small data-i18n="' + p.sKey + '">' + p.sEn + '</small>' : '') + '</span></a></li>').join('');
     return '<div class="hx__col"><p class="hx__h" data-i18n="' + g.menuKey + '">' + g.menuEn + '</p><ul>' + items + '</ul></div>';
   }).join('\n        ');
   return '<div class="hx__menu" id="hxMore" hidden>\n      <div class="wrap hx__menu-in">\n        ' + themeSwitch() + '\n        ' + cols + '\n      </div>\n    </div>';
@@ -170,8 +197,7 @@ function footPages(page) {
 // "Keep going": five to seven next pages at the end of each page, picked by topic.
 // Most useful first. Titles and one-line reasons come from GROUPS, so they stay in step with the menu.
 const KEEP = {
-  // Home already links the map, weather, roads, news and the People pages in its "Find what you need" grid,
-  // so its list carries the pages that grid leaves out.
+  // The menu and the tabs reach every page; Home's list carries the next steps most people take from it.
   'index.html': ['get-alerts.html', 'prepare.html', 'nepal-floods.html', 'stats.html', '/lite'],
   'weather.html': ['alerts.html', 'get-alerts.html', 'highway-updates.html', 'prepare.html', 'nepal-floods.html', 'history.html'],
   'news.html': ['stats.html', 'nepal-floods.html', 'missing.html', 'rescue.html', 'relief.html', 'alerts.html'],
@@ -265,4 +291,4 @@ if (require.main === module) {
   } else console.log('frame: rewrote ' + stale.length + ' of ' + total + ' pages');
 }
 
-module.exports = { TAB_OF, TABS, CALLS, GROUPS, KEEP, DISTRICT_DIR, districtPages, tabOf, frame, themeSwitch };
+module.exports = { TAB_OF, TABS, CALLS, GROUPS, KEEP, MENU_ICON, MENU_SKIP, DISTRICT_DIR, districtPages, tabOf, frame, themeSwitch };
