@@ -11,7 +11,7 @@ let passed = 0;
 const test = (name, fn) => { try { fn(); passed++; } catch (e) { console.error('FAIL ' + name); throw e; } };
 
 // The BS block from app.js, run on its own with the two things it needs from the rest of the file.
-const start = app.indexOf('/* ---- Bikram Sambat'), end = app.indexOf('function setLang(');
+const start = app.indexOf('/* ---- Bikram Sambat'), end = app.indexOf('/* ---- phone icon ---- */');
 assert.ok(start > 0 && end > start, 'BS block found');
 const ctx = { LANG: 'en' };
 vm.createContext(ctx);
