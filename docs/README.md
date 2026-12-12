@@ -24,6 +24,7 @@ The layout follows three conventions that established projects use:
 | [architecture/architecture.md](architecture/architecture.md) | Explanation | The system, described with the arc42 sections |
 | [architecture/decisions/](architecture/decisions/) | Explanation | Architecture decision records (ADRs) |
 | [reference/api.md](reference/api.md) | Reference | Every server endpoint: input, output, sources, limits |
+| [reference/open-data.md](reference/open-data.md) | Reference | The live feeds for outside readers: fields, fair use, credit and reuse terms |
 | [DATA_SOURCES.md](DATA_SOURCES.md) | Reference | Official data sources, freshness and licences |
 | [how-to/](how-to/) | How-to | Running the site locally, releasing, search and Search Console, keeping these docs current |
 | [../DESIGN_RULES.md](../DESIGN_RULES.md) | Reference | Binding visual design rules |
