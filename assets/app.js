@@ -2544,6 +2544,14 @@ function _seasonLines(ms){
   if(ids.indexOf(HOME_SEASON.always)<0) ids.push(HOME_SEASON.always);
   return ids;
 }
+/* "Weak signal? Open the text-only page" shows only on a slow load (see .homelite in style.css): at once on 2G or
+   with data saving on, and otherwise only if the live status has not arrived within 8 seconds. */
+function _liteWhenSlow(level){
+  const p=$(".home > .homelite"); if(!p || !p.dataset || p.dataset.ok || p.dataset.slow) return;
+  const c=typeof navigator!=="undefined" && navigator.connection;
+  if(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType||""))){ p.dataset.slow="1"; return; }
+  if(level && level!=="loading" && (typeof performance==="undefined" || performance.now()<8000)) p.dataset.ok="1";
+}
 /* Which layout a home level gets. */
 function _homeMode(level){ return (level==="warning"||level==="danger") ? "alert" : "calm"; }
 /* The order of the home sections around the status card, for each layout. "keep" (Keep going, written by
@@ -2561,6 +2569,7 @@ function _homeSib(el,dir){ let n=el[dir]; while(n && n.tagName==="SCRIPT") n=n[d
 function _applyHomeMode(level){
   const main=document.querySelector("main.home"), anchor=$("#nowRoot");
   if(!main || !anchor) return;
+  _liteWhenSlow(level);
   const mode=_homeMode(level);
   main.classList.toggle("home--alert",mode==="alert");
   main.classList.toggle("home--calm",mode!=="alert");
