@@ -57,7 +57,7 @@
 .now__p, .now--calm .now__p{ margin:0; font-size:1.0625rem !important; line-height:1.6; color:var(--agc-ink-2) !important; max-width:56ch; }
 .now__cta, .now__card.now--calm .now__cta{ display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0; align-self:start; }
 .now__card .btn{ min-height:48px; padding-inline:22px; border-radius:999px; letter-spacing:0; font-weight:600; font-size:1rem; line-height:1.25; background:transparent !important; border:1.5px solid var(--agc-btn) !important; color:var(--agc-ink) !important; justify-content:center; text-align:center; }
-.now__card .now__cta .btn:last-child{ background:var(--ag-red) !important; border-color:var(--ag-red) !important; color:#fff !important; }
+.now__card .now__cta .btn[data-open-call]{ background:var(--ag-red) !important; border-color:var(--ag-red) !important; color:#fff !important; }
 .agm{ grid-column:2; grid-row:1 / -1; align-self:center; min-width:0; display:block; color:var(--agc-ink); text-decoration:none; }
 .agm .pv{ display:block; margin:0; }
 .agm .pv svg{ display:block; width:100%; height:auto; max-height:230px; }
