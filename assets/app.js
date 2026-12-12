@@ -4335,7 +4335,7 @@ Object.assign(I18N.en,{
   "map.size":"Disc size = number of alerts · dots = reporting stations",
   "wind.eye":"Live · ECMWF model via Windy.com","wind.h":"Live wind map","wind.open":"Open on Windy ↗",
   "wind.p":"Animated surface wind and pressure over Nepal and the Bay of Bengal, from the ECMWF weather model. It is a forecast model, not a warning.",
-  "page.alerts.h":"Live alert map","page.alerts.p":"Every district with a live DHM river, rainfall or Department of Roads alert on the BIPAD portal, plotted automatically and refreshed every minute. Discs are coloured by the worst level in each district. Use the switches above the map to show river stations, rain, earthquakes, satellite rain, fire hotspots and landslide risk zones.",
+  "page.alerts.h":"Live alert map","page.alerts.p":"Districts with a live river, rain or road alert, updated every minute. Turn more layers on or off with the switches below.",
   "sit.h":"Current situation","sit.crit":"Critical","sit.warn":"Warnings","sit.adv":"Advisories",
   "sit.crit.s":"districts with a river above danger level","sit.warn.s":"districts with a river above warning level","sit.adv.s":"districts with rainfall or road alerts",
   "sit.src":"District alerts · BIPAD portal (NDRRMA) · last {h} h","sit.off":"Live district feed unreachable — counts unavailable, see the Alert Map","sit.load":"Loading live district alerts…",
@@ -4360,7 +4360,7 @@ Object.assign(I18N.ne,{
   "map.size":"वृत्तको आकार = सूचनाको संख्या · थोप्ला = मापन केन्द्र",
   "wind.eye":"प्रत्यक्ष · Windy.com मार्फत ECMWF मोडेल","wind.h":"प्रत्यक्ष हावा नक्सा","wind.open":"Windy मा खोल्नुहोस् ↗",
   "wind.p":"नेपाल र बंगालको खाडीको सतही हावा र वायुचापको एनिमेटेड नक्सा, ECMWF मौसम मोडेलबाट। यो पूर्वानुमान मोडेल हो, चेतावनी होइन।",
-  "page.alerts.h":"प्रत्यक्ष अलर्ट नक्सा","page.alerts.p":"बिपद पोर्टलमा DHM नदी, वर्षा वा सडक विभागको प्रत्यक्ष सूचना भएका सबै जिल्ला स्वतः नक्सामा — हरेक मिनेट अद्यावधिक। प्रत्येक जिल्लाको सबैभन्दा गम्भीर तहअनुसार रङ। नक्सामा नदी केन्द्र, वर्षा, भूकम्प, भू-उपग्रह वर्षा, आगलागी बिन्दु र पहिरो जोखिम क्षेत्र पनि देखाउन सकिन्छ।",
+  "page.alerts.h":"प्रत्यक्ष अलर्ट नक्सा","page.alerts.p":"नदी, वर्षा वा सडकको प्रत्यक्ष सूचना भएका जिल्ला, हरेक मिनेट अद्यावधिक। तलका स्विचले थप तह देखाउनुहोस् वा लुकाउनुहोस्।",
   "sit.h":"हालको अवस्था","sit.crit":"गम्भीर","sit.warn":"चेतावनी","sit.adv":"सूचना",
   "sit.crit.s":"खतराको तहभन्दा माथि नदी भएका जिल्ला","sit.warn.s":"चेतावनी तहभन्दा माथि नदी भएका जिल्ला","sit.adv.s":"वर्षा वा सडक सूचना भएका जिल्ला",
   "sit.src":"जिल्ला सूचना · बिपद पोर्टल (NDRRMA) · पछिल्लो {h} घण्टा","sit.off":"प्रत्यक्ष जिल्ला फिड उपलब्ध छैन — संख्या देखाउन सकिएन, अलर्ट नक्सा हेर्नुहोस्","sit.load":"प्रत्यक्ष जिल्ला सूचना लोड हुँदै…",
@@ -4452,7 +4452,7 @@ Object.assign(I18N.en,{
   
   
   
-  "page.hw.eye":"Roads & mobility","page.hw.h":"Highway updates","page.hw.p":"Check a road against today's official warnings first. Older road notices are below with their dates. Before you travel, check locally or call the traffic police on 103.",
+  "page.hw.eye":"Roads & mobility","page.hw.h":"Highway updates","page.hw.p":"Check your road against today's official warnings. Before you travel, ask locally or call the traffic police on 103.",
   "hw.old.sum":"Older notices: last updated {date}, {n} days ago. Tap to open.",
   "hw.updated":"Updated","hw.refresh":"Refresh",
   "hw.stale.tag":"Out of date","hw.stale.h":"This table has not been updated recently",
@@ -4541,7 +4541,7 @@ Object.assign(I18N.ne,{
   
   
   
-  "page.hw.eye":"सडक तथा आवागमन","page.hw.h":"राजमार्ग अपडेट","page.hw.p":"पहिले आजका आधिकारिक चेतावनीसँग सडक जाँच गर्नुहोस्। पुराना सडक सूचना मितिसहित तल छन्। यात्रा गर्नुअघि स्थानीय रूपमा बुझ्नुहोस् वा ट्राफिक प्रहरीलाई १०३ मा फोन गर्नुहोस्।",
+  "page.hw.eye":"सडक तथा आवागमन","page.hw.h":"राजमार्ग अपडेट","page.hw.p":"आजका आधिकारिक चेतावनीसँग आफ्नो सडक जाँच गर्नुहोस्। यात्रा गर्नुअघि स्थानीय रूपमा बुझ्नुहोस् वा ट्राफिक प्रहरीलाई १०३ मा फोन गर्नुहोस्।",
   "hw.old.sum":"पुराना सूचना: अन्तिम अद्यावधिक {date}, {n} दिन अघि। खोल्न थिच्नुहोस्।",
   "hw.updated":"अद्यावधिक","hw.refresh":"ताजा गर्नुहोस्",
   "hw.stale.tag":"पुरानो","hw.stale.h":"यो तालिका हालसालै अद्यावधिक गरिएको छैन",
