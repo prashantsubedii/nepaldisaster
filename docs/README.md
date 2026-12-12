@@ -23,6 +23,7 @@ The layout follows three conventions that established projects use:
 | [research/](research/) | Explanation | The record for the research paper: overview, timeline, methods, impact, authorship and IP, paper outline |
 | [architecture/architecture.md](architecture/architecture.md) | Explanation | The system, described with the arc42 sections |
 | [architecture/decisions/](architecture/decisions/) | Explanation | Architecture decision records (ADRs) |
+| [how-alerts-work.md](how-alerts-work.md) | Explanation | For reviewers: where warning levels come from, how fast alerts go out, what happens when a source is down |
 | [reference/api.md](reference/api.md) | Reference | Every server endpoint: input, output, sources, limits |
 | [reference/open-data.md](reference/open-data.md) | Reference | The live feeds for outside readers: fields, fair use, credit and reuse terms |
 | [DATA_SOURCES.md](DATA_SOURCES.md) | Reference | Official data sources, freshness and licences |
