@@ -8,7 +8,6 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { CALLS } = require('./frame');
 const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 let passed = 0;
@@ -98,14 +97,11 @@ for (const [page, want] of Object.entries(PAGES)) {
     assert.ok(/class="ev__where"[^>]*>[^<]{5,}</.test(part(html, 'ev__head')), 'a place');
   });
 
-  test(page + ': "What to do now" has 2 to 4 short lines and call buttons, Police 100 first, using the site\'s numbers', () => {
+  test(page + ': "What to do now" has 2 to 4 short lines and no call buttons (Call at the top of the page has them)', () => {
     const now = part(html, 'ev__now');
     const lines = now.slice(now.indexOf('<ul class="ev__do">'), now.indexOf('</ul>', now.indexOf('<ul class="ev__do">'))).match(/<li\b/g) || [];
     assert.ok(lines.length >= 2 && lines.length <= 4, lines.length + ' lines');
-    const tels = [...now.matchAll(/href="tel:(\d+)"/g)].map(m => m[1]);
-    assert.strictEqual(tels[0], '100', 'Police 100 comes first');
-    const known = CALLS.map(c => c[0]);
-    for (const n of tels) assert.ok(known.includes(n), 'tel:' + n + ' is not one of the site\'s emergency numbers');
+    assert.ok(!/href="tel:/.test(now), 'no tel: buttons repeated in the box');
   });
 
   test(page + ': key figures each have a label, with a source and an "as of" date under them', () => {
