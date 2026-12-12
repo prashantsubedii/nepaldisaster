@@ -3939,6 +3939,15 @@ Object.assign(I18N.ne,{
   "hx.bg":"बुढीगण्डकी बाढीको प्रतिवेदन","hx.bg.s":"११ अक्टोबर २०२६ · पूर्ण प्रतिवेदन र सुरक्षा",
   "hx.lang.aria":"भाषा अंग्रेजीमा बदल्नुहोस्","notif.history":"२०२६ को भोटेकोशी बाढी: बाढी विवरण हेर्नुहोस्","notif.earlier":"अघिल्ला सूचना (२०२६ सेप्टेम्बरको बाढी)",
 });
+/* Topic pages in the menu and footer (nepal-earthquake, nepal-landslide, nepal-flood-warning, nepal-emergency-numbers). */
+Object.assign(I18N.en,{ "hx.flw":"Flood warnings","hx.flw.s":"River levels now and what to do in a flood",
+  "hx.eq":"Earthquakes in Nepal","hx.eq.s":"The latest quakes and what to do",
+  "hx.ls":"Landslides","hx.ls.s":"Warning signs, rain and road closures",
+  "hx.nums":"Emergency numbers","hx.nums.s":"Police, ambulance, fire and the disaster hotline" });
+Object.assign(I18N.ne,{ "hx.flw":"बाढी चेतावनी","hx.flw.s":"अहिलेको नदीको सतह र बाढीमा के गर्ने",
+  "hx.eq":"नेपालमा भूकम्प","hx.eq.s":"पछिल्ला भूकम्प र के गर्ने",
+  "hx.ls":"पहिरो","hx.ls.s":"चेतावनीका संकेत, वर्षा र बन्द सडक",
+  "hx.nums":"आपत्कालीन नम्बर","hx.nums.s":"प्रहरी, एम्बुलेन्स, दमकल र विपद् हटलाइन" });
 /* Safety guides page link in the More panel (prepare.html). */
 Object.assign(I18N.en,{ "hx.prep":"Safety guides","hx.prep.s":"Earthquake, landslide, flood and a go bag · works offline" });
 Object.assign(I18N.ne,{ "hx.prep":"सुरक्षा निर्देशिका","hx.prep.s":"भूकम्प, पहिरो, बाढी र आपत्कालीन झोला · अफलाइन पनि खुल्छ" });
