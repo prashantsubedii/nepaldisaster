@@ -116,9 +116,18 @@ test('the footer lists every framed page and the text-only page, once each', () 
 test('the menu reaches every page the tabs do not', () => {
   const html = read('index.html');
   const m = html.match(/<div class="hx__menu" id="hxMore" hidden>[\s\S]*?<div class="hx__tools">/)[0];
-  const inMenu = new Set([...m.matchAll(/<a href="([^"]+)"/g)].map(x => x[1]));
+  const inMenu = new Set([...m.matchAll(/<a [^>]*?href="([^"]+)"/g)].map(x => x[1]));
   const tabs = new Set(TABS.map(t => t.href));
   for (const p of pages.concat('/lite')) if (p !== 'nepal-disaster.html') assert.ok(inMenu.has(p) || tabs.has(p), p);
+});
+
+test('every page in the menu has its own icon', () => {
+  const { MENU_ICON, MENU_SKIP } = require('./frame.js');
+  const listed = GROUPS.filter(g => g.menuKey).flatMap(g => g.pages).map(p => p.href).filter(h => !MENU_SKIP.has(h));
+  for (const h of listed) assert.ok(typeof MENU_ICON[h] === 'string' && MENU_ICON[h].length > 10, h);
+  const m = read('index.html').match(/<div class="hx__menu" id="hxMore" hidden>[\s\S]*?<div class="hx__tools">/)[0];
+  assert.strictEqual((m.match(/<a class="hx__mi" href=/g) || []).length, listed.length);
+  assert.strictEqual((m.match(/<a class="hx__mi"[^>]*><svg aria-hidden="true"/g) || []).length, listed.length);
 });
 
 test('every label in the frame has English and Nepali', () => {
