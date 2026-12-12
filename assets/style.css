@@ -4316,9 +4316,17 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
    older than a week folded under "Older notices".
    ========================================================================= */
   border: 1px solid var(--rule-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); text-decoration: none; text-align: center; }
-/* A quiet line, not a red link: it is a way out on a slow phone, not the first thing to read. The negative margin
-   takes back most of the home's 32px gap so the line sits with the status card below it. */
-.homelite{ margin: -12px 0 -20px; padding: 0; font-size: 0.875rem; }
+/* A quiet line, not a red link: it is a way out on a slow phone, not the first thing to read. It only shows when
+   the page is slow: after 8 seconds without the live status (CSS alone, so it still appears if the scripts never
+   arrive), or at once on a phone that says it is on 2G or saving data. When the status loads in time, app.js marks
+   it data-ok and it never shows. The menu and the footer keep the link to the text-only page at all times. The
+   negative margin takes back most of the home's 32px gap so the line sits with the status card below it. */
+.homelite{ margin: 0; padding: 0; font-size: 0.875rem; max-height: 0; overflow: hidden; visibility: hidden;
+  animation: homelite-in 1ms 8s forwards; }
+@keyframes homelite-in { to { max-height: 64px; visibility: visible; margin: -12px 0 -20px; } }
+.homelite[data-ok]{ animation: none; }
+.homelite[data-slow]{ animation: none; max-height: none; visibility: visible; margin: -12px 0 -20px; }
+.homelite .wrap{ display: block; }
 .homelite a{ display: inline-block; min-height: 44px; line-height: 44px; color: var(--ink-2); text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
 
 .mreport{ margin: 0 0 20px; padding: 0; }
