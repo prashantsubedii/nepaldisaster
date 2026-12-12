@@ -1,6 +1,26 @@
 {
-  "at": 1797000735170,
+  "at": 1797061062290,
   "items": [
+    {
+      "title": "International Study Links Particles to Increased Glacier Melting",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/90589/dust-and-black-smoke-particles-are-accelerating-global-glacier-melt-study",
+      "date": "Sat, 12 Dec 2026 06:59:43 +0000",
+      "ts": 1797058783000,
+      "img": "https://npcdn.ratopati.com/media/news/Himal_gTsFc4h3wb.jpg",
+      "tried": true
+    },
+    {
+      "title": "Manaslu tourism rebounds after floods",
+      "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
+      "url": "https://risingnepaldaily.com/news/89680",
+      "date": "Sat, 12 Dec 2026 09:07:45 +0545",
+      "ts": 1797045765000,
+      "img": "https://risingnepaldaily.com/storage/media/113473/Untitled-1.jpg",
+      "tried": true
+    },
     {
       "title": "After the floods: how WFP helped Nepal's farmers move harvests to markets",
       "source": "UN World Food Programme",
@@ -8,16 +28,6 @@
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdWlwSzFhLUFBdTB4RmpaX2FnTU5seHdjUkhrZ09OUXNqVlBsSDk5QUFfU21EbUtFalR3cW1aV2NaTkI4Z3NVV19nbk8tSEdYSUhrQ1VwU2QyaFAyZnhDQ2JCd3lNQ3ZfZnU4TzNKcXRiVzJKQWR6aEZxTFlqQVBGUHFaU0VGME5jR0d6Nkd6Um41OFkwc1hz?oc=5",
       "date": "Fri, 11 Dec 2026 12:00:00 GMT",
       "ts": 1796990400000
-    },
-    {
-      "title": "Prime Minister's Disaster Relief Fund Exceeds NPR 18.9 Billion; E-GP System Sees Significant Growth",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/90497/more-than-1893-billion-rupees-deposited-in-the-natural-disaster-relief-fund",
-      "date": "Fri, 11 Dec 2026 11:12:16 +0000",
-      "ts": 1796987536000,
-      "img": "https://npcdn.ratopati.com/media/news/1-pm-office_hHBDYwNbKY.jpg",
-      "tried": true
     },
     {
       "title": "IMF Approves 105 Million Dollar Emergency Assistance for Nepal’s Flood Recovery",
@@ -46,14 +56,6 @@
       "ts": 1796983599000,
       "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/badhi-1024x500-1.jpg",
       "tried": true
-    },
-    {
-      "title": "StormBamboo Uses Nepal Flood Lures to Target Tibetan Organizations with Malware · cyber.hendryadrian.com",
-      "source": "Howl.Link",
-      "host": "t.co",
-      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1YZVpNSXlHck9KXzg1VGNVX1JVQ0xzaXpYOHhPQ3pmRUFXcVJ6MmpwZ2U2LWtWd2NzeHZR?oc=5",
-      "date": "Fri, 11 Dec 2026 06:51:32 GMT",
-      "ts": 1796971892000
     },
     {
       "title": "Bailey bridge reopens Trishuli crossing 108 days after floods",
@@ -87,21 +89,11 @@
     },
     {
       "title": "IMF approves US$105 million for Nepal after devastating floods",
-      "source": "CNA",
-      "host": "channelnewsasia.com",
-      "url": "https://www.channelnewsasia.com/asia/imf-nepal-floods-105-million-6709411",
-      "date": "Fri, 11 Dec 2026 10:59:00 +0800",
-      "ts": 1796957940000,
-      "img": "https://dam.mediacorp.sg/image/upload/s--3eM5Dj8---/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-09T114921Z_1_LYNXMPEMB80WJ_RTROPTP_3_YEAR-END-2026-PHOTOS-STORIES.JPG?itok=Th9gZNke",
-      "tried": true
-    },
-    {
-      "title": "From Nepal’s disaster zones to Melbourne: Dangerous Wonders opens to the public December 30",
-      "source": "Medianet News Hub",
-      "host": "newshub.medianet.com.au",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOWmFqeFhJNTJuck84OHVRbTlISzMzcTUtYTlKSFVTSVZtSEc4SDhNd3ZObVBGS0I5dVF4WHBUSjF0bmdXRDhSbURDUG1fQTBZeDlhNG56R1RiZ3BjeG5nRENzUkItUmVsQjJPYWVHT3lkT2x6NS1pWTJKa1Q3ZnZxcE5pRlNyN1BiUU44LUdia0Z1Wjh2UHlNT0xfZERad3Fwc2VIb0pOVUc0dDBQa2piTmpzMlBvNUU5Q0tNWGJhU2tRcG9NWVRxZWU2azBubGI3eFpr?oc=5",
-      "date": "Thu, 10 Dec 2026 23:51:13 GMT",
-      "ts": 1796946673000
+      "source": "The Straits Times",
+      "host": "straitstimes.com",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQM2VBUUpOa3FfLW5zdlROWXJpemxaeEpnSUF4cWFCcGxlZUl5MzlyZjJCSUNycS1IeEVsODQ1b0REcGUyb0hFNDZIOE53THY0djBvUE9SMjZMWUFab0kyR2s1X3JTNU9Ja3FpeTc0SmF3VU1MZjJGaGRnTDdDeFE0LTlkOGRkUlFoWl84c3BkVWdiZGVQNG0yNUp2ZTM0dlhKYVNET19LcjhXUQ?oc=5",
+      "date": "Thu, 10 Dec 2026 23:45:00 GMT",
+      "ts": 1796946300000
     },
     {
       "title": "Nepal flood disaster puts climate justice under spotlight",
@@ -127,16 +119,6 @@
       "date": "Thu, 10 Dec 2026 07:34:43 GMT",
       "ts": 1796888083000,
       "img": "https://media.nepalitimes.com/cover/flood%20victim%20remains.jpg",
-      "tried": true
-    },
-    {
-      "title": "Indian man arrested over suspected sexual abuse of flood-displaced girls",
-      "source": "The Kathmandu Post",
-      "host": "kathmandupost.com",
-      "url": "https://kathmandupost.com/national/2026/12/10/indian-man-arrested-over-suspected-sexual-abuse-of-flood-displaced-girls",
-      "date": "Thu, 10 Dec 2026 06:00:00 GMT",
-      "ts": 1796882400000,
-      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/arrest02220180522351000x0-1796914427.jpg",
       "tried": true
     },
     {
@@ -216,14 +198,6 @@
       "ts": 1796384269000
     },
     {
-      "title": "Thousands missing since Nepal flood disaster declared dead",
-      "source": "The Guardian",
-      "host": "theguardian.com",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOdk1UNmhmNzBzbXJ2ZE5FSFY5a243QzVTRmNJVXJscy0wcjVPQVNNcnFmdG1IOXd6S090bVE5Vk1ldXAxM2hTVEJPTnJtOFRwMVNjNms3NEhUMENZRjIxcWdFYi1qaGRkZkVoRHMzcHE1d1pNcDNpVGR5UmtILXUyMmZxal9UT0ZJdkhiQ2pJT1JyMWFvMTlOYmc3N01HYnRHMFc5cHNRZw?oc=5",
-      "date": "Thu, 03 Dec 2026 18:12:00 GMT",
-      "ts": 1796321520000
-    },
-    {
       "title": "Nepal flood ruling clears legal block on life insurance claims",
       "source": "Insurance Business",
       "host": "insurancebusinessmag.com",
@@ -232,12 +206,20 @@
       "ts": 1796314170000
     },
     {
+      "title": "Thousands missing since Nepal flood disaster declared dead",
+      "source": "The Guardian",
+      "host": "theguardian.com",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOdk1UNmhmNzBzbXJ2ZE5FSFY5a243QzVTRmNJVXJscy0wcjVPQVNNcnFmdG1IOXd6S090bVE5Vk1ldXAxM2hTVEJPTnJtOFRwMVNjNms3NEhUMENZRjIxcWdFYi1qaGRkZkVoRHMzcHE1d1pNcDNpVGR5UmtILXUyMmZxal9UT0ZJdkhiQ2pJT1JyMWFvMTlOYmc3N01HYnRHMFc5cHNRZw?oc=5",
+      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "ts": 1796284800000
+    },
+    {
       "title": "Nepal confirms thousands more deaths from August floods",
       "source": "BBC",
       "host": "bbc.com",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ROHBqcUk3MVBZV25GY3JkQ256RGVMOXZoaUlKamd4RzlFZlp4TndFVk1YbDl4WEh3ak9jN0JFZGE4OGJOV2g0TFVyZ2R6RFN4b25fS1NiZnJmeEk?oc=5",
-      "date": "Thu, 03 Dec 2026 09:28:18 GMT",
-      "ts": 1796290098000
+      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "ts": 1796284800000
     },
     {
       "title": "Nepal declares thousands missing in August floods dead, clearing way for closure, death certificates",
@@ -274,8 +256,16 @@
       "ts": 1795852800000
     },
     {
-      "title": "In Nepal, experts debate future of mega-dams after August’s flood - news",
-      "source": "news - Mongabay",
+      "title": "Thousands missing after Nepal floods to be declared dead | NHK WORLD-JAPAN News",
+      "source": "NHKニュース",
+      "host": "www3.nhk.or.jp",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBkazRnNlRCQmZ0WkRWR1ozMUtYLU9mQlZ6WlhHY0F2YlEwMlYzdXVNck51UWVSbmxuT0FBRGJlc0dEQjlxckVYdWFocklrZmFNbFIzNGttWVF0czA0S0dRU0U4Yw?oc=5",
+      "date": "Sat, 28 Nov 2026 08:00:00 GMT",
+      "ts": 1795852800000
+    },
+    {
+      "title": "In Nepal, experts debate future of mega-dams after August’s flood",
+      "source": "Mongabay",
       "host": "news.mongabay.com",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNLVJNQWJxWmVQTEQwY2UzT2NDSmkzc0RDcWtjTG9pdy1YNGtEa2pMQmhsaWNEMUcyX1JlY2NPRWp6UU05MlZWd2czSElXOGx2M3F5ZWpJcXZmVll4SUtkay1jOHZuTEVjNm5ZRkNnbll4ckZiUUQ2c0NfVl90YVRWSzhLS2wzbVB5dk1mYndnU09BWHE4TTBWWTQ0TjFnUlXSAaQBQVVfeXFMT3NSODdaMk9lMTk4RUFLeTVrUmZMNnV1cHBoVlFpOFo3RHZWcGJmV0tfN1JETGtFdDJIM0wweXhZa2gyU01LY2RyZkRvdXp4cjd4cnpxNk5JcU9WVTc0UVhrRnUwNjZ3YWc1X3h3emYteWFBeGZ2LVNUYnFVcVJ0MjNzRndMS1AwR09wQTVtdWpzbnFObEdFVGtMbW5fVW9qSDlDbHc?oc=5",
       "date": "Fri, 27 Nov 2026 08:00:00 GMT",
@@ -328,6 +318,14 @@
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQeVQ4MVlPWWJ3VUxBMWpOMkt4Z2xqRG53ZmNQdE8wX3ZGNURiQ09Cb05JV05hN0dRN25OTEo3bFItc3p6amhuYnFxWDZsRm9kTHBPdnl4clRZeFN3b2ZDVUktODB6UzFTOVY1Q0NKY05tWUdxM1ZYSUFoNW9PUzJMcUh0a0l6MUpYUWNiZ2RidnNWVmU5R3I5MmhNRWo0REsxTHMxZjZnZDJhdHFsT3pQd1BCajZQZ3p1X2stUg?oc=5",
       "date": "Thu, 19 Nov 2026 08:00:00 GMT",
       "ts": 1795075200000
+    },
+    {
+      "title": "These women are Nepal's unsung heroes: shattered by the floods yet helping survivors",
+      "source": "NPR",
+      "host": "npr.org",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQNms5N1NSR2ZHVE82NnZWV2NybWNEa29JREdRc09DUjlHb2lIMlp4d0Z3MWtDSTF4aUZDdEVFcjNLS0FjQkhCZmwwb1lBQnFxM0MxNG5DNVhNOVpuUTlGUVVFcVc5eHI3aEczcXFJWWZYNzFvbmdCR3dXU0kzUVhwbVh2eDRKc0k?oc=5",
+      "date": "Wed, 18 Nov 2026 08:00:00 GMT",
+      "ts": 1794988800000
     },
     {
       "title": "UN aid operation underway in Nepal following fresh floods",
