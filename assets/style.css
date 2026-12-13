@@ -3342,9 +3342,6 @@ html[lang="ne"] .season{ font-family: var(--f-np); }
 .past__row:hover .past__t{ text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
 .past__t{ font-weight: 500; }
 .past__w{ font-size: 0.875rem; color: var(--muted); text-align: right; }
-.slim{ display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 14px 20px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); }
-.slim__t{ font-weight: 500; color: var(--ink); }
-.slim__d{ flex: 1 1 280px; font-size: 0.875rem; color: var(--muted); }
 html[lang="ne"] .acc__t{ line-height: 1.5; }
 @media (max-width: 900px){ .acc__hint{ display: none; } .acc__hint + .acc__chev{ margin-left: auto; } }
 @media (max-width: 560px){
@@ -3352,7 +3349,6 @@ html[lang="ne"] .acc__t{ line-height: 1.5; }
   .acc__body{ padding: 0 16px 8px; }
   .past__row{ flex-direction: column; gap: 2px; }
   .past__w{ text-align: left; }
-  .slim{ padding: 14px 16px; }
 }
 @media (max-width: 640px){
   .now__card{ padding: 20px 18px; }
