@@ -2481,13 +2481,13 @@ function _pl(key,c){ const k1=key+".one"; const k=(c===1 && I18N[LANG] && I18N[L
 /* TOP STORY. The newest story that has a real picture, shown under the status card so the home
    page opens on a photo: headline first, then who reported it. If no story has a picture, nothing
    is drawn. Picture, headline and link all come from the outlet's own feed. */
-function _topStory(){
+function _topStory(level){
   const g=_mediaStories().find(x=>_okImg(x.img) && x.url && x.ts && Date.now()-x.ts<7*864e5);
   if(!g) return "";
   const lead=g.lead||g.outlets[0]||"";
   return `<div class="wrap"><a class="tstory" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener">
     ${_pic(g.img,g.host,lead,"pic--story",g.title)}
-    <span class="tstory__b"><span class="tstory__eye">${esc(t("home.top"))}</span>
+    <span class="tstory__b"><span class="tstory__eye">${esc(t(level==="calm"?"home.top.calm":"home.top"))}</span>
       <span class="tstory__t">${esc(g.title)}</span>
       <span class="tstory__m">${_outletMark(g.host,lead)}<span class="mono">${esc(newsDate({ts:g.ts}))}</span></span></span></a></div>`;
 }
@@ -2658,8 +2658,9 @@ function renderHome(){
     <p class="now__eye"><span>${esc(t("home.eye"))}</span>${at?`<span class="now__ago">· ${esc(_monAgo(at))}</span>`:""}</p>
     <div class="now__head">${_nowIcon(S.level)}<h1 id="nowH" class="now__h">${esc(h)}</h1></div>
     ${p?`<p class="now__p">${esc(p)}</p>`:""}
+    ${S.level==="calm"?`<p class="now__after">${esc(t("home.calm.after"))} <a href="nepal-floods.html">${esc(t("home.calm.after.go"))}</a></p>`:""}
     ${acts}
-  </div></div>${(S.level==="warning"||S.level==="danger")?`<div class="wrap">${_warnScreenHtml(LIVE_WARN,4)}</div>`:""}${_topStory()}`;
+  </div></div>${(S.level==="warning"||S.level==="danger")?`<div class="wrap">${_warnScreenHtml(LIVE_WARN,4)}</div>`:""}${_topStory(S.level)}`;
   _applyHomeMode(S.level);
   _renderSeason(S.level);
   _renderHomeTiles(S);
@@ -2724,7 +2725,7 @@ function _renderHomeTiles(S){
       <span class="tile__src">${kindTag("official")} · ${esc(src)}</span></a>`;
   // A source that has not answered shows its last reading with its age; past the feed's cutoff it says so.
   const wait=(label,src,k)=>`<div class="tile tile--wait"${k?` data-k="${k}"`:""}><span class="tile__l">${esc(label)}</span><span class="tile__s">${esc(
-    src&&src.at ? t("feed.gone").replace("{ago}",_monAgo(src.at)) : LIVE_MON_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></div>`;
+    !LIVE_MON_TRIED ? t("home.tile.load") : src&&src.at ? t("feed.gone").replace("{ago}",_monAgo(src.at)) : t("home.tile.off"))}</span></div>`;
   const ago=(src,max)=>_feedAge(src,max)==="old" ? t("feed.last").replace("{ago}",_monAgo(src.at)) : _monAgo(src.at);
   const old=(html,src,max)=>_feedAge(src,max)==="old" ? html.replace('class="tile ','class="tile tile--old ') : html;
   // No small maps inside the tiles: the status card and the live map below already draw Nepal, and four more
@@ -2770,7 +2771,7 @@ function _renderHomeTiles(S){
       k?first+(k>1?" "+t("home.tile.road.more").replace("{n}",n(k-1)):""):t("home.tile.road.sub").replace("{h}",n(hrs)),
       "BIPAD · "+ago(LIVE_WARN,FEED_MAX.warn)),LIVE_WARN,FEED_MAX.warn);
   } else html+=`<a class="tile tile--road" href="highway-updates.html"><span class="tile__l">${esc(t("home.tile.road"))}</span><span class="tile__s">${esc(
-    _WARN_LAST ? t("feed.gone").replace("{ago}",_monAgo(_WARN_LAST)) : LIVE_WARN_TRIED?t("home.tile.off"):t("home.tile.load"))}</span></a>`;
+    !LIVE_WARN_TRIED ? t("home.tile.load") : _WARN_LAST ? t("feed.gone").replace("{ago}",_monAgo(_WARN_LAST)) : t("home.tile.off"))}</span></a>`;
   g.innerHTML=html;
 }
 function _liteHref(lang,stored){
@@ -2784,7 +2785,7 @@ Object.assign(I18N.en,{
   "home.eye":"Nepal right now","ws.h":"Active warnings","ws.lvl.danger":"Danger","ws.lvl.warn":"Warning","ws.mark.w":"warning","ws.mark.d":"danger",
   "ws.lapse":"Reading ends {t} unless renewed","ws.lapsed":"Not renewed since {t}",
   "ws.act.danger":"Move to higher ground now, away from the river.","ws.act.warn":"Keep away from the riverbank. Be ready to move.",
-  "ws.people":"About {n} people live in this area (census).","ws.relay":"Pass it on: SMS, radio script, notice","ws.src":"Source:","ws.call":"Emergency 100","ws.more":"{n} more on the alert map","mon.eq.days":"days ago","mon.eq.now":"now","pic.file":"File photo","pic.credits":"File photos are not from the stories; they show the topic. Credits:","home.top":"Top story","home.loading":"Checking the live feeds…","home.more":"and {n} more",
+  "ws.people":"About {n} people live in this area (census).","ws.relay":"Pass it on: SMS, radio script, notice","ws.src":"Source:","ws.call":"Emergency 100","ws.more":"{n} more on the alert map","mon.eq.days":"days ago","mon.eq.now":"now","pic.file":"File photo","pic.credits":"File photos are not from the stories; they show the topic. Credits:","home.top":"Top story","home.top.calm":"In the news · not a warning","home.loading":"Checking the live feeds…","home.more":"and {n} more",
   "home.danger.riv":"{n} rivers above danger level","home.danger.riv.one":"1 river above danger level",
   "home.danger.dist":"Critical alerts in {n} districts","home.danger.dist.one":"Critical alert in 1 district",
   "home.danger.do":"If you are near these rivers, move to higher ground now and follow local authorities.",
@@ -2792,6 +2793,8 @@ Object.assign(I18N.en,{
   "home.warn.dist":"Alerts in {n} districts","home.warn.dist.one":"Alert in 1 district",
   "home.warn.do":"Stay away from riverbanks and check the live map for your area.",
   "home.calm.h":"No active disaster warnings",
+  "home.calm.after":"The 26 August 2026 Rasuwa–Bhotekoshi flood is over, but relief and recovery go on, so you will still see news and notices about it.",
+  "home.calm.after.go":"Flood overview →",
   "home.calm.p":"All {n} reporting river stations are below their warning level, and DHM has issued no district alerts in the last {h} hours. Roads in the hills can still close for landslide work.",
   "home.unknown.h":"We can't confirm the situation right now","home.last":"Last confirmed on this device: {h} ({ago}).",
   "home.unknown.p":"Our live feeds can't be reached. This does not mean all is clear. Check bipadportal.gov.np, or call 100 in an emergency.",
@@ -2831,12 +2834,14 @@ Object.assign(I18N.ne,{
   "home.eye":"अहिलेको नेपाल","ws.h":"सक्रिय चेतावनी","ws.lvl.danger":"खतरा","ws.lvl.warn":"चेतावनी","ws.mark.w":"चेतावनी","ws.mark.d":"खतरा",
   "ws.lapse":"नवीकरण नभए रिडिङ {t} मा सकिन्छ","ws.lapsed":"{t} पछि नवीकरण भएको छैन",
   "ws.act.danger":"अहिले नै नदीबाट टाढा, अग्लो ठाउँमा जानुहोस्।","ws.act.warn":"नदी किनारबाट टाढा रहनुहोस्। जान तयार रहनुहोस्।",
-  "ws.people":"यो क्षेत्रमा करिब {n} मानिस बस्छन् (जनगणना)।","ws.relay":"अरूलाई भन्नुहोस्: एसएमएस, रेडियोमा पढ्ने, सूचना","ws.src":"स्रोत:","ws.call":"आपत्कालीन १००","ws.more":"थप {n} अलर्ट नक्सामा","mon.eq.days":"दिन अघि","mon.eq.now":"अहिले","pic.file":"संग्रह तस्बिर","pic.credits":"संग्रह तस्बिरहरू समाचारका होइनन्, विषय देखाउन मात्र हुन्। श्रेय:","home.top":"मुख्य समाचार","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
+  "ws.people":"यो क्षेत्रमा करिब {n} मानिस बस्छन् (जनगणना)।","ws.relay":"अरूलाई भन्नुहोस्: एसएमएस, रेडियोमा पढ्ने, सूचना","ws.src":"स्रोत:","ws.call":"आपत्कालीन १००","ws.more":"थप {n} अलर्ट नक्सामा","mon.eq.days":"दिन अघि","mon.eq.now":"अहिले","pic.file":"संग्रह तस्बिर","pic.credits":"संग्रह तस्बिरहरू समाचारका होइनन्, विषय देखाउन मात्र हुन्। श्रेय:","home.top":"मुख्य समाचार","home.top.calm":"समाचारमा · चेतावनी होइन","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
   "home.danger.riv":"{n} नदी खतरा तहमाथि","home.danger.dist":"{n} जिल्लामा गम्भीर सूचना",
   "home.danger.do":"यी नदी नजिक हुनुहुन्छ भने तुरुन्त अग्लो स्थानमा जानुहोस् र स्थानीय निकायको निर्देशन मान्नुहोस्।",
   "home.warn.riv":"{n} नदी चेतावनी तहमाथि","home.warn.dist":"{n} जिल्लामा सूचना",
   "home.warn.do":"नदी किनारबाट टाढा रहनुहोस् र आफ्नो क्षेत्रका लागि प्रत्यक्ष नक्सा हेर्नुहोस्।",
   "home.calm.h":"कुनै सक्रिय विपद् चेतावनी छैन",
+  "home.calm.after":"२०२६ अगस्ट २६ को रसुवा–भोटेकोशी बाढी सकिएको छ, तर राहत र पुनर्लाभ जारी छ, त्यसैले त्यसबारे समाचार र सूचना अझै देखिन्छन्।",
+  "home.calm.after.go":"बाढी विवरण →",
   "home.calm.p":"मापन गरिरहेका सबै {n} नदी केन्द्र चेतावनी तहमुनि छन्, र पछिल्लो {h} घण्टामा DHM ले कुनै जिल्ला सूचना जारी गरेको छैन। पहाडी सडक पहिरो हटाउने कामका लागि अझै बन्द हुन सक्छन्।",
   "home.unknown.h":"अहिले अवस्था पुष्टि गर्न सकिएन","home.last":"यो उपकरणमा पछिल्लो पटक पुष्टि भएको: {h} ({ago})।",
   "home.unknown.p":"हाम्रा प्रत्यक्ष स्रोतमा पुग्न सकिएन। यसको अर्थ सबै ठीक छ भन्ने होइन। bipadportal.gov.np हेर्नुहोस्, वा आपत्कालमा १०० मा फोन गर्नुहोस्।",
@@ -4548,7 +4553,7 @@ Object.assign(I18N.en,{
   "npop.brief.read":"Read the full report ↗",
   "theme.light":"Light mode · switch to dark","theme.dark":"Dark mode · switch to light",
   "theme.sw.light":"Switch to light colours","theme.sw.dark":"Switch to dark colours",
-  "agt.live":"Live",
+  "agt.live":"News",
   "notif.h":"Alerts","notif.eye":"Signal feed","notif.clear":"Clear all","notif.empty":"No active alerts.","notif.count":"active","notif.enable":"Notify me",
   "fpop.red":"Red · severe","fpop.orange":"Orange · risky","fpop.title":"Flood alert — Nepal",
   "fpop.source":"Source","fpop.report":"View official report ↗",
@@ -4755,7 +4760,7 @@ Object.assign(I18N.ne,{
   "npop.dismiss":"बन्द गर्नुहोस्","npop.auto":"नवीनतम शीर्षक · हरेक १० मिनेटमा जाँच","npop.more":"थप नयाँ शीर्षक",
   "npop.brief.read":"पूरा समाचार पढ्नुहोस् ↗",
   "theme.light":"उज्यालो मोड · अँध्यारोमा बदल्नुहोस्","theme.dark":"अँध्यारो मोड · उज्यालोमा बदल्नुहोस्",
-  "agt.live":"ताजा",
+  "agt.live":"समाचार",
   "theme.sw.light":"उज्यालो रङमा बदल्नुहोस्","theme.sw.dark":"अँध्यारो रङमा बदल्नुहोस्",
   "notif.h":"अलर्टहरू","notif.eye":"सिग्नल फिड","notif.clear":"सबै हटाउनुहोस्","notif.empty":"कुनै सक्रिय अलर्ट छैन।","notif.count":"सक्रिय","notif.enable":"सूचना पाउनुहोस्",
   "fpop.red":"रातो · गम्भीर","fpop.orange":"सुन्तला · जोखिमपूर्ण","fpop.title":"बाढी अलर्ट — नेपाल",
@@ -5614,8 +5619,8 @@ function injectChrome(){
    "today's district warnings" that opens an empty panel is worse than absent. */
 function updateWarnReopen(){
   const wr=$("#warnReopen"); if(!wr) return;
-  const n=LIVE_WARN ? (LIVE_WARN.count||0)
-        : (typeof WARNINGS!=="undefined" && WARNINGS.active!==false ? (WARNINGS.count||0) : 0);
+  // Only the live feed counts. The built-in 1 Sept 2026 bulletin must never stand in while the feed is loading.
+  const n=LIVE_WARN ? (LIVE_WARN.count||0) : 0;
   const badge=$("#warnReopenN"); if(badge) badge.textContent=n?toNepDigits(String(n)):"";
   wr.hidden=!n;
 }
