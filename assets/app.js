@@ -3161,6 +3161,7 @@ function _dcBody(f,D){
       </div>
     </div>
     ${(D.level==="danger"||D.level==="warning")?_dcRelay(f,D,why,doKeys.filter(k=>k!=="dc.do.ls").map(k=>t(k).replace("{d}",name))):""}
+    ${_dcWarnHtml(f,name)}
     <div class="dcard__foot">
       <span class="dcard__btns"><button type="button" class="btn btn--sm btn--primary" id="dcPic">${esc(t("sc.btn"))}</button><button type="button" class="btn btn--sm" id="dcShare">${esc(t("dc.share"))}</button></span>
       <span class="dcard__links"><a class="dcard__more" href="district/${esc(_dcSlug(f.properties.n))}">${esc(t("dp.open").replace("{d}",name))} →</a><a class="dcard__more" href="prepare.html">${esc(t("hx.prep"))} →</a><a class="dcard__more" href="alerts.html">${esc(t("dc.map"))} →</a></span>
@@ -3335,6 +3336,59 @@ function _dcSharePic(){
     navigator.share({files:[file],text:msg}).catch(err=>{ if(!err||err.name!=="AbortError") showBox(); });
   } else showBox();
 }
+/* DISTRICT WARNINGS (13 Dec 2026). "Get warnings for <district>" inside the card: one tap turns on this device's
+   notifications for the district through /api/subscribe, the same sign-up as get-alerts.html, keeping any other
+   places this device already follows (assets/dcwarn.js, tested by tools/test_dcwarn.js). Nothing is fetched until
+   the tap. Where this browser cannot get notifications (an iPhone with the site not on the Home Screen), the
+   button opens get-alerts.html for this district, which also has Telegram. */
+let _dcW={key:"",msg:"",kind:"",busy:false};
+const _dcWCan=()=>"serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+function _dcWLocal(){ try{ const a=JSON.parse(localStorage.getItem("nd_alert_topics")||"[]"); return Array.isArray(a)?a:[]; }catch(_){ return []; } }
+function _dcWOn(k){ return _dcWCan() && Notification.permission==="granted" && _dcWLocal().indexOf("d:"+k)>=0; }
+function _dcWarnHtml(f,name){
+  if(typeof NDWarn==="undefined") return "";
+  const k=NDWarn.key(f.properties.n), link="get-alerts.html?district="+k, on=_dcWOn(k), W=_dcW.key===k?_dcW:{msg:"",kind:"",busy:false};
+  const d=s=>esc(t(s).replace(/\{d\}/g,name));
+  const btn = on ? `<a class="btn btn--sm" href="get-alerts.html">${d("dw.manage")}</a>`
+    : _dcWCan() ? `<button type="button" class="btn btn--sm btn--primary" id="dcWarnBtn"${W.busy?" disabled":""}>${d("dw.btn")}</button>`
+    : `<a class="btn btn--sm btn--primary" href="${esc(link)}">${d("dw.btn")}</a>`;
+  return `<div class="dcwarn${on?" dcwarn--on":""}">
+      <div class="dcwarn__txt">
+        <h3 class="dcard__h3">${d(on?"dw.on.h":"dw.h")}</h3>
+        <p class="dcard__p">${d(on?"dw.on.p":"dw.p")}</p>
+      </div>
+      <div class="dcwarn__act">${btn}${on?"":`<a class="dcard__more" href="${esc(link)}">${d("dw.other")} →</a>`}</div>
+      <p class="dcwarn__msg${W.kind?" dcwarn__msg--"+W.kind:""}" role="status" aria-live="polite">${W.msg?esc(W.msg):""}</p>
+    </div>`;
+}
+function _dcWKey(b64){
+  let b=b64.replace(/-/g,"+").replace(/_/g,"/"); b+="=".repeat((4-b.length%4)%4);
+  return Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+}
+function _dcWarnClick(){
+  const f=_dcFind(_dcName); if(!f||_dcW.busy||typeof NDWarn==="undefined"||!_dcWCan()) return;
+  const k=NDWarn.key(f.properties.n), topic=NDWarn.topic(f.properties.n);
+  const set=(msg,kind,busy)=>{ _dcW={key:k,msg:msg||"",kind:kind||"",busy:!!busy}; renderDistrictCard(); };
+  const post=b=>fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)})
+    .then(r=>r.json().then(j=>{ if(!r.ok) throw new Error(j.error||r.status); return j; }));
+  set(t("dw.working"),"",true);
+  let cfg=null, sub=null;
+  // Permission is asked straight away, while the tap still counts; the site's push key is fetched at the same time.
+  Promise.all([Notification.requestPermission(), fetch("/api/subscribe").then(r=>r.json()).catch(()=>null)]).then(([perm,j])=>{
+    if(perm!=="granted") throw new Error("denied");
+    cfg=j; if(!cfg||!cfg.push||!cfg.push.publicKey) throw new Error("notready");
+    return navigator.serviceWorker.register("/sw.js").then(()=>navigator.serviceWorker.ready);
+  }).then(reg=>reg.pushManager.getSubscription().then(s=>s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:_dcWKey(cfg.push.publicKey)})))
+  .then(s=>{ sub=s; return post({action:"status",endpoint:s.endpoint}).catch(()=>({topics:[]})); })
+  .then(st=>{
+    const m=NDWarn.merge(st.topics,_dcWLocal(),topic);
+    if(m.full) throw new Error("full");
+    return post({action:"save",subscription:sub.toJSON(),topics:m.topics,lang:LANG}).then(j=>{
+      try{ localStorage.setItem("nd_alert_topics",JSON.stringify((j.topics&&j.topics.length?j.topics:m.topics).filter(NDWarn.valid))); }catch(_){}
+    });
+  }).then(()=>{ set("","",false); toast(t("dw.done").replace(/\{d\}/g,_dcLabel(f))); })
+  .catch(e=>{ const m=e&&e.message; set(t(m==="denied"?"dw.denied":m==="full"?"dw.full":m==="notready"?"dw.notready":"dw.failed"),"warn",false); });
+}
 function wireDistrictCard(){
   const root=$("#districtRoot"); if(!root) return;
   root.addEventListener("change",e=>{ if(e.target&&e.target.id==="dcSel"){ _dcMsg=""; const m=$("#dcMsg"); if(m) m.textContent=""; _dcSet(e.target.value,true); } });
@@ -3342,6 +3396,7 @@ function wireDistrictCard(){
     if(e.target.closest("#dcGps")) _dcLocate();
     else if(e.target.closest("#dcShare")) _dcShare();
     else if(e.target.closest("#dcPic")) _dcSharePic();
+    else if(e.target.closest("#dcWarnBtn")) _dcWarnClick();
     else { const b=e.target.closest("[data-relay]"); if(b) _dcRelayClick(b); }
   });
   renderDistrictCard();
@@ -3486,6 +3541,14 @@ Object.assign(I18N.en,{
   "dc.do.src":"Advice from the common messages for disaster risk reduction (Nepal Risk Reduction Consortium, Ministry of Home Affairs).","dc.do.src.l":"Read the messages",
   "dc.go.p":"There is no verified list of shelters or safe places for {d} that we can show. In a flood, go uphill, away from rivers and streams. Ask your ward office, or call 1234, for your community's safe place.",
   "dc.share":"Copy link to this card","dc.map":"Open the live map",
+  "dw.h":"Get warnings for {d}","dw.p":"A notification on this device only when an official warning or danger level is crossed in {d}. No sign-up, and you can stop any time.",
+  "dw.btn":"Get warnings","dw.other":"Telegram or more places","dw.on.h":"Warnings for {d} are on",
+  "dw.on.p":"This device gets a notification when an official warning or danger level is crossed in {d}. No message does not mean it is safe.",
+  "dw.manage":"Change or turn off","dw.working":"Working…","dw.done":"Warnings for {d} are on for this device.",
+  "dw.denied":"Notifications are blocked for this site. Allow them in your browser settings, then try again.",
+  "dw.failed":"That did not work. Check your connection and try again.",
+  "dw.full":"This device already follows 5 places, the most it can. Remove one on the warnings page first.",
+  "dw.notready":"Notifications are not switched on for the site yet. Telegram may still work: use the link below.",
   "sc.btn":"Share as a picture","sc.h":"Share this picture","sc.p":"It shows the time of the reading and the address of the live page, so whoever gets it can check for newer news.",
   "sc.dl":"Save picture","sc.do":"What to do now","sc.asof":"As of {t} Nepal time","sc.src":"Data: DHM and BIPAD (NDRRMA)",
   "sc.text":"{d}: {lv}. Live rivers and warnings:","sc.alt":"Share card for {d}: {lv}, as of {t}",
@@ -3544,6 +3607,14 @@ Object.assign(I18N.ne,{
   "dc.do.src":"सल्लाह: विपद् जोखिम न्यूनीकरणका साझा सन्देश (नेपाल जोखिम न्यूनीकरण कन्सोर्टियम, गृह मन्त्रालय)।","dc.do.src.l":"सन्देश पढ्नुहोस् (अंग्रेजी)",
   "dc.go.p":"{d}का लागि हामीले देखाउन मिल्ने प्रमाणित आश्रयस्थल वा सुरक्षित ठाउँको सूची छैन। बाढीमा नदी र खोलाबाट टाढा उकालोतिर जानुहोस्। आफ्नो समुदायको सुरक्षित ठाउँबारे वडा कार्यालयमा सोध्नुहोस् वा १२३४ मा फोन गर्नुहोस्।",
   "dc.share":"यो कार्डको लिङ्क कपी गर्नुहोस्","dc.map":"प्रत्यक्ष नक्सा खोल्नुहोस्",
+  "dw.h":"{d} को चेतावनी पाउनुहोस्","dw.p":"{d} मा आधिकारिक चेतावनी वा खतराको तह पार भएमा मात्र यो उपकरणमा सूचना आउँछ। दर्ता चाहिँदैन, जुनसुकै बेला बन्द गर्न सकिन्छ।",
+  "dw.btn":"चेतावनी पाउनुहोस्","dw.other":"टेलिग्राम वा अरू ठाउँ","dw.on.h":"{d} को चेतावनी सुरु छ",
+  "dw.on.p":"{d} मा आधिकारिक चेतावनी वा खतराको तह पार भएमा यो उपकरणमा सूचना आउँछ। सन्देश नआउनुको अर्थ सुरक्षित छ भन्ने होइन।",
+  "dw.manage":"बदल्नुहोस् वा बन्द गर्नुहोस्","dw.working":"हुँदैछ…","dw.done":"यो उपकरणमा {d} को चेतावनी सुरु भयो।",
+  "dw.denied":"यो साइटका सूचना ब्राउजरमा रोकिएका छन्। ब्राउजर सेटिङमा अनुमति दिएर फेरि प्रयास गर्नुहोस्।",
+  "dw.failed":"भएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।",
+  "dw.full":"यो उपकरणले पहिल्यै बढीमा हुने ५ ठाउँ पछ्याइरहेको छ। पहिले चेतावनी पृष्ठमा एउटा हटाउनुहोस्।",
+  "dw.notready":"साइटमा सूचना अहिलेसम्म सुरु गरिएको छैन। टेलिग्राम भने चल्न सक्छ: तलको लिङ्क प्रयोग गर्नुहोस्।",
   "sc.btn":"तस्बिरका रूपमा सेयर गर्नुहोस्","sc.h":"यो तस्बिर सेयर गर्नुहोस्","sc.p":"यसमा मापनको समय र प्रत्यक्ष पृष्ठको ठेगाना छ, त्यसैले पाउनेले पछिल्लो जानकारी जाँच्न सक्छन्।",
   "sc.dl":"तस्बिर सेभ गर्नुहोस्","sc.do":"अहिले के गर्ने","sc.asof":"नेपाल समय {t} सम्मको","sc.src":"स्रोत: जल तथा मौसम विज्ञान विभाग र बिपद पोर्टल",
   "sc.text":"{d}: {lv}। प्रत्यक्ष नदी र चेतावनी:","sc.alt":"{d}को सेयर कार्ड: {lv}, {t} सम्मको",
