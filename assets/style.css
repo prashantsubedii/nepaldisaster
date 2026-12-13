@@ -3635,7 +3635,7 @@ a.upd__row:hover .upd__go{ text-decoration-color: currentColor; }
    One card for one district: status, what is coming, what to do, where to go.
    Built like .upd: one surface, rows divided by 1px rules, status as a shape plus a word. Tokens only.
    ========================================================================= */
-.dcard{ padding: 0 0 8px; scroll-margin-top: 72px; }
+.dcard{ padding: 0 0 8px; scroll-margin-top: calc(var(--hx-h) + 16px); }
 .dcard__pick{ display: flex; flex-direction: column; gap: 8px; margin: 0 0 16px; }
 .dcard__lab{ font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
 .dcard__ctl{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -3725,7 +3725,7 @@ html[lang="ne"] .dcard, html[lang="ne"] .dcard__h, html[lang="ne"] .dctag{ font-
 
 /* Relay kit (4 Dec 2026): pass the warning on by SMS, read-aloud script or a printed notice.
    Same surface as the card; the texts sit on the sunken surface so they read as something to copy. */
-.dcrelay{ margin-top: 24px; padding-top: 4px; border-top: 1px solid var(--rule); scroll-margin-top: 72px; }
+.dcrelay{ margin-top: 24px; padding-top: 4px; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--hx-h) + 16px); }
 .dcrelay__g{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; margin-top: 4px; }
 .dcrelay__part{ min-width: 0; }
 .dcrelay__sms, .dcrelay__say{ margin: 8px 0 0; padding: 12px 14px; background: var(--paper-3); border-radius: var(--r); color: var(--ink); line-height: 1.6; overflow-wrap: anywhere; user-select: all; }
@@ -4479,12 +4479,29 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
 .hx__themesw[data-mode="dark"] .ico-moon{ display: none; }
 @media (max-width: 560px){
   .hx__theme{ display: block; }
-  .hx .brand__id{ display: none; }
   .hx__icon#themeBtn{ display: none; }
   .hxcall__btn{ padding: 0 12px; }
 }
+/* Phones: two short rows, so nothing is hidden or cut. One row could not hold the site name and a district like
+   "Sindhupalchok" as well as the buttons: the name was dropped and the district cut to "Sindhupalc…".
+   Row 1: the logo with the site name, Call and the menu. Row 2: your district (full name), the language and the
+   warnings bell. The tools box steps aside (display: contents) so its buttons can sit on either row; the district
+   chip asks for half the width, which never fits after row 1's buttons, so it always starts row 2. --hx-h is the
+   whole header's height, which the call list, the menu and the sticky bars below the header go by. */
+@media (max-width: 560px){
+  :root{ --hx-h: 92px; }
+  .hx__row{ flex-wrap: wrap; align-content: center; column-gap: 10px; row-gap: 6px; padding: 8px 0; }
+  .hx__brand{ flex: 1 1 auto; min-width: 0; }
+  .hx .brand__id{ display: inline-flex; }
+  .hx .brand__name{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hx__tools{ display: contents; }
+  .hxcall{ order: 1; }
+  .hx__menubtn{ order: 2; }
+  .hxdist{ order: 3; flex: 1 1 50%; max-width: none; height: 32px; }
+  .hx__lang{ order: 4; height: 32px; }
+  .hx__alerts{ order: 5; height: 32px; width: 32px; position: relative; }
+}
 @media (max-width: 380px){
-  .hxdist{ max-width: 96px; }
   /* label kept for screen readers, hidden from view */
   .hxcall__btn span{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hxcall__btn{ width: 40px; padding: 0; justify-content: center; }
@@ -4676,7 +4693,7 @@ main > section.dp__head{ padding: 16px 0 18px; background: var(--paper-3); borde
 .dp__h3{ margin: 0; font-size: 1rem; font-weight: 500; color: var(--ink); }
 .dp__svg{ max-height: 160px; overflow: hidden; }
 
-main > section.dp__sec{ padding: 24px 0 0; scroll-margin-top: 72px; }
+main > section.dp__sec{ padding: 24px 0 0; scroll-margin-top: calc(var(--hx-h) + 16px); }
 .dp__h2{ margin: 0 0 10px; font-size: 1.25rem; font-weight: 500; line-height: 1.25; color: var(--ink); }
 .dp__now{ min-height: 4rem; }
 .dp__note{ margin: 0 0 10px; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
