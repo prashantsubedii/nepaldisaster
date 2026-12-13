@@ -149,7 +149,7 @@ test('index.html: no "Find what you need" grid (the menu has every page)', () =>
   assert.ok(!/class="find"|data-i18n="find\.h"/.test(index));
 });
 
-test('index.html: the written order is the calm layout, with the season card waiting (hidden) before your district', () => {
+test('index.html: the written order is the calm layout: your district first under the status card, the season card waiting (hidden)', () => {
   const main = index.slice(index.indexOf('<main id="main" class="home">'), index.indexOf('</main>'));
   const at = {
     lite: main.indexOf('<p class="homelite"'), now: main.indexOf('id="nowRoot"'), upd: main.indexOf('id="updRoot"'),
@@ -163,7 +163,7 @@ test('index.html: the written order is the calm layout, with the season card wai
 });
 
 test('_applyHomeMode: moves sections into the alert order and back, never moves the status card', () => {
-  const START = ['lite', 'now', 'script', 'upd', 'season', 'district', 'tiles', 'more', 'keep'];
+  const START = ['lite', 'now', 'script', 'district', 'upd', 'season', 'tiles', 'more', 'keep'];
   const dom = makeDom(START), B = load(dom);
   B._applyHomeMode('loading');
   assert.deepStrictEqual(dom.ids(), START, 'calm: nothing moves');
