@@ -3162,9 +3162,10 @@ function _dcBody(f,D){
     </div>
     ${(D.level==="danger"||D.level==="warning")?_dcRelay(f,D,why,doKeys.filter(k=>k!=="dc.do.ls").map(k=>t(k).replace("{d}",name))):""}
     <div class="dcard__foot">
-      <button type="button" class="btn btn--sm" id="dcShare">${esc(t("dc.share"))}</button>
+      <span class="dcard__btns"><button type="button" class="btn btn--sm btn--primary" id="dcPic">${esc(t("sc.btn"))}</button><button type="button" class="btn btn--sm" id="dcShare">${esc(t("dc.share"))}</button></span>
       <span class="dcard__links"><a class="dcard__more" href="district/${esc(_dcSlug(f.properties.n))}">${esc(t("dp.open").replace("{d}",name))} →</a><a class="dcard__more" href="prepare.html">${esc(t("hx.prep"))} →</a><a class="dcard__more" href="alerts.html">${esc(t("dc.map"))} →</a></span>
     </div>
+    <div class="dcshare" id="dcPicBox" hidden></div>
   </div>`;
 }
 
@@ -3269,12 +3270,78 @@ function _dcShare(){
   const u=location.origin+location.pathname+"?district="+encodeURIComponent(f.properties.n)+"#district";
   copy(u);
 }
+/* SHARE CARDS (13 Dec 2026). The card's status as a square picture (drawn by assets/sharecard.js, tested by
+   tools/test_sharecard.js) with the district, the level, the reading time and the district page's address, so
+   a forwarded copy can be checked. On a phone that can share pictures, the phone's own share sheet opens with
+   the picture (WhatsApp, Facebook, Viber...). Otherwise the picture shows under the card with Save, WhatsApp,
+   Facebook and Viber. Nothing is sent from here. */
+function _dcPicCard(f){
+  const D=_dcData(f); if(D.level==="loading") return null;
+  const name=_dcLabel(f), why=_dcWhy(f,D), n=v=>toNepDigits(String(v));
+  const lvWord=t({danger:"dc.lv.danger",warning:"dc.lv.warning",calm:"dc.lv.calm"}[D.level]||"dc.lv.unknown");
+  const head = D.level==="calm" ? t("dc.h.calm").replace("{d}",name)
+             : D.level==="unknown" ? t("dc.h.unknown").replace("{d}",name) : why[0];
+  const facts = (D.level==="danger"||D.level==="warning") ? why.slice(1) : [];
+  if(D.rainOk&&D.level!=="unknown"){
+    const r=D.wetTop;
+    facts.push(t("dc.f.rain")+": "+(!D.rain.length ? t("dc.f.rain.none").replace("{d}",name)
+      : r ? t("dc.f.rain.top").replace("{mm}",_monNum(r.h24,1)).replace("{s}",r.name)
+      : t("dc.f.rain.dry").replace("{n}",n(D.rain.length))));
+  }
+  if(D.wOk&&!D.wd&&D.level==="calm") facts.push(t("dc.f.alerts")+": "+t("dc.f.alerts.none").replace("{h}",n(D.hours)));
+  const at=D.rivAt||D.wAt||Date.now();
+  const when=(typeof NDRelay!=="undefined"&&NDRelay.when)?NDRelay.when(at,LANG):new Date(at).toLocaleString();
+  const slug=_dcSlug(f.properties.n), url=location.origin+"/district/"+slug;
+  const shown=location.host.replace(/^www\./,"")+"/district/"+slug;
+  const card={ level:D.level, levelWord:lvWord, district:name, head:head, facts:facts,
+    actionH:t("sc.do"), action:t(_dcDoKeys(D.level,f.properties.n)[0]).replace("{d}",name),
+    asOf:t("sc.asof").replace("{t}",when), source:t("sc.src"), url:shown,
+    font:getComputedStyle(document.body).fontFamily };
+  return { card, url, slug,
+    text:t("sc.text").replace("{d}",name).replace("{lv}",lvWord),
+    alt:t("sc.alt").replace("{d}",name).replace("{lv}",lvWord).replace("{t}",when) };
+}
+function _dcPicBlob(dataUrl){
+  const b=atob(dataUrl.split(",")[1]), a=new Uint8Array(b.length);
+  for(let i=0;i<b.length;i++) a[i]=b.charCodeAt(i);
+  return new Blob([a],{type:"image/png"});
+}
+function _dcSharePic(){
+  const f=_dcFind(_dcName); if(!f||typeof NDShareCard==="undefined") return;
+  const c=_dcPicCard(f); if(!c){ toast(t("home.loading")); return; }
+  const src=NDShareCard.draw(document.createElement("canvas"),c.card).toDataURL("image/png");
+  const fname="nepaldisaster-"+c.slug+".png", msg=c.text+" "+c.url;
+  const showBox=()=>{
+    const box=$("#dcPicBox"); if(!box) return;
+    const q=encodeURIComponent(msg);
+    box.innerHTML=`<img class="dcshare__img" src="${src}" width="1080" height="1080" alt="${esc(c.alt)}">
+      <div class="dcshare__side">
+        <h3 class="dcard__h3">${esc(t("sc.h"))}</h3>
+        <p class="dcard__p">${esc(t("sc.p"))}</p>
+        <div class="dcshare__btns">
+          <a class="btn btn--sm btn--primary" href="${src}" download="${esc(fname)}">${esc(t("sc.dl"))}</a>
+          <a class="btn btn--sm" href="${esc("https://wa.me/?text="+q)}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn--sm" href="${esc("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(c.url))}" target="_blank" rel="noopener">Facebook</a>
+          <a class="btn btn--sm" href="${esc("viber://forward?text="+q)}">Viber</a>
+        </div>
+      </div>`;
+    box.hidden=false;
+    box.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  };
+  // The picture is made before share() is called, so the tap still counts as the reason to open the share sheet.
+  let file=null;
+  try{ if(typeof File!=="undefined") file=new File([_dcPicBlob(src)],fname,{type:"image/png"}); }catch(_){ file=null; }
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],text:msg}).catch(err=>{ if(!err||err.name!=="AbortError") showBox(); });
+  } else showBox();
+}
 function wireDistrictCard(){
   const root=$("#districtRoot"); if(!root) return;
   root.addEventListener("change",e=>{ if(e.target&&e.target.id==="dcSel"){ _dcMsg=""; const m=$("#dcMsg"); if(m) m.textContent=""; _dcSet(e.target.value,true); } });
   root.addEventListener("click",e=>{
     if(e.target.closest("#dcGps")) _dcLocate();
     else if(e.target.closest("#dcShare")) _dcShare();
+    else if(e.target.closest("#dcPic")) _dcSharePic();
     else { const b=e.target.closest("[data-relay]"); if(b) _dcRelayClick(b); }
   });
   renderDistrictCard();
@@ -3419,6 +3486,9 @@ Object.assign(I18N.en,{
   "dc.do.src":"Advice from the common messages for disaster risk reduction (Nepal Risk Reduction Consortium, Ministry of Home Affairs).","dc.do.src.l":"Read the messages",
   "dc.go.p":"There is no verified list of shelters or safe places for {d} that we can show. In a flood, go uphill, away from rivers and streams. Ask your ward office, or call 1234, for your community's safe place.",
   "dc.share":"Copy link to this card","dc.map":"Open the live map",
+  "sc.btn":"Share as a picture","sc.h":"Share this picture","sc.p":"It shows the time of the reading and the address of the live page, so whoever gets it can check for newer news.",
+  "sc.dl":"Save picture","sc.do":"What to do now","sc.asof":"As of {t} Nepal time","sc.src":"Data: DHM and BIPAD (NDRRMA)",
+  "sc.text":"{d}: {lv}. Live rivers and warnings:","sc.alt":"Share card for {d}: {lv}, as of {t}",
   "rl.h":"Pass it on","rl.p":"Many people in {d} won't see this page. Send it to family and neighbours, your ward chair or a local FM station. A text message reaches any phone, with no internet.",
   "rl.sms.h":"Text message","rl.count.1":"{c} characters, 1 SMS.","rl.count.n":"{c} characters, {p} SMS.",
   "rl.sms.note":"It names the time and source, so whoever gets it can check it is still current.",
@@ -3474,6 +3544,9 @@ Object.assign(I18N.ne,{
   "dc.do.src":"सल्लाह: विपद् जोखिम न्यूनीकरणका साझा सन्देश (नेपाल जोखिम न्यूनीकरण कन्सोर्टियम, गृह मन्त्रालय)।","dc.do.src.l":"सन्देश पढ्नुहोस् (अंग्रेजी)",
   "dc.go.p":"{d}का लागि हामीले देखाउन मिल्ने प्रमाणित आश्रयस्थल वा सुरक्षित ठाउँको सूची छैन। बाढीमा नदी र खोलाबाट टाढा उकालोतिर जानुहोस्। आफ्नो समुदायको सुरक्षित ठाउँबारे वडा कार्यालयमा सोध्नुहोस् वा १२३४ मा फोन गर्नुहोस्।",
   "dc.share":"यो कार्डको लिङ्क कपी गर्नुहोस्","dc.map":"प्रत्यक्ष नक्सा खोल्नुहोस्",
+  "sc.btn":"तस्बिरका रूपमा सेयर गर्नुहोस्","sc.h":"यो तस्बिर सेयर गर्नुहोस्","sc.p":"यसमा मापनको समय र प्रत्यक्ष पृष्ठको ठेगाना छ, त्यसैले पाउनेले पछिल्लो जानकारी जाँच्न सक्छन्।",
+  "sc.dl":"तस्बिर सेभ गर्नुहोस्","sc.do":"अहिले के गर्ने","sc.asof":"नेपाल समय {t} सम्मको","sc.src":"स्रोत: जल तथा मौसम विज्ञान विभाग र बिपद पोर्टल",
+  "sc.text":"{d}: {lv}। प्रत्यक्ष नदी र चेतावनी:","sc.alt":"{d}को सेयर कार्ड: {lv}, {t} सम्मको",
   "rl.h":"अरूलाई पनि भन्नुहोस्","rl.p":"{d}का धेरै मानिसले यो पेज देख्दैनन्। परिवार र छिमेकी, वडाध्यक्ष वा स्थानीय एफएम रेडियोलाई पठाउनुहोस्। एसएमएस इन्टरनेटबिना जुनसुकै फोनमा पुग्छ।",
   "rl.sms.h":"एसएमएस","rl.count.1":"{c} अक्षर, १ एसएमएस।","rl.count.n":"{c} अक्षर, {p} एसएमएस।",
   "rl.sms.note":"यसमा समय र स्रोत छ, त्यसैले पाउनेले यो अझै ताजा हो कि होइन जाँच्न सक्छन्।",

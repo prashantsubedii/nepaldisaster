@@ -3698,6 +3698,15 @@ a.upd__row:hover .upd__go{ text-decoration-color: currentColor; }
 .dcdo li + li{ margin-top: 8px; }
 .dcard__links{ display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .dcard__foot{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 0.875rem; font-weight: 500; }
+.dcard__btns{ display: flex; flex-wrap: wrap; gap: 8px; }
+/* Share cards (13 Dec 2026): the picture and its share buttons, under the card when the phone can't share files. */
+.dcshare{ display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 16px;
+  padding: 16px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-lg); }
+.dcshare[hidden]{ display: none; }
+.dcshare__img{ display: block; width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--rule); }
+.dcshare__side .dcard__h3{ margin-top: 0; }
+.dcshare__btns{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+@media (max-width: 600px){ .dcshare{ grid-template-columns: 1fr; } .dcshare__img{ max-width: 320px; } }
 html[lang="ne"] .dcard, html[lang="ne"] .dcard__h, html[lang="ne"] .dctag{ font-family: var(--f-np); }
 @media (max-width: 700px){
   .dcard__card{ padding: 18px; }

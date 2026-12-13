@@ -15,7 +15,7 @@ const VERSION = 'nd-v4';
 const SHELL = VERSION + '-shell', RUN = VERSION + '-run', TILES = VERSION + '-tiles';
 const PAGES = ['/', '/alerts', '/news', '/weather', '/highway-updates', '/relief', '/missing', '/rescue', '/history', '/stats', '/flood-details', '/prepare', '/safe', '/people', '/offline',
   '/nepal-emergency-numbers', '/nepal-earthquake', '/nepal-flood-warning', '/nepal-landslide'];
-const CORE = ['/assets/style.css', '/assets/theme.js', '/assets/app.js', '/assets/chart.js', '/assets/warn-normalize.js', '/assets/august.css', '/assets/august.js', '/assets/river-net.js', '/assets/relay.js', '/assets/travel.js', '/assets/prepare.css', '/assets/prepare.js', '/assets/logos/index.json',
+const CORE = ['/assets/style.css', '/assets/theme.js', '/assets/app.js', '/assets/chart.js', '/assets/warn-normalize.js', '/assets/august.css', '/assets/august.js', '/assets/river-net.js', '/assets/relay.js', '/assets/sharecard.js', '/assets/travel.js', '/assets/prepare.css', '/assets/prepare.js', '/assets/logos/index.json',
   '/assets/geo/nepal-map.json', '/favicon/favicon.svg', '/favicon/site.webmanifest', '/assets/safe.js', '/assets/people.js', '/assets/quakes.js'];
 const LEAFLET = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 const NEVER = /^\/(api\/|assets\/live_data\.json|lite$)/;   // /lite is built from live figures

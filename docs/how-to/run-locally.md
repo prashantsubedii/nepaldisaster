@@ -33,6 +33,7 @@ loading or "last heard" states. That is enough for layout, text and translation 
 - `node tools/test_privacy.js`: the privacy page. Checks its days and limits match what the code keeps, and that every page links to it.
 - `node tools/test_open_data.js`: the open data doc. Checks every field it lists still exists in the code that builds each feed.
 - `node tools/test_relay.js`: relay kit texts. Checks every SMS fits (one in English, two in Nepali) and names the level, district, time and 1234.
+- `node tools/test_sharecard.js`: district share picture. Checks every level shows the district, level, reading time and address, and that long names and Nepali text stay inside the picture.
 - `node tools/test_safe.js`: "I'm safe" message board tests (phone numbers, PINs, limits), with the KV store faked.
 - `node tools/test_status.js`: the data status page. Checks its limits match the rest of the site, and draws it against faked answers so a failed source never reads as working.
 - `node tools/test_sources.js`: the "Official" and "News report" words in front of sources, and that the highway table (official notices mixed with news) gets neither.
