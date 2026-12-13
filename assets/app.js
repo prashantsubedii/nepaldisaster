@@ -1733,7 +1733,7 @@ function renderTodayWarningsSection(){
         ${_warnScreenHtml(W,40)}
         <div class="twarn__body">${_warnLiveBody(W)}</div>
         <div class="twarn__footer">
-          <div class="twarn__guidance"><strong>${esc(t("warn.do.h"))}</strong> ${esc(t("warn.do.p"))}</div>
+          <div class="twarn__guidance">${(W.count||0)?`<strong>${esc(t("warn.do.h"))}</strong> ${esc(t("warn.do.p"))}`:esc(t("warn.do.none"))}</div>
           <div class="twarn__actions">
             <a class="btn btn--primary btn--sm" href="https://bipadportal.gov.np" target="_blank" rel="noopener">${esc(t("warn.cta.bipad"))}</a>
             <a class="btn btn--ghost btn--sm" href="https://www.dhm.gov.np" target="_blank" rel="noopener">${esc(t("warn.cta.dhm"))}</a>
@@ -2067,7 +2067,7 @@ Object.assign(I18N.en,{
   "mon.eq.note":"Earthquakes cannot be predicted. These were recorded after they happened.",
   "mon.eq.tip.h":"In an earthquake:","mon.eq.tip":"Drop, cover and hold on. Stay away from windows and walls that can fall. Go outside only when the shaking stops.",
   "map.layers":"Show on map","map.hint.ctrl":"Hold Ctrl and scroll to zoom the map","map.hint.mac":"Hold ⌘ and scroll, or pinch, to zoom the map","map.hint.touch":"Use two fingers to move the map",
-  "map.full.on":"Full-screen map","map.full.off":"Exit full screen","map.fresh.riv":"Rivers {ago}","map.fresh.warn":"Alerts {ago}","map.l.warn":"Warnings","map.l.riv":"River stations","map.l.rain":"Rain (24 h)","map.l.eq":"Earthquakes"
+  "map.full.on":"Full-screen map","map.full.off":"Exit full screen","map.fresh.riv":"Rivers {ago}","map.fresh.warn":"Alerts {ago}","map.l.warn":"Warnings","map.l.riv":"River stations","map.l.rain":"Heavy rain (alert level)","map.l.eq":"Earthquakes"
 });
 Object.assign(I18N.ne,{
   "mon.eye":"प्रत्यक्ष · हरेक १ मिनेट","mon.h":"अहिलेको नदी, वर्षा र भूकम्प",
@@ -2089,7 +2089,7 @@ Object.assign(I18N.ne,{
   "mon.eq.note":"भूकम्पको पूर्वानुमान गर्न सकिँदैन। यी भूकम्प गइसकेपछि रेकर्ड गरिएका हुन्।",
   "mon.eq.tip.h":"भूकम्प गएमा:","mon.eq.tip":"घुँडा टेक्नुहोस्, टाउको छोप्नुहोस् र समात्नुहोस्। झ्याल र ढल्न सक्ने पर्खालबाट टाढा रहनुहोस्। हल्लाइ रोकिएपछि मात्र बाहिर निस्कनुहोस्।",
   "map.layers":"नक्सामा देखाउनुहोस्","map.hint.ctrl":"नक्सा ठूलो-सानो गर्न Ctrl थिचेर स्क्रोल गर्नुहोस्","map.hint.mac":"नक्सा ठूलो-सानो गर्न ⌘ थिचेर स्क्रोल वा पिन्च गर्नुहोस्","map.hint.touch":"नक्सा सार्न दुई औंला प्रयोग गर्नुहोस्",
-  "map.full.on":"पूरा स्क्रिन नक्सा","map.full.off":"पूरा स्क्रिनबाट निस्कनुहोस्","map.fresh.riv":"नदी {ago}","map.fresh.warn":"सूचना {ago}","map.l.warn":"चेतावनी","map.l.riv":"नदी केन्द्र","map.l.rain":"वर्षा (२४ घण्टा)","map.l.eq":"भूकम्प"
+  "map.full.on":"पूरा स्क्रिन नक्सा","map.full.off":"पूरा स्क्रिनबाट निस्कनुहोस्","map.fresh.riv":"नदी {ago}","map.fresh.warn":"सूचना {ago}","map.l.warn":"चेतावनी","map.l.riv":"नदी केन्द्र","map.l.rain":"भारी वर्षा (सचेत तह)","map.l.eq":"भूकम्प"
 });
 let LIVE_MON=null, LIVE_MON_TRIED=false, _monLayers=null, _monShowAll=false;
 /* One station chart open at a time: {kind, id}. History is cached for 2 min
@@ -2411,7 +2411,9 @@ function renderMonitorMap(){
       .bindTooltip(`<b>${esc(r.name)}</b><br>${esc(r.old?t("mon.st.old"):_monStatus(r.status))}${r.level!=null?" · "+esc(_monNum(r.level,2))+" m":""}`,{direction:"top",offset:[0,-6],className:"mtip",opacity:1})
       .bindPopup(`<div class="mpop mpop--${st==="danger"?"crit":st==="warning"?"warn":"adv"}"><span class="mpop__sev">${esc(r.old?t("mon.st.old"):_monStatus(r.status))} · ${esc(t("la.river"))}</span><strong>${esc(r.name)}</strong>${r.basin?`<span class="mpop__w">${esc(r.basin)}</span>`:""}<div class="mpop__read"><b>${esc(_monNum(r.level,2))} m</b>${r.warning!=null?` · ${esc(t("warn.lvl.warn"))} ${esc(_monNum(r.warning,1))}`:""}${r.danger!=null?` · ${esc(t("warn.lvl.dngr"))} ${esc(_monNum(r.danger,1))}`:""}</div><div class="mpop__t">${esc(_monAgo(r.t))}</div></div>`);
   });
-  (M.rain.items||[]).filter(r=>!r.old && r.h24>0).forEach(r=>{
+  // Only stations at DHM's alert level go on the map (13 Dec 2026): drawing every station that had any rain filled
+  // the map with blue circles on a day with no warnings. Every station's reading is still in the list below the map.
+  (M.rain.items||[]).filter(r=>!r.old && r.h24>0 && (r.status==="warning"||r.status==="danger")).forEach(r=>{
     L.circleMarker([r.lat,r.lng],{radius:Math.min(14,4+Math.sqrt(r.h24)*1.4),color:"#2563EB",weight:1,fillColor:"#2563EB",fillOpacity:r.status==="normal"?.25:.6})
       .addTo(_monLayers.rain)
       .bindPopup(`<div class="mpop mpop--adv"><span class="mpop__sev">${esc(t("la.rain"))}</span><strong>${esc(r.name)}</strong><div class="mpop__read"><b>${esc(_monNum(r.h24,1))} mm</b> · ${esc(t("mon.rain.24h"))}</div><div class="mpop__t">${esc(t("mon.rain.1h"))} ${esc(_monNum(r.h1,1))} mm · ${esc(_monAgo(r.t))}</div></div>`);
@@ -4549,10 +4551,10 @@ Object.assign(I18N.en,{
   "theme.light":"Light mode · switch to dark","theme.dark":"Dark mode · switch to light",
   "theme.sw.light":"Switch to light colours","theme.sw.dark":"Switch to dark colours",
   "agt.live":"Live",
-  "notif.h":"Alerts","notif.eye":"Signal feed","notif.clear":"Clear all","notif.empty":"No active alerts.","notif.count":"active","notif.enable":"Notify me",
+  "notif.h":"Warnings","notif.eye":"Right now","notif.clear":"Clear all","notif.empty":"No active warnings.","notif.count":"active","notif.enable":"Get warnings",
   "fpop.red":"Red · severe","fpop.orange":"Orange · risky","fpop.title":"Flood alert — Nepal",
   "fpop.source":"Source","fpop.report":"View official report ↗",
-  "fpop.dismiss":"Dismiss","fpop.view":"See all alerts","fpop.live":"Live",
+  "fpop.dismiss":"Dismiss","fpop.view":"See all warnings","fpop.live":"Live",
   "warn.eye":"Today's Flood Warning","warn.reopen":"Today's district warnings","warn.sevlabel":"Riverside alert today",
   "warn.live.badge":"Live · official feed","warn.live.h":"Today's flood, rainfall & road alerts",
   "warn.live.sub":"{d} districts carrying {a} active alerts in the last {h} hours, from NDRRMA's BIPAD portal — DHM river and rainfall stations plus Department of Roads closures.",
@@ -4564,7 +4566,7 @@ Object.assign(I18N.en,{
   "warn.st.danger":"Above danger","warn.st.warn":"Above warning","warn.lvl.warn":"warn","warn.lvl.dngr":"danger",
   "warn.trend.rising":"rising","warn.trend.falling":"falling","warn.trend.steady":"steady",
   "warn.ago.now":"updated just now","warn.ago.min":"updated {n} min ago","warn.ago.hr":"updated {n} h ago","warn.ago.day":"updated {n} days ago",
-  "warn.do.h":"What to do:","warn.do.p":"If you are on a riverbank or below a steep slope in one of these districts, move to higher ground now. Do not cross a flooded road or an active landslide. Confirm any journey with the local traffic office on 103.",
+  "warn.do.h":"What to do:","warn.do.none":"No district has an official warning right now. If one is issued, it is listed here with what to do. Save 1234, the disaster hotline.","warn.do.p":"If you are on a riverbank or below a steep slope in one of these districts, move to higher ground now. Do not cross a flooded road or an active landslide. Confirm any journey with the local traffic office on 103.",
   "warn.cta.bipad":"NDRRMA BIPAD portal ↗","warn.cta.dhm":"DHM bulletins ↗","warn.cta.all":"Full alert map",
   "warn.strip":"{r} is above its danger level — {d}. Move off the banks.",
   
@@ -4757,10 +4759,10 @@ Object.assign(I18N.ne,{
   "theme.light":"उज्यालो मोड · अँध्यारोमा बदल्नुहोस्","theme.dark":"अँध्यारो मोड · उज्यालोमा बदल्नुहोस्",
   "agt.live":"ताजा",
   "theme.sw.light":"उज्यालो रङमा बदल्नुहोस्","theme.sw.dark":"अँध्यारो रङमा बदल्नुहोस्",
-  "notif.h":"अलर्टहरू","notif.eye":"सिग्नल फिड","notif.clear":"सबै हटाउनुहोस्","notif.empty":"कुनै सक्रिय अलर्ट छैन।","notif.count":"सक्रिय","notif.enable":"सूचना पाउनुहोस्",
+  "notif.h":"चेतावनी","notif.eye":"अहिले","notif.clear":"सबै हटाउनुहोस्","notif.empty":"कुनै सक्रिय चेतावनी छैन।","notif.count":"सक्रिय","notif.enable":"चेतावनी पाउनुहोस्",
   "fpop.red":"रातो · गम्भीर","fpop.orange":"सुन्तला · जोखिमपूर्ण","fpop.title":"बाढी अलर्ट — नेपाल",
   "fpop.source":"स्रोत","fpop.report":"आधिकारिक रिपोर्ट हेर्नुहोस् ↗",
-  "fpop.dismiss":"हटाउनुहोस्","fpop.view":"सबै अलर्ट हेर्नुहोस्","fpop.live":"प्रत्यक्ष",
+  "fpop.dismiss":"हटाउनुहोस्","fpop.view":"सबै चेतावनी हेर्नुहोस्","fpop.live":"प्रत्यक्ष",
   "warn.eye":"आजको बाढी चेतावनी","warn.reopen":"आजका जिल्ला चेतावनी","warn.sevlabel":"आज नदी किनार सतर्कता",
   "warn.live.badge":"प्रत्यक्ष · आधिकारिक स्रोत","warn.live.h":"आजका बाढी, वर्षा र सडक चेतावनी",
   "warn.live.sub":"विगत {h} घण्टामा {d} जिल्लामा {a} सक्रिय चेतावनी — NDRRMA को बिपद् पोर्टलबाट: DHM का नदी तथा वर्षा मापन केन्द्र र सडक विभागका अवरोध सूचना।",
@@ -4772,7 +4774,7 @@ Object.assign(I18N.ne,{
   "warn.st.danger":"खतरा तह माथि","warn.st.warn":"चेतावनी तह माथि","warn.lvl.warn":"चेतावनी","warn.lvl.dngr":"खतरा",
   "warn.trend.rising":"बढ्दै","warn.trend.falling":"घट्दै","warn.trend.steady":"स्थिर",
   "warn.ago.now":"भर्खरै अद्यावधिक","warn.ago.min":"{n} मिनेट अघि अद्यावधिक","warn.ago.hr":"{n} घण्टा अघि अद्यावधिक","warn.ago.day":"{n} दिन अघि अद्यावधिक",
-  "warn.do.h":"के गर्ने:","warn.do.p":"यी जिल्लामा नदी किनार वा भिरालो पहाडमुनि हुनुहुन्छ भने तुरुन्तै अग्लो सुरक्षित स्थानमा जानुहोस्। बाढी आएको सडक वा सक्रिय पहिरो नकाट्नुहोस्। यात्रा गर्नुअघि स्थानीय ट्राफिक कार्यालय (१०३) मा पुष्टि गर्नुहोस्।",
+  "warn.do.h":"के गर्ने:","warn.do.none":"अहिले कुनै जिल्लामा आधिकारिक चेतावनी छैन। जारी भएमा यहाँ के गर्ने सहित देखाइन्छ। विपद् हटलाइन १२३४ सुरक्षित राख्नुहोस्।","warn.do.p":"यी जिल्लामा नदी किनार वा भिरालो पहाडमुनि हुनुहुन्छ भने तुरुन्तै अग्लो सुरक्षित स्थानमा जानुहोस्। बाढी आएको सडक वा सक्रिय पहिरो नकाट्नुहोस्। यात्रा गर्नुअघि स्थानीय ट्राफिक कार्यालय (१०३) मा पुष्टि गर्नुहोस्।",
   "warn.cta.bipad":"NDRRMA बिपद् पोर्टल ↗","warn.cta.dhm":"DHM बुलेटिन ↗","warn.cta.all":"पूर्ण अलर्ट नक्सा",
   "warn.strip":"{r} खतरा तहभन्दा माथि — {d}। नदी किनारबाट टाढा जानुहोस्।",
   
@@ -5584,10 +5586,10 @@ function injectChrome(){
   // panel + scrim
   if(!$("#notif")){
     const scrim=document.createElement("div"); scrim.className="scrim"; scrim.id="scrim"; document.body.appendChild(scrim);
-    const p=document.createElement("aside"); p.className="notif"; p.id="notif"; p.setAttribute("aria-label","Alerts"); p.setAttribute("aria-hidden","true");
-    p.innerHTML=`<div class="notif__h"><div><span class="eyebrow" data-i18n="notif.eye">Signal feed</span><h3 data-i18n="notif.h">Alerts</h3></div><button class="notif__x" id="notifX" aria-label="Close">${XICON}</button></div>
+    const p=document.createElement("aside"); p.className="notif"; p.id="notif"; p.setAttribute("aria-label",t("notif.h")); p.setAttribute("aria-hidden","true");
+    p.innerHTML=`<div class="notif__h"><div><span class="eyebrow" data-i18n="notif.eye">Right now</span><h3 data-i18n="notif.h">Warnings</h3></div><button class="notif__x" id="notifX" aria-label="Close">${XICON}</button></div>
       <button class="notif__warn" id="warnReopen"><span class="notif__warn-l">${XTRI}<span data-i18n="warn.reopen">Today's district warnings</span></span><span class="notif__warn-n mono" id="warnReopenN"></span></button>
-      <div class="notif__bar"><span class="lbl"><span id="notifCount">0</span> <span data-i18n="notif.count">active</span></span><button class="notif__enable" id="notifEnable" hidden>${BELL_ICO}<span class="ntf-lbl" data-i18n="notif.enable">Notify me</span></button><button class="notif__clear" id="notifClear" data-i18n="notif.clear">Clear all</button></div>
+      <div class="notif__bar"><span class="lbl"><span id="notifCount">0</span> <span data-i18n="notif.count">active</span></span><button class="notif__enable" id="notifEnable" hidden>${BELL_ICO}<span class="ntf-lbl" data-i18n="notif.enable">Get warnings</span></button><button class="notif__clear" id="notifClear" data-i18n="notif.clear">Clear all</button></div>
       <div class="notif__list" id="notifList"></div>`;
     document.body.appendChild(p);
     scrim.addEventListener("click",notifClose);
