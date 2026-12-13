@@ -3969,6 +3969,10 @@ div.news:not(:has(> .news__body)):not(:has(> .news__thumb)){ padding: 16px 18px;
 .now--calm .now__p{ grid-column: 1; font-size: 0.9375rem; }
 .now--calm .now__cta{ grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; flex-wrap: nowrap; }
 .now--calm .nc{ display: block; overflow: visible; }
+/* Calm card, 13 Dec 2026: one line saying the August flood is over but recovery goes on, so the news and the
+   government notices below the card do not read as a live warning. */
+.now__after{ margin: 4px 0 0; max-width: 68ch; font-size: 0.875rem; line-height: 1.5; color: var(--ink-2); }
+.now__after a{ color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .now--play .nc__c{ transform-origin: 16px 16px; animation: ncPop 200ms var(--ease, ease-out) both; }
 .now--play .nc__k{ stroke-dasharray: 1; stroke-dashoffset: 1; animation: ncDraw 200ms var(--ease, ease-out) 140ms forwards; }
 .now--play .nc__s{ opacity: 0; animation: ncSpark 200ms ease-out 300ms both; }
