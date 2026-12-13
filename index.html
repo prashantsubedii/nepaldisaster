@@ -101,21 +101,22 @@
     </div>
   </section>
   <script src="assets/now.js" async></script>
-  <section class="upd" id="updRoot" aria-labelledby="updH" hidden></section>
-
-  <!-- 1a. THIS SEASON: what to watch for this month in Nepal, with links to the guides. Filled by _renderSeason in
-       app.js in the calm layout only; during a warning the page puts the status card, the call row and your
-       district first instead (_applyHomeMode). -->
-  <section class="season" id="seasonRoot" aria-labelledby="seasonH" hidden></section>
-
-  <!-- 1b. YOUR DISTRICT: pick a district (or use this device's location, optional, never stored or sent) and get
-       what is coming upstream, what to do and where to go (renderDistrictCard in app.js) -->
+  <!-- 1a. YOUR DISTRICT, first under the status card (12 Dec 2026): what a news site cannot give. Pick a district
+       (or use this device's location, optional, never stored or sent) and get what is coming upstream, what to do
+       and where to go (renderDistrictCard in app.js) -->
   <section class="dcard" id="district" aria-labelledby="dcH">
     <div class="wrap" id="districtRoot">
       <div class="hsec__head"><h2 id="dcH" data-i18n="dc.h">Your district</h2></div>
       <p class="dcard__intro" data-i18n="dc.intro">Choose your district to see the rivers upstream and what to do now.</p>
     </div>
   </section>
+
+  <section class="upd" id="updRoot" aria-labelledby="updH" hidden></section>
+
+  <!-- 1c. THIS SEASON: what to watch for this month in Nepal, with links to the guides. Filled by _renderSeason in
+       app.js in the calm layout only; during a warning the page puts the status card, the call row and your
+       district first instead (_applyHomeMode). -->
+  <section class="season" id="seasonRoot" aria-labelledby="seasonH" hidden></section>
 
   <!-- 2. FOUR LIVE READINGS -->
   <section class="tiles" aria-label="Live readings">
