@@ -1,34 +1,86 @@
 {
-  "at": 1797119954699,
+  "at": 1797167396144,
   "items": [
     {
-      "title": "Flood Victims Face Hardship in Temporary Tents",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/90633/displaced-families-in-devighat-are-surviving-in-the-bitter-cold-under-torn-tents",
-      "date": "Sat, 12 Dec 2026 12:15:00 +0000",
-      "ts": 1797077700000,
-      "img": "https://npcdn.ratopati.com/media/news/devighat-pidit_OW6niML32e.webp",
+      "title": "DNA tests identify 30 Bhotekoshi Flood victims as bodies are handed over to families",
+      "source": "Onlinekhabar English",
+      "host": "english.onlinekhabar.com",
+      "url": "https://english.onlinekhabar.com/dna-tests-identify-30-bhotekoshi-flood-victims-as-bodies-are-handed-over-to-families.html",
+      "date": "Sun, 13 Dec 2026 11:36:00 +0000",
+      "ts": 1797161760000,
+      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/Bhotekoshi-dead-body-1.jpg",
       "tried": true
     },
     {
-      "title": "School Reopens After Flood Devastation",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/90642/the-experience-of-a-principal-who-survived-by-one-minute-getting-students-back-to-school-was-more-of-a-challenge-than-teaching",
-      "date": "Sat, 12 Dec 2026 11:38:28 +0000",
-      "ts": 1797075508000,
-      "img": "https://npcdn.ratopati.com/media/news/ganesh-lamichhane3_UA6IahbqQ9.webp",
+      "title": "Nepal Flood Victim Families Want Malaysian Government To Start Issuing Death Certificates",
+      "source": "BusinessToday Malaysia",
+      "host": "businesstoday.com.my",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQcXlkMS1yVGVZUy1qZUZ1eThVNDlTSGVtRVNEQVFFSUo2bXFSZ1YyYWR3bmRFUG5Xc24yLUxCRFJzSWpTVG9IcWgzcWN0U2FaZmRtS3l5THBMRjFFaHVHS0tVNzRYdFJDeTJpbFNUTlE3b2tOeWJmcDMyc3lRdG83MTR3RnRWVFcxdW0yZUxEdmhqcDFYNnpPQjBVbERHWU5PYXF6OHFQR1RkNzNrNGlGNGpNUllzYS1XcnV5aFM2Mkh1cTQtb2hfTzZLNGFuWlE?oc=5",
+      "date": "Sun, 13 Dec 2026 11:30:38 GMT",
+      "ts": 1797161438000
+    },
+    {
+      "title": "Stakeholders call for gender justice in disaster response, management",
+      "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
+      "url": "https://risingnepaldaily.com/news/89724",
+      "date": "Sun, 13 Dec 2026 16:27:29 +0545",
+      "ts": 1797158549000,
+      "img": "https://risingnepaldaily.com/storage/media/113519/Natudal-disaster-and-gender-justice-prg-foto.jpg",
       "tried": true
     },
     {
-      "title": "Snowfall at Nepal-China Northern Korala Border Post",
+      "title": "IMF approves $105 million in emergency support for Nepal's flood recovery",
+      "source": "The Himalayan Times",
+      "host": "thehimalayantimes.com",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOOEd5bkcwR292X0NBTDVreEMyTEc5dXFLUWlSbmVMb1RUdXg5THRlWEs5cnZhMTZtYW5JT3VPZ01QTkJ4R1BZbTVycXdKMkFmVy0xa0dBZ0d1WVRsTGtGM0Fsb1NRQUl5NXdXcm9nbm5LOG13aUtySmhSbnZJajBSMnRibUVqakJjSnVBZHQxR1QtS2RrbVhzdTIwWks2Y1VMZFR5Q2F3V0M1SDFLOG9Z?oc=5",
+      "date": "Sun, 13 Dec 2026 09:45:00 GMT",
+      "ts": 1797155100000
+    },
+    {
+      "title": "First Snowfall in Dhorpatan Valley, Baglung",
       "source": "Ratopati English",
       "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/90640/snowfall-in-korala-border-area-normal-life-affected",
-      "date": "Sat, 12 Dec 2026 11:29:42 +0000",
-      "ts": 1797074982000,
-      "img": "https://npcdn.ratopati.com/media/news/t0I4ddmdJE.jpg",
+      "url": "http://english.ratopati.com/story/90750/dhorpatan-covered-in-snow-the-valley-becomes-enchanting",
+      "date": "Sun, 13 Dec 2026 09:24:18 +0000",
+      "ts": 1797153858000,
+      "img": "https://npcdn.ratopati.com/media/news/snow-in-dhorpatan_RPdDLkVRnr.jpg",
+      "tried": true
+    },
+    {
+      "title": "Minister Chaudhary interacts with floods survivors in Rasuwa",
+      "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
+      "url": "https://risingnepaldaily.com/news/89719",
+      "date": "Sun, 13 Dec 2026 14:45:00 +0545",
+      "ts": 1797152400000,
+      "img": "https://risingnepaldaily.com/storage/media/113511/1000129213.jpg",
+      "tried": true
+    },
+    {
+      "title": "'One town, one sold-out night': Lewes fundraiser raises £7,734.92 for Nepal flood",
+      "source": "SussexWorld",
+      "host": "sussexexpress.co.uk",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNRm5xeFIya2ZNUmpEYmNCdm94a19Gc0ZSd09Mc1dGVVhlOUpiRlAxeGszcmVwZEhFbFk1S05oUElrUEtPNmplX3I0bnJXaUZHTkUzQVQxUHppYWNiVWlMTnZGLW1LSF93WmZraHVzaTdPdGxaNkktY0E3ZTZyNjV4YmtWamdyZFk?oc=5",
+      "date": "Sun, 13 Dec 2026 08:35:00 GMT",
+      "ts": 1797150900000
+    },
+    {
+      "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200",
+      "source": "The Hacker News",
+      "host": "thehackernews.com",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZDNiMWN0b25RZXpydi11b2I5LWRBbjlCUnFTX3NpUjFqaDZFaEVQbVBIN2UtSTAzdXRhS1ZQSk42d0ExNWs5ZzBTRTgxNEtvc1pTbV9ocVBsVzA5cWlyRDBtNi1FbmxxX1ByY0stemg4WWhOel95U09HQUtMRFM1bg?oc=5",
+      "date": "Sun, 13 Dec 2026 06:14:00 GMT",
+      "ts": 1797142440000
+    },
+    {
+      "title": "Cold weather and toxic air drive up respiratory illnesses across Nepal",
+      "source": "The Kathmandu Post",
+      "host": "kathmandupost.com",
+      "url": "https://kathmandupost.com/health/2026/12/13/cold-weather-and-toxic-air-drive-up-respiratory-illnesses-across-nepal",
+      "date": "Sun, 13 Dec 2026 06:00:00 GMT",
+      "ts": 1797141600000,
+      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/WhatsAppImage20261209at45305PM11796814845-1797122947.jpg",
       "tried": true
     },
     {
@@ -40,16 +92,6 @@
       "ts": 1797063474000
     },
     {
-      "title": "Manaslu tourism rebounds after floods",
-      "source": "The Rising Nepal",
-      "host": "risingnepaldaily.com",
-      "url": "https://risingnepaldaily.com/news/89680",
-      "date": "Sat, 12 Dec 2026 09:07:45 +0545",
-      "ts": 1797045765000,
-      "img": "https://risingnepaldaily.com/storage/media/113473/Untitled-1.jpg",
-      "tried": true
-    },
-    {
       "title": "After the floods: how WFP helped Nepal's farmers move harvests to markets",
       "source": "UN World Food Programme",
       "host": "wfp.org",
@@ -58,24 +100,12 @@
       "ts": 1796990400000
     },
     {
-      "title": "Panel Bridge opens over Trishuli River, restoring connectivity after August floods",
-      "source": "Onlinekhabar English",
-      "host": "english.onlinekhabar.com",
-      "url": "https://english.onlinekhabar.com/panel-bridge-opens-over-trishuli-river-restoring-connectivity-after-august-floods.html",
-      "date": "Fri, 11 Dec 2026 10:18:03 +0000",
-      "ts": 1796984283000,
-      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/Trishuli-pul-3.jpg",
-      "tried": true
-    },
-    {
-      "title": "Video circulating as Karnali flood footage actually shows Budhi Gandaki flood",
-      "source": "Onlinekhabar English",
-      "host": "english.onlinekhabar.com",
-      "url": "https://english.onlinekhabar.com/video-circulating-as-karnali-flood-footage-actually-shows-budhi-gandaki-flood.html",
-      "date": "Fri, 11 Dec 2026 10:06:39 +0000",
-      "ts": 1796983599000,
-      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/badhi-1024x500-1.jpg",
-      "tried": true
+      "title": "Nepal-China: Flash floods 2026",
+      "source": "PreventionWeb.net",
+      "host": "preventionweb.net",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBHV0Y2WnBJaXgtZ0U0MDdDM0RUcm9KMDdyQkVZVkVJSDNRYllUNlY2c3kySFNpOVU4V0pBSUczc1lHZ1ZEeUpOQVFkRVpYYk1hQXc5cWdSZ1lpLVlLY3F2TkNKblZIVEFPOWNYSHV6T3RCYTJhd1dza3dyVQ?oc=5",
+      "date": "Fri, 11 Dec 2026 08:00:00 GMT",
+      "ts": 1796976000000
     },
     {
       "title": "Western weather system to bring rain, snowfall across western Nepal",
@@ -154,14 +184,6 @@
       "ts": 1796801056000
     },
     {
-      "title": "Nepal flood survivors seethe as aid lags 100 days after thousands killed",
-      "source": "Bluefield Daily Telegraph",
-      "host": "bdtonline.com",
-      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNMHNFT3pSTXVLR1E5Wlo0bEVWb2VIQXd2UXlpZ0xMVTV4eTJzcEM0Z2o5ZUlGSWtYdEhZNWpRWmtibjBBSm52WV9SdF81TWgyTnVqY1luM1lDWDgtZl9XMTY5VUQ0ak9DeWx4VDAxZjRQWVVpT3c1SW5yS0Ewb2J2RU9ZcnN6M3d6MGVUeUV2dk5HekthNUJSSUN0Y3lmcGFFUk5RSTV2WTdwZ2p4QnNhYzlHN1pIendROVJqT29DblV1N3VxSGZKbzVpOFYzaEpyUUg2Q196X1QzbHZRcXo3UlFYUU11U29la2g0YWlEenlrVlE5dUQ2cUlQZHlTWHc?oc=5",
-      "date": "Wed, 09 Dec 2026 06:00:00 GMT",
-      "ts": 1796796000000
-    },
-    {
       "title": "Nepali scientist cited for flood research",
       "source": "Nepali Times",
       "host": "nepalitimes.com",
@@ -188,6 +210,14 @@
       "ts": 1796622346000,
       "img": "https://thehimalayantimes.com/thehimalayantimes/uploads/images/2026/12/07/52157.jpg",
       "tried": true
+    },
+    {
+      "title": "Nepal flood survivors seethe as aid lags 100 days after thousands killed",
+      "source": "Audacy",
+      "host": "audacy.com",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUFhtQWRRaTAxUG9VamNwQUVvNDhoc18wMHF2OWJkUnljMHZHOS11N3g1Mk5HMEZkUzFYXzVpX180MEl0REpvR01TS1I2UWVxYXlxWWJpZEFqTUxSUGJ3ak5Ea1VnTUVHWGQ4WGFieW8wZXk4cDBEZHFRUjhrMjBtN1c3RFVCV1RMWndHQ0dHQ1RRUm1DZW5mTWhIRmw2NVdDM1F3eGc0aDY?oc=5",
+      "date": "Sun, 06 Dec 2026 18:33:00 GMT",
+      "ts": 1796581980000
     },
     {
       "title": "'I can't go home', Nepal flood survivor recalls",
@@ -222,28 +252,18 @@
       "ts": 1796284800000
     },
     {
-      "title": "Light snowfall possible in Koshi Himalayas, fog likely in Tarai",
-      "source": "The Himalayan Times",
-      "host": "thehimalayantimes.com",
-      "url": "https://thehimalayantimes.com/nepal/light-snowfall-possible-in-koshi-himalayas-fog-likely-in-tarai",
-      "date": "Wed, 02 Dec 2026 10:10:44 +0545",
-      "ts": 1796185544000,
-      "img": "https://thehimalayantimes.com/thehimalayantimes/uploads/images/2026/12/02/52103.jpg",
-      "tried": true
-    },
-    {
-      "title": "Nepal-China: Flash floods 2026",
-      "source": "PreventionWeb.net",
-      "host": "preventionweb.net",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBHV0Y2WnBJaXgtZ0U0MDdDM0RUcm9KMDdyQkVZVkVJSDNRYllUNlY2c3kySFNpOVU4V0pBSUczc1lHZ1ZEeUpOQVFkRVpYYk1hQXc5cWdSZ1lpLVlLY3F2TkNKblZIVEFPOWNYSHV6T3RCYTJhd1dza3dyVQ?oc=5",
-      "date": "Tue, 01 Dec 2026 08:00:00 GMT",
-      "ts": 1796112000000
-    },
-    {
       "title": "After the flood, Nepal feared a visitor drought. Turns out the pull of the mountains is stronger than the fear of their fury",
       "source": "CNN",
       "host": "cnn.com",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQY1hOLWdyTnFoQWZpMU5aUUZtZ3dXbFM4M2UycnlRdVNUN1p4VGhUa0Q4WGU0X3g2a2ZULUFyMUQ2d240LVptMGtJdVdVbEpZVG0wZEU2RGFacldGU1VvSXpqNk1QM1EtWnFablJ6RUo3bjAybWhJNlotTS1ZZDNEZzZsVDhnbDdURFE?oc=5",
+      "date": "Sat, 28 Nov 2026 08:00:00 GMT",
+      "ts": 1795852800000
+    },
+    {
+      "title": "Thousands missing after Nepal floods to be declared dead | NHK WORLD-JAPAN News",
+      "source": "NHKニュース",
+      "host": "www3.nhk.or.jp",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBkazRnNlRCQmZ0WkRWR1ozMUtYLU9mQlZ6WlhHY0F2YlEwMlYzdXVNck51UWVSbmxuT0FBRGJlc0dEQjlxckVYdWFocklrZmFNbFIzNGttWVF0czA0S0dRU0U4Yw?oc=5",
       "date": "Sat, 28 Nov 2026 08:00:00 GMT",
       "ts": 1795852800000
     },
@@ -302,30 +322,6 @@
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQeVQ4MVlPWWJ3VUxBMWpOMkt4Z2xqRG53ZmNQdE8wX3ZGNURiQ09Cb05JV05hN0dRN25OTEo3bFItc3p6amhuYnFxWDZsRm9kTHBPdnl4clRZeFN3b2ZDVUktODB6UzFTOVY1Q0NKY05tWUdxM1ZYSUFoNW9PUzJMcUh0a0l6MUpYUWNiZ2RidnNWVmU5R3I5MmhNRWo0REsxTHMxZjZnZDJhdHFsT3pQd1BCajZQZ3p1X2stUg?oc=5",
       "date": "Thu, 19 Nov 2026 08:00:00 GMT",
       "ts": 1795075200000
-    },
-    {
-      "title": "These women are Nepal's unsung heroes: shattered by the floods yet helping survivors",
-      "source": "NPR",
-      "host": "npr.org",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQNms5N1NSR2ZHVE82NnZWV2NybWNEa29JREdRc09DUjlHb2lIMlp4d0Z3MWtDSTF4aUZDdEVFcjNLS0FjQkhCZmwwb1lBQnFxM0MxNG5DNVhNOVpuUTlGUVVFcVc5eHI3aEczcXFJWWZYNzFvbmdCR3dXU0kzUVhwbVh2eDRKc0k?oc=5",
-      "date": "Wed, 18 Nov 2026 08:00:00 GMT",
-      "ts": 1794988800000
-    },
-    {
-      "title": "Nepal’s Deadliest Glacier Collapse Exposes Larger Risks",
-      "source": "Columbia University",
-      "host": "news.climate.columbia.edu",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNYVRxOVpNY2JCOEJzXzFsSGI0WWd5eU1aclFEei0tamVjVE5SbGptYTZoUWt1ZnF6a0ZKdlVaUzEzc0E4ZUtfTktkeC1vOGNMNkduaXFnQkowTG55X0RETG1iNDRicFIxbXoyWWFJQ2w3LTRHNGJ1Q3pGbU9CRHZsZXI2N25UaXp4THJhbEFycDZTd3VFeldYR2ItaWNaNFB6U2c?oc=5",
-      "date": "Tue, 17 Nov 2026 08:00:00 GMT",
-      "ts": 1794902400000
-    },
-    {
-      "title": "Nepal Flood Relief Continues; Field Medic Packs Reach the Philippines and Panama",
-      "source": "Direct Relief",
-      "host": "directrelief.org",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOMnVwMGx6Y2ZJeWYtOGt3TTg4RmhiRTRJRldLYzRzb2E0ek41S1UySTZJZ2QtOUtrVFRkNmllNTZJWDJjMkpFVmNsOWhQWkg3MUViZ1FtbF9CNXg1MjRIbFlNekdjT1NDUFFRLUZkN1hhcUF2TlZOczcxSXd5M0NBY1RVQ1dFWk0xRDBLNU1hZDVYRHE1TndZTGE2S1hTdGNyVHBJTXV6MXgyaXdrOTdUNzhxZm90dXRf?oc=5",
-      "date": "Fri, 23 Oct 2026 07:00:00 GMT",
-      "ts": 1792738800000
     },
     {
       "title": "UN aid operation underway in Nepal following fresh floods",
