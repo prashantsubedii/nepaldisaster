@@ -109,20 +109,30 @@
     var age = ageOf(r);
     var place = noPhones(pick(r.place, r.place_ne, L));
     var who = noPhones(pick(r.name, r.name_ne, L)) || tr('ppl.noname');
-    var where = [place || tr('ppl.noplace')];
+    // The missing list has no place field; the place, when known, is in the note shown below. So "Place not given"
+    // only when there is no note either.
+    var where = place ? [place] : r.note.trim() ? [] : [tr('ppl.noplace')];
     if (age !== null) where.push(tr('ppl.age').replace('{n}', nep(age, L)));
     var src = tr(r.list === 'm' ? 'ppl.src.m' : 'ppl.src.r');
     if (r.date) src += ' · ' + tr('ppl.d.' + r.when).replace('{d}', nep(r.date, L));
     return '<li class="ppl__hit ppl__hit--' + (r.list === 'm' ? 'missing' : 'rescued') + '" tabindex="-1">' +
       '<span class="ppl__tag">' + esc(tr(r.list === 'm' ? 'ppl.tag.m' : 'ppl.tag.r')) + '</span>' +
       '<p class="ppl__who">' + esc(who) + '</p>' +
-      '<p class="ppl__where">' + esc(where.join(' · ')) + '</p>' +
+      (where.length ? '<p class="ppl__where">' + esc(where.join(' · ')) + '</p>' : '') +
       (r.note.trim() ? '<p class="ppl__rem">' + esc(noPhones(r.note)) + '</p>' : '') +
       '<p class="ppl__src">' + esc(src) + '</p></li>';
   }
 
   // The link to the latest full rescued list, which the hub itself never downloads.
   function latest(tr) { return '<p class="ppl__msg"><a href="rescue.html">' + esc(tr('ppl.latest.r')) + '</a></p>'; }
+
+  // Under the missing list: this is NDRRMA's online list, not the separate list of 3,915 people recommended to be
+  // declared dead after the Rasuwa-Bhotekoshi flood, which is a PDF the search does not cover.
+  var DEAD_PDF = 'https://ndrrma.gov.np/mediafiles/website/popup/documents/Rasuwa_Bhotekoshi_Compressed.pdf';
+  function scope(tr) {
+    return '<p class="ppl__msg ppl__scope">' + esc(tr('ppl.scope.m')) + ' <a href="' + DEAD_PDF +
+      '" target="_blank" rel="noopener">' + esc(tr('ppl.scope.go')) + '</a></p>';
+  }
 
   // One list's results: how many match, the adults twenty at a time, and one line counting the children.
   function listHtml(list, hits, L, tr, show) {
@@ -133,6 +143,7 @@
     if (rest > 0) h += '<button type="button" class="btn btn--ghost ppl__more" data-ppl-more>' + esc(tr('ppl.more')) + ' (' + esc(nep(rest, L)) + ')</button>';
     if (kids) h += '<p class="ppl__msg ppl__kids">' + esc(kids === 1 ? tr('ppl.kid1') : tr('ppl.kids').replace('{n}', nep(kids, L))) + '</p>';
     if (!hits.length) h += '<p class="ppl__msg">' + esc(tr(list === 'm' ? 'ppl.none.m' : 'ppl.none.r') + ' ' + tr('ppl.none')) + '</p>';
+    if (list === 'm') h += scope(tr);
     if (list === 'r') h += latest(tr);
     return h;
   }
