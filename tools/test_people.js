@@ -164,6 +164,21 @@ test('"Load more" shows the next twenty, not one huge list; the rescued list lin
   assert.ok(!P.listHtml('m', [], 'en', en, 20).includes('rescue.html'), 'only under the rescued list');
 });
 
+test('a missing entry whose note gives the place never says "Place not given"; the list explains the 3,915', () => {
+  for (const L of ['en', 'ne']) {
+    const tr = L === 'ne' ? ne : en;
+    const withNote = P.entry(P.fromMissing({ name: 'Hari Gurung', age: 40, remarks: 'Upper Trishuli-1 Hydropower, Rasuwa' }, ''), L, tr);
+    assert.ok(!withNote.includes(P.esc(tr('ppl.noplace'))), L + ': ' + withNote);
+    assert.ok(withNote.includes('Upper Trishuli-1 Hydropower, Rasuwa'), L + ': the place is still shown, in the note');
+    const bare = P.entry(P.fromMissing({ name: 'Hari Gurung', age: 40, remarks: '' }, ''), L, tr);
+    assert.ok(bare.includes(P.esc(tr('ppl.noplace'))), L + ': no note and no place still says so');
+    const h = P.listHtml('m', [], L, tr, 20);
+    assert.ok(h.includes(P.esc(tr('ppl.scope.m'))) && h.includes('Rasuwa_Bhotekoshi_Compressed.pdf'), L + ': the scope note and the PDF');
+    assert.ok(!P.listHtml('r', [], L, tr, 20).includes('ppl__scope'), L + ': only under the missing list');
+  }
+  assert.ok(en('ppl.scope.m').includes('3,915') && ne('ppl.scope.m').includes('३,९१५'));
+});
+
 /* ---- the page itself, in a small stand-in for the browser ---- */
 const flush = async () => { for (let i = 0; i < 6; i++) await new Promise(r => setImmediate(r)); };
 const defer = () => { let res; const p = new Promise(a => { res = a; }); return { p, res }; };
