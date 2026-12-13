@@ -3699,6 +3699,17 @@ a.upd__row:hover .upd__go{ text-decoration-color: currentColor; }
 .dcard__links{ display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .dcard__foot{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 0.875rem; font-weight: 500; }
 .dcard__btns{ display: flex; flex-wrap: wrap; gap: 8px; }
+/* District warnings (13 Dec 2026): one-tap sign-up for this district's official warnings, above the card's foot. */
+.dcwarn{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; margin-top: 24px;
+  padding: 16px 20px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-lg); }
+.dcwarn .dcard__h3{ margin: 0 0 4px; }
+.dcwarn .dcard__p{ margin: 0; }
+.dcwarn__act{ display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 16px; font-size: 0.875rem; font-weight: 500; }
+.dcwarn--on{ border-left: 4px solid var(--ok); }
+.dcwarn__msg{ grid-column: 1 / -1; margin: 0; font-size: 0.875rem; }
+.dcwarn__msg:empty{ display: none; }
+.dcwarn__msg--warn{ color: var(--sev-warn-t, inherit); font-weight: 500; }
+@media (max-width: 600px){ .dcwarn{ grid-template-columns: 1fr; } .dcwarn__act{ justify-content: flex-start; } }
 /* Share cards (13 Dec 2026): the picture and its share buttons, under the card when the phone can't share files. */
 .dcshare{ display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 16px;
   padding: 16px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-lg); }
