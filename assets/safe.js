@@ -117,7 +117,7 @@
       r: [
         'सन्देश ३० दिनसम्म रहन्छन्, त्यसपछि मेटिन्छन्। हरेक नम्बरमा पछिल्ला १० सन्देश रहन्छन्।',
         'हामी फोन नम्बर आफैं राख्दैनौं, त्यसको सङ्केत मात्र राख्छौं। कुनै सूची वा खोज छैन: ठ्याक्कै नम्बर थाहा भएमा मात्र सन्देश भेटिन्छ।',
-        'पिन नराखे, तपाईंको नम्बर थाहा भएजो कोहीले पढे पनि हुने कुरा मात्र लेख्नुहोस्।',
+        'पिन नराखे, तपाईंको नम्बर थाहा पाउने जोसुकैले पढ्न सक्छ। त्यस्तै कुरा मात्र लेख्नुहोस्।',
         'वेबसाइटले नम्बर कसको हो भनी जाँच्न सक्दैन, त्यसैले यहाँ छोडिएका सन्देश "पुष्टि नभएको" देखिन्छन्। हाम्रो टेलिग्राम बटबाट पठाइएका सन्देश "पुष्टि भएको" देखिन्छन्, किनकि टेलिग्रामले नम्बर पठाउनेकै हो भनी पुष्टि गर्छ। सन्देश महत्त्वपूर्ण भए लाइन खुलेपछि फोन पनि गर्नुहोस्।',
         'यो बेपत्ता व्यक्तिको आधिकारिक सूची होइन। कोही बेपत्ता भएको खबर गर्न प्रहरी १०० वा नेपाल रेडक्रसको पारिवारिक खोज सेवामा सम्पर्क गर्नुहोस्।',
         'यो विचार जापानको विपद् सन्देश बोर्ड (१७१) बाट लिइएको हो, जुन त्यहाँ हरेक ठूलो भूकम्पपछि चल्छ।'
@@ -336,7 +336,7 @@
       ])
     ]));
 
-    // 2. Look someone up
+    // 2. Look someone up (safe.html#find lands here)
     var qPhone = el('input', { id: 'safeQPhone', type: 'tel', inputmode: 'tel', autocomplete: 'off', maxlength: '24', value: S.qPhone,
       on: { input: function (e) { S.qPhone = e.target.value; }, keydown: function (e) { if (e.key === 'Enter') look(); } } });
     var qPin = el('input', { id: 'safeQPin', type: 'password', inputmode: 'numeric', autocomplete: 'off', maxlength: '6', value: S.qPin,
@@ -375,7 +375,7 @@
       if (W.msg) out.push(el('p', { class: 'asu__msg' + (W.kind ? ' asu__msg--' + W.kind : ''), role: 'status', text: W.msg }));
     }
 
-    root.appendChild(el('section', { class: 'panel asu__panel' }, [
+    root.appendChild(el('section', { class: 'panel asu__panel', id: 'find' }, [
       el('div', { class: 'panel__h' }, [el('h2', { text: t('findH') })]),
       el('div', { class: 'panel__b' }, [
         field('safeQPhone', t('theirPhone'), qPhone),
@@ -392,6 +392,7 @@
   }
 
   render();
+  if (location.hash === '#find') { var f = document.getElementById('find'); if (f) f.scrollIntoView(); }
   if (handed) { var qBox = document.getElementById('safeQPhone'); if (qBox && qBox.scrollIntoView) qBox.scrollIntoView({ block: 'center' }); }
   fetch('/api/subscribe').then(function (r) { return r.json(); }).then(function (j) {
     districts = (j && j.districts) || [];
