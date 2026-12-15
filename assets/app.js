@@ -1368,7 +1368,8 @@ function renderMedia(){
   if(_mediaTopic!=="all" && !avail.some(x=>x[0]===_mediaTopic)) _mediaTopic="all";
   if(chips) chips.innerHTML=[["all","media.all"]].concat(avail.map(x=>[x[0],x[1]])).map(([k,key])=>
     `<button type="button" class="chip" data-topic="${k}" aria-pressed="${_mediaTopic===k}">${esc(t(key))}</button>`).join("");
-  const list=_mediaTopic==="all"?all:all.filter(g=>g.topics.includes(_mediaTopic));
+  const top=$("#nowRoot")?_topPick():null;   // the picture card above already shows this story
+  const list=(_mediaTopic==="all"?all:all.filter(g=>g.topics.includes(_mediaTopic))).filter(g=>!top||g.url!==top.url);
   const cap=_mediaFull?12:4, shown=list.slice(0,cap);
   if(count) count.textContent=t("media.count").replace("{n}",n(list.length));
   const outlets=o=>o.length<=2?o.join(", "):o.slice(0,2).join(", ")+" "+t("home.more").replace("{n}",n(o.length-2));
@@ -1397,15 +1398,18 @@ function renderNews(limit){
     // Stories with a picture lead (people look at the picture first); each group stays newest-first.
     const ordered=LIVE_NEWS.slice().sort((a,b)=>(b.img?1:0)-(a.img?1:0)||(b.ts||0)-(a.ts||0));
     const live = limit?ordered.slice(0,limit):ordered;
-    g.innerHTML=live.map(n=>`
+    const card=n=>`
       <a class="news news--watch news--live" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" aria-label="${esc(n.title)}">
         ${_pic(n.img,n.host,n.source,"pic--card",n.title)}
         <div class="news__body">
           <h3>${esc(n.title)}</h3>
           <div class="news__meta">${_outletMark(n.host,n.source)}<span class="news__time mono">${esc(newsDate(n))}</span></div>
-          <div class="news__read">${esc(t("news.source"))}</div>
         </div>
-      </a>`).join("")+(live.some(n=>!_okImg(n.img)&&_TOPIC_PHOTO[_topicOf(n.title)])?_stockCredits():"");
+      </a>`;
+    const first=limit?live:live.slice(0,12), older=limit?[]:live.slice(12);
+    g.innerHTML=first.map(card).join("")
+      +(older.length?_fold("news",t("fold.news").replace("{n}",toNepDigits(String(older.length))),`<div class="newsindex">${older.map(card).join("")}</div>`):"")
+      +(live.some(n=>!_okImg(n.img)&&_TOPIC_PHOTO[_topicOf(n.title)])?_stockCredits():"");
     return;
   }
   const list = limit?NEWS.slice(0,limit):NEWS;
@@ -1720,7 +1724,7 @@ function renderTodayWarningsSection(){
 
   if(LIVE_WARN){
     const W=LIVE_WARN;
-    root.innerHTML=`<section class="twarn" aria-labelledby="twarnH">
+    const panel=`<section class="twarn" aria-labelledby="twarnH">
       <div class="twarn__card">
         <div class="twarn__header">
           <div class="twarn__meta">
@@ -1741,6 +1745,7 @@ function renderTodayWarningsSection(){
         </div>
       </div>
     </section>`;
+    root.innerHTML=(W.count||0)?panel:_fold("twarn",t("fold.twarn"),panel);
     return;
   }
 
@@ -2347,8 +2352,8 @@ function renderMonitor(){
           <span class="mchip mchip--normal">${_shape("normal",11)}<b>${n(cnt.normal)}</b> ${esc(t("mon.riv.normal"))}</span>
           ${cnt.unknown?`<span class="mchip mchip--unknown">${_shape("unknown",11)}<b>${n(cnt.unknown)}</b> ${esc(t("mon.riv.unknown"))}</span>`:""}
         </div>
-        ${rv.length?_monRiverMap(rv)+`<ul class="mlist">${shown.map(_monRiverRow).join("")}</ul>
-        ${rivers.length>8?`<button type="button" class="btn btn--ghost btn--sm mon__more" id="monRivMore">${esc(_monShowAll?t("mon.less"):t("mon.all").replace("{n}",n(rivers.length)))}</button>`:""}`
+        ${rv.length?_monRiverMap(rv)+_fold("riv",t("fold.stations"),`<ul class="mlist">${shown.map(_monRiverRow).join("")}</ul>
+        ${rivers.length>8?`<button type="button" class="btn btn--ghost btn--sm mon__more" id="monRivMore">${esc(_monShowAll?t("mon.less"):t("mon.all").replace("{n}",n(rivers.length)))}</button>`:""}`,cnt.danger>0||cnt.warning>0)
         :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
       </article>
       <article class="mcard" aria-labelledby="monRainH">
@@ -2358,9 +2363,9 @@ function renderMonitor(){
           <span class="mchip mchip--${rainHot?"warning":"normal"}"><b>${n(rainHot)}</b> ${esc(t("mon.rain.alert"))}</span>
           <span class="mchip mchip--unknown"><b>${n(wet.length)}</b> ${esc(t("mon.rain.wet").replace("{n}",n(rn.length)))}</span>
         </div>
-        ${rn.length?(wet.length?_monRainMap(wet)+`<ul class="mlist">${wet.slice(0,8).map(r=>`<li class="mrow mrow--${r.status}">
+        ${rn.length?(wet.length?_monRainMap(wet)+_fold("rain",t("fold.stations"),`<ul class="mlist">${wet.slice(0,8).map(r=>`<li class="mrow mrow--${r.status}">
             <div class="mrow__top"><button type="button" class="mrow__btn" data-open="rain:${r.id}" aria-expanded="${!!(_monOpen&&_monOpen.kind==="rain"&&_monOpen.id===r.id)}"><strong class="mrow__n">${esc(r.name)}</strong></button><span class="mrow__tag mono">${esc(_monNum(r.h24,1))} mm</span></div>
-            <div class="mrow__meta mono">${esc(t("mon.rain.1h"))} ${esc(_monNum(r.h1,1))} mm · ${esc(t("mon.rain.3h"))} ${esc(_monNum(r.h3,1))} mm · ${esc(_monAgo(r.t))}</div>${_monRainBar(r.h24)}${_monChartBlock("rain",r.id)}</li>`).join("")}</ul>`
+            <div class="mrow__meta mono">${esc(t("mon.rain.1h"))} ${esc(_monNum(r.h1,1))} mm · ${esc(t("mon.rain.3h"))} ${esc(_monNum(r.h3,1))} mm · ${esc(_monAgo(r.t))}</div>${_monRainBar(r.h24)}${_monChartBlock("rain",r.id)}</li>`).join("")}</ul>`,rainHot>0)
           :`<p class="mon__empty">${esc(t("mon.rain.none").replace("{n}",n(rn.length)))}</p>`)
         :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
       </article>
@@ -2368,9 +2373,9 @@ function renderMonitor(){
         <h3 id="monEqH" class="mcard__h">${esc(t("mon.eq.h"))}</h3>
         ${_monSrcLine(M.quakes)}
         <p class="mon__note">${esc(t("mon.eq.note"))}</p>
-        ${qk.length?_monQuakeMap(qk)+_monQuakeStrip(qk)+`<ul class="mlist">${qk.map(q=>`<li class="mrow mrow--eq${q.t&&Date.now()-q.t<86400000?" mrow--recent":""}">
+        ${qk.length?_monQuakeMap(qk)+_monQuakeStrip(qk)+((qRow)=>`<ul class="mlist">${qk.slice(0,3).map(qRow).join("")}</ul>${qk.length>3?_fold("eq",t("fold.quakes").replace("{n}",n(qk.length-3)),`<ul class="mlist">${qk.slice(3).map(qRow).join("")}</ul>`):""}`)(q=>`<li class="mrow mrow--eq${q.t&&Date.now()-q.t<86400000?" mrow--recent":""}">
             <div class="mrow__top"><span class="meq__mag meq__mag--${_monMagClass(q.mag)} mono">${esc(_monNum(q.mag,1))}</span><strong class="mrow__n">${esc(q.place)}</strong></div>
-            <div class="mrow__meta mono">${esc(_monDate(q.t))} · ${esc(_monAgo(q.t))}${q.feel?` · <a href="${esc(safeUrl(q.feel))}" target="_blank" rel="noopener">${esc(t("mon.eq.feel"))}</a>`:""}</div></li>`).join("")}</ul>`
+            <div class="mrow__meta mono">${esc(_monDate(q.t))} · ${esc(_monAgo(q.t))}${q.feel?` · <a href="${esc(safeUrl(q.feel))}" target="_blank" rel="noopener">${esc(t("mon.eq.feel"))}</a>`:""}</div></li>`)
         :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
         <p class="mon__tip"><strong>${esc(t("mon.eq.tip.h"))}</strong> ${esc(t("mon.eq.tip"))}</p>
       </article>
@@ -2483,8 +2488,9 @@ function _pl(key,c){ const k1=key+".one"; const k=(c===1 && I18N[LANG] && I18N[L
 /* TOP STORY. The newest story that has a real picture, shown under the status card so the home
    page opens on a photo: headline first, then who reported it. If no story has a picture, nothing
    is drawn. Picture, headline and link all come from the outlet's own feed. */
+function _topPick(){ return _mediaStories().find(x=>_okImg(x.img) && x.url && x.ts && Date.now()-x.ts<7*864e5); }
 function _topStory(level){
-  const g=_mediaStories().find(x=>_okImg(x.img) && x.url && x.ts && Date.now()-x.ts<7*864e5);
+  const g=_topPick();
   if(!g) return "";
   const lead=g.lead||g.outlets[0]||"";
   return `<div class="wrap"><a class="tstory" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener">
@@ -3791,6 +3797,9 @@ function renderMissing(){
     return true;
   });
   const cEl=$("#regCount"); if(cEl) cEl.textContent=String(list.length).padStart(2,"0");
+  // Nothing saved on this phone: no empty counter, filters or search. The official channels are in the card above.
+  const bar=$(".regbar"); if(bar) bar.hidden=!MISSING.length;
+  if(!MISSING.length){ g.innerHTML=""; return; }
   if(!list.length){
     g.innerHTML=`<div class="news" style="grid-column:1/-1;border-left-color:var(--crimson)">
       <h3>${esc(t("reg.empty.h"))}</h3>
@@ -4118,10 +4127,7 @@ function renderWeather(){
             <span class="mono">${esc(t("wx.now.rain"))} ${esc(toNepDigits(String(cur.precipitation||0)))}mm · ${esc(t("wx.now.hum"))} ${esc(toNepDigits(String(Math.round(cur.relative_humidity_2m))))}%</span>
           </span>
         </div>
-        <div class="wx-card__days">
-          ${days}
-        </div>
-        <p class="wx-card__key">${esc(t("wx.hi"))} / ${esc(t("wx.lo"))} · ${esc(t("wx.rain"))} · ${esc(t("wx.pop"))}</p>
+        ${_fold("wx-"+i,t("fold.days"),`<div class="wx-card__days">${days}</div>`,i===0||matchMedia("(min-width: 901px)").matches)}
       </article>`;
     }).join("");
   } else if(WEATHER_TRIED){
@@ -4132,8 +4138,9 @@ function renderWeather(){
 
   root.innerHTML=`
     ${warnBlock}
-    <div class="sec-head" style="margin-top:26px"><div><span class="eyebrow">${esc(t("wx.forecast.eye"))}</span><h2>${esc(t("wx.forecast.h"))}</h2></div></div>
+    <div class="sec-head" style="margin-top:26px"><div><h2>${esc(t("wx.forecast.h"))}</h2></div></div>
     <p class="wx-attrib">${esc(t("wx.attrib"))}</p>
+    <p class="wx-card__key">${esc(t("wx.hi"))} / ${esc(t("wx.lo"))} · ${esc(t("wx.rain"))} · ${esc(t("wx.pop"))}</p>
     <div class="wx-grid">${cards}</div>`;
 }
 
@@ -4249,7 +4256,7 @@ Object.assign(I18N.en,{
   "hx.safe":"I'm safe","hx.safe.s":"Tell your family you are safe, or look for someone",
   "hx.news.s":"Latest reports from Nepali news sites","hx.getal":"Get warnings","hx.getal.s":"Sign up for warnings for your district or river",
   "hx.ndinfo":"Nepal disaster information","hx.lite":"Text-only page","hx.lite.s":"Loads on a weak signal",
-  "foot.pages":"Every page",
+  "foot.pages":"Every page","keep.more":"More pages",
   "foot.contact":"Questions, corrections or a security problem:",
   "keep.h":"Keep going","hx.home.s":"Warnings now, your district and today's weather",
   "hx.ndinfo.s":"Helplines, warnings and relief in one place","nav.highway.s":"Which highways are closed or blocked now"
@@ -4263,7 +4270,7 @@ Object.assign(I18N.ne,{
   "hx.safe":"म सुरक्षित छु","hx.safe.s":"परिवारलाई आफू सुरक्षित भएको खबर दिनुहोस्, वा कसैलाई खोज्नुहोस्",
   "hx.news.s":"नेपाली समाचार साइटका पछिल्ला खबर","hx.getal":"चेतावनी पाउनुहोस्","hx.getal.s":"आफ्नो जिल्ला वा नदीको चेतावनीका लागि दर्ता गर्नुहोस्",
   "hx.ndinfo":"नेपाल विपद् जानकारी","hx.lite":"सादा पाठ पृष्ठ","hx.lite.s":"कमजोर नेटमा पनि खुल्छ",
-  "foot.pages":"सबै पृष्ठ",
+  "foot.pages":"सबै पृष्ठ","keep.more":"थप पृष्ठ",
   "foot.contact":"प्रश्न, सच्याउनुपर्ने कुरा वा सुरक्षा समस्या:",
   "keep.h":"यी पनि हेर्नुहोस्","hx.home.s":"अहिलेका चेतावनी, तपाईंको जिल्ला र आजको मौसम",
   "hx.ndinfo.s":"हेल्पलाइन, चेतावनी र राहत एकै ठाउँमा","nav.highway.s":"अहिले कुन-कुन राजमार्ग बन्द वा अवरुद्ध छन्"
@@ -5557,8 +5564,11 @@ function renderUpdates(){
   const stale=bad.length?`<p class="upd__note upd__note--warn">${esc(t("upd.stale").replace("{ago}",_monAgo(Math.min(...bad.map(([,s])=>s.at||0)))||t("upd.long")))}</p>`:"";
   const note=(!ne&&list.some(v=>v.translated))?`<p class="upd__note">${esc(t("upd.tr"))}</p>`:"";
   root.hidden=false;
+  const first=[lead, bul&&fresh(bul)&&bul!==lead?bul:list[1]].filter(Boolean), more=list.filter(v=>!first.includes(v));
+  const li=v=>`<li class="upd__item${v===lead?" upd__item--lead":""}">${row(v)}</li>`;
   root.innerHTML=`<div class="wrap">${_updHead()}<div class="upd__card">
-    <ol class="upd__list" aria-labelledby="updH">${list.map(v=>`<li class="upd__item${v===lead?" upd__item--lead":""}">${row(v)}</li>`).join("")}</ol>
+    <ol class="upd__list" aria-labelledby="updH">${first.map(li).join("")}</ol>
+    ${more.length?_fold("upd",t("fold.upd").replace("{n}",toNepDigits(String(more.length))),`<ol class="upd__list">${more.map(li).join("")}</ol>`):""}
     ${stale}${note}
   </div></div>`;
 }
@@ -5794,7 +5804,7 @@ Object.assign(I18N.en,{
   "stats.glance":"At a glance","stats.expand":"Open all sections","stats.collapse":"Close all sections","stats.src":"Source","stats.na":"Awaiting official figures — see the NDRRMA situation report.","stats.official":"NDRRMA situation report ↗","stats.fb":"NDRRMA updates (Facebook) ↗","stats.field":"Field updates · mirvictor ↗",
   "stats.disclaimer":"Provisional figures as of {date}. Headline numbers refresh automatically every 10 minutes from the NDRRMA rescue API, this site’s curated official feed and the Wikipedia article, in that order of authority. Totals differ between sources and are revised often. This page does not replace official NDRRMA / Nepal Police bulletins — verify before republishing.",
   "om.eye":"Official registry · NDRRMA · live","om.h":"Missing persons named by NDRRMA",
-  "om.p":"Read-only mirror of the missing-persons list on the NDRRMA National Disaster Portal, refreshed automatically. These are entries the authority has published for family tracing — separate from the community reports above. The official portal remains authoritative.",
+  "om.p":"Read-only mirror of the missing-persons list on the NDRRMA National Disaster Portal, refreshed automatically. These are entries the authority has published for family tracing. The official portal remains authoritative.",
   "om.count":"named in the official registry","om.search":"Search a name…","om.none":"No entries match your search.","om.loading":"Loading the official registry…","om.failed":"The NDRRMA registry could not be reached.","om.retry":"Try again",
   "om.open":"Open the NDRRMA missing-persons portal ↗","om.more":"Show more",
   "msum.eye":"Overview · Provisional","msum.h":"Missing at a glance","msum.bycountry":"Foreign nationals missing, by country","msum.total":"Total missing","msum.foreign":"Foreign nationals",
@@ -5830,7 +5840,7 @@ Object.assign(I18N.ne,{
   "stats.glance":"एक नजरमा","stats.expand":"सबै खण्ड खोल्नुहोस्","stats.collapse":"सबै खण्ड बन्द गर्नुहोस्","stats.src":"स्रोत","stats.na":"आधिकारिक तथ्यांक प्रतीक्षामा — NDRRMA प्रतिवेदन हेर्नुहोस्।","stats.official":"NDRRMA प्रतिवेदन ↗","stats.fb":"NDRRMA अपडेट (फेसबुक) ↗","stats.field":"स्थलगत अपडेट · mirvictor ↗",
   "stats.disclaimer":"{date} सम्मको प्रारम्भिक तथ्यांक। मुख्य संख्या हरेक १० मिनेटमा NDRRMA उद्धार API, यस साइटको आधिकारिक फिड र विकिपिडिया लेखबाट — सोही प्राथमिकता क्रममा — स्वतः अद्यावधिक हुन्छ। स्रोत अनुसार फरक पर्छ र बारम्बार संशोधन हुन्छ। आधिकारिक NDRRMA / नेपाल प्रहरी विवरणसँग रुजु गर्नुहोस्।",
   "om.eye":"आधिकारिक अभिलेख · NDRRMA · प्रत्यक्ष","om.h":"NDRRMA ले नाम सार्वजनिक गरेका बेपत्ता व्यक्ति",
-  "om.p":"NDRRMA राष्ट्रिय विपद् पोर्टलको बेपत्ता व्यक्ति सूचीको पढ्न मात्र मिल्ने प्रतिलिपि, स्वतः अद्यावधिक। यी प्राधिकरणले परिवार खोजीका लागि प्रकाशित गरेका विवरण हुन् — माथिका सामुदायिक रिपोर्टभन्दा फरक। आधिकारिक पोर्टल नै प्रामाणिक।",
+  "om.p":"NDRRMA राष्ट्रिय विपद् पोर्टलको बेपत्ता व्यक्ति सूचीको पढ्न मात्र मिल्ने प्रतिलिपि, स्वतः अद्यावधिक। यी प्राधिकरणले परिवार खोजीका लागि प्रकाशित गरेका विवरण हुन्। आधिकारिक पोर्टल नै प्रामाणिक।",
   "om.count":"आधिकारिक अभिलेखमा दर्ता","om.search":"नाम खोज्नुहोस्…","om.none":"खोजीसँग मिल्ने विवरण भेटिएन।","om.loading":"आधिकारिक अभिलेख लोड हुँदै…","om.failed":"NDRRMA अभिलेखमा पहुँच भएन।","om.retry":"पुनः प्रयास",
   "om.open":"NDRRMA बेपत्ता व्यक्ति पोर्टल खोल्नुहोस् ↗","om.more":"थप हेर्नुहोस्",
   "msum.eye":"सारांश · प्रारम्भिक","msum.h":"बेपत्ता — एक नजरमा","msum.bycountry":"बेपत्ता विदेशी नागरिक, देश अनुसार","msum.total":"कुल बेपत्ता","msum.foreign":"विदेशी नागरिक",
@@ -5894,11 +5904,10 @@ const STATS_DETAIL=[
  {id:"heli", sev:"relief", big:"", title:{en:"Helicopter and Ground Operations",ne:"हेलिकप्टर र स्थलगत उद्धार"}, unit:{en:"Timure · Dhunche · Mailung · Syafrubesi · Trishuli",ne:"तिमुरे · धुन्चे · माइलुङ · स्याफ्रुबेसी · त्रिशूली"}, src:"Nepal Army / NDRRMA",
   note:{en:"Nepali Army helicopters and joint security squads have flown over 411 rescue sorties, evacuating cut-off residents, transporting critical medical patients, and deploying bailey bridge materials.",ne:"नेपाली सेनाका हेलिकप्टर र संयुक्त टोलीहरूले ४११ भन्दा बढी उडान गरी प्रभावित क्षेत्रबाट नागरिक उद्धार तथा राहत सामग्री ढुवानी गरेका छन्।"}}
 ];
-/* STATISTICS PAGE. Six big numbers first, then the detailed sections, each collapsible.
+/* STATISTICS PAGE. One collapsible row per topic, with its big number on the row.
    Rows that are a ranking (districts, countries) get a bar; other tables stay plain,
    because their rows mix units and a bar would compare things that cannot be compared.
    Open sections are remembered across the 10-minute refresh. */
-const _SD_TILES=["deaths","missing","rescued","injured","foreign","security"];
 const _sdOpen=new Set(); let _sdInit=false;
 function _sdBarRows(rows){
   const ok=r=>String(r[0]).length<=24 && !/^[—–-]/.test(String(r[0])) && /^\d[\d,]*$/.test(String(r[1]).trim());
@@ -5925,19 +5934,12 @@ function renderStatsPage(){
         <a href="https://nepalarmy.mil.np" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">Nepal Army ↗</a>
         <a href="https://www.facebook.com/mirvictor" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">${esc(t("stats.field"))}</a>
       </span></p>
-    <h2 class="sg__h">${esc(t("stats.glance"))}</h2>
-    <div class="sg">${_SD_TILES.map(id=>STATS_DETAIL.find(x=>x.id===id)).filter(x=>x&&x.big).map(x=>`
-      <a class="sg__tile sd--${x.sev}" href="#${x.id}" data-sd-go="${x.id}">
-        <span class="sg__n mono">${esc(toNepDigits(x.big))}</span>
-        <span class="sg__t">${esc(TL(x.title))}</span>
-        ${x.unit?`<span class="sg__u mono">${esc(TL(x.unit).replace(/\{n\}/g, toNepDigits(x.big||"")))}</span>`:""}
-      </a>`).join("")}</div>
     <div class="sd__bar"><button type="button" class="btn btn--ghost btn--sm" data-sd-all="1">${esc(t("stats.expand"))}</button><button type="button" class="btn btn--ghost btn--sm" data-sd-all="0">${esc(t("stats.collapse"))}</button></div>
     <div class="sd-grid">${STATS_DETAIL.map(s=>{
       const bars=s.rows?_sdBarRows(s.rows):null;
       if(!_sdInit && bars && bars.filter(x=>x!==null).length>=0.7*bars.length && window.matchMedia && matchMedia("(min-width: 901px)").matches) _sdOpen.add(s.id);   // sections that are mostly a ranking start open on wide screens
       return `
-      <details class="sd${_SD_TILES.includes(s.id)&&s.big?" sd--tiled":""}" id="${s.id}"${_sdOpen.has(s.id)?" open":""}>
+      <details class="sd" id="${s.id}"${_sdOpen.has(s.id)?" open":""}>
         <summary class="sd__head sd--${s.sev}">
           ${s.big?`<div class="sd__n mono">${esc(toNepDigits(s.big))}</div>`:""}
           <div class="sd__tt"><div class="sd__t">${esc(TL(s.title))}</div>${s.unit?`<div class="sd__u mono">${esc(TL(s.unit).replace(/\{n\}/g, toNepDigits(s.big||"")))}</div>`:""}</div>
@@ -5953,7 +5955,6 @@ function renderStatsPage(){
   root.addEventListener("click",e=>{
     const all=e.target.closest("[data-sd-all]");
     if(all){ const on=all.dataset.sdAll==="1"; $$("details.sd",root).forEach(d=>{ d.open=on; }); return; }
-    const go=e.target.closest("[data-sd-go]"); if(go){ const d=document.getElementById(go.dataset.sdGo); if(d) d.open=true; }
   });
   if(!window.__sdPrint){ window.__sdPrint=true; addEventListener("beforeprint",()=>$$("details.sd").forEach(d=>{ d.open=true; })); }
   if(location.hash){ const el=document.getElementById(location.hash.slice(1)); if(el){ if(el.matches("details.sd")) el.open=true; setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),120); } }
@@ -6101,16 +6102,14 @@ function renderMissingSummary(){
       <div class="msum__top">
         <div><span class="eyebrow" data-i18n="msum.eye">Overview</span><h3 data-i18n="msum.h">Missing at a glance</h3></div>
         <div class="msum__kpis">
-          <div class="msum__kpi"><div class="k mono">${esc(totalMissing)}</div><div class="l">${esc(t("msum.total"))}</div></div>
-          <div class="msum__kpi"><div class="k mono" style="color:var(--danger)">${esc(foreignTotal)}</div><div class="l">${esc(t("msum.foreign"))}</div></div>
+          ${totalMissing==="—"?"":`<div class="msum__kpi"><div class="k mono">${esc(totalMissing)}</div><div class="l">${esc(t("msum.total"))}</div></div>`}
+          ${foreignTotal==="—"?"":`<div class="msum__kpi"><div class="k mono" style="color:var(--danger)">${esc(foreignTotal)}</div><div class="l">${esc(t("msum.foreign"))}</div></div>`}
         </div>
       </div>
-      <div class="msum__ttl">${esc(t("msum.bycountry"))}</div>
-      <div class="msum__bars">
+      ${_fold("msum",t("msum.bycountry"),`      <div class="msum__bars">
         ${rows.map(r=>{const v=val(r);const pct=Math.max(3,Math.round(v/max*100));return `
           <div class="msum__row"><span class="msum__c">${esc(r[0])}</span><span class="msum__track"><span class="msum__fill" style="width:${pct}%"></span></span><span class="msum__v mono">${esc(r[1])}</span></div>`;}).join("")}
-      </div>
-      <p class="msum__note">${esc(t("msum.note"))}</p>
+      </div><p class="msum__note">${esc(t("msum.note"))}</p>`)}
     </div>`;
 }
 
@@ -6487,7 +6486,7 @@ function renderReliefCollected(){
         <span class="rfund__seg rfund__seg--rel" style="width:${relPct}%"><span>${esc(t("rfund.released"))} · ${esc(M(fmtMoney(released)))}</span></span>
         <span class="rfund__seg rfund__seg--bal" style="width:${balPct}%"><span>${esc(t("rfund.balance"))} · ${esc(M(fmtMoney(balance)))}</span></span>
       </div>
-      ${(rc.npr&&rc.fx)?`<p class="rfund__split">${esc(applyTokens(t("rfund.split")
+      ${_fold("rfund",t("fold.donors"),`${(rc.npr&&rc.fx)?`<p class="rfund__split">${esc(applyTokens(t("rfund.split")
           .replace("{npr}",M(fmtMoney(rc.npr)))
           .replace("{banks}",M(String(rc.banks||9)))
           .replace("{usd}",M(rc.fxUsd||""))
@@ -6497,7 +6496,7 @@ function renderReliefCollected(){
         ${donors.map(d=>{const pct=Math.max(4,Math.round(d.amt/max*100));return `
           <div class="rfund__row"><span class="rfund__nm" title="${esc(TL(d.name))}">${esc(TL(d.name))}</span><span class="rfund__track"><span class="rfund__fill" style="width:${pct}%"></span></span><span class="rfund__amt mono">${esc(M(fmtMoney(d.amt)))}</span></div>`;}).join("")}
       </div>
-      <p class="rfund__note">${esc(t("rfund.note"))} <span class="mono">${esc(t("rfund.updated"))}: ${esc(M(rc.updated))}</span></p>
+      <p class="rfund__note">${esc(t("rfund.note"))} <span class="mono">${esc(t("rfund.updated"))}: ${esc(M(rc.updated))}</span></p>`)}
     </div>`;
 }
 /* ---------- live sync stamp + 10-min refresh from CORS-open live source ---------- */
@@ -7533,7 +7532,7 @@ function renderHighways(){
       let when=""; try{ if(n.ts) when=new Date(n.ts).toLocaleDateString(LANG==="ne"?"ne-NP":"en-GB",{day:"numeric",month:"short"}); }catch(_){}
       return `<a class="hwnews__row" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener"><span class="hwnews__t">${esc(n.title)}</span><span class="hwnews__m mono">${esc(n.source||"")}${when?" · "+esc(when):""}</span></a>`;
     }).join("");
-    live=`<div class="hwlive"><div class="hwlive__h"><span class="hwsum__eye">${esc(t("hw.live"))}</span><span class="hwlive__src mono">${esc(t("hw.livesrc"))}</span></div>${items}</div>`;
+    live=_fold("hwlive",t("hw.live"),`<div class="hwlive"><div class="hwlive__h"><span class="hwlive__src mono">${esc(t("hw.livesrc"))}</span></div>${items}</div>`);
   }
 
   /* ---- before you travel: general advice only (landslide signs as on prepare.html, from IFRC) ---- */
@@ -7601,3 +7600,58 @@ function wireDistrictFind(){
   });
 }
 if(document.readyState!=="loading") wireDistrictFind(); else document.addEventListener("DOMContentLoaded",wireDistrictFind);
+
+/* =========================================================================
+   FOLD THE DETAIL (14 Dec 2026). A page shows what a reader needs first; the rest sits under an arrow.
+   Nothing is removed: it is one tap away, opens by itself for a link that points into it, and prints open.
+   Script-drawn blocks call _fold(). Blocks written into the HTML are folded by foldStatic(), so without
+   JavaScript they simply stay open.
+   ========================================================================= */
+function _foldState(){ return window._FOLD || (window._FOLD=new Map()); }   // what the reader opened, kept across redraws
+function _fold(key,label,body,open){
+  const m=_foldState(), on=m.has(key)?m.get(key):!!open;
+  return `<details class="fold" data-fold="${key}"${on?" open":""}><summary>${esc(label)}</summary><div class="fold__b">${body}</div></details>`;
+}
+Object.assign(I18N.en,{"fold.upd":"{n} earlier notices","fold.days":"5-day forecast","fold.stations":"Station list","fold.quakes":"{n} earlier earthquakes",
+  "fold.twarn":"Today's flood, rainfall and road alerts: none","fold.news":"{n} older stories","fold.donors":"Who gave, and how this is counted"});
+Object.assign(I18N.ne,{"fold.upd":"पहिलेका {n} सूचना","fold.days":"५ दिनको पूर्वानुमान","fold.stations":"स्टेशनको सूची","fold.quakes":"पहिलेका {n} भूकम्प",
+  "fold.twarn":"आजका बाढी, वर्षा र सडक चेतावनी: छैन","fold.news":"पुराना {n} समाचार","fold.donors":"कसले दिए, र हिसाब कसरी"});
+/* [block, its heading]: everything after the heading goes under it. */
+const FOLD_STATIC=[
+  ['.prep-part[data-part="before"]:not(#landslide-before)','h3'], ['.prep-part[data-part="after"]','h3'],
+  ['#guides-for > .wrap','.sec-head'], ['#after > .wrap','.sec-head'], ['#sources > .wrap','.sec-head'],
+  ['main #what-happened > .wrap','.sec-head'], ['main section[aria-labelledby="kf-h"] > .wrap','.sec-head'],
+  ['main section[aria-labelledby="faq-h"] > .wrap','.sec-head'], ['main section[aria-labelledby="pages-h"] > .wrap','.sec-head'],
+  ['main section[aria-labelledby="hist-h"] > .wrap','.sec-head'], ['main section[aria-labelledby^="hl-"] > .wrap','.sec-head'],
+  ['.windbox','.sec-head'], ['#missingForm','.panel__h'], ['.relief-col:has(#reliefList)','.relief-block__h'],
+];
+function foldStatic(){
+  FOLD_STATIC.forEach(([sel,head],i)=>{
+    let list; try{ list=document.querySelectorAll(sel); }catch(_){ return; }   // :has is missing on old phones: stay open
+    list.forEach((el,j)=>{
+      const h=el.querySelector(":scope > "+head); if(!h || !h.nextElementSibling) return;
+      const d=document.createElement("details"), s=document.createElement("summary"), b=document.createElement("div");
+      d.className="fold fold--sec"; d.dataset.fold="s"+i+"-"+j; b.className="fold__b";
+      h.before(d); s.appendChild(h); d.append(s,b);
+      h.querySelectorAll(":scope > a").forEach(a=>{ const p=document.createElement("p"); p.className="fold__link"; p.appendChild(a); b.appendChild(p); });
+      while(d.nextSibling) b.appendChild(d.nextSibling);
+    });
+  });
+}
+/* A link into a folded block opens it. */
+function _foldReveal(){
+  let el=null; try{ el=location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); }catch(_){}
+  if(!el) return;
+  let opened=false;
+  for(let d=el.closest("details"); d; d=d.parentElement.closest("details")){ if(!d.open){ d.open=true; opened=true; } }
+  const inside=el.querySelector(":scope > details.fold, :scope > .wrap > details.fold");
+  if(inside && !inside.open){ inside.open=true; opened=true; }
+  if(opened) el.scrollIntoView();
+}
+if(typeof document.querySelectorAll==="function" && typeof document.createElement==="function" && typeof window.addEventListener==="function"){
+  const go=()=>{ foldStatic(); _foldReveal(); };
+  if(document.readyState!=="loading") go(); else document.addEventListener("DOMContentLoaded",go);
+  window.addEventListener("hashchange",_foldReveal);
+  window.addEventListener("beforeprint",()=>document.querySelectorAll("details.fold").forEach(d=>{ d.open=true; }));
+  document.addEventListener("toggle",e=>{ const d=e.target; if(d.dataset && d.dataset.fold) _foldState().set(d.dataset.fold,d.open); },true);
+}
