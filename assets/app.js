@@ -2967,6 +2967,10 @@ function _dcData(f){
   const rk=r=>r.old?0:_monRank(r.status);
   const bySev=(a,b)=>rk(b)-rk(a) || dist(a)-dist(b);
   own.sort(bySev); up.sort(bySev); near.sort(bySev);
+  /* No gauge in the district or within DC_NEAR_KM: name the closest one and how far it is, so the card says the
+     feed has no gauge here rather than reading like the feed is missing. Its reading is never used for the level. */
+  const far=(own.length||near.length||!rivers.length)?null:rivers.reduce((a,r)=>dist(r)<dist(a)?r:a);
+  const farKm=far?Math.round(dist(far)):0;
   const rain=rainOk?(mon.rain.items||[]).filter(r=>!r.old&&isFinite(r.lat)&&isFinite(r.lng)&&_dcIn(f,r.lat,r.lng)):[];
   const wetTop=rain.filter(r=>r.h24!=null&&r.h24>0).sort((a,b)=>b.h24-a.h24)[0]||null;
   const rainHot=rain.filter(r=>r.status==="danger"||r.status==="warning").sort((a,b)=>_monRank(b.status)-_monRank(a.status));
@@ -2990,7 +2994,7 @@ function _dcData(f){
   else if(rivOk&&wOk) level="calm";
   else if(!LIVE_MON_TRIED||!LIVE_WARN_TRIED) level="loading";
   else level="unknown";
-  return {level, reasons, own, up, near, rain, wetTop, rainHot, wd, roads, rivOk, rainOk, wOk,
+  return {level, reasons, own, up, near, far, farKm, rain, wetTop, rainHot, wd, roads, rivOk, rainOk, wOk,
     hours:wOk?(W.window_hours||24):24, rivAt:rivOk?mon.rivers.at:0, wAt:wOk?W.at:0};
 }
 
@@ -3130,7 +3134,9 @@ function _dcComing(f,D,map){
     coming += _dcGroup(t("dc.g.own").replace("{d}",name), D.own, 5, "");
     coming += _dcGroup(t("dc.g.up"), D.up, 4, t("dc.g.up.note").replace("{d}",name));
     coming += _dcGroup(t("dc.g.near"), D.near, 3, t("dc.g.near.note").replace("{d}",name));
-    if(!any) coming += `<p class="dcard__note">${esc(t("dc.g.none").replace("{d}",name))}</p>`;
+    if(!any) coming += `<p class="dcard__note">${esc(D.far
+      ? t("dc.g.none.far").replace(/\{d\}/g,name).replace("{s}",D.far.name).replace("{km}",n(D.farKm))
+      : t("dc.g.none").replace("{d}",name))}</p>`;
   } else {
     coming += `<p class="dcard__note">${esc(t("dc.g.off"))}</p>`;
   }
@@ -3543,7 +3549,8 @@ Object.assign(I18N.en,{
   "dc.g.up.note":"The same river, or a river that flows into it, further north. Water here can reach {d} later. A rough guide, not a forecast.",
   "dc.g.near":"Nearest river stations",
   "dc.g.near.note":"{d} has no river station of its own in the feed. These are within 40 km and may be on other rivers.",
-  "dc.g.none":"No river station reports from in or near {d}.","dc.g.off":"River readings can't be reached right now.",
+  "dc.g.none":"No river station reports from in or near {d}.",
+  "dc.g.none.far":"{d} has no river gauge of its own in DHM's live feed, and none within 40 km. The closest, {s}, is {km} km away on another river, so it can't tell you about rivers in {d}. The district alerts below still cover {d}.","dc.g.off":"River readings can't be reached right now.",
   "dc.more":"{n} more not shown. The live map has them all.",
   "dc.f.rain":"Rain, 24 h","dc.f.rain.top":"{mm} mm at {s}","dc.f.rain.dry":"No rain at {n} stations","dc.f.rain.none":"No rain station in {d}",
   "dc.f.alerts":"Official alerts","dc.f.alerts.some":"Last {h} h: river {r}, rain {rn}, road {rd}","dc.f.alerts.none":"None in the last {h} h","dc.f.road":"Road",
@@ -3609,7 +3616,8 @@ Object.assign(I18N.ne,{
   "dc.g.up.note":"उही नदी, वा त्यसमा मिसिने नदी, अझ उत्तरमा। यहाँको पानी पछि {d} पुग्न सक्छ। यो मोटो अनुमान हो, पूर्वानुमान होइन।",
   "dc.g.near":"नजिकका नदी मापन केन्द्र",
   "dc.g.near.note":"स्रोतमा {d}को आफ्नै नदी मापन केन्द्र छैन। यी ४० किलोमिटरभित्रका हुन्, र अर्कै नदीमा पनि हुन सक्छन्।",
-  "dc.g.none":"{d}भित्र वा नजिकका कुनै नदी मापन केन्द्रको रिपोर्ट छैन।","dc.g.off":"नदीको मापन अहिले पाउन सकिएन।",
+  "dc.g.none":"{d}भित्र वा नजिकका कुनै नदी मापन केन्द्रको रिपोर्ट छैन।",
+  "dc.g.none.far":"DHM को प्रत्यक्ष स्रोतमा {d}को आफ्नै नदी मापन केन्द्र छैन, ४० किलोमिटरभित्र पनि छैन। सबैभन्दा नजिकको {s} {km} किलोमिटर टाढा अर्कै नदीमा छ, त्यसैले त्यसले {d}का नदीबारे बताउन सक्दैन। तलको जिल्ला सूचनामा भने {d} पनि समेटिएको छ।","dc.g.off":"नदीको मापन अहिले पाउन सकिएन।",
   "dc.more":"अरू {n} देखाइएको छैन। प्रत्यक्ष नक्सामा सबै छन्।",
   "dc.f.rain":"वर्षा, २४ घण्टा","dc.f.rain.top":"{s} मा {mm} मिमि","dc.f.rain.dry":"{n} केन्द्रमा वर्षा छैन","dc.f.rain.none":"{d}मा वर्षा मापन केन्द्र छैन",
   "dc.f.alerts":"आधिकारिक सूचना","dc.f.alerts.some":"पछिल्लो {h} घण्टा: नदी {r}, वर्षा {rn}, सडक {rd}","dc.f.alerts.none":"पछिल्लो {h} घण्टामा छैन","dc.f.road":"सडक",
