@@ -1,6 +1,68 @@
 {
-  "at": 1797286637762,
+  "at": 1797352766144,
   "items": [
+    {
+      "title": "Bhotekoshi Flood Victims Endure Hardship Four Months Later",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/91016/the-pain-stopped-in-the-stomach-the-tears-couldnt-stop",
+      "date": "Tue, 15 Dec 2026 14:15:00 +0000",
+      "ts": 1797344100000,
+      "img": "https://npcdn.ratopati.com/media/news/bhotekoshi-flood-victim_kUP9JVVsGJ.webp",
+      "tried": true
+    },
+    {
+      "title": "What the floods left behind: survivors in Nepal search for hope among the ruins – in pictures",
+      "source": "The Guardian",
+      "host": "theguardian.com",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNbmdRbnFfemdFa3hXeG4tUVh1UWVXbUhRa1NyZU93TlBQUTlJdndiNms2cWxuTzlOb29wNVFRajRsOExjYmQ0cHBETnBXOVZ3a0VKblVpUGpmWThIbXhjMHVadXdjMWlnQUxWVDZGRDJENWtPdmQ4LXZod0Q0Tzkyek10QTlIcldlZXVFc1JGTGFTMmFLcEZGa2k5TnRjQklPR0JtQ3Q2QVZrczVrb3lTOEdLdXVVcTF6ZkVMMVR6dVF5MVVqUThEU3NCU2gteF9YTWMwRzc5Nm1MSjhxLUlxNlN5bkhCdFBTOF9LNGd3?oc=5",
+      "date": "Tue, 15 Dec 2026 11:49:00 GMT",
+      "ts": 1797335340000
+    },
+    {
+      "title": "Beni Bazaar Protection Project moves forward after flood damage",
+      "source": "Onlinekhabar English",
+      "host": "english.onlinekhabar.com",
+      "url": "https://english.onlinekhabar.com/beni-bazaar-protection-project-moves-forward-after-flood-damage.html",
+      "date": "Tue, 15 Dec 2026 08:02:03 +0000",
+      "ts": 1797321723000,
+      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/Beni-Bazar-Protection-plan.jpg",
+      "tried": true
+    },
+    {
+      "title": "Three months after Bhotekoshi floods, families face a winter in makeshift shelters",
+      "source": "The Kathmandu Post",
+      "host": "kathmandupost.com",
+      "url": "https://kathmandupost.com/national/2026/12/15/three-months-after-bhotekoshi-floods-families-face-a-winter-in-makeshift-shelters",
+      "date": "Tue, 15 Dec 2026 06:00:00 GMT",
+      "ts": 1797314400000,
+      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/news/bhotekoshiflood-1797296422.jpg",
+      "tried": true
+    },
+    {
+      "title": "StormBamboo Uses Nepali Disaster to Phish Tibetans",
+      "source": "Dark Reading",
+      "host": "darkreading.com",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOME1hLXF5bVI3Yk1nMGoyMEJNaFQxUGZXLV9jV19FZjlxRDRrSkVaNVE2UEQ3LWI2RXhvWmdrQjRYNmU0anpnT2FKLUhXOW1hbW9LQ0p3a2E1LUF2Zll1NkhkNjZ6RGtCdHM3c3JBNGZBX0xDSUcxX2JOdlpibGVUTDlJZWZVdWFzdTRpc1F1SkVrSFVKMExFZjBNYzM3QQ?oc=5",
+      "date": "Mon, 14 Dec 2026 21:09:27 GMT",
+      "ts": 1797282567000
+    },
+    {
+      "title": "Weeks before Nepal’s deadly flood, a mountainside was already trembling",
+      "source": "Earth.com",
+      "host": "earth.com",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOaEhlTnE5X2tVazFqWklvRmFGRW1oQ1ZqZWZJMkE4VEVlUl9hUy15SE10dG5HWHltbmtVRWdROF9pWU1yQlFwQW9LdlR2TXRmQTJlX3c5TC15RVZQSDU4SW44VWFoazZ6cVRzdVY2SjBxc0JIZUcxbXVYNEtCZ21ndzluOG92SFZHZmxnbzV5VFdpM0Q5NE85cEFSeFRPTmJXc05OanBsWEpGQQ?oc=5",
+      "date": "Mon, 14 Dec 2026 19:53:37 GMT",
+      "ts": 1797278017000
+    },
+    {
+      "title": "Chinese Hackers Hijack Nepal Government Email to Spread Malware Using Fake Flood Victim Appeals",
+      "source": "CyberSecurityNews",
+      "host": "cybersecuritynews.com",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1WcllnNmNpNjQ3Qk84elFEUWFoMzRYTy1SenZOMzNFUEZEN0xLMERmeGFudXF1Y2ppY2dwTldMN2xVS3VkTjdCNXl3cGpiRnMyWmZFLWxiU0MzMkhjaWY5XzhYaw?oc=5",
+      "date": "Mon, 14 Dec 2026 19:35:09 GMT",
+      "ts": 1797276909000
+    },
     {
       "title": "China-Linked StormBamboo Hackers Target 200+ With Nepal Flood Phishing Emails Delivering Sliver Malware",
       "source": "GBHackers News",
@@ -8,14 +70,6 @@
       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5qU3VLZTM2Y2p4Q1VWU1NHU0lzbnNDSDBSYU1ia3FjNy1ZeVZ3VW9GdzB3bnNSQXJUZ2VTcDBYNXJFWEJNVW53amExTk1zbkRjaXppbEdsTUJQMkxrT3o2bE1n0gFnQVVfeXFMTXFrS3BPWi1ZVzdlZjdBVkpFUzJIUVk3d0hFc1ZTT2RNZkhVYVBJT3ZXOGRuTVFpdkk1NHozelctUmZPWlBlWmMzQVBoWmd5aWJ3Um1IZzIwWDNlNko2THhVV2Joa0F6Zw?oc=5",
       "date": "Mon, 14 Dec 2026 16:01:53 GMT",
       "ts": 1797264113000
-    },
-    {
-      "title": "Weeks before Nepal’s deadly flood, a mountainside was already trembling",
-      "source": "Earth.com",
-      "host": "earth.com",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOaEhlTnE5X2tVazFqWklvRmFGRW1oQ1ZqZWZJMkE4VEVlUl9hUy15SE10dG5HWHltbmtVRWdROF9pWU1yQlFwQW9LdlR2TXRmQTJlX3c5TC15RVZQSDU4SW44VWFoazZ6cVRzdVY2SjBxc0JIZUcxbXVYNEtCZ21ndzluOG92SFZHZmxnbzV5VFdpM0Q5NE85cEFSeFRPTmJXc05OanBsWEpGQQ?oc=5",
-      "date": "Mon, 14 Dec 2026 15:31:41 GMT",
-      "ts": 1797262301000
     },
     {
       "title": "Nepal Flood Survivors Find Hope, One Stitch At A Time",
@@ -26,16 +80,6 @@
       "ts": 1797261620000
     },
     {
-      "title": "Minister Badi for integration of resources for post-Bhotekoshi flood recovery",
-      "source": "The Rising Nepal",
-      "host": "risingnepaldaily.com",
-      "url": "https://risingnepaldaily.com/news/89770",
-      "date": "Mon, 14 Dec 2026 20:19:25 +0545",
-      "ts": 1797258865000,
-      "img": "https://risingnepaldaily.com/storage/media/113570/Dita-Badi.jfif",
-      "tried": true
-    },
-    {
       "title": "Hidden Seismic Data Warned of Deadly Nepal Glacier Collapse",
       "source": "Gizmodo",
       "host": "gizmodo.com",
@@ -44,62 +88,12 @@
       "ts": 1797258024000
     },
     {
-      "title": "Parliamentary Committee to Study Disaster Impact in Bhote Koshi-Trishuli Region",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/90879/parliamentary-special-committee-conducting-on-site-monitoring-of-bhotekoshi-trishuli-disaster-affected-areas",
-      "date": "Mon, 14 Dec 2026 11:29:13 +0000",
-      "ts": 1797247753000,
-      "img": "https://npcdn.ratopati.com/media/news/ganesh-parajuli_HilIEltMzp.jpg",
-      "tried": true
-    },
-    {
-      "title": "PDNA on Bhotekoshi flash flood: Rs 472.66 billion incurred in loss and damages",
-      "source": "The Rising Nepal",
-      "host": "risingnepaldaily.com",
-      "url": "https://risingnepaldaily.com/news/89762",
-      "date": "Mon, 14 Dec 2026 17:11:08 +0545",
-      "ts": 1797247568000,
-      "img": "https://risingnepaldaily.com/storage/media/113560/PDNA-photo.JPG",
-      "tried": true
-    },
-    {
-      "title": "Traffic police recover 50 stolen and missing two-wheelers, including government motorcycle",
-      "source": "Onlinekhabar English",
-      "host": "english.onlinekhabar.com",
-      "url": "https://english.onlinekhabar.com/traffic-police-recover-50-stolen.html",
-      "date": "Mon, 14 Dec 2026 10:03:16 +0000",
-      "ts": 1797242596000,
-      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/Traffic.jpg",
-      "tried": true
-    },
-    {
-      "title": "What the floods left behind: survivors in Nepal search for hope among the ruins – in pictures",
-      "source": "The Guardian",
-      "host": "theguardian.com",
-      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNbmdRbnFfemdFa3hXeG4tUVh1UWVXbUhRa1NyZU93TlBQUTlJdndiNms2cWxuTzlOb29wNVFRajRsOExjYmQ0cHBETnBXOVZ3a0VKblVpUGpmWThIbXhjMHVadXdjMWlnQUxWVDZGRDJENWtPdmQ4LXZod0Q0Tzkyek10QTlIcldlZXVFc1JGTGFTMmFLcEZGa2k5TnRjQklPR0JtQ3Q2QVZrczVrb3lTOEdLdXVVcTF6ZkVMMVR6dVF5MVVqUThEU3NCU2gteF9YTWMwRzc5Nm1MSjhxLUlxNlN5bkhCdFBTOF9LNGd3?oc=5",
-      "date": "Mon, 14 Dec 2026 10:00:00 GMT",
-      "ts": 1797242400000
-    },
-    {
-      "title": "Death toll in Tanahun bus crash rises to five",
-      "source": "The Kathmandu Post",
-      "host": "kathmandupost.com",
-      "url": "https://kathmandupost.com/national/2026/12/14/death-toll-in-tanahun-bus-crash-rises-to-five",
-      "date": "Mon, 14 Dec 2026 06:00:00 GMT",
-      "ts": 1797228000000,
-      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/bus141220261050221000x0-1797242775.jpg",
-      "tried": true
-    },
-    {
-      "title": "Dense fog and cold wave disrupt daily life in Banke",
-      "source": "The Kathmandu Post",
-      "host": "kathmandupost.com",
-      "url": "https://kathmandupost.com/national/2026/12/14/dense-fog-and-cold-wave-disrupt-daily-life-in-banke",
-      "date": "Mon, 14 Dec 2026 06:00:00 GMT",
-      "ts": 1797228000000,
-      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/news/chisonewsphoto141220260929521000x0-1797239716.jpg",
-      "tried": true
+      "title": "Can Nuclear Science Help Flood-hit Nepal Find Clean Water?",
+      "source": "International Atomic Energy Agency",
+      "host": "iaea.org",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxONDZ3bGhSMVlIa19PWnNHX1hDWmVmUG5PRTBpa1VWZF9OVlpLN1F3WlF3UmtIZlpRV0R2NlFTVTNIZ3ZVWFhuckF4NUpOUUVZcWZ1VHYtUjdJLWJEb1ZTcWFDUjJ1cU41LUlhamhQM1cxTU9MN1Bmb3ZtZzJmT1dNS3V6WW1rOENqYXdjdGMwaVFlLXBoQWh5bHo2NDc4Qmx0M0N1WXpPVDFUUQ?oc=5",
+      "date": "Mon, 14 Dec 2026 10:28:14 GMT",
+      "ts": 1797244094000
     },
     {
       "title": "IMF approves $105 million in emergency support for Nepal's flood recovery",
@@ -116,14 +110,6 @@
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZDNiMWN0b25RZXpydi11b2I5LWRBbjlCUnFTX3NpUjFqaDZFaEVQbVBIN2UtSTAzdXRhS1ZQSk42d0ExNWs5ZzBTRTgxNEtvc1pTbV9ocVBsVzA5cWlyRDBtNi1FbmxxX1ByY0stemg4WWhOel95U09HQUtMRFM1bg?oc=5",
       "date": "Sun, 13 Dec 2026 06:14:00 GMT",
       "ts": 1797142440000
-    },
-    {
-      "title": "IMF approves $105 million for flood-hit Nepal",
-      "source": "NHKニュース",
-      "host": "www3.nhk.or.jp",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5tSmZpRUxoYTZOajB0YWNMRGw5akVTVTdoSEpoNk56cHIxbTU4U1RtdHJpZGhHTzdWb0xjSTl5TUFXVXNLd19VSkNTdFJkMzdOQmdscFpPbW1aUDdENWc0bGwtbw?oc=5",
-      "date": "Fri, 11 Dec 2026 12:06:32 GMT",
-      "ts": 1796990792000
     },
     {
       "title": "After the floods: how WFP helped Nepal's farmers move harvests to markets",
@@ -158,14 +144,6 @@
       "ts": 1796964151000,
       "img": "https://thehimalayantimes.com/thehimalayantimes/uploads/images/2026/12/11/52221.jpg",
       "tried": true
-    },
-    {
-      "title": "IMF approves $105 million emergency financing for Nepal after floods",
-      "source": "The Kathmandu Post",
-      "host": "kathmandupost.com",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVjBmTXFNUlVtd0NnUG5VXzZJMDFHanB1OEFyWTR2SUZuVEx4M05yUnZDVVgwZzZGNnJIdjQ0RTRhSm52VjU4TGlJU3d1c0R5MG5QMVF1RU5wenlzWHNiZ19SYkxiYjlZTWExUGJyS1RhSUpMSjFISTF1anhlamR0Skt5Mk5BQXkxX0lOTk9aa3pkTnFyV1R0NzFTWFk2bDFVSVBDaFFVc2s4Q2VCUm4w?oc=5",
-      "date": "Fri, 11 Dec 2026 04:19:40 GMT",
-      "ts": 1796962780000
     },
     {
       "title": "Detecting pre-collapse seismic signals for Nepal's deadly August flood",
@@ -208,8 +186,8 @@
       "source": "Al Jazeera",
       "host": "aljazeera.com",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeVVoN3czUTZlNE9Rd1Nza2VyR3dPWVh1QjNxUElRUHo5TzAxcFNTbHJFRno1ZTY3cVRLdVo2VTI0RGdqMFFzZ3FlSmNvTHhDeWdBZklGSTBqVjk3UkpERmN0OG1yOGhtOW9jTm9tdnpuMjBDRTlPTmNwRFJOYkFMLXdKeXpRdGdCOHdtS25OWWVmNEtqWDM2dtIBngFBVV95cUxOQ0VicUNqX1hoX3hXN25wR2pmakFsV0ZDNG1DdlYzS0tiblBkWFFTYzljbkwwQk5UdUx3VzhvZ3ZrZzJodk9XaXZNNm04YV9lUlVLbWs4ZUdUVEl4OU05X2t1LU03U0JVM1dSYmxVN0M2ek5ycVIwbVRxTlZ1THpNcmVFMHdiMnVtdlJfbHc0RXlvTlQxdkNiR1o4YW9HZw?oc=5",
-      "date": "Mon, 07 Dec 2026 09:46:58 GMT",
-      "ts": 1796636818000
+      "date": "Mon, 07 Dec 2026 08:00:00 GMT",
+      "ts": 1796630400000
     },
     {
       "title": "Flood victims' remains returned to families",
@@ -230,12 +208,12 @@
       "ts": 1796457600000
     },
     {
-      "title": "'I can't go home', Nepal flood survivor recalls",
-      "source": "BBC",
-      "host": "bbc.com",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9qcXNPN09vZWVQLUhYSFN0UEhLS01PNGVWRUlKRldBNGFTZ01wT3J6T2xpdjlFc0RjMFQza0ZPMlMxVnBuSnNvV1ZKWU1abl8xS2tCUzFFTUI?oc=5",
-      "date": "Fri, 04 Dec 2026 08:00:00 GMT",
-      "ts": 1796371200000
+      "title": "‘A flood without rain?’: A Nepal survivor on the ’tsunami’ that swept her home and livelihood away | Climate crisis",
+      "source": "The Guardian",
+      "host": "theguardian.com",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPMlJVZkl5aFJ4bk9WV1ZGbDROYU1sNTU5aENGSmt1T2ZlX3RSSjZ0NnV3QTA1SHNGLXYzVGt4NEZ3bWZ1MzFLRk1EQVNIeGowUjlHbFc2Z0dfeGt6YUxqengyMjFRZUhKZFJzMURxR2x2bnVZOE5faXZ6THI1aTJqUTRWNElIVDFnM2tvMngxY1Q5V3UwSWc?oc=5",
+      "date": "Sat, 05 Dec 2026 08:00:00 GMT",
+      "ts": 1796457600000
     },
     {
       "title": "Nepal flood ruling clears legal block on life insurance claims",
@@ -272,8 +250,8 @@
     {
       "title": "Thousands missing after Nepal’s catastrophic August floods officially declared dead",
       "source": "CNN",
-      "host": "cnn.com",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZEJIbWJwSzktczhmdDZrdmR6OW1NZXk1XzJweW10NjhOYnhESmpUNXZhRTFzZzBtVG5BV0FDbi1CMmxjdTl1WmdjRzJRbGNORm9wZ1luQjJJX1ZwMVJkNkkzdWxWUmNYZW1kdDhaN0xsUEM2aU9yNTllV2xIQmZ5Sg?oc=5",
+      "host": "edition.cnn.com",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRnJBdDFXbmFseTMwc3haSnY3RzRROXhiNExBamlOSXE2SlNXY3MybWJUUmE2eU9yYnhhNE1CQi0tclNTMWttcnVpc2VmR3Q1NHlyTHdpNGxoZEhYd1BTWE1ROVJJT0VkQ1J3QVhyYzZ6V2F5Y1N3dnlDbThNNnYxaVBBVkNTQQ?oc=5",
       "date": "Thu, 03 Dec 2026 08:00:00 GMT",
       "ts": 1796284800000
     },
@@ -302,12 +280,12 @@
       "ts": 1796198400000
     },
     {
-      "title": "After the flood, Nepal feared a visitor drought. Turns out the pull of the mountains is stronger than the fear of their fury",
-      "source": "CNN",
-      "host": "cnn.com",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQY1hOLWdyTnFoQWZpMU5aUUZtZ3dXbFM4M2UycnlRdVNUN1p4VGhUa0Q4WGU0X3g2a2ZULUFyMUQ2d240LVptMGtJdVdVbEpZVG0wZEU2RGFacldGU1VvSXpqNk1QM1EtWnFablJ6RUo3bjAybWhJNlotTS1ZZDNEZzZsVDhnbDdURFE?oc=5",
-      "date": "Sat, 28 Nov 2026 08:00:00 GMT",
-      "ts": 1795852800000
+      "title": "Helping Families in Nepal Recover from Flooding",
+      "source": "International Medical Corps",
+      "host": "internationalmedicalcorps.org",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUUpKR1R0MkxVUHhRYmdja3V1d2FWTU56Tmh2R0h2N2ZKVXBRWG1OLWUwMWJqdUZyQWJWcV80Z1J1TGZ1M1hOZDRrR2RqQi1rZzZvTDJEQlVEZ1JmZkNQMmNSc2JIS29WLTI1V1FxMjhzNHhnREdXSXpqRzZDakFDV1Y1bnpLQWNqbEM5cmJfVQ?oc=5",
+      "date": "Wed, 02 Dec 2026 08:00:00 GMT",
+      "ts": 1796198400000
     },
     {
       "title": "In Nepal, experts debate future of mega-dams after August’s flood",
