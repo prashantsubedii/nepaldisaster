@@ -191,10 +191,10 @@ function tabs(page) {
 const CONTACT = 'mailnepaldisaster@gmail.com';
 
 function footPages(page) {
-  return '<nav class="foot__pages" aria-labelledby="footPagesH"><h4 id="footPagesH" data-i18n="foot.pages">Every page</h4><div class="foot__groups">' +
+  return '<nav class="foot__pages" aria-labelledby="footPagesH"><details class="fold fold--foot" data-fold="foot"><summary id="footPagesH" data-i18n="foot.pages">Every page</summary><div class="foot__groups">' +
     GROUPS.map(g => '<div><p class="foot__g" data-i18n="' + g.key + '">' + g.en + '</p>' +
       g.pages.map(p => '<a href="' + p.href + '"' + cur(p.href, page) + ' data-i18n="' + p.key + '">' + p.en + '</a>').join('') + '</div>').join('') +
-    '</div><div class="foot__contact"><span data-i18n="foot.contact">Questions, corrections or a security problem:</span> ' +
+    '</div></details><div class="foot__contact"><span data-i18n="foot.contact">Questions, corrections or a security problem:</span> ' +
     '<a href="mailto:' + CONTACT + '">' + CONTACT + '</a></div></nav>';
 }
 
@@ -234,13 +234,16 @@ const PAGE = {};
 for (const g of GROUPS) for (const p of g.pages) PAGE[p.href] = p;
 
 function keep(page) {
-  const items = (KEEP[page] || []).map(href => {
+  const li = (KEEP[page] || []).map(href => {
     const p = PAGE[href];
     if (!p) throw new Error(page + ': keep link to unknown page ' + href);
     return '<li><a href="' + p.href + '"><b data-i18n="' + p.key + '">' + p.en + '</b>' +
       (p.sKey ? '<small data-i18n="' + p.sKey + '">' + p.sEn + '</small>' : '') + '</a></li>';
-  }).join('');
-  return '<section class="keep" aria-labelledby="keepH"><div class="wrap"><h2 class="keep__h" id="keepH" data-i18n="keep.h">Keep going</h2><ul class="keep__list">' + items + '</ul></div></section>\n</main>';
+  });
+  // Three next steps in view; the others under an arrow.
+  const list = a => '<ul class="keep__list">' + a.join('') + '</ul>';
+  const items = list(li.slice(0, 3)) + (li.length > 3 ? '<details class="fold" data-fold="keep"><summary data-i18n="keep.more">More pages</summary>' + list(li.slice(3)) + '</details>' : '');
+  return '<section class="keep" aria-labelledby="keepH"><div class="wrap"><h2 class="keep__h" id="keepH" data-i18n="keep.h">Keep going</h2>' + items + '</div></section>\n</main>';
 }
 
 // Each block is found by its opening tag, so running this again replaces what it wrote last time.
