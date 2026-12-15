@@ -1,0 +1,1 @@
+- Statistics: under Deaths and under Missing, one line shows the 3,915 missing people NDRRMA recommended be declared dead (26 November). The totals are unchanged.
