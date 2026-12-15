@@ -2965,7 +2965,7 @@ html[lang="ne"] .news__cover-k, html[lang="ne"] .news__cover-t{ font-family: var
 .mapwrap #map{ height: min(68vh, 580px); }
 .mapwrap{ grid-template-columns: 1fr 330px; }
 .alist{ border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper-2); }
-.alist__h{ background: var(--navy); }
+.alist__h{ background: var(--paper-2); color: var(--ink); border-bottom: 1px solid var(--rule); }
 .alist__s{ max-height: min(62vh, 530px); }
 .arow{
   display: grid; gap: 2px; width: 100%; text-align: left; font: inherit; color: var(--ink);
@@ -3020,7 +3020,7 @@ html[lang="ne"] .news__cover-k, html[lang="ne"] .news__cover-t{ font-family: var
   .sit:hover, .hl:hover, .news:hover{ transform: none; }
 }
 /* the News page grid (.newsindex) gets the same equal-row treatment */
-.newsindex{ grid-auto-rows: 1fr; align-items: stretch; }
+.newsindex{ grid-auto-rows: auto; align-items: stretch; }
 @media (max-width: 599px){ .grid-news:not(.grid-news--stack), .newsindex{ grid-auto-rows: auto; } }
 .news__cover-t{ display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
@@ -3221,7 +3221,7 @@ main > section{ padding: clamp(26px, 4vw, 46px) 0; }
 .ndc__mark--warn{ stroke: var(--sev-warn); }
 .ndc__mark--danger{ stroke: var(--sev-crit); }
 .ndc__marklab{ font-size: 0.875rem; font-weight: 500; }
-.ndc__marklab--warn{ fill: var(--sev-warn); }
+.ndc__marklab--warn{ fill: var(--warn-ink); }
 .ndc__marklab--danger{ fill: var(--sev-crit); }
 .ndc__line{ fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke: var(--sev-adv); }
 .ndc__line--warn{ stroke: var(--sev-warn); }
@@ -3480,7 +3480,6 @@ a:focus-visible, button:focus-visible{ outline-color: var(--accent); }
 :root[data-theme="dark"] .rescue__nat--f,
 :root[data-theme="dark"] .rwarn__src a,
 :root[data-theme="dark"] .sec-head .more,
-:root[data-theme="dark"] .wx-card__ic{ color: var(--accent) !important; }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]) .brand__name .dot,
   :root:not([data-theme="light"]) .foot__brand .brand__name .dot,
@@ -3497,7 +3496,6 @@ a:focus-visible, button:focus-visible{ outline-color: var(--accent); }
   :root:not([data-theme="light"]) .rescue__nat--f,
   :root:not([data-theme="light"]) .rwarn__src a,
   :root:not([data-theme="light"]) .sec-head .more,
-  :root:not([data-theme="light"]) .wx-card__ic{ color: var(--accent) !important; }
 }
 :root[data-theme="dark"] [style*="color:var(--crimson)"]{ color: var(--accent) !important; }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) [style*="color:var(--crimson)"]{ color: var(--accent) !important; } }
@@ -3650,7 +3648,7 @@ a.upd__row:hover .upd__go{ text-decoration-color: currentColor; }
    for a tap, not a line of text. On wide screens the question is on the left and the picker on the right. Browsers
    without :has() keep the plain picker. */
 .dcard:not(:has(.dcard__card)) .dcard__pick{ margin: 0; padding: 20px; background: var(--paper-2); border: 1px solid var(--rule);
-  border-left: 4px solid var(--accent); border-radius: var(--r-lg); }
+  border-radius: var(--r-lg); }
 .dcard:not(:has(.dcard__card)) .dcard__lab{ font-size: 1.125rem; font-weight: 500; color: var(--ink); }
 @media (min-width: 900px){
   .dcard:not(:has(.dcard__card)) .dcard__pick{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 32px; align-items: center; }
@@ -4414,7 +4412,7 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
 .hxdist:hover{ background: var(--paper-3); }
 .hxdist svg{ flex: none; width: 16px; height: 16px; color: var(--crimson); }
 .hxdist__n{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hxdist[data-empty]{ color: var(--muted); border-style: dashed; }
+.hxdist[data-empty]{ color: var(--ink); }
 
 /* Call: a <details>, so it opens and dials with no script */
 .hxcall{ position: relative; flex: none; }

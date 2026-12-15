@@ -225,7 +225,7 @@ const KEEP = {
   'about-developer.html': ['index.html', 'prepare.html', 'get-alerts.html', 'nepal-disaster.html', '/lite'],
   'privacy.html': ['safe.html', 'get-alerts.html', 'about-developer.html', 'prepare.html', 'index.html'],
   'status.html': ['alerts.html', 'index.html', 'get-alerts.html', 'about-developer.html', '/lite'],
-  'nepal-flood-warning.html': ['alerts.html', 'get-alerts.html', 'weather.html', 'highway-updates.html', 'safe.html', 'nepal-floods.html'],
+  'nepal-flood-warning.html': ['highway-updates.html', 'safe.html', 'nepal-floods.html', 'people.html', 'history.html'],
   'nepal-earthquake.html': ['nepal-emergency-numbers.html', 'prepare.html', 'safe.html', 'alerts.html', 'history.html', 'get-alerts.html'],
   'nepal-landslide.html': ['weather.html', 'highway-updates.html', 'alerts.html', 'get-alerts.html', 'nepal-emergency-numbers.html', 'prepare.html'],
   'nepal-emergency-numbers.html': ['safe.html', 'people.html', 'prepare.html', 'nepal-earthquake.html', 'nepal-flood-warning.html', '/lite'],

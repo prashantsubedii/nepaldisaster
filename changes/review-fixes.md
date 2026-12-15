@@ -1,0 +1,1 @@
+- Review fixes across the site: old flood advice now reads as past, clearer wording, more Nepali, bigger tap targets, calmer layout, and a refreshed NDRRMA rescued list (4,898 names).

@@ -124,7 +124,10 @@
   }
 
   // The link to the latest full rescued list, which the hub itself never downloads.
-  function latest(tr) { return '<p class="ppl__msg"><a href="rescue.html">' + esc(tr('ppl.latest.r')) + '</a></p>'; }
+  function latest(tr) {
+    var at = typeof RESCUE !== 'undefined' && RESCUE && RESCUE.fetched_at ? String(RESCUE.fetched_at).slice(0, 10) : '';
+    return '<p class="ppl__msg">' + (at ? esc(tr('ppl.saved.r').replace('{d}', at)) + ' ' : '') + '<a href="rescue.html">' + esc(tr('ppl.latest.r')) + '</a></p>';
+  }
 
   // Under the missing list: this is NDRRMA's online list, not the separate list of 3,915 people recommended to be
   // declared dead after the Rasuwa-Bhotekoshi flood, which is a PDF the search does not cover.
