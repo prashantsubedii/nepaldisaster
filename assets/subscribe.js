@@ -42,7 +42,7 @@
       w5: 'Each message starts with what to do. Messages can arrive late, so always follow local authorities. Disaster hotline 1234, Police 100.'
     },
     ne: {
-      eye: 'आधिकारिक चेतावनी · जल तथा मौसम विज्ञान विभाग, बिपद पोर्टल', h: 'चेतावनी पाउनुहोस्',
+      eye: 'आधिकारिक चेतावनी · जल तथा मौसम विज्ञान विभाग, विपद् पोर्टल', h: 'चेतावनी पाउनुहोस्',
       p: 'आफ्नो जिल्ला वा नदी केन्द्र छान्नुहोस्। त्यहाँ आधिकारिक चेतावनी वा खतराको तह पार भएमा मात्र सन्देश आउँछ।',
       pick: 'के पछ्याउने', how: 'कसरी पाउने', what: 'हामी के पठाउँछौं',
       district: 'जिल्ला', chooseD: 'जिल्ला छान्नुहोस्', addD: 'जिल्ला थप्नुहोस्',
@@ -63,7 +63,7 @@
       working: 'हुँदैछ…', failed: 'भएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।',
       tgH: 'टेलिग्राम', tgP: 'बट खोलेर Start थिच्नुहोस्। त्यहाँ /district Sindhuli वा /river 123 पनि लेख्न सक्नुहुन्छ। बन्द गर्न /stop पठाउनुहोस्।',
       tgFollow: function (n) { return n + ' टेलिग्राममा पछ्याउनुहोस्'; },
-      w1: 'तपाईंले पछ्याएको ठाउँमा आधिकारिक चेतावनी वा खतराको तह पार भएमा मात्र सन्देश आउँछ: जल तथा मौसम विज्ञान विभागका नदी र वर्षा केन्द्र, बिपद पोर्टल (राष्ट्रिय विपद् जोखिम न्यूनीकरण तथा व्यवस्थापन प्राधिकरण) मार्फत।',
+      w1: 'तपाईंले पछ्याएको ठाउँमा आधिकारिक चेतावनी वा खतराको तह पार भएमा मात्र सन्देश आउँछ: जल तथा मौसम विज्ञान विभागका नदी र वर्षा केन्द्र, विपद् पोर्टल (राष्ट्रिय विपद् जोखिम न्यूनीकरण तथा व्यवस्थापन प्राधिकरण) मार्फत।',
       w2: '"सबै ठीक छ" भन्ने सन्देश कहिल्यै पठाइँदैन। सन्देश नआउनुको अर्थ सुरक्षित छ भन्ने होइन।',
       w3: 'केही मिनेटमा बढीमा एक र दिनमा बढीमा १० सन्देश।',
       w4: 'हामी यो उपकरणको सूचना ठेगाना वा तपाईंको टेलिग्राम च्याट नम्बर र तपाईंले पछ्याएका ठाउँ मात्र राख्छौं। नाम, फोन नम्बर वा स्थान राखिँदैन।',
@@ -183,7 +183,8 @@
     var sel = el('select', { id: 'asuDistrict' }, [el('option', { value: '', text: t('chooseD') })].concat(
       cfg.districts.slice().sort(function (a, b) { return (L === 'ne' ? a.ne : a.en).localeCompare(L === 'ne' ? b.ne : b.en, L === 'ne' ? 'ne' : 'en'); })
         .map(function (d) { return el('option', { value: d.key, text: L === 'ne' ? d.ne : d.en }); })));
-    var addBtn = el('button', { type: 'button', class: 'btn btn--ghost', text: t('addD'), on: { click: function () { if (sel.value) add('d:' + sel.value); } } });
+    var addBtn = el('button', { type: 'button', class: 'btn btn--ghost', text: t('addD'), on: { click: function () { if (sel.value) add('d:' + sel.value); else sel.focus(); } } });
+    try { var saved = localStorage.getItem('nd.district'); if (saved && cfg.districts.some(function (d) { return d.key === saved; })) sel.value = saved; } catch (_) {}
 
     var search = el('input', { id: 'asuStation', type: 'search', placeholder: t('searchS'), autocomplete: 'off', value: query,
       on: { focus: loadStations, input: function (e) { query = e.target.value; renderMatches(); } } });
@@ -220,7 +221,7 @@
       el('div', { class: 'panel__b' }, [
         el('div', { class: 'field' }, [el('label', { for: 'asuDistrict', text: t('district') }), el('div', { class: 'asu__inline' }, [sel, addBtn])]),
         el('div', { class: 'field' }, [el('label', { for: 'asuStation', text: t('station') }), search, matches]),
-        el('h3', { class: 'asu__h', text: t('list') + ' (' + chosen.length + '/' + MAX + ')' }), list
+        el('h3', { class: 'asu__h', text: t('list') + ' (' + (L === 'ne' ? String(chosen.length + '/' + MAX).replace(/[0-9]/g, function (d) { return '०१२३४५६७८९'[d]; }) : chosen.length + '/' + MAX) + ')' }), list
       ])
     ]));
 
@@ -258,7 +259,7 @@
     // 3. What we send
     root.appendChild(el('section', { class: 'panel asu__panel asu__panel--wide' }, [
       el('div', { class: 'panel__h' }, [el('h2', { text: t('what') })]),
-      el('div', { class: 'panel__b' }, [el('ul', { class: 'asu__rules' }, ['w1', 'w2', 'w3', 'w4', 'w5'].map(function (k) { return el('li', { text: t(k) }); }))])
+      el('div', { class: 'panel__b' }, [el('ul', { class: 'asu__rules' }, ['w1', 'w2', 'w3', 'w4', 'w5'].map(function (k) { return el('li', { text: k === 'w4' && !cfg.telegram ? t(k).replace(' or your Telegram chat number', '').replace(' वा तपाईंको टेलिग्राम च्याट नम्बर', '') : t(k) }); }))])
     ]));
   }
 
