@@ -4741,3 +4741,30 @@ html[lang="ne"] .dp__head h1, html[lang="ne"] .dp__h2, html[lang="ne"] .dp__note
   .dp__svg{ max-height: 200px; }
   .dp__index{ grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 }
+
+/* =========================================================================
+   Fold the detail: one arrow row for everything that is "more" (14 Dec 2026)
+   ========================================================================= */
+details.fold{ margin: 10px 0 0; min-width: 0; }
+details.fold > summary{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule-2); border-radius: var(--r); font-size: 0.875rem; font-weight: 500; cursor: pointer; list-style: none; }
+details.fold > summary::-webkit-details-marker{ display: none; }
+details.fold > summary::after{ content: ""; flex: none; width: 8px; height: 8px; margin-right: 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s var(--ease); }
+details.fold[open] > summary::after{ transform: rotate(-135deg); }
+details.fold > .fold__b{ padding-top: 10px; }
+/* a folded section: its own heading is the row */
+details.fold.fold--sec{ margin: 0; }
+details.fold.fold--sec > summary{ padding: 6px 0; border: 0; border-bottom: 1px solid var(--rule-2); border-radius: 0; }
+.fold--sec > summary > .sec-head{ flex: 1; margin: 0; padding: 0; border: 0; }
+.fold--sec > summary h2, .fold--sec > summary h3{ margin: 0; }
+.fold--sec > summary > .panel__h, .fold--sec > summary > .relief-block__h{ flex: 1; margin: 0; border: 0; background: none; }
+section:has(> .wrap > details.fold--sec:not([open])){ padding-block: 12px; }
+.prep-part:has(> details.fold:not([open])){ margin-bottom: 0; }
+.foot__pages details.fold > summary{ border-color: rgba(255,255,255,.28); color: var(--on-accent); }
+.newsindex > details.fold{ grid-column: 1 / -1; }
+.missing-grid{ grid-template-columns: minmax(0,1fr); }
+.windlink{ margin: 24px 0 0; font-size: 0.875rem; }
+.windlink a{ display: inline-block; min-height: 32px; line-height: 32px; }
+.fold__link{ margin: 0 0 12px; }
+.regbar[hidden]{ display: none; }
+.omrow{ padding-block: 8px; gap: 2px; }
+.omrow__s{ padding-block: 0; }
