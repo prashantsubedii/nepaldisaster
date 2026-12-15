@@ -872,7 +872,7 @@ const I18N = {
   "hero.help":"Emergency helplines",
   "stat.deaths":"Confirmed Deaths","stat.missing":"Reported Missing","stat.foreign":"Foreign Nationals Missing","stat.rescued":"Total Rescued",
   "stat.bgHomes":"Homes Swept Away","stat.bgBridges":"Bridges Destroyed","stat.bgMarkets":"Market Bazaars Hit","stat.bgDeaths":"Deaths Reported","briefs.more":"All news →","briefs.load":"Loading latest briefs…",
-  "fdet.back":"Back to home","fdet.eye":"Active event · full report","fdet.facts.eye":"Verified so far · figures will change","fdet.facts.h":"Key facts","fdet.note":"Counts vary between outlets in the first hours of a disaster and will change as damage surveys continue. Verify with Nepal Police and the Gorkha district administration before acting.","fdet.src.eye":"Published reporting","fdet.src.h":"Sources",
+  "fdet.back":"Back to home","fdet.eye":"Active event · full report","fdet.facts.eye":"Reported at the time · not updated since","fdet.facts.h":"Key facts","fdet.note":"These are early counts from news reports in the first days, and they were not updated after. For final figures, ask Nepal Police or the Gorkha district administration.","fdet.src.eye":"Published reporting","fdet.src.h":"Sources",
   "stat.sub.deaths":"Nepal Police · rising","stat.sub.missing":"incl. 592 foreign","stat.sub.foreign":"tourists & NRNs","stat.sub.rescued":"NDRRMA · live count","stat.tap":"Tap for breakdown →",
   "sec.hl.eye":"Call for help · toll-free 24×7","sec.hl.h":"Emergency helplines",
   "hl.national":"National","hl.district":"Affected districts",
@@ -913,7 +913,7 @@ const I18N = {
   "hero.help":"आपत्कालीन हेल्पलाइन",
   "stat.deaths":"पुष्टि भएका मृत्यु","stat.missing":"बेपत्ता","stat.foreign":"बेपत्ता विदेशी नागरिक","stat.rescued":"कुल उद्धार",
   "stat.bgHomes":"बगेका घर","stat.bgBridges":"भत्किएका पुल","stat.bgMarkets":"प्रभावित बजार","stat.bgDeaths":"मृत्यु खबर","briefs.more":"सबै समाचार →","briefs.load":"पछिल्ला ब्रिफ लोड हुँदै…",
-  "fdet.back":"गृहपृष्ठमा फर्कनुहोस्","fdet.eye":"सक्रिय घटना · पूर्ण विवरण","fdet.facts.eye":"अहिलेसम्म पुष्टि · तथ्यांक परिवर्तन हुनेछन्","fdet.facts.h":"मुख्य तथ्य","fdet.note":"विपद्को सुरुका घण्टामा स्रोतपिच्छे तथ्यांक फरक हुन्छन् र क्षति आकलन जारी रहँदा परिवर्तन हुनेछन्। कार्य गर्नुअघि नेपाल प्रहरी र गोरखा जिल्ला प्रशासनसँग रुजु गर्नुहोस्।","fdet.src.eye":"प्रकाशित रिपोर्टिङ","fdet.src.h":"स्रोतहरू",
+  "fdet.back":"गृहपृष्ठमा फर्कनुहोस्","fdet.eye":"सक्रिय घटना · पूर्ण विवरण","fdet.facts.eye":"त्यतिबेला आएको खबर · त्यसपछि अद्यावधिक गरिएको छैन","fdet.facts.h":"मुख्य तथ्य","fdet.note":"यी सुरुका दिनका समाचारमा आएका प्रारम्भिक तथ्यांक हुन्, त्यसपछि अद्यावधिक गरिएका छैनन्। अन्तिम तथ्यांकका लागि नेपाल प्रहरी वा गोरखा जिल्ला प्रशासनसँग बुझ्नुहोस्।","fdet.src.eye":"प्रकाशित रिपोर्टिङ","fdet.src.h":"स्रोतहरू",
   "stat.sub.deaths":"नेपाल प्रहरी · बढ्दै","stat.sub.missing":"५९२ विदेशीसहित","stat.sub.foreign":"पर्यटक र गैरआवासीय","stat.sub.rescued":"हवाई · NDRRMA","stat.tap":"विस्तृत विवरण →",
   "sec.hl.eye":"सहयोगका लागि सम्पर्क · निःशुल्क २४×७","sec.hl.h":"आपत्कालीन हेल्पलाइन",
   "hl.national":"राष्ट्रिय","hl.district":"प्रभावित जिल्लाहरू",
@@ -982,6 +982,12 @@ let LANG = (()=>{
 const t = k => (I18N[LANG] && I18N[LANG][k]) || (I18N.en[k]||k);
 const TL = o => (o && (o[LANG]||o.en)) || "";
 
+/* A short English date ("11 Oct 2026") in Nepali: digits and the month name. */
+function toNepDate(str){
+  if(LANG !== "ne") return str;
+  const M={Jan:"जनवरी",Feb:"फेब्रुअरी",Mar:"मार्च",Apr:"अप्रिल",May:"मे",Jun:"जुन",Jul:"जुलाई",Aug:"अगस्ट",Sep:"सेप्टेम्बर",Sept:"सेप्टेम्बर",Oct:"अक्टोबर",Nov:"नोभेम्बर",Dec:"डिसेम्बर"};
+  return toNepDigits(String(str).replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\b/g, m=>M[m]));
+}
 /* Convert Arabic/Western digits → Devanagari digits when LANG==="ne" */
 function toNepDigits(str){
   if(LANG !== "ne") return str;
@@ -1150,7 +1156,7 @@ function renderEvent(){
     return;
   }else{
     $$("[data-eas]").forEach(e=>e.textContent=RAINWARN_STALE
-      ? TL(RAINWARN.title)+" — "+toNepDigits(RAINWARN.window)
+      ? TL(RAINWARN.title)+" — "+toNepDate(RAINWARN.window)
       : TL(EVENT.strip||EVENT.eas));
     $$("[data-event-title]").forEach(e=>e.textContent=TL(EVENT.title));
     $$("[data-event-region]").forEach(e=>e.textContent=TL(EVENT.region));
@@ -1161,7 +1167,7 @@ function renderEvent(){
     if(hero) hero.classList.remove("hero--ok");
   }
   // A recent (stale) event shows its own date, not today's.
-  if(!NATIONAL.normal && RAINWARN_STALE){ $$("[data-event-date]").forEach(e=>{e.textContent=toNepDigits(RAINWARN.window);}); return; }
+  if(!NATIONAL.normal && RAINWARN_STALE){ $$("[data-event-date]").forEach(e=>{e.textContent=toNepDate(RAINWARN.window);}); return; }
   $$("[data-event-date]").forEach(e=>{e.textContent=withBs(Date.now(),_dateText(nptNow(),{weekday:"short",day:"2-digit",month:"short",year:"numeric"}));});
 }
 function renderStats(){
@@ -3030,10 +3036,9 @@ function _dcGroup(title,list,max,note){
 }
 
 function _dcControls(){
-  const L=_dcList().slice();
-  const byP={}; L.forEach(f=>{ (byP[f.properties.p]=byP[f.properties.p]||[]).push(f); });
-  const opts=Object.keys(byP).sort().map(p=>`<optgroup label="${esc(TL(DC_PROV[p]||{en:"Province "+p}))}">${
-    byP[p].sort((a,b)=>_dcLabel(a).localeCompare(_dcLabel(b))).map(f=>`<option value="${esc(f.properties.n)}"${f.properties.n===_dcName?" selected":""}>${esc(_dcLabel(f))}</option>`).join("")}</optgroup>`).join("");
+  // One A to Z list in the reader's language: most people know their district, not its province number.
+  const L=_dcList().slice().sort((a,b)=>_dcLabel(a).localeCompare(_dcLabel(b), LANG==="ne"?"ne":"en"));
+  const opts=L.map(f=>`<option value="${esc(f.properties.n)}"${f.properties.n===_dcName?" selected":""}>${esc(_dcLabel(f))}</option>`).join("");
   const geoOk=typeof navigator!=="undefined" && "geolocation" in navigator;
   return `<div class="hsec__head"><h2 id="dcH">${esc(t("dc.h"))}</h2></div>
     <div class="dcard__pick">
@@ -3875,8 +3880,8 @@ function _rwBrief(id){
   return `<div class="rwarn rwarn--${esc(rwLevel())} rwarn--brief"${id?` id="${id}"`:""}>
       <div class="rwarn__in">
         <div class="rwarn__head">
-          <span class="rwarn__badge">${XTRI}<span>${esc(rwBadge())}</span></span>
-          <span class="rwarn__win mono">${esc(toNepDigits(W.window))}</span>
+          <span class="rwarn__badge">${rwIcon()}<span>${esc(rwBadge())}</span></span>
+          <span class="rwarn__win mono">${esc(toNepDate(W.window))}</span>
           <span class="rwarn__ago mono">${esc(_warnAgo(Date.parse(W.updated)))}</span>
         </div>
         <h2 class="rwarn__title">${esc(TL(W.title))}</h2>
@@ -3938,8 +3943,8 @@ function renderRainWarn(){
     <div class="rwarn rwarn--${esc(rwLevel())} rwarn--brief">
       <div class="rwarn__in">
         <div class="rwarn__head">
-          <span class="rwarn__badge">${XTRI}<span>${esc(rwBadge())}</span></span>
-          <span class="rwarn__win mono">${esc(toNepDigits(W.window))}</span>
+          <span class="rwarn__badge">${rwIcon()}<span>${esc(rwBadge())}</span></span>
+          <span class="rwarn__win mono">${esc(toNepDate(W.window))}</span>
           <span class="rwarn__ago mono">${esc(_warnAgo(Date.parse(W.updated)))}</span>
         </div>
         <h2 class="rwarn__title">${esc(TL(W.title))}</h2>
@@ -3959,8 +3964,8 @@ function renderRainWarn(){
       <div class="rwarn__bar" aria-hidden="true"></div>
       <div class="rwarn__in">
         <div class="rwarn__head">
-          <span class="rwarn__badge">${XTRI}<span>${esc(rwBadge())}</span></span>
-          <span class="rwarn__win mono">${esc(toNepDigits(W.window))}</span>
+          <span class="rwarn__badge">${rwIcon()}<span>${esc(rwBadge())}</span></span>
+          <span class="rwarn__win mono">${esc(toNepDate(W.window))}</span>
           <span class="rwarn__ago mono">${esc(_warnAgo(Date.parse(W.updated)))}</span>
         </div>
         <h2 class="rwarn__title">${esc(TL(W.title))}</h2>
@@ -3969,15 +3974,15 @@ function renderRainWarn(){
         <p class="rwarn__prov">${esc(TL(W.provinces))}</p>
         <div class="rwarn__cols">
           <div class="rwarn__prec">
-            <span class="eyebrow">${esc(t("rw.precautions"))}</span>
+            <span class="eyebrow">${esc(t(RAINWARN_STALE?"rw.prec.then":"rw.precautions"))}</span>
             <ul>${prec}</ul>
           </div>
         </div>
         ${W.highway?`<p class="rwarn__hwynote">${esc(TL(W.highway))}</p>`:""}
         <div class="rwarn__cta">
-          <a class="btn btn--primary btn--sm" href="highway-updates.html">${esc(t("rw.highway"))}</a>
+          <a class="btn ${RAINWARN_STALE?"":"btn--primary "}btn--sm" href="highway-updates.html">${esc(t("rw.highway"))}</a>
           <a class="btn btn--sm" href="alerts.html">${esc(t("rw.map"))}</a>
-          <a class="btn btn--sm" href="weather.html">${esc(t("rw.view"))}</a>
+          ${RAINWARN_STALE?"":`<a class="btn btn--sm" href="weather.html">${esc(t("rw.view"))}</a>`}
           ${W.url?`<a class="btn btn--sm" href="${esc(safeUrl(W.url))}" target="_blank" rel="noopener">${esc(t("fpop.report"))}</a>`:""}
         </div>
         <p class="rwarn__src">${kindTag("official")} · ${esc(t("fpop.source"))} · ${esc(W.source)}</p>
@@ -4084,8 +4089,8 @@ function renderWeather(){
   const warnBlock = W.active && RAINWARN_GONE ? "" : W.active && RAINWARN_STALE ? _rwBrief("precautions") : W.active ? `
     <div class="wx-warn wx-warn--${esc(rwLevel())}" id="precautions">
       <div class="wx-warn__head">
-        <span class="rwarn__badge">${XTRI}<span>${esc(rwBadge())}</span></span>
-        <span class="rwarn__win mono">${esc(toNepDigits(W.window))}</span>
+        <span class="rwarn__badge">${rwIcon()}<span>${esc(rwBadge())}</span></span>
+        <span class="rwarn__win mono">${esc(toNepDate(W.window))}</span>
       </div>
       <h2>${esc(TL(W.title))}</h2>
       <p class="wx-warn__lead">${esc(TL(W.lead))}</p>
@@ -4525,7 +4530,7 @@ Object.assign(I18N.en,{
   
   "rw.view":"View alert","rw.map":"View map",
   "nav.weather":"Weather",
-  "rw.precautions":"Precautions",
+  "rw.precautions":"Precautions","rw.prec.then":"What we advised at the time",
   "rw.forecast":"Weather forecast →","rw.highway":"Highway precautions","rw.riskflag":"High risk","rw.details":"Full report & safety →","rw.recent":"Recent event · not an active warning",
   "wx.now.rain":"rain","wx.now.hum":"humidity","wx.hi":"Hi","wx.lo":"Lo","wx.rain":"Rain","wx.pop":"Chance",
   "wx.loading":"Loading the live forecast…","wx.fail":"The live forecast could not be reached right now. Follow the DHM warning above and check dhm.gov.np.",
@@ -4551,7 +4556,7 @@ Object.assign(I18N.ne,{
   
   "rw.view":"चेतावनी हेर्नुहोस्","rw.map":"नक्सा हेर्नुहोस्",
   "nav.weather":"मौसम",
-  "rw.precautions":"सावधानी",
+  "rw.precautions":"सावधानी","rw.prec.then":"त्यतिबेला दिइएको सल्लाह",
   "rw.forecast":"मौसम पूर्वानुमान →","rw.highway":"राजमार्ग सावधानी","rw.riskflag":"उच्च जोखिम","rw.details":"पूर्ण विवरण र सुरक्षा →","rw.recent":"हालैको घटना · सक्रिय चेतावनी होइन",
   "wx.now.rain":"वर्षा","wx.now.hum":"आर्द्रता","wx.hi":"अधिकतम","wx.lo":"न्यूनतम","wx.rain":"वर्षा","wx.pop":"सम्भावना",
   "wx.loading":"प्रत्यक्ष पूर्वानुमान लोड हुँदै…","wx.fail":"अहिले प्रत्यक्ष पूर्वानुमान प्राप्त हुन सकेन। माथिको DHM चेतावनी पालना गर्नुहोस् र dhm.gov.np हेर्नुहोस्।",
@@ -5588,6 +5593,9 @@ const BELL_ICO='<svg class="ico-bell" viewBox="0 0 24 24" aria-hidden="true"><pa
 /* crisp SVG close cross (replaces the ✕ glyph) — matches the icon system */
 const XICON='<svg class="ico-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 /* warning triangle (inherits currentColor) for the "today's warnings" control */
+/* A past event gets a clock, not a warning triangle, so its badge does not read as a live warning. */
+const CLOCKICO='<svg class="ico-tri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const rwIcon = ()=>RAINWARN_STALE ? CLOCKICO : XTRI;
 const XTRI='<svg class="ico-tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
 function injectChrome(){
   // Stack the running NPT time INSIDE the red LIVE block (LIVE on top, time below).
@@ -5671,7 +5679,7 @@ function renderNotifs(){
     <div class="nrow nrow--${n.sev}">
       <div class="nrow__t"><span class="nrow__tag">${esc(TL(n.tag))}</span><span class="nrow__time mono">${esc(n.time)}</span></div>
       <div class="nrow__msg">${esc(TL(n.msg))}</div>
-      <div class="nrow__src">${kindTag("news")} · ${esc(n.src)}${n.url?` · <a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" style="color:var(--crimson)">${esc(t("news.source"))}</a>`:""}</div>
+      <div class="nrow__src">${kindTag("news")} · ${esc(n.src)}${n.url?` · <a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" style="color:var(--crimson-text)">${esc(t("news.source"))}</a>`:""}</div>
     </div>`;
   list.innerHTML=(live.length?live.map(row).join(""):`<div class="nrow nrow--empty">${esc(t("notif.empty"))}</div>`)
     // The September 2026 flood notices are three months old and describe a situation that has moved on
@@ -5938,11 +5946,11 @@ function renderStatsPage(){
            unfalsifiable from the reader's side. -->
       <span class="syncstamp mono" data-updated></span>
       <span style="display:inline-flex;gap:14px;flex-wrap:wrap;margin-top:4px">
-        <a href="https://bipadportal.gov.np" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">${esc(t("stats.official"))}</a>
-        <a href="https://www.facebook.com/NDRRMA" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">${esc(t("stats.fb"))}</a>
-        <a href="https://nepalpolice.gov.np" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">Nepal Police ↗</a>
-        <a href="https://nepalarmy.mil.np" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">Nepal Army ↗</a>
-        <a href="https://www.facebook.com/mirvictor" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">${esc(t("stats.field"))}</a>
+        <a href="https://bipadportal.gov.np" target="_blank" rel="noopener" style="color:var(--crimson-text);font-weight:500">${esc(t("stats.official"))}</a>
+        <a href="https://www.facebook.com/NDRRMA" target="_blank" rel="noopener" style="color:var(--crimson-text);font-weight:500">${esc(t("stats.fb"))}</a>
+        <a href="https://nepalpolice.gov.np" target="_blank" rel="noopener" style="color:var(--crimson-text);font-weight:500">Nepal Police ↗</a>
+        <a href="https://nepalarmy.mil.np" target="_blank" rel="noopener" style="color:var(--crimson-text);font-weight:500">Nepal Army ↗</a>
+        <a href="https://www.facebook.com/mirvictor" target="_blank" rel="noopener" style="color:var(--crimson-text);font-weight:500">${esc(t("stats.field"))}</a>
       </span></p>
     <div class="sd__bar"><button type="button" class="btn btn--ghost btn--sm" data-sd-all="1">${esc(t("stats.expand"))}</button><button type="button" class="btn btn--ghost btn--sm" data-sd-all="0">${esc(t("stats.collapse"))}</button></div>
     <div class="sd-grid">${STATS_DETAIL.map(s=>{
@@ -5980,7 +5988,7 @@ function renderStatsPage(){
    ========================================================================= */
 Object.assign(I18N.en,{
   "ev.st.active":"Active","ev.st.past":"Past",
-  "ev.now.h":"What we advised on 11 October","ev.figs.h":"Key figures",
+  "ev.now.h":"What to do now","nf.h":"Nepal Floods 2026 — Overview","nf.lead":"Independent, sourced coverage of the 2026 Bhote Koshi & Trishuli river corridor flash flood in Nepal.","nf.wh.eye":"The event","nf.wh.h":"What happened","nf.kf.eye":"Key facts · official figures","nf.kf.h":"Current figures","nf.kf.more":"Full stats →","nf.faq.eye":"Information guide","nf.faq.h":"Nepal floods: frequently asked questions","nf.map.eye":"Affected zones","nf.map.h":"Alert map","nf.map.more":"Open full map →","fdet.h":"2026 Budhi Gandaki Flood — Gorkha","ev.bg.now.h":"What we advised on 11 October","ev.figs.h":"Key figures",
   "ev.nav.h":"On this page","ev.nav.ov":"Overview","ev.nav.figs":"Figures","ev.nav.what":"What happened","ev.nav.src":"Sources",
   "ev.src.eye":"Official sources",
   "ev.src.bipad":"BIPAD Portal (NDRRMA) ↗","ev.src.police":"Nepal Police ↗","ev.src.army":"Nepal Army ↗",
@@ -6003,7 +6011,7 @@ Object.assign(I18N.en,{
 });
 Object.assign(I18N.ne,{
   "ev.st.active":"सक्रिय","ev.st.past":"विगतको",
-  "ev.now.h":"अहिले के गर्ने","ev.figs.h":"मुख्य तथ्यांक",
+  "ev.now.h":"अहिले के गर्ने","nf.h":"नेपाल बाढी २०२६ — सारांश","nf.lead":"नेपालको भोटेकोशी र त्रिशूली नदी कोरिडोरमा आएको २०२६ को आकस्मिक बाढीबारे स्रोतसहितको स्वतन्त्र जानकारी।","nf.wh.eye":"घटना","nf.wh.h":"के भयो","nf.kf.eye":"मुख्य तथ्य · आधिकारिक तथ्यांक","nf.kf.h":"हालको तथ्यांक","nf.kf.more":"पूरा तथ्यांक →","nf.faq.eye":"जानकारी","nf.faq.h":"नेपाल बाढी: बारम्बार सोधिने प्रश्न","nf.map.eye":"प्रभावित क्षेत्र","nf.map.h":"सतर्कता नक्सा","nf.map.more":"पूरा नक्सा खोल्नुहोस् →","fdet.h":"२०२६ को बुढीगण्डकी बाढी — गोरखा","ev.bg.now.h":"११ अक्टोबरमा हामीले दिएको सल्लाह","ev.figs.h":"मुख्य तथ्यांक",
   "ev.nav.h":"यस पृष्ठमा","ev.nav.ov":"सारांश","ev.nav.figs":"तथ्यांक","ev.nav.what":"के भयो","ev.nav.src":"स्रोतहरू",
   "ev.src.eye":"आधिकारिक स्रोत",
   "ev.src.bipad":"BIPAD पोर्टल (NDRRMA) ↗","ev.src.police":"नेपाल प्रहरी ↗","ev.src.army":"नेपाली सेना ↗",
@@ -6341,7 +6349,7 @@ async function renderRescuePage(){
   const root=$("#rescueRoot"); if(!root) return;
   root.innerHTML=`<div class="gcell--msg">${esc(t("rescue.loading"))}</div>`;
   const data=await loadRescue();
-  if(!data||!data.persons){ root.innerHTML=`<p class="verify">${esc(t("gallery.none"))} <a href="https://ndrrma.gov.np/np/rescue" target="_blank" rel="noopener" style="color:var(--crimson)">NDRRMA ↗</a></p>`; return; }
+  if(!data||!data.persons){ root.innerHTML=`<p class="verify">${esc(t("gallery.none"))} <a href="https://ndrrma.gov.np/np/rescue" target="_blank" rel="noopener" style="color:var(--crimson-text)">NDRRMA ↗</a></p>`; return; }
   const total=data.total||data.persons.length, nep=data.nepali||0, forg=data.foreign||0;
   // The bulletin total (what the hero and every other page shows) leads here
    // too; data.grandTotal is the API's system log and is listed separately.
@@ -6387,7 +6395,7 @@ async function renderRescuePage(){
       <div class="rescue__foot" id="rescueFoot"></div>
       <p class="verify rescue__srcnote">${esc(t("rescue.note"))}<br>
         <span class="mono" style="color:var(--muted)">${esc(t("rescue.updated"))}: ${esc(toNepDigits(when||"—"))}</span> ·
-        <a href="https://ndrrma.gov.np/np/rescue" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:500">${esc(t("rescue.official"))}</a>
+        <a href="https://ndrrma.gov.np/np/rescue" target="_blank" rel="noopener" style="color:var(--crimson-text);font-weight:500">${esc(t("rescue.official"))}</a>
       </p>
     </div>`;
   paintRescueList();
@@ -7435,7 +7443,7 @@ function renderHighways(){
   // the road page, like everywhere else (RAINWARN_GONE): a "this week" travel note
   // from two months ago is not road advice.
   const rainAdv = (RAINWARN.active && !RAINWARN_GONE) ? `<div class="hwrain">
-      <span class="hwrain__badge">${XTRI}<span>${esc(rwBadge())}</span> <span class="mono">${esc(toNepDigits(RAINWARN.window))}</span></span>
+      <span class="hwrain__badge">${rwIcon()}<span>${esc(rwBadge())}</span> <span class="mono">${esc(toNepDate(RAINWARN.window))}</span></span>
       <p>${esc(TL(RAINWARN.highway))}</p>
       <a class="btn btn--sm" href="weather.html">${esc(t("rw.forecast"))}</a>
     </div>` : "";
