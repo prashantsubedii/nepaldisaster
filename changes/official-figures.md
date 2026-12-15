@@ -1,0 +1,1 @@
+- Statistics now shows NDRRMA's published figures everywhere: 1,451 dead, 5,786 missing and 13,784 rescued (20 September), 5,300 injured (5 September). Wikipedia no longer overrides casualty, damage or tunnel figures; it had put 9,287 "injured" (an Army head count) on the page. An unattributed 6,827 injured count is gone too.
