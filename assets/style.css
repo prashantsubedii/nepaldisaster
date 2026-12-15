@@ -284,7 +284,7 @@ html[lang="ne"] .hl__name { text-transform: none; letter-spacing: 0; font-family
   gap: 8px;
   word-break: break-all;
 }
-.hl__tel:hover { color: var(--crimson); }
+.hl__tel:hover { color: var(--crimson-text); }
 .hl__tel svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; flex-shrink: 0; }
 
 /* ---------- bulletins ---------- */
@@ -446,14 +446,14 @@ html[lang="ne"] .rbtn { text-transform: none; letter-spacing: 0; font-family: va
 }
 .histpick__b:hover { border-color: var(--line-strong); background: var(--paper); }
 .histpick__b.is-on { border-color: var(--ink); background: var(--paper-2); }
-.histpick__y { grid-row: 1 / span 2; align-self: center; font-weight: 500; font-size: 1.125rem; color: var(--crimson); }
+.histpick__y { grid-row: 1 / span 2; align-self: center; font-weight: 500; font-size: 1.125rem; color: var(--crimson-text); }
 .histpick__t { font-family: var(--f-display); font-weight: 500; font-size: 0.875rem; line-height: 1.2; }
 html[lang="ne"] .histpick__t { font-family: var(--f-np); }
 .histpick__k { font-size: 0.875rem; color: var(--muted); font-weight: 500; }
 
 .histview { min-width: 0; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--paper-2); padding: 26px; }
 .histview__head { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
-.histview__kind { text-transform: none; font-size: 0.875rem; font-weight: 500; color: var(--crimson); }
+.histview__kind { text-transform: none; font-size: 0.875rem; font-weight: 500; color: var(--crimson-text); }
 html[lang="ne"] .histview__kind { text-transform: none; letter-spacing: 0; font-family: var(--f-np); }
 .histview__t { font-size: clamp(1.4rem, 3.4vw, 1.9rem); margin: 6px 0 8px; }
 html[lang="ne"] .histview__t { font-family: var(--f-np); }
@@ -720,7 +720,7 @@ html[lang="ne"] .notif__bar .lbl { text-transform: none; letter-spacing: 0; font
 .fpop__actions .ico-bell { width: 16px; height: 16px; }
 .notif__enable[hidden] { display: none; }
 .notif__enable:hover { filter: brightness(1.08); }
-.notif__clear:hover { border-color: var(--crimson); color: var(--crimson); }
+.notif__clear:hover { border-color: var(--crimson); color: var(--crimson-text); }
 html[lang="ne"] .notif__clear { text-transform: none; letter-spacing: 0; font-family: var(--f-np); }
 .notif__list { overflow-y: auto; flex: 1; }
 .nrow--danger { border-left-color: var(--danger); }
@@ -1057,7 +1057,7 @@ html[lang="ne"] .rescue__chip { font-family: var(--f-np); }
 .rescue__chip b { color: var(--relief); }
 .rescue__bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
 .news--live { text-decoration: none; color: inherit; display: block; }
-.news--live .news__read { color: var(--crimson); font-weight: 500; }
+.news--live .news__read { color: var(--crimson-text); font-weight: 500; }
 .rescue__filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .rescue__statussel { font-family: var(--f-mono); font-size: 0.875rem; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper); color: var(--ink); cursor: pointer; }
 .rescue__statussel:focus { outline: 2px solid var(--crimson); outline-offset: 1px; }
@@ -1093,7 +1093,7 @@ html[lang="ne"] .rescue__nm { font-family: var(--f-np); letter-spacing: 0; }
   font-family: var(--f-cond); text-transform: none; letter-spacing: 0;
   font-size: 0.875rem; font-weight: 500; color: var(--muted); margin-top: 2px; display: block;
 }
-.rescue__nat--f { color: var(--crimson); }
+.rescue__nat--f { color: var(--crimson-text); }
 .rescue__loc { color: var(--ink-2); }
 html[lang="ne"] .rescue__loc { font-family: var(--f-np); }
 .rescue__date { color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
@@ -1250,7 +1250,7 @@ html[lang="ne"] .fpop__chip { font-family: var(--f-np); letter-spacing: 0; }
 
 .fpop__eye {
   font-family: var(--f-cond); font-size: 0.875rem; font-weight: 500;
-  letter-spacing: 0; text-transform: none; color: var(--crimson);
+  letter-spacing: 0; text-transform: none; color: var(--crimson-text);
   margin-bottom: 5px;
 }
 html[lang="ne"] .fpop__eye { font-family: var(--f-np); letter-spacing: 0; }
@@ -1352,7 +1352,7 @@ html[lang="ne"] .hwhero__upd { font-family: var(--f-np); letter-spacing: 0; }
 
 /* ---- national overview / situation report ---- */
 .hwsum { background: var(--paper-2); border: 1px solid var(--line-strong); border-left: 5px solid var(--crimson); padding: 16px 20px; margin-bottom: 18px; }
-.hwsum__eye { display: block; font-size: 0.875rem; font-weight: 500; color: var(--crimson); margin-bottom: 7px; }
+.hwsum__eye { display: block; font-size: 0.875rem; font-weight: 500; color: var(--crimson-text); margin-bottom: 7px; }
 .hwsum p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: var(--ink-2); }
 .hwsum__src { margin-top: 11px; font-family: var(--f-mono); font-size: 0.875rem; color: var(--muted); }
 
@@ -1422,7 +1422,7 @@ html[lang="ne"] .hwcard__since { font-family: var(--f-np); }
 html[lang="ne"] .hwcard__facts dt { font-family: var(--f-np); letter-spacing: 0; }
 .hwcard__facts dd { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
 .hwcard__foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
-.hwcard__call { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--f-mono); font-size: 0.875rem; font-weight: 500; color: var(--crimson); padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--crimson) 30%, var(--line-strong)); border-radius: 8px; transition: background-color .12s, border-color .12s; }
+.hwcard__call { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--f-mono); font-size: 0.875rem; font-weight: 500; color: var(--crimson-text); padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--crimson) 30%, var(--line-strong)); border-radius: 8px; transition: background-color .12s, border-color .12s; }
 .hwcard__call svg { width: 15px; height: 15px; fill: currentColor; }
 .hwcard__call:hover { background: color-mix(in srgb, var(--crimson) 8%, transparent); border-color: var(--crimson); }
 .hwcard__call--static { color: var(--ink-2); border-color: var(--line-strong); cursor: default; }
@@ -3375,6 +3375,7 @@ html[lang="ne"] .acc__t{ line-height: 1.5; }
   --rule:#E3E6EB; --rule-2:#CBD1DA; --line:#E3E6EB; --line-strong:#CBD1DA;
   --accent:#C8102E; --accent-2:#9E0C24; --accent-wash:#FDEDEF;
   --crimson:#C8102E; --crimson-ink:#9E0C24; --crimson-soft:#FDEDEF;
+  --crimson-text:#C8102E;   /* red used as text: 5.9:1 on white */
   --navy:#0E1218; --navy-2:#161B23; --navy-3:#1E2530; --on-navy:#FFFFFF; --on-navy-2:#C9CDD2;
   --slate:#0E1218; --slate-2:#161B23; --slate-3:#1E2530;
   --hd-bg:#FFFFFF; --hd-ink:#0E1218; --hd-ink-2:#5F6874; --hd-ctl:#EDEFF3; --hd-ctl-line:#E3E6EB;
@@ -3387,7 +3388,7 @@ html[lang="ne"] .acc__t{ line-height: 1.5; }
     --ink:#F3F5F8; --ink-2:#E1E5EB; --muted:#BDC4CE; --faint:#A3ACB8;   /* muted 9.8:1, faint 7.5:1 on paper-2 */
     --rule:#3F4550; --rule-2:#58606D; --line:#3F4550; --line-strong:#58606D;   /* card edge 1.7:1 on paper-2; the card itself now stands clear of the page */
     --accent:#FF6B84; --accent-2:#FF8CA0; --accent-wash:#2A1419;
-    --crimson:#E22945; --crimson-ink:#FF6B84; --crimson-soft:#2A1419;
+    --crimson:#E22945; --crimson-ink:#FF6B84; --crimson-soft:#2A1419; --crimson-text:#FF6B84;   /* #E22945 is only 3.6:1 on the dark cards */
     --navy:#101318; --navy-2:#171A20; --navy-3:#20242B; --on-navy-2:#B4BAC2;
     --slate:#101318; --slate-2:#171A20; --slate-3:#20242B;
     --hd-bg:#1C2027; --hd-ink:#ECEFF3; --hd-ink-2:#BDC4CE; --hd-ctl:#252A32; --hd-ctl-line:#3F4550;
@@ -3412,7 +3413,7 @@ html[lang="ne"] .hsec__head h2, html[lang="ne"] .mcard__h{ text-transform: none;
 .now__h{ font-weight: 500; letter-spacing: -.005em; }
 .brand, .brand__name{ color: var(--hd-ink) !important; }
 .brand__name{ letter-spacing: 0 !important; }
-.brand__name .dot{ color: var(--crimson) !important; }
+.brand__name .dot{ color: var(--crimson-text) !important; }
 .brand__sub{ color: var(--hd-ink-2) !important; }
 .brand__mark, :root[data-theme="dark"] .brand__mark{ background: var(--crimson) !important; }
 .clock, .clock .v{ color: var(--hd-ink); }
@@ -3497,8 +3498,8 @@ a:focus-visible, button:focus-visible{ outline-color: var(--accent); }
   :root:not([data-theme="light"]) .rwarn__src a,
   :root:not([data-theme="light"]) .sec-head .more,
 }
-:root[data-theme="dark"] [style*="color:var(--crimson)"]{ color: var(--accent) !important; }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) [style*="color:var(--crimson)"]{ color: var(--accent) !important; } }
+:root[data-theme="dark"] [style*="color:var(--crimson-text)"]{ color: var(--accent) !important; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) [style*="color:var(--crimson-text)"]{ color: var(--accent) !important; } }
 /* Helpline box: one fixed red in both themes, so its text stays readable. */
 .now__ago{ color: var(--muted) !important; }
 /* Stats tiles built for the dark banner, when a page shows them on a light section. */
@@ -3777,7 +3778,7 @@ html[lang="ne"] .dcrelay__sms, html[lang="ne"] .dcrelay__say, .rnotice[lang="ne"
   --ink:#F3F5F8; --ink-2:#E1E5EB; --muted:#BDC4CE; --faint:#A3ACB8;   /* muted 9.8:1, faint 7.5:1 on paper-2 */
   --rule:#3F4550; --rule-2:#58606D; --line:#3F4550; --line-strong:#58606D;   /* card edge 1.7:1 on paper-2; the card itself now stands clear of the page */
   --accent:#FF6B84; --accent-2:#FF8CA0; --accent-wash:#2A1419;
-  --crimson:#E22945; --crimson-ink:#FF6B84; --crimson-soft:#2A1419;
+  --crimson:#E22945; --crimson-ink:#FF6B84; --crimson-soft:#2A1419; --crimson-text:#FF6B84;
   --navy:#101318; --navy-2:#171A20; --navy-3:#20242B; --on-navy-2:#B4BAC2;
   --slate:#101318; --slate-2:#171A20; --slate-3:#20242B;
   --hd-bg:#1C2027; --hd-ink:#ECEFF3; --hd-ink-2:#BDC4CE; --hd-ctl:#252A32; --hd-ctl-line:#3F4550;
@@ -3840,7 +3841,7 @@ html[lang="ne"] .now__eye, html[lang="ne"] .tile__l{ font-family: var(--f-np) !i
 .nav a{ color: var(--nav-ink); }
 .nav a:hover{ color: var(--nav-ink-hover); }
 .pagehead .eyebrow, main .pagehead .eyebrow{ color: var(--pagehead-eye) !important; }
-.foot [style*="color:var(--crimson)"]{ color: var(--pagehead-eye) !important; }
+.foot [style*="color:var(--crimson-text)"]{ color: var(--pagehead-eye) !important; }
 .hwsection__n{ color: var(--on-accent) !important; background: var(--road-closed); }
 .hwsection__t{ color: var(--road-closed) !important; }
 :root[data-theme="dark"] .hwsection__t{ color: var(--road-closed-dark) !important; }
@@ -4024,7 +4025,7 @@ details.sd[open] > summary .sd__chev{ transform: rotate(90deg); }
 .htl__img{ position: relative; display: block; height: 96px; margin-bottom: 8px; background: var(--paper-3); overflow: hidden; }
 .htl__k{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; color: var(--muted); }
 .htl__img img{ position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-.htl__y{ padding: 0 12px; font-size: 1.125rem; font-weight: 500; color: var(--crimson); }
+.htl__y{ padding: 0 12px; font-size: 1.125rem; font-weight: 500; color: var(--crimson-text); }
 .htl__t{ padding: 0 12px; font-weight: 500; font-size: 0.875rem; line-height: 1.25; }
 .htl__s{ padding: 0 12px; font-size: 0.875rem; color: var(--muted); }
 html[lang="ne"] .htl__t{ font-family: var(--f-np); }
@@ -4055,7 +4056,7 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
 .tstory:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; transition: none; }
 .pic--story{ aspect-ratio: 16 / 9; width: 100%; }
 .tstory__b{ display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.tstory__eye{ font-size: 0.875rem; font-weight: 500; color: var(--crimson); }
+.tstory__eye{ font-size: 0.875rem; font-weight: 500; color: var(--crimson-text); }
 .tstory__t{ font-size: clamp(1.0625rem, 2.2vw, 1.375rem); font-weight: 500; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .tstory__m{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.875rem; color: var(--muted); }
 @media (max-width: 640px){ .tstory{ grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 10px; } .tstory__t{ font-size: 0.9375rem; -webkit-line-clamp: 4; } }
@@ -4234,7 +4235,7 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
 .hx__col b{ display: block; font-size: 1rem; font-weight: 500; }
 .hx__col a.hx__mi{ display: flex; align-items: flex-start; gap: 12px; }
 .hx__mi > svg{ flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--ink-2); }
-.hx__mi[aria-current="page"] > svg{ color: var(--crimson); }
+.hx__mi[aria-current="page"] > svg{ color: var(--crimson-text); }
 .hx__mi > span{ min-width: 0; }
 .hx__col small{ display: block; margin-top: 2px; font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
 .hx__ph-only{ display: none; }
@@ -4255,7 +4256,7 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
     border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.875rem; font-weight: 500; text-decoration: none; cursor: pointer;
   }
   .hx__tabs svg{ fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .hx__tabs a[aria-current="page"], .hx__tabs button[data-current], .hx__tabs button[aria-expanded="true"]{ color: var(--crimson); }
+  .hx__tabs a[aria-current="page"], .hx__tabs button[data-current], .hx__tabs button[aria-expanded="true"]{ color: var(--crimson-text); }
   /* the panel becomes a sheet that sits on top of the tab bar */
   .hx__menu{ position: fixed; left: 0; right: 0; top: auto; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); max-height: calc(100dvh - var(--hx-menu-top, var(--hx-h)) - var(--tabbar-h) - env(safe-area-inset-bottom)); overflow-y: auto; border-top: 1px solid var(--rule); border-bottom: 0; }
   .hx__menu-in{ grid-template-columns: 1fr; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
@@ -4410,7 +4411,7 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
   font-size: 0.875rem; font-weight: 500; transition: background-color 150ms var(--ease);
 }
 .hxdist:hover{ background: var(--paper-3); }
-.hxdist svg{ flex: none; width: 16px; height: 16px; color: var(--crimson); }
+.hxdist svg{ flex: none; width: 16px; height: 16px; color: var(--crimson-text); }
 .hxdist__n{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hxdist[data-empty]{ color: var(--ink); }
 
@@ -4435,15 +4436,15 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
   color: var(--ink); text-decoration: none; font-size: 0.9375rem;
 }
 .hxcall__list a:hover{ background: var(--paper-3); }
-.hxcall__n{ flex: none; min-width: 3.2em; font-weight: 700; color: var(--crimson); }
+.hxcall__n{ flex: none; min-width: 3.2em; font-weight: 700; color: var(--crimson-text); }
 
 /* the tab of the section a page belongs to is lit too, not only the tab's own page */
-.hx .hx__nav a[data-current="true"]{ color: var(--crimson); }
+.hx .hx__nav a[data-current="true"]{ color: var(--crimson-text); }
 
 /* More menu: three groups side by side */
 @media (min-width: 901px){ .hx__menu-in{ grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .hx__col:first-child ul{ grid-template-columns: 1fr; }
-.hx__col a[aria-current="page"] b{ color: var(--crimson); }
+.hx__col a[aria-current="page"] b{ color: var(--crimson-text); }
 
 /* Room in the header on a computer. The row sits inside the page width (1200px at most), not the window, so on
    a laptop the logo line, six tabs, the Nepal clock and five tools did not fit: "Your district" was cut to
@@ -4456,7 +4457,7 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
 
 @media (max-width: 900px){
   .hx__menubtn{ display: grid; }
-  .hx__tabs a[data-current="true"]{ color: var(--crimson); }
+  .hx__tabs a[data-current="true"]{ color: var(--crimson-text); }
   .hx__tools{ gap: 6px; min-width: 0; }
   .hxdist{ max-width: 132px; padding: 0 10px; }
   .hx__lang{ padding: 0 10px; }
@@ -4559,7 +4560,7 @@ main > .pshare{ padding: 24px 0 4px; margin-top: 24px; }
 .ppl__row .btn{ flex: 0 0 auto; min-height: 48px; padding: 0 18px; }
 .ppl__hint{ font-size: 0.875rem; color: var(--muted); margin: 10px 0 0; line-height: 1.5; }
 .ppl__msg{ font-size: 0.9375rem; color: var(--ink); margin: 14px 0 0; }
-.ppl__msg--warn{ color: var(--crimson); }
+.ppl__msg--warn{ color: var(--crimson-text); }
 .ppl__msg--warn .btn{ margin-left: 6px; }
 .ppl__count{ font-weight: 500; color: var(--ink); margin: 16px 0 8px; }
 .ppl__hits{ list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -4568,7 +4569,7 @@ main > .pshare{ padding: 24px 0 4px; margin-top: 24px; }
 .ppl__hit--missing{ border-left-color: var(--crimson); }
 .ppl__hit:focus{ outline: 2px solid var(--line-strong); outline-offset: 2px; }
 .ppl__tag{ display: inline-block; font-size: 0.875rem; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
-.ppl__hit--missing .ppl__tag{ color: var(--crimson); }
+.ppl__hit--missing .ppl__tag{ color: var(--crimson-text); }
 .ppl__who{ margin: 0; font-size: 1rem; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
 .ppl__where, .ppl__rem{ margin: 2px 0 0; font-size: 0.875rem; color: var(--ink); overflow-wrap: anywhere; }
 .ppl__rem{ color: var(--muted); }
@@ -4766,3 +4767,15 @@ section:has(> .wrap > details.fold--sec:not([open])){ padding-block: 12px; }
 .regbar[hidden]{ display: none; }
 .omrow{ padding-block: 8px; gap: 2px; }
 .omrow__s{ padding-block: 0; }
+
+/* Review follow-up (Dec 2026)
+   1. A past event (rwarn--recent: last checked more than a week ago) is history, not a warning:
+      grey edge, grey badge with a clock, grey list dots. Amber and red stay for live warnings only.
+   2. Search box hints use the faint ink token instead of the browser's own grey, which was
+      about 3.5:1 on the dark cards. Faint is 7.5:1 (dark) and 5.3:1 (light). */
+.rwarn--recent, .rwarn--recent.rwarn--brief{ border-left-color: var(--rule-2); }
+.rwarn--recent .rwarn__bar{ background: var(--rule-2); }
+.rwarn--recent .rwarn__badge{ background: var(--paper-3); color: var(--ink-2); border-color: transparent; }
+.rwarn--recent .rwarn__prec li::before{ background: var(--faint); }
+.rwarn--recent .rwarn__prec .eyebrow{ color: var(--muted) !important; }
+::placeholder{ color: var(--faint); opacity: 1; }
