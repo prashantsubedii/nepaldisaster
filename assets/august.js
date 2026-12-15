@@ -17,11 +17,11 @@
   }
 
   function strip(){
-    if(calm()) return;
+    if(calm() || document.getElementById("newsRoot") || document.getElementById("newsGrid")) return;
     const list=stories().slice(0,10); if(!list.length) return;
     const s=list.map(g=>g.url).join("|")+ne(); if(s===sig) return; sig=s;
     let bar=document.querySelector(".agt");
-    if(!bar){ bar=document.createElement("div"); bar.className="agt"; document.body.insertBefore(bar,document.querySelector("header.hx")); }
+    if(!bar){ bar=document.createElement("div"); bar.className="agt"; const hx=document.querySelector("header.hx"); if(!hx) return; hx.after(bar); }
     // One still row of headlines (no scrolling animation, so no second copy for a loop): the reader swipes or
     // scrolls it sideways on a narrow screen, and every headline is a link.
     const links=list.map(g=>`<a href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener"><b>${esc(outlet(g))}</b>${esc(g.title)}</a>`).join("");
@@ -90,7 +90,7 @@
 
   function justIn(){
     if(!document.getElementById("nowRoot") || sessionStorage.getItem("ag_justin")) return;
-    if(calm()) return;                                          // never cover a warning or danger notice
+    if(calm() || matchMedia("(max-width: 900px)").matches) return;   // never cover a warning, nor the answer on a phone
     const g=stories()[0]; if(!g) return;
     // the top story card already shows this headline: don't repeat it in a card over the page
     const top=document.querySelector(".tstory__t");

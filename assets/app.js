@@ -290,7 +290,7 @@ const RAINWARN = {
     {en:"Trekkers and guides on the Manaslu Circuit should pause movement, follow the local administration and check with the ward office before continuing.",
      ne:"मनास्लु पदमार्गका पदयात्री र गाइडले हिँडाइ रोक्नुहोस्, स्थानीय प्रशासनको निर्देशन पालना गर्नुहोस् र अघि बढ्नुअघि वडा कार्यालयमा बुझ्नुहोस्।"}
   ],
-  highway:{en:"Travel note (Dashain): the flood is on the Budhi Gandaki in northern Gorkha, not on the Prithvi Highway, but Dashain traffic is heavy right across the mid-hills this week and rivers and slopes stay dangerous. If you are travelling, confirm your route with the local traffic police (dial 103) before you set off, keep clear of swollen rivers, and watch the live highway notices below, which update on their own.",
+  highway:{en:"Travel note from October (Dashain): the flood was on the Budhi Gandaki in northern Gorkha, not on the Prithvi Highway, but Dashain traffic was heavy right across the mid-hills that week and rivers and slopes stay dangerous. If you are travelling, confirm your route with the local traffic police (dial 103) before you set off, keep clear of swollen rivers, and watch the live highway notices below, which update on their own.",
            ne:"यात्रा सूचना (दशैं): बाढी उत्तरी गोरखाको बुढीगण्डकीमा हो, पृथ्वी राजमार्गमा होइन, तर यस साता दशैंको भीड मध्यपहाडभर उच्च छ र नदी तथा भिर जोखिमपूर्ण छन्। यात्रा गर्दै हुनुहुन्छ भने हिँड्नुअघि स्थानीय ट्राफिक प्रहरी (१०३) सँग मार्ग पक्का गर्नुहोस्, बढेका नदीबाट टाढा रहनुहोस्, र तल आफैं अद्यावधिक हुने राजमार्ग सूचना हेर्नुहोस्।"}
 };
 
@@ -849,10 +849,10 @@ const RELIEF = [
 const HISTORY = [
   {id:"fl2024", year:"2024", kind:{en:"Flood",ne:"बाढी"}, stat:"244+", title:{en:"Kathmandu Valley Floods",ne:"काठमाडौं उपत्यका बाढी"}, desc:{en:"Record September rain flooded the Kathmandu Valley and central hills.",ne:"असोजको रेकर्ड वर्षाले काठमाडौं उपत्यका र मध्यपहाड डुबायो।"}, wiki:"2024 Nepal floods"},
   {id:"eq2023", year:"2023", kind:{en:"Earthquake",ne:"भूकम्प"}, stat:"157", title:{en:"Jajarkot Earthquake",ne:"जाजरकोट भूकम्प"}, desc:{en:"An M5.7 night-time quake destroyed thousands of homes in Karnali.",ne:"राति गएको ५.७ म्याग्निच्युडको भूकम्पले कर्णालीमा हजारौं घर ध्वस्त।"}, wiki:"2023 Nepal earthquake"},
+  {id:"fl2017", year:"2017", kind:{en:"Flood",ne:"बाढी"}, stat:"160+", title:{en:"Terai Floods",ne:"तराई बाढी"}, desc:{en:"Monsoon floods across the southern plains displaced hundreds of thousands.",ne:"मनसुनी बाढीले दक्षिणी तराईमा लाखौं विस्थापित।"}, wiki:"2017 South Asian floods"},
   {id:"eq2015", year:"2015", kind:{en:"Earthquake",ne:"भूकम्प"}, stat:"~8,970", title:{en:"Gorkha Earthquake",ne:"गोरखा भूकम्प"}, desc:{en:"M7.8 quake devastated the Kathmandu Valley and 14 districts.",ne:"७.८ म्याग्निच्युडको भूकम्पले काठमाडौं उपत्यका र १४ जिल्ला ध्वस्त।"}, wiki:"April 2015 Nepal earthquake"},
   {id:"sn2014", year:"2014", kind:{en:"Blizzard",ne:"हिमपात"}, stat:"43+", title:{en:"Annapurna Snowstorm",ne:"अन्नपूर्ण हिमपात विपद्"}, desc:{en:"A sudden blizzard on the Annapurna Circuit killed trekkers and guides.",ne:"अन्नपूर्ण पदमार्गमा अचानक आएको हिमपातले पदयात्री र गाइडको ज्यान लियो।"}, wiki:"2014 Nepal snowstorm disaster"},
   {id:"ls2014", year:"2014", kind:{en:"Landslide",ne:"पहिरो"}, stat:"156", title:{en:"Jure Landslide",ne:"जुरे पहिरो"}, desc:{en:"A landslide in Sindhupalchok dammed the Sunkoshi river.",ne:"सिन्धुपाल्चोकको पहिरोले सुनकोशी नदी थुनियो।"}, wiki:"2014 Sunkoshi blockage"},
-  {id:"fl2017", year:"2017", kind:{en:"Flood",ne:"बाढी"}, stat:"160+", title:{en:"Terai Floods",ne:"तराई बाढी"}, desc:{en:"Monsoon floods across the southern plains displaced hundreds of thousands.",ne:"मनसुनी बाढीले दक्षिणी तराईमा लाखौं विस्थापित।"}, wiki:"2017 South Asian floods"},
   {id:"fl1993", year:"1993", kind:{en:"Flood",ne:"बाढी"}, stat:"1,336", title:{en:"Southern Nepal Floods",ne:"दक्षिणी नेपाल बाढी"}, desc:{en:"Catastrophic monsoon flooding across central and southern Nepal.",ne:"मध्य र दक्षिणी नेपालमा विनाशकारी मनसुनी बाढी।"}, wiki:"1993 Nepal floods"},
   {id:"eq1988", year:"1988", kind:{en:"Earthquake",ne:"भूकम्प"}, stat:"721", title:{en:"Udayapur Earthquake",ne:"उदयपुर भूकम्प"}, desc:{en:"M6.9 quake damaged tens of thousands of homes in eastern Nepal.",ne:"६.९ म्याग्निच्युडको भूकम्पले पूर्वी नेपालमा हजारौं घर क्षति।"}, wiki:"1988 Nepal earthquake"},
   {id:"eq1934", year:"1934", kind:{en:"Earthquake",ne:"भूकम्प"}, stat:"~10,700", title:{en:"Nepal–Bihar Earthquake",ne:"नेपाल–बिहार भूकम्प"}, desc:{en:"M8.0 quake flattened much of the Kathmandu Valley.",ne:"८.० म्याग्निच्युडको भूकम्पले काठमाडौं उपत्यकाको ठूलो भाग ध्वस्त।"}, wiki:"1934 Nepal–India earthquake"}
@@ -894,7 +894,7 @@ const I18N = {
   "page.history.h":"Disaster history","page.history.p":"Choose any major disaster in Nepal to read a detailed, section-by-section account drawn live from Wikipedia — for record and preparedness.",
   "hist.lives":"Lives lost",
   "mf.h":"Keep a note on a missing person","mf.name":"Full name","mf.age":"Age","mf.gender":"Gender","mf.seen":"Last seen location","mf.date":"Last seen (date)","mf.contact":"Contact number","mf.desc":"Identifying details","mf.photo":"Photo","mf.drop":"Click to attach a recent photo","mf.submit":"Save note on this device",
-  "mf.note":"This form does not transmit to authorities. It saves an unverified note in your browser so you can relay details to Nepal Police / ICRC Restoring Family Links. For a life-threatening emergency dial 100.",
+  "mf.note":"This does not report anyone. It only saves a note on this phone, so you can pass the details to Nepal Police or ICRC Restoring Family Links. For a life-threatening emergency dial 100.",
   "reg.all":"All","reg.missing":"Missing","reg.found":"Found","reg.search":"Search name or location…",
   "reg.empty.h":"Search official missing-persons channels","reg.empty.p":"For this event, use the official registries — they hold authenticated, current information and can trace people across borders:",
   "relief.verify":"Transcribed from the official PMO poster. Bank account numbers are sensitive — confirm every digit against the official Prime Minister's Office before transferring funds. This site does not collect payments.",
@@ -994,7 +994,7 @@ function toNepDigits(str){
 function applyTokens(s){
   if(!s || s.indexOf("{date}")<0) return s;
   let d;
-  try{ d=nptNow().toLocaleDateString(LANG==="ne"?"ne-NP":"en-GB",{day:"numeric",month:"long",year:"numeric"}); }
+  try{ d=_dateText(nptNow(),{day:"numeric",month:"long",year:"numeric"}); }
   catch(_){ d=nptNow().toDateString(); }
   d=withBs(Date.now(),d);
   return s.replace(/\{date\}/g, d);
@@ -1083,7 +1083,7 @@ const PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 
 let LIVE_NEWS=null;
 function newsDate(n){
   if(!n||!n.ts) return "";
-  try{ return new Date(n.ts).toLocaleDateString(LANG==="ne"?"ne-NP":"en-GB",{day:"numeric",month:"short",year:"numeric"}); }
+  try{ return _dateText(new Date(n.ts),{day:"numeric",month:"short",year:"numeric"}); }
   catch(_){ return ""; }
 }
 /* Try the live serverless endpoint first; if it is not reachable (e.g. the site
@@ -1142,7 +1142,7 @@ function renderEvent(){
     $$("[data-event-region]").forEach(e=>e.textContent=TL(NATIONAL.sub));
     if(lab) lab.textContent=t("eas.status");
     if(note) note.textContent=applyTokens(t("hero.note.ok"));
-    if(eas) eas.classList.add("eas--ok");
+    if(eas){ eas.classList.add("eas--ok"); eas.hidden=false; }
     if(hero) hero.classList.add("hero--ok");
   }else if(RAINWARN_GONE){
     $$(".eas").forEach(e=>{ e.hidden=true; });
@@ -1157,12 +1157,12 @@ function renderEvent(){
     if(lab) lab.textContent=t(RAINWARN_STALE?"eas.recent":"eas.label");
     // Static "Active Event" kickers: re-key them so language switches keep it right.
     if(RAINWARN_STALE) $$('[data-i18n="eas.label"]').forEach(e=>{ e.setAttribute("data-i18n","eas.recent"); e.textContent=t("eas.recent"); });
-    if(eas) eas.classList.remove("eas--ok");
+    if(eas){ eas.classList.remove("eas--ok"); eas.hidden=false; }
     if(hero) hero.classList.remove("hero--ok");
   }
   // A recent (stale) event shows its own date, not today's.
   if(!NATIONAL.normal && RAINWARN_STALE){ $$("[data-event-date]").forEach(e=>{e.textContent=toNepDigits(RAINWARN.window);}); return; }
-  $$("[data-event-date]").forEach(e=>{e.textContent=withBs(Date.now(),nptNow().toLocaleDateString(LANG==="ne"?"ne-NP":"en-GB",{weekday:"short",day:"2-digit",month:"short",year:"numeric"}));});
+  $$("[data-event-date]").forEach(e=>{e.textContent=withBs(Date.now(),_dateText(nptNow(),{weekday:"short",day:"2-digit",month:"short",year:"numeric"}));});
 }
 function renderStats(){
   const wrap=$("#heroStats"); if(!wrap) return;
@@ -1211,7 +1211,7 @@ function renderHelplines(){
       </div>
       <a class="hl__tel mono" href="tel:${esc(h.tel)}">${PH}${esc(h.tel)}</a></div>`;
   if(nat) nat.innerHTML=HELPLINES.national.map(cardN).join("");
-  if(dis) dis.innerHTML=HELPLINES.district.map(cardN).join("");
+  if(dis){ dis.innerHTML=HELPLINES.district.map(cardN).join(""); const h=dis.previousElementSibling; if(h && h.classList.contains("hl-band")) h.hidden=!HELPLINES.district.length; }
 }
 window.__hlfallback=img=>{const h=img.closest(".hl");const crit=h&&h.classList.contains("hl--crit");return (crit?ICONS.police:ICONS.gov);};
 /* Delegated image-error fallbacks (replaces inline onerror= handlers so the site
@@ -1438,7 +1438,7 @@ function _htlStrip(picked){
   const rows=HISTORY.slice().sort((a,b)=>+a.year-+b.year);
   return `<div class="htl" role="group" aria-label="${esc(t("hist.tl"))}"><ol class="htl__l">${rows.map(h=>`
     <li class="htl__i"><button type="button" class="htl__b${h.id===picked?" is-on":""}" data-hist="${esc(h.id)}" aria-pressed="${h.id===picked}">
-      <span class="htl__img" data-htl="${esc(h.wiki)}"><span class="htl__k">${esc(TL(h.kind))}</span></span>
+      <span class="htl__img" data-htl="${esc(h.wiki)}" data-topic="${h.id.slice(0,2)==="eq"?"quake":h.id.slice(0,2)==="ls"?"landslide":h.id.slice(0,2)==="fl"?"flood":""}"><span class="htl__k">${esc(TL(h.kind))}</span></span>
       <span class="htl__y mono">${esc(toNepDigits(h.year))}</span>
       <span class="htl__t">${esc(TL(h.title))}</span>
       <span class="htl__s mono">${esc(toNepDigits(h.stat))} ${esc(t("hist.lives"))}</span>
@@ -1446,11 +1446,17 @@ function _htlStrip(picked){
 }
 function _htlPics(g){
   $$(".htl__img",g).forEach(box=>{
+    const standIn=()=>{
+      const k=box.dataset.topic; if(!_TOPIC_PHOTO[k]||!box.isConnected||box.querySelector(".htl__file")) return;
+      box.insertAdjacentHTML("beforeend",`<img src="assets/topic/${k}.jpg" alt="" loading="lazy" decoding="async"><span class="htl__file">${esc(t("pic.file"))}</span>`);
+      const strip=box.closest(".htl"); if(strip && !strip.querySelector(".stock-credits")) strip.insertAdjacentHTML("beforeend",_stockCredits());
+    };
     fetchWiki(box.dataset.htl).then(j=>{
-      const u=j&&j.thumbnail&&j.thumbnail.source; if(!u||!box.isConnected) return;
+      const u=j&&j.thumbnail&&j.thumbnail.source; if(!box.isConnected) return;
+      if(!u){ standIn(); return; }
       const im=new Image(); im.alt=""; im.decoding="async"; im.loading="lazy"; im.setAttribute("data-fallback","htlthumb"); im.src=u;
       box.appendChild(im);
-    }).catch(()=>{});
+    }).catch(standIn);
   });
 }
 function _htlCenter(g){
@@ -1659,6 +1665,7 @@ function _warnLiveBody(W){
 }
 
 function _warnSummaryLine(W){
+  if(!W.alerts) return t("warn.live.none").replace("{h}",toNepDigits(String(W.window_hours||24)));
   return t("warn.live.sub")
     .replace("{d}",toNepDigits(String(W.count||0)))
     .replace("{a}",toNepDigits(String(W.alerts||0)))
@@ -2054,7 +2061,7 @@ function renderWarnMap(){
    ========================================================================= */
 Object.assign(I18N.en,{
   "mon.eye":"Live · every 1 min","mon.h":"Rivers, rain and earthquakes now",
-  "mon.lead":"Readings from every government river and rain station, and the latest earthquakes recorded by the National Seismological Centre. We relay these as published. For warnings and what to do, follow DHM, NDRRMA and your local authorities.",
+  "mon.lead":"Readings from every government river and rain station, and the latest recorded earthquakes. We relay these as published. For warnings and what to do, follow DHM, NDRRMA and your local authorities.",
   "mon.loading":"Loading live station readings…",
   "mon.src.ok":"updated {ago}","mon.src.quiet":"no new data — last reading {ago}","mon.src.off":"This source can't be reached right now. That does not mean all is clear — check bipadportal.gov.np and seismonepal.gov.np.",
   "mon.ago.now":"just now","mon.ago.min":"{n} min ago","mon.ago.hr":"{n} h ago","mon.ago.day":"{n} days ago",
@@ -2076,7 +2083,7 @@ Object.assign(I18N.en,{
 });
 Object.assign(I18N.ne,{
   "mon.eye":"प्रत्यक्ष · हरेक १ मिनेट","mon.h":"अहिलेको नदी, वर्षा र भूकम्प",
-  "mon.lead":"सरकारका सबै नदी र वर्षा मापन केन्द्रको पछिल्लो मापन, र राष्ट्रिय भूकम्प मापन केन्द्रले रेकर्ड गरेका पछिल्ला भूकम्प। यी जस्ताको तस्तै देखाइन्छ। चेतावनी र के गर्ने भन्नेबारे DHM, NDRRMA र स्थानीय निकायको निर्देशन पालना गर्नुहोस्।",
+  "mon.lead":"सरकारका सबै नदी र वर्षा मापन केन्द्रको पछिल्लो मापन, र रेकर्ड भएका पछिल्ला भूकम्प। यी जस्ताको तस्तै देखाइन्छ। चेतावनी र के गर्ने भन्नेबारे DHM, NDRRMA र स्थानीय निकायको निर्देशन पालना गर्नुहोस्।",
   "mon.loading":"प्रत्यक्ष मापन लोड हुँदै…",
   "mon.src.ok":"{ago} अद्यावधिक","mon.src.quiet":"नयाँ डाटा आएको छैन — पछिल्लो मापन {ago}","mon.src.off":"यो स्रोतमा अहिले पुग्न सकिएन। यसको अर्थ सबै ठीक छ भन्ने होइन — bipadportal.gov.np र seismonepal.gov.np हेर्नुहोस्।",
   "mon.ago.now":"भर्खरै","mon.ago.min":"{n} मिनेट अघि","mon.ago.hr":"{n} घण्टा अघि","mon.ago.day":"{n} दिन अघि",
@@ -2245,7 +2252,7 @@ function _monStatus(s){ return t("mon.st."+(s||"unknown")); }
 function _monSrcLine(src){
   if(!src) return "";
   if(!src.at) return `<p class="mon__src mon__src--off">${esc(t("mon.src.off"))}</p>`;
-  const quiet = src.stale || (Date.now()-src.at > MON_SOURCE_OLD);
+  const quiet = Date.now()-src.at > MON_SOURCE_OLD || (src.stale && Date.now()-src.at > 5*60000);
   return `<p class="mon__src${quiet?" mon__src--off":""}">${kindTag("official")} · ${esc(src.source)} · ${esc(quiet?t("mon.src.quiet").replace("{ago}",_monAgo(src.at)):t("mon.src.ok").replace("{ago}",_monAgo(src.at)))}</p>`;
 }
 const _monRank=s=>s==="danger"?3:s==="warning"?2:s==="normal"?1:0;
@@ -2813,7 +2820,7 @@ Object.assign(I18N.en,{
   "feed.last":"Last reading {ago}","feed.gone":"No recent data. Last reading {ago}.",
   "feed.gone.warn":"No recent alert data. Last reading {ago}. This does not mean all is clear.",
   "home.tile.riv.of":"of {n} normal","home.tile.riv.sub":"{w} above warning · {d} above danger · {o} not reporting",
-  "home.tile.rain.top":"Highest: {s}.","home.tile.rain.sub":"{w} of {n} stations had rain · {a} at alert level",
+  "home.tile.rain.top":"Most in 24 hours: {s}.","home.tile.rain.sub":"{w} of {n} stations had rain · {a} at alert level",
   "home.tile.eq":"Latest earthquake","home.tile.eq.note":"Earthquakes can't be predicted","home.tile.road":"Road closure notices","home.tile.road.none":"None","home.tile.road.more":"+{n} more","home.tile.road.sub":"From the Department of Roads, in the last {h} hours. A road can be blocked before a notice is published.",
   "home.map.h":"Live map","home.map.more":"Open full map",
   "home.help.h":"Need help now?","home.help.p":"Call first. Say where you are, what happened, and how many people need help.","home.people.p":"Search the official lists from NDRRMA and Nepal Police. To report someone missing, call Police on 100 or the Nepal Red Cross family tracing service.",
@@ -2860,7 +2867,7 @@ Object.assign(I18N.ne,{
   "feed.last":"पछिल्लो मापन {ago}","feed.gone":"हालको डाटा छैन। पछिल्लो मापन {ago}।",
   "feed.gone.warn":"हालको सूचना डाटा छैन। पछिल्लो मापन {ago}। यसको अर्थ सबै ठीक छ भन्ने होइन।",
   "home.tile.riv.of":"सामान्य (कुल {n})","home.tile.riv.sub":"{w} चेतावनी तहमाथि · {d} खतरा तहमाथि · {o} मापन छैन",
-  "home.tile.rain.top":"सबैभन्दा बढी: {s}।","home.tile.rain.sub":"{n} केन्द्रमध्ये {w} मा वर्षा · {a} सतर्कता तहमा",
+  "home.tile.rain.top":"२४ घण्टामा सबैभन्दा बढी: {s}।","home.tile.rain.sub":"{n} केन्द्रमध्ये {w} मा वर्षा · {a} सतर्कता तहमा",
   "home.tile.eq":"पछिल्लो भूकम्प","home.tile.eq.note":"भूकम्पको पूर्वानुमान गर्न सकिँदैन","home.tile.road":"सडक अवरोध सूचना","home.tile.road.none":"छैन","home.tile.road.more":"+{n} थप","home.tile.road.sub":"सडक विभागबाट, पछिल्लो {h} घण्टामा। सूचना प्रकाशित हुनुअघि पनि सडक अवरुद्ध हुन सक्छ।",
   "home.map.h":"प्रत्यक्ष नक्सा","home.map.more":"पूरा नक्सा",
   "home.help.h":"अहिले सहयोग चाहियो?","home.help.p":"पहिले फोन गर्नुहोस्। तपाईं कहाँ हुनुहुन्छ, के भयो र कति जनालाई सहयोग चाहिन्छ भन्नुहोस्।","home.people.p":"NDRRMA र नेपाल प्रहरीको आधिकारिक सूची खोज्नुहोस्। बेपत्ता व्यक्तिको खबर गर्न प्रहरी १०० वा नेपाल रेडक्रसको पारिवारिक खोज सेवामा सम्पर्क गर्नुहोस्।",
@@ -3481,7 +3488,7 @@ Object.assign(I18N.en,{
   "dp.down.note":"Districts with a river station further down the same river as a station in {d}, or on a river it flows into. Water from {d} can reach them later. A rough guide, not a forecast.",
   "dp.open":"Open the {d} page",
   "dp.roads.h":"Main roads",
-  "dp.roads.note":"Routes on our Roads page that name {d}, in its list of {on}. For today's status, open the Roads page or call traffic police on 103.",
+  "dp.roads.note":"Routes on our Roads page that name {d}, in its list of {on}. For today's road, call traffic police on 103.",
   "dp.ppl.h":"People from {d}","dp.ppl.p":"The missing and rescued lists cover all of Nepal. Search them for a name, or for {d}.",
   "dp.nb":"Neighbouring district",
   "dp.ev.main":"Primary district affected","dp.ev.warned":"Downstream warnings were issued here",
@@ -3601,7 +3608,7 @@ Object.assign(I18N.ne,{
   "dc.more":"अरू {n} देखाइएको छैन। प्रत्यक्ष नक्सामा सबै छन्।",
   "dc.f.rain":"वर्षा, २४ घण्टा","dc.f.rain.top":"{s} मा {mm} मिमि","dc.f.rain.dry":"{n} केन्द्रमा वर्षा छैन","dc.f.rain.none":"{d}मा वर्षा मापन केन्द्र छैन",
   "dc.f.alerts":"आधिकारिक सूचना","dc.f.alerts.some":"पछिल्लो {h} घण्टा: नदी {r}, वर्षा {rn}, सडक {rd}","dc.f.alerts.none":"पछिल्लो {h} घण्टामा छैन","dc.f.road":"सडक",
-  "dc.src.riv":"नदी र वर्षा: जल तथा मौसम विज्ञान विभाग, बिपद पोर्टलमार्फत, {ago}","dc.src.warn":"सूचना: बिपद पोर्टल (प्राधिकरण), {ago}",
+  "dc.src.riv":"नदी र वर्षा: जल तथा मौसम विज्ञान विभाग, विपद् पोर्टलमार्फत, {ago}","dc.src.warn":"सूचना: विपद् पोर्टल (प्राधिकरण), {ago}",
   "dc.do.d1":"अहिले नै नदी र खोलाबाट टाढा, उकालोतिर अग्लो ठाउँमा जानुहोस्।",
   "dc.do.d2":"बाढीको पानीबाट टाढा रहनुहोस्। त्यसमा नखेल्नुहोस्, ननुहाउनुहोस्, नपौडिनुहोस्।",
   "dc.do.d3":"पानीले घेरिएमा १२३४ वा १०० मा फोन गरी आफू ठ्याक्कै कहाँ हुनुहुन्छ भन्नुहोस्।",
@@ -3627,7 +3634,7 @@ Object.assign(I18N.ne,{
   "dw.full":"यो उपकरणले पहिल्यै बढीमा हुने ५ ठाउँ पछ्याइरहेको छ। पहिले चेतावनी पृष्ठमा एउटा हटाउनुहोस्।",
   "dw.notready":"साइटमा सूचना अहिलेसम्म सुरु गरिएको छैन। टेलिग्राम भने चल्न सक्छ: तलको लिङ्क प्रयोग गर्नुहोस्।",
   "sc.btn":"तस्बिरका रूपमा सेयर गर्नुहोस्","sc.h":"यो तस्बिर सेयर गर्नुहोस्","sc.p":"यसमा मापनको समय र प्रत्यक्ष पृष्ठको ठेगाना छ, त्यसैले पाउनेले पछिल्लो जानकारी जाँच्न सक्छन्।",
-  "sc.dl":"तस्बिर सेभ गर्नुहोस्","sc.do":"अहिले के गर्ने","sc.asof":"नेपाल समय {t} सम्मको","sc.src":"स्रोत: जल तथा मौसम विज्ञान विभाग र बिपद पोर्टल",
+  "sc.dl":"तस्बिर सेभ गर्नुहोस्","sc.do":"अहिले के गर्ने","sc.asof":"नेपाल समय {t} सम्मको","sc.src":"स्रोत: जल तथा मौसम विज्ञान विभाग र विपद् पोर्टल",
   "sc.text":"{d}: {lv}। प्रत्यक्ष नदी र चेतावनी:","sc.alt":"{d}को सेयर कार्ड: {lv}, {t} सम्मको",
   "rl.h":"अरूलाई पनि भन्नुहोस्","rl.p":"{d}का धेरै मानिसले यो पेज देख्दैनन्। परिवार र छिमेकी, वडाध्यक्ष वा स्थानीय एफएम रेडियोलाई पठाउनुहोस्। एसएमएस इन्टरनेटबिना जुनसुकै फोनमा पुग्छ।",
   "rl.sms.h":"एसएमएस","rl.count.1":"{c} अक्षर, १ एसएमएस।","rl.count.n":"{c} अक्षर, {p} एसएमएस।",
@@ -4066,7 +4073,7 @@ async function fetchWeather(){
   }catch(_){ WEATHER_TRIED=true; renderWeather(); }
 }
 function _wxDayName(iso){
-  try{ return new Date(iso+"T00:00:00").toLocaleDateString(LANG==="ne"?"ne-NP":"en-GB",{weekday:"short"}); }
+  try{ return _dateText(new Date(iso+"T00:00:00"),{weekday:"short"}); }
   catch(_){ return iso; }
 }
 function _wxRainClass(mm){ return mm>=100?"is-extreme":mm>=50?"is-heavy":mm>=10?"is-moderate":mm>0?"is-light":"is-dry"; }
@@ -4089,6 +4096,7 @@ function renderWeather(){
       <p class="wx-warn__hwy">${esc(TL(W.highway))}</p>
       <p class="rwarn__src">${kindTag("official")} · ${esc(t("fpop.source"))} · ${esc(W.source)}${W.url?` · <a href="${esc(safeUrl(W.url))}" target="_blank" rel="noopener">${esc(t("fpop.report"))}</a>`:""}</p>
     </div>` : "";
+  const noWarn = warnBlock ? "" : `<p class="wx-nowarn">${esc(t("wx.nowarn"))} <a href="https://dhm.gov.np" target="_blank" rel="noopener">dhm.gov.np ↗</a></p>`;
 
   let cards;
   if(WEATHER_DATA){
@@ -4103,7 +4111,7 @@ function renderWeather(){
         const hi=Math.round(day.temperature_2m_max[di]), lo=Math.round(day.temperature_2m_min[di]);
         const say=`${_wxDayName(iso)}, ${LANG==="ne"?wi.ne:wi.en}, ${t("wx.hi")} ${hi}°, ${t("wx.lo")} ${lo}°, ${t("wx.rain")} ${mm}mm, ${t("wx.pop")} ${pop}%`;
         return `<div class="wx-day ${_wxRainClass(mm)}" role="group" aria-label="${esc(toNepDigits(say))}" title="${esc(LANG==="ne"?wi.ne:wi.en)}">
-          <div class="wx-day__d">${esc(toNepDigits(_wxDayName(iso)))}</div>
+          <div class="wx-day__d">${esc(di===0 && iso===new Date(Date.now()+345*60000).toISOString().slice(0,10) ? t("wx.today") : toNepDigits(_wxDayName(iso)))}</div>
           <div class="wx-day__ic wx-ic--${wi.k}" aria-hidden="true">${wxIcon(wi.k)}</div>
           <div class="wx-day__t mono"><b>${esc(toNepDigits(String(hi)))}°</b> ${esc(toNepDigits(String(lo)))}°</div>
           <div class="wx-day__bar" style="--w:${mm>0?Math.max(6,Math.min(100,mm)):0}%" aria-hidden="true"></div>
@@ -4127,7 +4135,7 @@ function renderWeather(){
             <span class="mono">${esc(t("wx.now.rain"))} ${esc(toNepDigits(String(cur.precipitation||0)))}mm · ${esc(t("wx.now.hum"))} ${esc(toNepDigits(String(Math.round(cur.relative_humidity_2m))))}%</span>
           </span>
         </div>
-        ${_fold("wx-"+i,t("fold.days"),`<div class="wx-card__days">${days}</div>`,i===0||matchMedia("(min-width: 901px)").matches)}
+        ${_fold("wx-"+i,t("fold.days"),`<p class="wx-card__key">${esc(t("wx.hi"))} / ${esc(t("wx.lo"))} · ${esc(t("wx.rain"))} · ${esc(t("wx.pop"))}</p><div class="wx-card__days">${days}</div>`,i===0||matchMedia("(min-width: 901px)").matches)}
       </article>`;
     }).join("");
   } else if(WEATHER_TRIED){
@@ -4137,10 +4145,9 @@ function renderWeather(){
   }
 
   root.innerHTML=`
-    ${warnBlock}
+    ${warnBlock}${noWarn}
     <div class="sec-head" style="margin-top:26px"><div><h2>${esc(t("wx.forecast.h"))}</h2></div></div>
     <p class="wx-attrib">${esc(t("wx.attrib"))}</p>
-    <p class="wx-card__key">${esc(t("wx.hi"))} / ${esc(t("wx.lo"))} · ${esc(t("wx.rain"))} · ${esc(t("wx.pop"))}</p>
     <div class="wx-grid">${cards}</div>`;
 }
 
@@ -4256,7 +4263,7 @@ Object.assign(I18N.en,{
   "hx.safe":"I'm safe","hx.safe.s":"Tell your family you are safe, or look for someone",
   "hx.news.s":"Latest reports from Nepali news sites","hx.getal":"Get warnings","hx.getal.s":"Sign up for warnings for your district or river",
   "hx.ndinfo":"Nepal disaster information","hx.lite":"Text-only page","hx.lite.s":"Loads on a weak signal",
-  "foot.pages":"Every page","keep.more":"More pages",
+  "foot.pages":"Every page","foot.quick":"Quick links","mr.search":"Looking for someone? Search both lists →","relief.gov":"Government of Nepal","relief.qr.save":"On this phone? Save the picture, then open it in your banking app.","keep.more":"More pages",
   "foot.contact":"Questions, corrections or a security problem:",
   "keep.h":"Keep going","hx.home.s":"Warnings now, your district and today's weather",
   "hx.ndinfo.s":"Helplines, warnings and relief in one place","nav.highway.s":"Which highways are closed or blocked now"
@@ -4270,7 +4277,7 @@ Object.assign(I18N.ne,{
   "hx.safe":"म सुरक्षित छु","hx.safe.s":"परिवारलाई आफू सुरक्षित भएको खबर दिनुहोस्, वा कसैलाई खोज्नुहोस्",
   "hx.news.s":"नेपाली समाचार साइटका पछिल्ला खबर","hx.getal":"चेतावनी पाउनुहोस्","hx.getal.s":"आफ्नो जिल्ला वा नदीको चेतावनीका लागि दर्ता गर्नुहोस्",
   "hx.ndinfo":"नेपाल विपद् जानकारी","hx.lite":"सादा पाठ पृष्ठ","hx.lite.s":"कमजोर नेटमा पनि खुल्छ",
-  "foot.pages":"सबै पृष्ठ","keep.more":"थप पृष्ठ",
+  "foot.pages":"सबै पृष्ठ","foot.quick":"छिटो लिङ्क","mr.search":"कसैलाई खोज्दै हुनुहुन्छ? दुवै सूचीमा खोज्नुहोस् →","relief.gov":"नेपाल सरकार","keep.more":"थप पृष्ठ",
   "foot.contact":"प्रश्न, सच्याउनुपर्ने कुरा वा सुरक्षा समस्या:",
   "keep.h":"यी पनि हेर्नुहोस्","hx.home.s":"अहिलेका चेतावनी, तपाईंको जिल्ला र आजको मौसम",
   "hx.ndinfo.s":"हेल्पलाइन, चेतावनी र राहत एकै ठाउँमा","nav.highway.s":"अहिले कुन-कुन राजमार्ग बन्द वा अवरुद्ध छन्"
@@ -4281,7 +4288,7 @@ Object.assign(I18N.en,{
   "hx.ppl":"Find someone","hx.ppl.s":"Search the missing and rescued lists at once",
   "ppl.eye":"Family and friends","ppl.h":"Find family, or say you are safe",
   "ppl.p":"Search the missing and rescued lists in one go, leave a message for your family, and see who to call when someone is missing.",
-  "ppl.find.h":"Find someone","ppl.find.l":"Name, district or phone · searches every list",
+  "ppl.find.h":"Find someone","ppl.find.l":"Name or place · searches both lists",
   "ppl.find.ph":"For example: Ram Tamang, or Rasuwa","ppl.find.go":"Search",
   "ppl.find.note":"Searches the NDRRMA missing list and rescued list together. Most names there are written in Nepali, so try the name in Nepali too. Phone numbers are never shown, and children under 18 are only counted, never listed.",
   "ppl.loading.m":"Searching the missing list…","ppl.loading.r":"Searching the rescued list…","ppl.short":"Type at least two letters.",
@@ -4290,7 +4297,7 @@ Object.assign(I18N.en,{
   "ppl.none":"Check the spelling, try the name in Nepali, or search by place.",
   "ppl.kids":"{n} children under 18 on this list match. For a child, call 100 or 1234.",
   "ppl.kid1":"1 child under 18 on this list matches. For a child, call 100 or 1234.",
-  "ppl.latest.r":"See the latest full list",
+  "ppl.latest.r":"See the latest full list","ppl.saved.r":"This search uses the rescued list saved on {d}.",
   "ppl.more":"Load more","ppl.retry":"Retry",
   "ppl.fail.m":"The missing list did not load. The signal may be weak.","ppl.fail.r":"The rescued list did not load. The signal may be weak.",
   "ppl.phone.h":"This looks like a phone number",
@@ -4320,7 +4327,7 @@ Object.assign(I18N.ne,{
   "ppl.none":"हिज्जे जाँच्नुहोस्, नाम नेपालीमा लेखेर हेर्नुहोस्, वा ठाउँको नामले खोज्नुहोस्।",
   "ppl.kids":"यस सूचीमा १८ वर्षमुनिका {n} जना बालबालिका मिले। बालबालिकाका लागि १०० वा १२३४ मा फोन गर्नुहोस्।",
   "ppl.kid1":"यस सूचीमा १८ वर्षमुनिको १ जना बालबालिका मिल्यो। बालबालिकाका लागि १०० वा १२३४ मा फोन गर्नुहोस्।",
-  "ppl.latest.r":"पछिल्लो पूरा सूची हेर्नुहोस्",
+  "ppl.latest.r":"पछिल्लो पूरा सूची हेर्नुहोस्","ppl.saved.r":"यो खोजीले {d} मा सुरक्षित गरिएको उद्धार सूची प्रयोग गर्छ।",
   "ppl.more":"थप देखाउनुहोस्","ppl.retry":"फेरि प्रयास गर्नुहोस्",
   "ppl.fail.m":"बेपत्ता सूची खुलेन। नेटवर्क कमजोर हुन सक्छ।","ppl.fail.r":"उद्धार सूची खुलेन। नेटवर्क कमजोर हुन सक्छ।",
   "ppl.phone.h":"यो फोन नम्बर जस्तो देखिन्छ",
@@ -4502,7 +4509,7 @@ function trackVisit(){
 }
 /* -------------------- WEATHER + RAINFALL-WARNING i18n -------------------- */
 Object.assign(I18N.en,{
-  "map.alerts":"alerts","map.alert":"alert","map.none":"No district warnings in the current window.","map.list":"Districts warned",
+  "map.alerts":"alerts","map.alert":"alert","map.none":"No district warnings in the last 72 hours.","map.list":"Districts warned",
   "map.size":"Disc size = number of alerts · dots = reporting stations",
   "wind.eye":"Live · ECMWF model via Windy.com","wind.h":"Live wind map","wind.open":"Open on Windy ↗",
   "wind.p":"Animated surface wind and pressure over Nepal and the Bay of Bengal, from the ECMWF weather model. It is a forecast model, not a warning.",
@@ -4523,7 +4530,8 @@ Object.assign(I18N.en,{
   "wx.now.rain":"rain","wx.now.hum":"humidity","wx.hi":"Hi","wx.lo":"Lo","wx.rain":"Rain","wx.pop":"Chance",
   "wx.loading":"Loading the live forecast…","wx.fail":"The live forecast could not be reached right now. Follow the DHM warning above and check dhm.gov.np.",
   "wx.forecast.eye":"5-day forecast · live","wx.forecast.h":"Forecast for flood-hit & at-risk districts",
-  "wx.attrib":"Live data from Open-Meteo, refreshed every 15 minutes. Rainfall totals are per day; \"Chance\" is the peak probability of precipitation. Treat as guidance and defer to DHM (dhm.gov.np) for official warnings.",
+  "wx.today":"Today","wx.nowarn":"No DHM heavy-rain warning is posted on this site. Check",
+  "wx.attrib":"Forecast from Open-Meteo, updated every 15 minutes. Rain is the total for each day. Chance is how likely rain is. For official warnings, follow DHM (dhm.gov.np).",
   "page.weather.h":"Weather & rainfall warning","page.weather.p":"A 5-day rain forecast for eight towns across Nepal, and DHM's heavy-rain warning whenever one is out.",
   });
 Object.assign(I18N.ne,{
@@ -4534,7 +4542,7 @@ Object.assign(I18N.ne,{
   "page.alerts.h":"प्रत्यक्ष अलर्ट नक्सा","page.alerts.p":"नदी, वर्षा वा सडकको प्रत्यक्ष सूचना भएका जिल्ला, हरेक मिनेट अद्यावधिक। तलका स्विचले थप तह देखाउनुहोस् वा लुकाउनुहोस्।",
   "sit.h":"हालको अवस्था","sit.crit":"गम्भीर","sit.warn":"चेतावनी","sit.adv":"सूचना",
   "sit.crit.s":"खतराको तहभन्दा माथि नदी भएका जिल्ला","sit.warn.s":"चेतावनी तहभन्दा माथि नदी भएका जिल्ला","sit.adv.s":"वर्षा वा सडक सूचना भएका जिल्ला",
-  "sit.src":"जिल्ला सूचना · बिपद पोर्टल (NDRRMA) · पछिल्लो {h} घण्टा","sit.off":"प्रत्यक्ष जिल्ला फिड उपलब्ध छैन — संख्या देखाउन सकिएन, अलर्ट नक्सा हेर्नुहोस्","sit.load":"प्रत्यक्ष जिल्ला सूचना लोड हुँदै…",
+  "sit.src":"जिल्ला सूचना · विपद् पोर्टल (NDRRMA) · पछिल्लो {h} घण्टा","sit.off":"प्रत्यक्ष जिल्ला फिड उपलब्ध छैन — संख्या देखाउन सकिएन, अलर्ट नक्सा हेर्नुहोस्","sit.load":"प्रत्यक्ष जिल्ला सूचना लोड हुँदै…",
   "sev.crit":"गम्भीर","sev.warn":"चेतावनी","sev.adv":"सूचना","sev.safe":"समाधान",
   "la.h":"पछिल्ला सूचना","la.eye":"चेतावनी · प्रत्यक्ष","la.more":"सबै सूचना →","la.details":"विवरण हेर्नुहोस् →",
   "la.rain":"भारी वर्षा","la.river":"नदीको सतह","la.road":"सडक","la.national":"देशव्यापी · DHM",
@@ -4545,9 +4553,10 @@ Object.assign(I18N.ne,{
   "nav.weather":"मौसम",
   "rw.precautions":"सावधानी",
   "rw.forecast":"मौसम पूर्वानुमान →","rw.highway":"राजमार्ग सावधानी","rw.riskflag":"उच्च जोखिम","rw.details":"पूर्ण विवरण र सुरक्षा →","rw.recent":"हालैको घटना · सक्रिय चेतावनी होइन",
-  "wx.now.rain":"वर्षा","wx.now.hum":"आर्द्रता","wx.hi":"अधि","wx.lo":"न्यून","wx.rain":"वर्षा","wx.pop":"सम्भावना",
+  "wx.now.rain":"वर्षा","wx.now.hum":"आर्द्रता","wx.hi":"अधिकतम","wx.lo":"न्यूनतम","wx.rain":"वर्षा","wx.pop":"सम्भावना",
   "wx.loading":"प्रत्यक्ष पूर्वानुमान लोड हुँदै…","wx.fail":"अहिले प्रत्यक्ष पूर्वानुमान प्राप्त हुन सकेन। माथिको DHM चेतावनी पालना गर्नुहोस् र dhm.gov.np हेर्नुहोस्।",
   "wx.forecast.eye":"५ दिने पूर्वानुमान · प्रत्यक्ष","wx.forecast.h":"बाढी प्रभावित र जोखिमयुक्त जिल्लाको पूर्वानुमान",
+  "wx.today":"आज","wx.nowarn":"यो साइटमा जल तथा मौसम विज्ञान विभागको भारी वर्षाको चेतावनी राखिएको छैन। जाँच्नुहोस्:",
   "wx.attrib":"Open-Meteo बाट प्रत्यक्ष तथ्यांक, हरेक १५ मिनेटमा अद्यावधिक। वर्षा प्रतिदिनको हो; \"सम्भावना\" वर्षाको उच्चतम प्रतिशत हो। यसलाई मार्गदर्शन मान्नुहोस् र आधिकारिक चेतावनीका लागि DHM (dhm.gov.np) हेर्नुहोस्।",
   "page.weather.h":"मौसम तथा वर्षा चेतावनी","page.weather.p":"नेपालभरका आठ सहरको ५ दिने वर्षा पूर्वानुमान, र DHM ले भारी वर्षा चेतावनी जारी गरेको बेला त्यो चेतावनी।",
   });
@@ -4569,13 +4578,13 @@ Object.assign(I18N.en,{
   "fpop.dismiss":"Dismiss","fpop.view":"See all warnings","fpop.live":"Live",
   "warn.eye":"Today's Flood Warning","warn.reopen":"Today's district warnings","warn.sevlabel":"Riverside alert today",
   "warn.live.badge":"Live · official feed","warn.live.h":"Today's flood, rainfall & road alerts",
-  "warn.live.sub":"{d} districts carrying {a} active alerts in the last {h} hours, from NDRRMA's BIPAD portal — DHM river and rainfall stations plus Department of Roads closures.",
+  "warn.live.none":"No district alerts in the last {h} hours.","warn.live.sub":"{d} districts carrying {a} active alerts in the last {h} hours, from NDRRMA's BIPAD portal — DHM river and rainfall stations plus Department of Roads closures.",
   "warn.loading":"Loading today's official alerts…",
   "warn.stale.badge":"Cached bulletin","warn.stale.note":"The live NDRRMA feed could not be reached, so this is the last bulletin stored with the site. Treat it as background, not as today's warning, and check the official portal before acting.",
   "warn.s.districts":"districts","warn.s.rivers":"river stations","warn.s.roads":"roads closed","warn.s.crit":"above danger level",
   "warn.h.districts":"Districts with active alerts","warn.h.rivers":"River stations","warn.h.rivers.x":"level against the station's own warning and danger marks","warn.h.roads":"Roads closed","warn.h.rain":"Heavy rainfall",
   "warn.k.river":"flood","warn.k.rain":"rain","warn.k.road":"road",
-  "warn.st.danger":"Above danger","warn.st.warn":"Above warning","warn.lvl.warn":"warn","warn.lvl.dngr":"danger",
+  "warn.st.danger":"Above danger","warn.st.warn":"Above warning","warn.lvl.warn":"warning","warn.lvl.dngr":"danger",
   "warn.trend.rising":"rising","warn.trend.falling":"falling","warn.trend.steady":"steady",
   "warn.ago.now":"updated just now","warn.ago.min":"updated {n} min ago","warn.ago.hr":"updated {n} h ago","warn.ago.day":"updated {n} days ago",
   "warn.do.h":"What to do:","warn.do.none":"No district has an official warning right now. If one is issued, it is listed here with what to do. Save 1234, the disaster hotline.","warn.do.p":"If you are on a riverbank or below a steep slope in one of these districts, move to higher ground now. Do not cross a flooded road or an active landslide. Confirm any journey with the local traffic office on 103.",
@@ -4583,7 +4592,7 @@ Object.assign(I18N.en,{
   "warn.strip":"{r} is above its danger level — {d}. Move off the banks.",
   
   "gallery.none":"Photos could not be loaded right now. See the official article.",
-  "page.news.h":"Live bulletins","page.news.p":"Detailed reporting on the current disaster, compiled from published and official sources. Verify independently.",
+  "page.news.h":"Live bulletins","page.news.p":"News from Nepali news sites about floods, roads and other disasters. We have not checked these stories.",
   "news.source":"Read at original source ↗","news.overview":"Situation overview","news.overview.src":"Live from Wikipedia · 2026 China–Nepal floods",
   "hist.readmore":"Read full article on Wikipedia ↗","hist.loading":"Loading details from Wikipedia…",
   "hist.tl":"Timeline of major disasters","hist.choose":"Choose a disaster","hist.year":"Year","hist.kind":"Type","hist.err":"Full details are unavailable right now — open the Wikipedia article below.",
@@ -4624,16 +4633,16 @@ Object.assign(I18N.en,{
   
   
   "page.hw.eye":"Roads & mobility","page.hw.h":"Highway updates","page.hw.p":"Check your road against today's official warnings. Before you travel, ask locally or call the traffic police on 103.",
-  "hw.old.sum":"Older notices: last updated {date}, {n} days ago. Tap to open.",
+  "hw.old.sum":"Older notices: last updated {date}, {n} days ago.",
   "hw.updated":"Updated","hw.refresh":"Refresh",
   "hw.stale.tag":"Out of date","hw.stale.h":"This table has not been updated recently",
   "hw.stale.p":"It was last updated on {date}, {n} days ago, and may not match the roads today. Before you travel, check with the traffic police or the live notices below.",
   "hw.stale.call":"Call traffic police · 103",
   "hw.st.closed":"Closed","hw.st.oneway":"One-way","hw.st.caution":"Caution","hw.st.open":"Open",
   "hw.eta":"Est. reopening","hw.detour":"Detour",
-  "hw.hero":"Road command","hw.hero.closed":"highways closed","hw.hero.line":"{o} one-way · {c} on caution · {open} open · {t} routes monitored",
+  "hw.hero":"Road status","hw.hero.closed":"highways closed","hw.hero.line":"{o} one-way · {c} on caution · {open} open · {t} routes monitored",
   "hw.call":"Call",
-  "hw.summary":"National overview","hw.live":"Live road bulletins","hw.livesrc":"Auto-updating · Google News (road/traffic filter)","hw.nolive":"No new road bulletins on the wire right now.",
+  "hw.summary":"National overview","hw.live":"Live road bulletins","hw.livesrc":"Auto-updating · Google News (road/traffic filter)","hw.nolive":"No new road news right now.",
   "hw.rc.h":"Check my route",
   "hw.rc.p":"Pick where you start and where you are going. You see the road sections on the way, worst first, with where each notice came from and when it was checked, then the official warnings out now.",
   "hw.rc.from":"From",
@@ -4665,7 +4674,7 @@ Object.assign(I18N.en,{
   "hw.checked":"checked {time}",
   "hw.src":"Source: {src}",
   "hw.older":"Older notices: not confirmed in 7 days",
-  "hw.list.h":"Every road section, worst first",
+  "hw.list.h":"Road sections",
   "hw.nofresh":"No road section has been confirmed in the last 7 days. Older notices are below with their dates. Before you travel, call the traffic police on 103.",
   "hw.bt.h":"Before you travel",
   "hw.bt.1":"Travel in daylight if you can. Avoid hill roads at night, above all in heavy rain.",
@@ -4713,14 +4722,14 @@ Object.assign(I18N.ne,{
   
   
   "page.hw.eye":"सडक तथा आवागमन","page.hw.h":"राजमार्ग अपडेट","page.hw.p":"आजका आधिकारिक चेतावनीसँग आफ्नो सडक जाँच गर्नुहोस्। यात्रा गर्नुअघि स्थानीय रूपमा बुझ्नुहोस् वा ट्राफिक प्रहरीलाई १०३ मा फोन गर्नुहोस्।",
-  "hw.old.sum":"पुराना सूचना: अन्तिम अद्यावधिक {date}, {n} दिन अघि। खोल्न थिच्नुहोस्।",
+  "hw.old.sum":"पुराना सूचना: अन्तिम अद्यावधिक {date}, {n} दिन अघि।",
   "hw.updated":"अद्यावधिक","hw.refresh":"ताजा गर्नुहोस्",
   "hw.stale.tag":"पुरानो","hw.stale.h":"यो तालिका हालसालै अद्यावधिक गरिएको छैन",
   "hw.stale.p":"यो अन्तिम पटक {date} मा, {n} दिन अघि अद्यावधिक गरिएको थियो, र आजको सडक अवस्थासँग नमिल्न सक्छ। यात्रा गर्नुअघि ट्राफिक प्रहरी वा तलका प्रत्यक्ष सूचना हेर्नुहोस्।",
   "hw.stale.call":"ट्राफिक प्रहरीलाई फोन · १०३",
   "hw.st.closed":"बन्द","hw.st.oneway":"एकतर्फी","hw.st.caution":"सावधानी","hw.st.open":"खुला",
   "hw.eta":"खुल्ने अनुमान","hw.detour":"वैकल्पिक मार्ग",
-  "hw.hero":"सडक कमाण्ड","hw.hero.closed":"राजमार्ग बन्द","hw.hero.line":"{o} एकतर्फी · {c} सावधानी · {open} खुला · {t} मार्ग निगरानीमा",
+  "hw.hero":"सडक अवस्था","hw.hero.closed":"राजमार्ग बन्द","hw.hero.line":"{o} एकतर्फी · {c} सावधानी · {open} खुला · {t} मार्ग निगरानीमा",
   "hw.call":"फोन",
   "hw.summary":"राष्ट्रिय अवलोकन","hw.live":"प्रत्यक्ष सडक बुलेटिन","hw.livesrc":"स्वतः अद्यावधिक · गुगल न्युज (सडक/ट्राफिक फिल्टर)","hw.nolive":"अहिले नयाँ सडक बुलेटिन छैन।",
   "hw.rc.h":"मेरो बाटो जाँच्नुहोस्",
@@ -4754,7 +4763,7 @@ Object.assign(I18N.ne,{
   "hw.checked":"{time} मा जाँचिएको",
   "hw.src":"स्रोत: {src}",
   "hw.older":"पुराना सूचना: ७ दिनभित्र पुष्टि नभएका",
-  "hw.list.h":"सबै सडक खण्ड, सबैभन्दा खराब पहिले",
+  "hw.list.h":"सडक खण्ड",
   "hw.nofresh":"पछिल्ला ७ दिनमा कुनै सडक खण्डको अवस्था पुष्टि भएको छैन। पुराना सूचना मितिसहित तल छन्। यात्रा गर्नुअघि ट्राफिक प्रहरीको १०३ मा फोन गर्नुहोस्।",
   "hw.bt.h":"यात्रा गर्नुअघि",
   "hw.bt.1":"सकेसम्म दिउँसो यात्रा गर्नुहोस्। राति, खास गरी भारी वर्षामा, पहाडी सडकमा नजानुहोस्।",
@@ -4777,7 +4786,7 @@ Object.assign(I18N.ne,{
   "fpop.dismiss":"हटाउनुहोस्","fpop.view":"सबै चेतावनी हेर्नुहोस्","fpop.live":"प्रत्यक्ष",
   "warn.eye":"आजको बाढी चेतावनी","warn.reopen":"आजका जिल्ला चेतावनी","warn.sevlabel":"आज नदी किनार सतर्कता",
   "warn.live.badge":"प्रत्यक्ष · आधिकारिक स्रोत","warn.live.h":"आजका बाढी, वर्षा र सडक चेतावनी",
-  "warn.live.sub":"विगत {h} घण्टामा {d} जिल्लामा {a} सक्रिय चेतावनी — NDRRMA को बिपद् पोर्टलबाट: DHM का नदी तथा वर्षा मापन केन्द्र र सडक विभागका अवरोध सूचना।",
+  "warn.live.none":"विगत {h} घण्टामा कुनै जिल्ला चेतावनी छैन।","warn.live.sub":"विगत {h} घण्टामा {d} जिल्लामा {a} सक्रिय चेतावनी — NDRRMA को बिपद् पोर्टलबाट: DHM का नदी तथा वर्षा मापन केन्द्र र सडक विभागका अवरोध सूचना।",
   "warn.loading":"आजका आधिकारिक चेतावनी लोड हुँदै…",
   "warn.stale.badge":"पुरानो बुलेटिन","warn.stale.note":"NDRRMA को प्रत्यक्ष स्रोतमा पुग्न सकिएन, त्यसैले यो साइटमा सुरक्षित रहेको अन्तिम बुलेटिन हो। यसलाई आजको चेतावनी होइन, पृष्ठभूमि जानकारी मात्र मान्नुहोस् र निर्णय गर्नुअघि आधिकारिक पोर्टल हेर्नुहोस्।",
   "warn.s.districts":"जिल्ला","warn.s.rivers":"नदी केन्द्र","warn.s.roads":"सडक बन्द","warn.s.crit":"खतरा तह माथि",
@@ -4791,9 +4800,9 @@ Object.assign(I18N.ne,{
   "warn.strip":"{r} खतरा तहभन्दा माथि — {d}। नदी किनारबाट टाढा जानुहोस्।",
   
   "gallery.none":"अहिले तस्बिर लोड हुन सकेन। आधिकारिक लेख हेर्नुहोस्।",
-  "page.news.h":"प्रत्यक्ष बुलेटिन","page.news.p":"हालको विपद्बारे प्रकाशित र आधिकारिक स्रोतबाट संकलित विस्तृत समाचार। स्वतन्त्र रुजु गर्नुहोस्।",
+  "page.news.h":"प्रत्यक्ष बुलेटिन","page.news.p":"नेपाली समाचार साइटका बाढी, सडक र अन्य विपद्सम्बन्धी समाचार। हामीले यी जाँचेका छैनौं।",
   "news.source":"मूल स्रोतमा पढ्नुहोस् ↗","news.overview":"अवस्था सारांश","news.overview.src":"विकिपिडियाबाट प्रत्यक्ष · २०२६ चीन–नेपाल बाढी",
-  "hist.readmore":"विकिपिडियामा पूरा लेख पढ्नुहोस् ↗","hist.loading":"विकिपिडियाबाट विवरण लोड हुँदै…",
+  "hist.readmore":"विकिपिडियामा पूरा लेख पढ्नुहोस् ↗","hist.enonly":"तलको विवरण विकिपिडियाबाट लिइएको हो र अंग्रेजीमा मात्र उपलब्ध छ।","hist.loading":"विकिपिडियाबाट विवरण लोड हुँदै…",
   "hist.tl":"प्रमुख विपद्हरूको समयरेखा","hist.choose":"विपद् छान्नुहोस्","hist.year":"साल","hist.kind":"प्रकार","hist.err":"अहिले पूरा विवरण उपलब्ध छैन — तल विकिपिडिया लेख खोल्नुहोस्।",
   "relief.scan":"स्क्यान गरी दान गर्नुहोस्",});
 
@@ -4959,7 +4968,7 @@ async function fetchLiveAlerts(){
     const j=await r.json();
     if(j && Array.isArray(j.alerts)){
       LIVE_ALERTS=j.alerts.map(a=>{
-        let when="live"; try{ if(a.ts) when=new Date(a.ts).toLocaleDateString(LANG==="ne"?"ne-NP":"en-GB",{day:"numeric",month:"short"}); }catch(_){}
+        let when="live"; try{ if(a.ts) when=_dateText(new Date(a.ts),{day:"numeric",month:"short"}); }catch(_){}
         const lvl=a.alertlevel||"GDACS";
         return { id:a.id||("gdacs-"+(a.from||"")), sev:a.level||"watch", url:a.url,
           alertlevel:lvl, title:a.title||"", ts:a.ts||0,
@@ -5367,7 +5376,7 @@ function openWarningsPopup(){
         <div class="fpop__top">
           <span class="fpop__chip">${esc(stale?t("warn.stale.badge"):t("warn.live.badge"))}</span>
           ${stale?"":`<span class="fpop__pulse"><span class="fpop__dot"></span>${esc(t("fpop.live"))}</span>`}
-          <span class="wdate mono">${esc(withBs(Date.now(),nptNow().toLocaleDateString(LANG==="ne"?"ne-NP":"en-GB",{day:"numeric",month:"short",year:"numeric"})))}</span>
+          <span class="wdate mono">${esc(withBs(Date.now(),_dateText(nptNow(),{day:"numeric",month:"short",year:"numeric"})))}</span>
         </div>
         <div class="fpop__eye">${esc(t("warn.eye"))}</div>
         <h3 class="fpop__h" id="fpopH">${esc(title)}</h3>
@@ -5717,6 +5726,7 @@ async function loadHistBody(h){
       </div>`).join("");
     body.innerHTML=`
       ${thumb}
+      ${LANG==="ne"?`<p class="histview__load">${esc(t("hist.enonly"))}</p>`:""}
       <p class="histview__lead">${esc(lead)}</p>
       ${sectionHtml}
       <a class="btn btn--primary btn--sm histview__more" href="${esc(safeUrl(link))}" target="_blank" rel="noopener">${esc(t("hist.readmore"))}</a>`;
@@ -5792,7 +5802,7 @@ Object.assign(I18N.en,{
   "stat.tap":I18N.en["stat.tap"]||"Tap for breakdown →",
   "news.back2":"← Back","news.prev":"‹ Prev","news.next":"Next ›",
   "sync.updated":"Synced","sync.auto":"live · every 10 min","nav.stats":"Details",
-  "about.eyebrow":"About","about.h":"The people behind it","about.p":"NepalDisaster.com is an independent service built by volunteers. It relays official information only. It is not run by the government.",
+  "about.eyebrow":"About","about.h":"The people behind it","about.p":"NepalDisaster.com is an independent service built by volunteers. Warnings and flood figures come from official sources; news and history are labelled with their own source. It is not run by the government.",
   "about.team":"Team","about.how":"How we work",
   "about.how1.h":"Official data only","about.how1.p":"Every figure comes from a government agency or a recognised international service, and names its source.",
   "about.how2.h":"Every figure shows its age","about.how2.p":"If a source goes quiet, the page says when we last heard from it. It never shows \"all clear\" instead.",
@@ -5859,7 +5869,7 @@ Object.assign(I18N.ne,{
   "relief.help.roads.s":"सामग्री लिएर जानुअघि बन्द सडक र आज राति यात्रा हेर्नुहोस्",
   "relief.help.goods":"सामान पठाउँदै हुनुहुन्छ? पठाएको सामान काम लागोस् भनेर पहिले वडा कार्यालय वा जिल्ला प्रशासन कार्यालयमा के चाहिन्छ सोध्नुहोस्।",
   "relief.help.scam":"सामाजिक सञ्जालका अपिल नक्कली हुन सक्छन्। पैसा पठाउनुअघि खाता त्यही संस्थाको हो कि होइन जाँच्नुहोस्।",
-  "relief.portal.btn":"आधिकारिक PMDRF पोर्टल खोल्नुहोस् ↗","relief.banks.h":"बैंक खाता विवरण","relief.tab.banks":"बैंक विवरण"
+  "relief.portal.btn":"आधिकारिक PMDRF पोर्टल खोल्नुहोस् ↗","relief.banks.h":"बैंक खाता विवरण","relief.qr.save":"यही फोनबाट? तस्बिर सेभ गरेर बैंक एपमा खोल्नुहोस्।","relief.tab.banks":"बैंक विवरण","relief.qr.save":"यही फोनबाट? तस्बिर सेभ गरेर बैंक एपमा खोल्नुहोस्।"
 });
 
 /* Detailed, category-wise figures — real & sourced; honest placeholders where
@@ -5874,7 +5884,7 @@ const STATS_DETAIL=[
   note:{en:"NDRRMA counted {n} deaths on the Nepal side in its 20 September update. The breakdown here is from 5 September, when the count was 1,344: 758 adults, 85 children, and 501 recovered only as body parts. Nepal Police counted 1,342 at 08:00 on 5 September; the two authorities publish a few hours apart and the site labels each row with which one it came from rather than merging them. 1,030 bodies have been temporarily buried after the required procedure and only 96 have been identified and handed back to families. 2,272 DNA samples have been collected — 1,260 from bodies and 1,012 from relatives — and details of 1,270 unidentified bodies have been posted online for families to check. Chitwan, roughly 160 km downstream, has recovered the most.",ne:"NDRRMA को २० सेप्टेम्बरको अद्यावधिकअनुसार नेपालतर्फ {n} मृत्यु पुष्टि। यहाँको विवरण ५ सेप्टेम्बरको हो, जतिबेला संख्या १,३४४ थियो: ७५८ वयस्क, ८५ बालबालिका र ५०१ शरीरका अंश मात्र प्राप्त। नेपाल प्रहरीले ५ सेप्टेम्बर बिहान ८ बजे १,३४२ गणना गरेको थियो; दुई निकायले केही घण्टाको फरकमा तथ्यांक प्रकाशित गर्ने भएकाले यहाँ दुवैलाई छुट्टाछुट्टै स्रोतसहित राखिएको छ। प्रक्रिया पूरा गरी १,०३० शव अस्थायी रूपमा गाडिएका छन् र ९६ को मात्र पहिचान भई परिवारलाई सुम्पिएको छ। पहिचानका लागि २,२७२ डीएनए नमुना संकलन गरिएको छ — १,२६० शवबाट र १,०१२ आफन्तबाट — र १,२७० अपरिचित शवको विवरण परिवारले हेर्न अनलाइनमा राखिएको छ। करिब १६० कि.मि. तल रहेको चितवनमा सबैभन्दा धेरै शव भेटिएका छन्।"}},
  {id:"missing", sev:"danger", big:"5,786", title:{en:"Missing and Out of Contact",ne:"बेपत्ता तथा सम्पर्कविहीन"}, unit:{en:"Nepal side only · NDRRMA, 20 Sept",ne:"नेपालतर्फ मात्र · NDRRMA, २० सेप्टेम्बर"}, src:"NDRRMA / Nepal Police",
   rows:[["Nepal — missing / out of contact (NDRRMA, 20 Sept)","5,786"],["Nepalis missing in the flood, recommended to be declared dead (NDRRMA, 26 Nov), not in this total","3,915"],["Linked to hydropower projects (12 projects)","900"],["Upper Trishuli-1 — workers missing","576"],["Trishuli 3A alone — workers missing (IPPAN, 4 Sept)","557"],["Foreign nationals among the missing (NDRRMA, 20 Sept)","636"],["Trade and transport workers (est.)","300"],["Nepalis accompanying foreign tourists","127"],["Government officials and staff, all grades","147"],["Nepali Army personnel","44"],["Nepal Police personnel","28"],["Customs office employees","15"],["Armed Police Force personnel","13"],["Immigration office employees","4"]],
-  note:{en:"NDRRMA's 20 September update puts {n} people missing or out of contact on the Nepal side. The breakdown here is from 5 September. It includes 900 workers from 12 hydropower projects (around 500 of them believed trapped in flooded tunnels) — 576 at Upper Trishuli-1 and 557 at Trishuli 3A, according to the Independent Power Producers' Association Nepal — 589 foreign nationals from 39 countries, an estimated 300 trade and transport workers who used the Gyirong crossing, and 147 government officials and staff, among them 85 security personnel on duty. Tibet's separately-counted missing (531) are not included.",ne:"NDRRMA को २० सेप्टेम्बरको अद्यावधिकअनुसार नेपालतर्फ {n} जना बेपत्ता वा सम्पर्कविहीन छन्। यहाँको विवरण ५ सेप्टेम्बरको हो। यसमा १२ जलविद्युत् आयोजनाका ९०० कामदार (करिब ५०० सुरुङभित्र फसेको अनुमान) — स्वतन्त्र ऊर्जा उत्पादकहरूको संस्था नेपालका अनुसार माथिल्लो त्रिशूली-१ मा ५७६ र त्रिशूली ३ए मा ५५७ — ३९ देशका ५८९ विदेशी नागरिक, ग्यीरोङ नाका प्रयोग गर्ने करिब ३०० व्यापार तथा यातायात कामदार र ८५ सुरक्षाकर्मीसहित १४७ सरकारी कर्मचारी समावेश छन्। तिब्बततर्फ छुट्टै रहेका ५३१ बेपत्ता यसमा समावेश छैनन्।"}},
+  note:{en:"NDRRMA's 20 September update puts {n} people missing or out of contact on the Nepal side. The breakdown here is from 5 September. It includes 900 workers from 12 hydropower projects (around 500 of them believed trapped in flooded tunnels) — 576 at Upper Trishuli-1 and 557 at Trishuli 3A, according to the Independent Power Producers' Association Nepal — foreign nationals from 39 countries, an estimated 300 trade and transport workers who used the Gyirong crossing, and 147 government officials and staff, among them 85 security personnel on duty. Tibet's separately-counted missing (531) are not included.",ne:"NDRRMA को २० सेप्टेम्बरको अद्यावधिकअनुसार नेपालतर्फ {n} जना बेपत्ता वा सम्पर्कविहीन छन्। यहाँको विवरण ५ सेप्टेम्बरको हो। यसमा १२ जलविद्युत् आयोजनाका ९०० कामदार (करिब ५०० सुरुङभित्र फसेको अनुमान) — स्वतन्त्र ऊर्जा उत्पादकहरूको संस्था नेपालका अनुसार माथिल्लो त्रिशूली-१ मा ५७६ र त्रिशूली ३ए मा ५५७ — ३९ देशका ५८९ विदेशी नागरिक, ग्यीरोङ नाका प्रयोग गर्ने करिब ३०० व्यापार तथा यातायात कामदार र ८५ सुरक्षाकर्मीसहित १४७ सरकारी कर्मचारी समावेश छन्। तिब्बततर्फ छुट्टै रहेका ५३१ बेपत्ता यसमा समावेश छैनन्।"}},
  {id:"rescued", sev:"relief", big:"13,784", title:{en:"Rescued",ne:"उद्धार"}, unit:{en:"NDRRMA, 20 Sept",ne:"NDRRMA, २० सेप्टेम्बर"}, src:"Office of the PM / NDRRMA / Nepali Army",
   // NOTE: rows 0–3 are written BY INDEX from _setRescueRegistry() —
   // [0]=grand total, [1]=named registry, [2]=Nepali, [3]=foreign.
@@ -5891,16 +5901,16 @@ const STATS_DETAIL=[
   note:{en:"At least {n} foreign nationals from 39 countries are reported missing on the Nepal side according to Nepal Police and the respective embassies — primarily pilgrims and trekkers on the Kailash Mansarovar and Langtang routes, and travellers who were at the Gyirong border crossing when the flood struck. Individual embassy counts are announced separately and do not sum to the national total.",ne:"नेपाल प्रहरी र सम्बन्धित दूतावासका अनुसार ३९ देशका कम्तीमा {n} विदेशी नागरिक नेपालतर्फ बेपत्ता छन् — मुख्यतः कैलाश मानसरोवर र लाङटाङ पदमार्गका तीर्थयात्री तथा पदयात्री, र बाढी आउँदा ग्यीरोङ नाकामा रहेका यात्रुहरू। दूतावासहरूले छुट्टाछुट्टै घोषणा गरेका संख्या जोड्दा राष्ट्रिय संख्या बन्दैन।"}},
  {id:"security", sev:"watch", big:"21,402", title:{en:"Search Operation & Security Forces",ne:"खोज तथा उद्धार सुरक्षाकर्मी"}, unit:{en:"live deployment count across all agencies",ne:"सबै सुरक्षा निकायको सक्रिय परिचालन"}, src:"NDRRMA / Joint Command",
   rows:[["Total personnel mobilised (NDRRMA live count)","21,402"],["Nepali Army","9,300"],["Nepal Police","7,912"],["Armed Police Force","4,203"],["Rescue and relief flights flown","411"],["Psychosocial counsellors deployed (Rasuwa & Nuwakot)","50+"],["Settlements still out of reach","2,498"],["Communication towers","Connectivity fully restored"]],
-  note:{en:"{n} personnel across the Nepali Army, Nepal Police, and Armed Police Force are deployed in intensive search, rescue, helicopter evacuation, and relief transport missions.",ne:"नेपाली सेना, नेपाल प्रहरी र सशस्त्र प्रहरी बलका {n} सुरक्षाकर्मी खोज, उद्धार, हवाई उद्धार तथा राहत वितरणमा संयुक्त रूपमा परिचालित छन्।"}},
+  note:{en:"{n} personnel across the Nepali Army, Nepal Police, and Armed Police Force were deployed in intensive search, rescue, helicopter evacuation, and relief transport missions.",ne:"नेपाली सेना, नेपाल प्रहरी र सशस्त्र प्रहरी बलका {n} सुरक्षाकर्मी खोज, उद्धार, हवाई उद्धार तथा राहत वितरणमा संयुक्त रूपमा परिचालित छन्।"}},
  {id:"tunnel", sev:"danger", big:"900", title:{en:"Hydropower Tunnel Rescue",ne:"जलविद्युत् सुरुङ उद्धार"}, unit:{en:"workers missing across 12 projects",ne:"१२ आयोजनाका बेपत्ता कामदार"}, src:"IPPAN / NDRRMA / NEA / Joint Rescue",
   rows:[["Hydropower workers missing (12 projects)","900"],["Believed still inside tunnel systems","~500"],["Upper Trishuli-1 — reported missing","576"],["Upper Trishuli-1 — believed inside the tunnel","~300"],["Upper Trishuli-1 — pulled out alive on 5 Sept","1"],["Chilime — believed trapped inside the tunnel (Arnold Dix, 7 Sept)","41"],["Trishuli 3A — workers missing (IPPAN, 4 Sept)","557"],["Trishuli 3A — pulled out alive on 4 Sept","2"],["Brought out of Trishuli 3A so far","~350"],["Airlifted from tunnels in the first two days","279"],["Hydropower projects damaged (NEA)","13"],["Hydropower facilities damaged or destroyed","27"]],
-  note:{en:"{n} workers across 12 hydropower projects are reported missing, with roughly 500 believed trapped in debris-flooded tunnels. Upper Trishuli-1 accounts for 576 of the missing, around 300 of them underground. Three have come out alive: a mechanical foreman and a mechanical supervisor from Trishuli 3A on 4 September, and Chinese worker Lu Haitao, 49, found 225 m inside Adit-4 at Upper Trishuli-1 and brought out at 1:20pm on 5 September by the Nepali Army with a South Korean disaster response team. On 31 August a controlled explosion was carried out in the Upper Trishuli 3A tunnel and the Nepali Army dug about 10 m down with excavators to begin clearing water, mud and debris. Specialist tunnel-rescue teams from India, China, Australia and South Korea are on site.",ne:"१२ जलविद्युत् आयोजनाका {n} कामदार बेपत्ता छन्, जसमध्ये करिब ५०० जना लेदो भरिएका सुरुङभित्र फसेको अनुमान छ। माथिल्लो त्रिशूली-१ मा मात्रै ५७६ जना बेपत्ता छन्, जसमध्ये करिब ३०० सुरुङभित्रै रहेको अनुमान छ। तीन जना जीवितै बाहिर आएका छन्: ४ सेप्टेम्बरमा त्रिशूली ३ए बाट एक मेकानिकल फोरमेन र एक मेकानिकल सुपरभाइजर, र ५ सेप्टेम्बर दिउँसो १:२० बजे माथिल्लो त्रिशूली-१ को एडिट-४ सुरुङभित्र २२५ मिटरमा भेटिएका ४९ वर्षीय चिनियाँ कामदार लु हाइताओ — नेपाली सेना र दक्षिण कोरियाली विपद् उद्धार टोलीले निकालेका। ३१ अगस्टमा माथिल्लो त्रिशूली ३A सुरुङमा नियन्त्रित विस्फोट गरी नेपाली सेनाले करिब १० मिटर गहिरो खनेर पानी, हिलो र लेदो हटाउन सुरु गरेको छ। भारत, चीन, अस्ट्रेलिया र दक्षिण कोरियाबाट सुरुङ उद्धार विशेषज्ञ टोली स्थलगत छन्।"}},
+  note:{en:"{n} workers across 12 hydropower projects are reported missing, with roughly 500 believed trapped in debris-flooded tunnels in early September. Upper Trishuli-1 accounts for 576 of the missing, around 300 of them underground. Three have come out alive: a mechanical foreman and a mechanical supervisor from Trishuli 3A on 4 September, and Chinese worker Lu Haitao, 49, found 225 m inside Adit-4 at Upper Trishuli-1 and brought out at 1:20pm on 5 September by the Nepali Army with a South Korean disaster response team. On 31 August a controlled explosion was carried out in the Upper Trishuli 3A tunnel and the Nepali Army dug about 10 m down with excavators to begin clearing water, mud and debris. Specialist tunnel-rescue teams from India, China, Australia and South Korea were on site.",ne:"१२ जलविद्युत् आयोजनाका {n} कामदार बेपत्ता छन्, जसमध्ये करिब ५०० जना लेदो भरिएका सुरुङभित्र फसेको अनुमान छ। माथिल्लो त्रिशूली-१ मा मात्रै ५७६ जना बेपत्ता छन्, जसमध्ये करिब ३०० सुरुङभित्रै रहेको अनुमान छ। तीन जना जीवितै बाहिर आएका छन्: ४ सेप्टेम्बरमा त्रिशूली ३ए बाट एक मेकानिकल फोरमेन र एक मेकानिकल सुपरभाइजर, र ५ सेप्टेम्बर दिउँसो १:२० बजे माथिल्लो त्रिशूली-१ को एडिट-४ सुरुङभित्र २२५ मिटरमा भेटिएका ४९ वर्षीय चिनियाँ कामदार लु हाइताओ — नेपाली सेना र दक्षिण कोरियाली विपद् उद्धार टोलीले निकालेका। ३१ अगस्टमा माथिल्लो त्रिशूली ३A सुरुङमा नियन्त्रित विस्फोट गरी नेपाली सेनाले करिब १० मिटर गहिरो खनेर पानी, हिलो र लेदो हटाउन सुरु गरेको छ। भारत, चीन, अस्ट्रेलिया र दक्षिण कोरियाबाट सुरुङ उद्धार विशेषज्ञ टोली स्थलगत छन्।"}},
  {id:"damage", sev:"watch", big:"387.54", title:{en:"Damage and Infrastructure",ne:"क्षति र पूर्वाधार"}, unit:{en:"Rs billion — first official estimate, NDRRMA 4 Sept (~$2.56B)",ne:"रु. अर्ब — पहिलो आधिकारिक अनुमान, NDRRMA ४ सेप्टेम्बर (~२.५६ अर्ब डलर)"}, src:"Govt. of Nepal / Dept. of Roads / NEA / IFRC",
   rows:[["Preliminary damage estimate (Rs billion)","387.54"],["— the same figure in US dollars (billion)","2.56"],["Rapid Damage and Needs Assessment total (Rs billion)","400"],["— variation the final PDNA may find (per cent)","20–30"],["Early recovery needs over six months (RDNA, Rs billion)","8"],["Rebuilding cost projection, Finance Minister (Rs billion)","762"],["Roads and bridges (Rs billion)","15"],["Bridges damaged","41"],["Road damaged (km)","42"],["Hydropower projects damaged (NEA)","13"],["Generation knocked off the grid (MW)","431"],["Under-construction capacity damaged (MW)","470"],["Farmland washed away or buried (hectares)","1,806"],["Expected fall in food production (tonnes)","7,686"],["Schools damaged or destroyed","38"],["Drinking water projects damaged (4 districts)","55"],["— Nuwakot / Dhading / Rasuwa / Gorkha","22 / 20 / 8 / 5"],["— damage to water supply systems (Rs million)","640"],["People affected (IFRC estimate)","93,000"],["Need emergency water & sanitation (UN)","65,000"],["Pregnant & breastfeeding women needing nutrition aid (UN)","10,500"],["Children under 5 needing treatment for severe wasting (UN)","2,600"]],
-  note:{en:"NDRRMA published Nepal's first official damage estimate on 4 September: Rs {n} billion, about USD 2.56 billion in property, housing and infrastructure — and its chief cautioned that a detailed assessment is still to come. The Rapid Damage and Needs Assessment completed a day later puts total loss and damage nearer Rs 400 billion, and a Post Disaster Needs Assessment panel led by National Planning Commission vice-president Gunakhar Bhatta has six weeks from 5 September to produce the definitive figure — its author expects the final number to vary from the RDNA by 20 to 30 percent. About Rs 8 billion is needed over six months simply to restore buildings, communications, energy, transport, health, education, agriculture and livestock; the Finance Minister has put eventual rebuilding at around Rs 762 billion. Road and bridge losses stand at Rs 15 billion with 41 bridges destroyed or severely damaged, and 431 MW of generation knocked off the national grid; the Nepal Electricity Authority counts 13 hydropower projects damaged. The Department of Water Supply and Sewerage Management counted 55 damaged drinking water projects across Rasuwa, Nuwakot, Dhading and Gorkha on 6 September, about Rs 640 million of damage, and is trucking some 500,000 litres a day while they are rebuilt. The IFRC estimates 93,000 people affected, and the UN puts 65,000 in need of emergency water, sanitation and hygiene supplies.",ne:"NDRRMA ले ४ सेप्टेम्बरमा नेपालको पहिलो आधिकारिक क्षति अनुमान सार्वजनिक गर्‍यो: सम्पत्ति, आवास र पूर्वाधारमा रु. {n} अर्ब, करिब २.५६ अर्ब अमेरिकी डलर — तर विस्तृत आकलन अझै बाँकी रहेको संस्थाका प्रमुखले बताएका छन्। एक दिनपछि सम्पन्न द्रुत क्षति तथा आवश्यकता आकलन (RDNA) ले कुल क्षति करिब रु. ४०० अर्ब देखाएको छ, र राष्ट्रिय योजना आयोगका उपाध्यक्ष गुणाकर भट्टको नेतृत्वमा गठित विपद्पछिको आवश्यकता आकलन (PDNA) समितिले ५ सेप्टेम्बरदेखि छ हप्ताभित्र निश्चित तथ्यांक बुझाउनुपर्नेछ — RDNA तयार पार्ने अधिकारीका अनुसार अन्तिम अंकमा २० देखि ३० प्रतिशत फरक पर्न सक्छ। भवन, सञ्चार, ऊर्जा, यातायात, स्वास्थ्य, शिक्षा, कृषि तथा पशुपन्छी सेवा पुनःस्थापनाका लागि मात्रै छ महिनामा करिब रु. ८ अर्ब आवश्यक छ; अर्थमन्त्रीका अनुसार पुनर्निर्माण खर्च करिब रु. ७६२ अर्ब पुग्न सक्छ। सडक तथा पुलमा रु. १५ अर्बको क्षति भएको छ, ४१ पुल र ४२ कि.मि. सडक क्षतिग्रस्त छन् भने ४३१ मेगावाट उत्पादन राष्ट्रिय ग्रिडबाट विच्छेद भएको छ; नेपाल विद्युत् प्राधिकरणका अनुसार १३ जलविद्युत् आयोजना क्षतिग्रस्त छन्। खानेपानी तथा ढल व्यवस्थापन विभागका अनुसार ६ सेप्टेम्बरसम्म रसुवा, नुवाकोट, धादिङ र गोरखामा ५५ खानेपानी आयोजना क्षतिग्रस्त भई करिब रु. ६४ करोडको क्षति भएको छ; पुनर्निर्माण नसकिँदासम्म दैनिक करिब पाँच लाख लिटर पानी ट्यांकरबाट पुर्‍याइँदै छ। IFRC का अनुसार ९३,००० जना प्रभावित छन् भने संयुक्त राष्ट्रसंघका अनुसार ६५,००० जनालाई आकस्मिक खानेपानी तथा सरसफाइ सामग्री आवश्यक छ।"}},
+  note:{en:"NDRRMA published Nepal's first official damage estimate on 4 September: Rs {n} billion, about USD 2.56 billion in property, housing and infrastructure — and its chief cautioned that a detailed assessment is still to come. The Rapid Damage and Needs Assessment completed a day later puts total loss and damage nearer Rs 400 billion, and a Post Disaster Needs Assessment panel led by National Planning Commission vice-president Gunakhar Bhatta has six weeks from 5 September to produce the definitive figure — its author expects the final number to vary from the RDNA by 20 to 30 percent. About Rs 8 billion is needed over six months simply to restore buildings, communications, energy, transport, health, education, agriculture and livestock; the Finance Minister has put eventual rebuilding at around Rs 762 billion. Road and bridge losses stand at Rs 15 billion with 41 bridges destroyed or severely damaged, and 431 MW of generation knocked off the national grid; the Nepal Electricity Authority counts 13 hydropower projects damaged. The Department of Water Supply and Sewerage Management counted 55 damaged drinking water projects across Rasuwa, Nuwakot, Dhading and Gorkha on 6 September, about Rs 640 million of damage, and trucked some 500,000 litres a day while they are rebuilt. The IFRC estimates 93,000 people affected, and the UN puts 65,000 in need of emergency water, sanitation and hygiene supplies.",ne:"NDRRMA ले ४ सेप्टेम्बरमा नेपालको पहिलो आधिकारिक क्षति अनुमान सार्वजनिक गर्‍यो: सम्पत्ति, आवास र पूर्वाधारमा रु. {n} अर्ब, करिब २.५६ अर्ब अमेरिकी डलर — तर विस्तृत आकलन अझै बाँकी रहेको संस्थाका प्रमुखले बताएका छन्। एक दिनपछि सम्पन्न द्रुत क्षति तथा आवश्यकता आकलन (RDNA) ले कुल क्षति करिब रु. ४०० अर्ब देखाएको छ, र राष्ट्रिय योजना आयोगका उपाध्यक्ष गुणाकर भट्टको नेतृत्वमा गठित विपद्पछिको आवश्यकता आकलन (PDNA) समितिले ५ सेप्टेम्बरदेखि छ हप्ताभित्र निश्चित तथ्यांक बुझाउनुपर्नेछ — RDNA तयार पार्ने अधिकारीका अनुसार अन्तिम अंकमा २० देखि ३० प्रतिशत फरक पर्न सक्छ। भवन, सञ्चार, ऊर्जा, यातायात, स्वास्थ्य, शिक्षा, कृषि तथा पशुपन्छी सेवा पुनःस्थापनाका लागि मात्रै छ महिनामा करिब रु. ८ अर्ब आवश्यक छ; अर्थमन्त्रीका अनुसार पुनर्निर्माण खर्च करिब रु. ७६२ अर्ब पुग्न सक्छ। सडक तथा पुलमा रु. १५ अर्बको क्षति भएको छ, ४१ पुल र ४२ कि.मि. सडक क्षतिग्रस्त छन् भने ४३१ मेगावाट उत्पादन राष्ट्रिय ग्रिडबाट विच्छेद भएको छ; नेपाल विद्युत् प्राधिकरणका अनुसार १३ जलविद्युत् आयोजना क्षतिग्रस्त छन्। खानेपानी तथा ढल व्यवस्थापन विभागका अनुसार ६ सेप्टेम्बरसम्म रसुवा, नुवाकोट, धादिङ र गोरखामा ५५ खानेपानी आयोजना क्षतिग्रस्त भई करिब रु. ६४ करोडको क्षति भएको छ; पुनर्निर्माण नसकिँदासम्म दैनिक करिब पाँच लाख लिटर पानी ट्यांकरबाट पुर्‍याइँदै छ। IFRC का अनुसार ९३,००० जना प्रभावित छन् भने संयुक्त राष्ट्रसंघका अनुसार ६५,००० जनालाई आकस्मिक खानेपानी तथा सरसफाइ सामग्री आवश्यक छ।"}},
  {id:"materials", sev:"relief", big:"", title:{en:"Relief Materials & International Aid",ne:"राहत सामग्री र अन्तर्राष्ट्रिय सहायता"}, src:"AP / BBC / Reuters / IFRC",
   rows:[["PM Disaster Relief Fund — total collected (Rs billion, 6 Sept)","10"],["— last itemised split, 3 Sept: nine commercial banks (Rs billion)","7.89"],["— last itemised split, 3 Sept: dollar accounts (USD)","6,141,702"],["Fonepay transactions into the fund","889,145"],["NCHL transactions into the fund","246,614"],["Visa / Mastercard payments from abroad (Rs billion)","1.4"],["Released from the fund on 1 Sept (Rs billion)","1"],["Balance remaining in the fund (Rs billion)","7.82"],["Released to 15 local units, Disaster Management Fund (Rs million)","675"],["Released to Rasuwa (Rs crore)","1"],["Released to Nuwakot (Rs crore)","1"],["Truckloads of relief material despatched","10"],["Ministers' salary pledge","One month, all ministers"],["India — DNA testing & body management","Lab support provided"],["Red Cross Society of China — to the relief fund (USD)","200,000"],["China — emergency supplies","50 tonnes / 13,200 items"],["India — supplies","~50 tonnes"],["IFRC emergency appeal","CHF 25 million"],["Asian Development Bank","USD 5 million"],["European Union","EUR 2 million"],["Welthungerhilfe","EUR 2 million"],["UN CERF","USD 2 million"],["South Korea","USD 1 million"],["Red Cross / IFRC DREF","CHF 1 million"],["World Health Organization","USD 150,000"]],
-  note:{en:"International assistance packages continue arriving, including 50 tonnes of emergency shelter and medical supplies from China and India, alongside UN CERF and multilateral funding allocations.",ne:"चीन र भारतबाट ५०–५० टन आपत्कालीन राहत तथा औषधीय सामग्री, राष्ट्रसंघीय CERF कोष तथा बहुपक्षीय सहायता परिचालन जारी छ।"}},
+  note:{en:"International assistance packages arrived, including 50 tonnes of emergency shelter and medical supplies from China and India, alongside UN CERF and multilateral funding allocations.",ne:"चीन र भारतबाट ५०–५० टन आपत्कालीन राहत तथा औषधीय सामग्री, राष्ट्रसंघीय CERF कोष तथा बहुपक्षीय सहायता परिचालन जारी छ।"}},
  {id:"heli", sev:"relief", big:"", title:{en:"Helicopter and Ground Operations",ne:"हेलिकप्टर र स्थलगत उद्धार"}, unit:{en:"Timure · Dhunche · Mailung · Syafrubesi · Trishuli",ne:"तिमुरे · धुन्चे · माइलुङ · स्याफ्रुबेसी · त्रिशूली"}, src:"Nepal Army / NDRRMA",
   note:{en:"Nepali Army helicopters and joint security squads have flown over 411 rescue sorties, evacuating cut-off residents, transporting critical medical patients, and deploying bailey bridge materials.",ne:"नेपाली सेनाका हेलिकप्टर र संयुक्त टोलीहरूले ४११ भन्दा बढी उडान गरी प्रभावित क्षेत्रबाट नागरिक उद्धार तथा राहत सामग्री ढुवानी गरेका छन्।"}}
 ];
@@ -5970,7 +5980,7 @@ function renderStatsPage(){
    ========================================================================= */
 Object.assign(I18N.en,{
   "ev.st.active":"Active","ev.st.past":"Past",
-  "ev.now.h":"What to do now","ev.figs.h":"Key figures",
+  "ev.now.h":"What we advised on 11 October","ev.figs.h":"Key figures",
   "ev.nav.h":"On this page","ev.nav.ov":"Overview","ev.nav.figs":"Figures","ev.nav.what":"What happened","ev.nav.src":"Sources",
   "ev.src.eye":"Official sources",
   "ev.src.bipad":"BIPAD Portal (NDRRMA) ↗","ev.src.police":"Nepal Police ↗","ev.src.army":"Nepal Army ↗",
@@ -6044,16 +6054,8 @@ function omFiltered(){
   if(!q) return list;
   return list.filter(p=>(omName(p)+" "+(p.country||"")+" "+(p.nationality||"")+" "+(p.remarks||"")).toLowerCase().includes(q));
 }
-function renderOfficialMissing(){
-  const root=$("#officialMissing"); if(!root) return;
-  if(!OFFICIAL_MISSING){
-    root.innerHTML = OFFICIAL_MISSING_ERR
-      ? `<div class="omwrap"><p class="omloading">${esc(t("om.failed"))} <button class="btn btn--ghost btn--sm" id="omRetry">${esc(t("om.retry"))}</button></p></div>`
-      : `<div class="omwrap"><p class="omloading">${esc(t("om.loading"))}</p></div>`;
-    const rt=$("#omRetry");
-    if(rt) rt.addEventListener("click",()=>{ OFFICIAL_MISSING_ERR=false; renderOfficialMissing(); loadOfficialMissing(1); });
-    return;
-  }
+function omPaint(){
+  const out=$("#omOut"); if(!out) return;
   const all=omFiltered();
   const shown=all.slice(0,OM_STATE.show);
   const rows=shown.map(p=>`
@@ -6067,6 +6069,21 @@ function renderOfficialMissing(){
       ${p.remarks?`<span class="omrow__r">${esc(p.remarks)}</span>`:""}
       ${omStatus(p)?`<span class="omrow__s">${esc(omStatus(p))}</span>`:""}
     </li>`).join("");
+  out.innerHTML=(all.length?`<ul class="omlist">${rows}</ul>`:`<p class="omloading">${esc(t("om.none"))}</p>`)
+    +(all.length>shown.length?`<button class="btn btn--ghost btn--sm ommore" id="omMore">${esc(t("om.more"))} (${all.length-shown.length})</button>`:"");
+  const more=$("#omMore");
+  if(more) more.addEventListener("click",()=>{ OM_STATE.show+=48; omPaint(); });
+}
+function renderOfficialMissing(){
+  const root=$("#officialMissing"); if(!root) return;
+  if(!OFFICIAL_MISSING){
+    root.innerHTML = OFFICIAL_MISSING_ERR
+      ? `<div class="omwrap"><p class="omloading">${esc(t("om.failed"))} <button class="btn btn--ghost btn--sm" id="omRetry">${esc(t("om.retry"))}</button></p></div>`
+      : `<div class="omwrap"><p class="omloading">${esc(t("om.loading"))}</p></div>`;
+    const rt=$("#omRetry");
+    if(rt) rt.addEventListener("click",()=>{ OFFICIAL_MISSING_ERR=false; renderOfficialMissing(); loadOfficialMissing(1); });
+    return;
+  }
   root.innerHTML=`
     <section class="omwrap">
       <div class="sec-head">
@@ -6079,13 +6096,11 @@ function renderOfficialMissing(){
         <span class="ombar__l">${esc(t("om.count"))}</span>
         <span class="ombar__search"><input id="omSearch" type="search" value="${esc(OM_STATE.q)}" placeholder="${esc(t("om.search"))}" aria-label="${esc(t("om.search"))}"></span>
       </div>
-      ${all.length?`<ul class="omlist">${rows}</ul>`:`<p class="omloading">${esc(t("om.none"))}</p>`}
-      ${all.length>shown.length?`<button class="btn btn--ghost btn--sm ommore" id="omMore">${esc(t("om.more"))} (${all.length-shown.length})</button>`:""}
+      <div id="omOut"></div>
     </section>`;
   const inp=$("#omSearch");
-  if(inp) inp.addEventListener("input",e=>{ OM_STATE.q=e.target.value; OM_STATE.show=24; renderOfficialMissing(); const f=$("#omSearch"); if(f){f.focus(); f.setSelectionRange(f.value.length,f.value.length);} });
-  const more=$("#omMore");
-  if(more) more.addEventListener("click",()=>{ OM_STATE.show+=48; renderOfficialMissing(); });
+  if(inp) inp.addEventListener("input",e=>{ OM_STATE.q=e.target.value; OM_STATE.show=24; omPaint(); });
+  omPaint();
 }
 
 /* Missing-persons summary — country-wise, distinct compact bar style */
@@ -6100,7 +6115,7 @@ function renderMissingSummary(){
   el.innerHTML=`
     <div class="msum">
       <div class="msum__top">
-        <div><span class="eyebrow" data-i18n="msum.eye">Overview</span><h3 data-i18n="msum.h">Missing at a glance</h3></div>
+        <div><span class="eyebrow">${esc(t("msum.eye"))}</span><h3>${esc(t("msum.h"))}</h3></div>
         <div class="msum__kpis">
           ${totalMissing==="—"?"":`<div class="msum__kpi"><div class="k mono">${esc(totalMissing)}</div><div class="l">${esc(t("msum.total"))}</div></div>`}
           ${foreignTotal==="—"?"":`<div class="msum__kpi"><div class="k mono" style="color:var(--danger)">${esc(foreignTotal)}</div><div class="l">${esc(t("msum.foreign"))}</div></div>`}
@@ -6153,7 +6168,7 @@ const RESCUE_STATE={q:"",nat:"all",status:"all",page:1,perPage:20};
    dashes. Prefer the current language, fall back to the other, then "—". */
 const _JUNK_NAME=/^(male|female|other|m|f|n\/a|na|unknown|-+)$/i;
 function _cleanName(v){
-  const x=String(v==null?"":v).trim().replace(/^(male|female)\s*[:：]\s*/i,"");
+  const x=String(v==null?"":v).trim().replace(/^(male|female)\s*[:：]\s*/i,"").replace(/male(?=[\u093e-\u094d])/gi,"पुरुष");
   return _JUNK_NAME.test(x) ? "" : x;
 }
 function rescueName(p){
@@ -6164,7 +6179,10 @@ function rescueLoc(p){
   const en=(p.location||"").trim(), ne=(p.location_ne||"").trim();
   return LANG==="ne" ? (ne||en||"—") : (en||ne||"—");
 }
-function rescueStatus(p){ return (LANG==="ne" && p.status_ne) ? p.status_ne : (p.status||""); }
+function rescueStatus(p){
+  if(/^obtained rescued name list$/i.test(p.status||"")) return "";   // every name on this list was: it says nothing
+  return (LANG==="ne" && p.status_ne) ? p.status_ne.replace(/उद्दार/g,"उद्धार") : (p.status||"");
+}
 function capWord(s){ s=String(s||""); return s ? s.charAt(0).toUpperCase()+s.slice(1) : ""; }
 
 /* The official feed is about 2 MB and takes around 8 seconds, so the page opens on the saved copy at once and the
@@ -6273,7 +6291,7 @@ function paintRescueList(){
   const slice=list.slice(start, start+per);
   if(!slice.length){ body.innerHTML=`<tr><td colspan="5" class="rescue__empty">${esc(t("rescue.none"))}</td></tr>`; if(foot) foot.innerHTML=""; return; }
   body.innerHTML=slice.map((p,i)=>{
-    const st=rescueStatus(p), nat=capWord(p.nationality);
+    const st=rescueStatus(p), nat=LANG==="ne" ? (String(p.nationality).toLowerCase()==="nepali"?"नेपाली":"विदेशी") : capWord(p.nationality);
     const stCls = /inj/i.test(p.status)?"rstat--injured":(/medic/i.test(p.status)?"rstat--care":(/safe/i.test(p.status)?"rstat--safe":"rstat--na"));
     const isForeign = String(p.nationality).toLowerCase()!=="nepali";
     return `<tr>
@@ -6297,7 +6315,7 @@ function rescuePager(total, pages, start, count){
   const from=total?toNepDigits(start+1):"0", to=toNepDigits(start+count);
   return `
     <div class="rescue__pagerow">
-      <span class="rescue__count mono">${esc(t("rescue.showing"))} ${from}–${to} ${esc(t("rescue.of"))} ${toNepDigits(total)}</span>
+      <span class="rescue__count mono">${LANG==="ne" ? `${toNepDigits(total)} मध्ये ${from}–${to} देखाइएको` : `${esc(t("rescue.showing"))} ${from}–${to} ${esc(t("rescue.of"))} ${total}`}</span>
       <div class="rescue__perpage">
         <label class="mono">${esc(t("rescue.perpage"))}</label>
         <select id="rescuePer" class="rescue__sel">
@@ -6391,7 +6409,7 @@ Object.assign(I18N.en,{
   "rfund.total":"Total collected","rfund.released":"Released to districts","rfund.balance":"Balance in fund",
   "rfund.split":"As of 11 September the fund holds {npr} in its rupee accounts and a further USD {usd} (about {fx}) in its dollar accounts, for a combined total of about Rs 13.23 billion (US$86.69 million).",
   "rfund.top":"Named contributors","rfund.top.share":"about {p}% of the total — a sample, not a breakdown","rfund.updated":"Updated",
-  "rfund.note":"The fund passed Rs 13.23 billion (about US$86.69 million) by 11 September — most of it raised by QR code, a large share in donations of under Rs 100. It holds roughly Rs 9.68 billion in rupee accounts and US$23.28 million in foreign-currency accounts. Rs 1 billion was released on 1 September through the District Disaster Management Committees, for rescue and relief, immediate infrastructure repairs and temporary housing — leaving the balance shown. Districts apply through their own disaster management committees; the Fund Management Committee is chaired by the Home Secretary. The contributors below are only those whose donations were announced publicly, so they are a sample of the total, not a breakdown of it — thousands of individual donations are never itemised. The total rises daily and syncs automatically. Source: OPMCM / Wikipedia, via NepalNews / The Rising Nepal / myRepublica — verify before relying on any amount."
+  "rfund.note":"The fund passed Rs 13.23 billion (about US$86.69 million) by 11 September — most of it raised by QR code, a large share in donations of under Rs 100. It holds roughly Rs 9.68 billion in rupee accounts and US$23.28 million in foreign-currency accounts. Rs 1 billion was released on 1 September through the District Disaster Management Committees, for rescue and relief, immediate infrastructure repairs and temporary housing — leaving the balance shown. Districts apply through their own disaster management committees; the Fund Management Committee is chaired by the Home Secretary. The contributors below are only those whose donations were announced publicly, so they are a sample of the total, not a breakdown of it — thousands of individual donations are never itemised.. Source: OPMCM / Wikipedia, via NepalNews / The Rising Nepal / myRepublica — verify before relying on any amount."
 });
 Object.assign(I18N.ne,{
   "rfund.eye":"प्रधानमन्त्री विपद् राहत कोष","rfund.h":"संकलन र निकासा",
@@ -6447,12 +6465,12 @@ const RELIEF_COLLECTED = {
 };
 /* Money formatter. Amounts are in millions of rupees.
    English → million / billion (Rs 273.3M, Rs 1.27B).
-   Nepali  → लाख / करोड / अरब / खर्ब (the Nepali number system). */
+   Nepali  → लाख / करोड / अर्ब / खर्ब (the Nepali number system). */
 function fmtMoney(m){
   const trim=v=>v%1===0?String(v):v.toFixed(2).replace(/\.?0+$/,"");
   if(LANG==="ne"){
     if(m>=100000) return "रु "+trim(m/100000)+" खर्ब";   // kharba = 100 billion
-    if(m>=1000)   return "रु "+trim(m/1000)+" अरब";       // arba   = 1 billion
+    if(m>=1000)   return "रु "+trim(m/1000)+" अर्ब";       // arba   = 1 billion
     if(m>=10)     return "रु "+trim(m/10)+" करोड";        // crore  = 10 million
     return "रु "+trim(m*10)+" लाख";                        // lakh   = 0.1 million
   }
@@ -6475,7 +6493,7 @@ function renderReliefCollected(){
   el.innerHTML=`
     <div class="rfund">
       <div class="rfund__top">
-        <div><span class="eyebrow" data-i18n="rfund.eye">PM Disaster Relief Fund</span><h3 data-i18n="rfund.h">Collected &amp; released</h3></div>
+        <div><span class="eyebrow">${esc(t("rfund.eye"))}</span><h3>${esc(t("rfund.h"))}</h3><p class="rfund__asof">${esc(t("rfund.updated"))}: ${esc(M(rc.updated))}</p></div>
         <div class="rfund__kpis">
           <div class="rfund__kpi"><div class="k mono">${esc(M(fmtMoney(collected)))}</div><div class="l">${esc(t("rfund.total"))}</div></div>
           <div class="rfund__kpi"><div class="k mono">${esc(M(fmtMoney(released)))}</div><div class="l">${esc(t("rfund.released"))}</div></div>
@@ -6483,7 +6501,7 @@ function renderReliefCollected(){
         </div>
       </div>
       <div class="rfund__bar">
-        <span class="rfund__seg rfund__seg--rel" style="width:${relPct}%"><span>${esc(t("rfund.released"))} · ${esc(M(fmtMoney(released)))}</span></span>
+        <span class="rfund__seg rfund__seg--rel" style="width:${relPct}%">${relPct>=25?`<span>${esc(t("rfund.released"))} · ${esc(M(fmtMoney(released)))}</span>`:""}</span>
         <span class="rfund__seg rfund__seg--bal" style="width:${balPct}%"><span>${esc(t("rfund.balance"))} · ${esc(M(fmtMoney(balance)))}</span></span>
       </div>
       ${_fold("rfund",t("fold.donors"),`${(rc.npr&&rc.fx)?`<p class="rfund__split">${esc(applyTokens(t("rfund.split")
@@ -6950,7 +6968,7 @@ const HW_STATUS=["closed","oneway","caution","open"];
 function _hwClass(s){ return HW_STATUS.indexOf(s)>=0?s:"open"; }
 function _hwUpdated(){
   if(!HW_DATA||!HW_DATA.updated_at) return "";
-  try{ return new Date(HW_DATA.updated_at).toLocaleString(LANG==="ne"?"ne-NP":"en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
+  try{ return _dateText(new Date(HW_DATA.updated_at),{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
   catch(_){ return HW_DATA.updated_at; }
 }
 async function fetchHighways(){
@@ -7017,6 +7035,19 @@ const _HW_STALE_H=48, _HW_OLD_D=7;
 function _hwIsOld(updatedAt,now){
   const ts=Date.parse(updatedAt||""); if(!isFinite(ts)) return false;
   return (now-ts)/864e5>=_HW_OLD_D;
+}
+/* A date in the page's language. Chrome and many phones have no Nepali date data, so the names are ours. */
+const _NE_MON=["जनवरी","फेब्रुअरी","मार्च","अप्रिल","मे","जुन","जुलाई","अगस्ट","सेप्टेम्बर","अक्टोबर","नोभेम्बर","डिसेम्बर"], _NE_DAY=["आइत","सोम","मङ्गल","बुध","बिही","शुक्र","शनि"];
+function _dateText(d,o){
+  if(typeof LANG==="undefined" || LANG!=="ne") return d.toLocaleString("en-GB",o);
+  if(isNaN(d)) return "";
+  const out=[];
+  if(o.weekday) out.push(_NE_DAY[d.getDay()]);
+  if(o.day) out.push(toNepDigits(d.getDate()));
+  if(o.month) out.push(_NE_MON[d.getMonth()]);
+  if(o.year) out.push(toNepDigits(d.getFullYear()));
+  if(o.hour) out.push(toNepDigits(String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")));
+  return out.join(" ");
 }
 function _hwAge(){
   if(!HW_DATA||!HW_DATA.updated_at) return null;
@@ -7328,7 +7359,7 @@ function renderRouteCheck(){
       } else out+=`<h3 class="asu__h">${esc(t("hw.g."+g.id))} <span class="mono">${_hwNum(n)}</span></h3>${rows}`;
     });
     const old=[].concat.apply([],rc.older.map(g=>g.items));
-    if(old.length) out+=`<details class="hwold hwrc__old" data-k="rc-old"><summary class="hwold__s">${esc(t("hw.older"))} <span class="mono">${_hwNum(old.length)}</span></summary><ul class="hwrc__list">${old.map(_hwRcRow).join("")}</ul></details>`;
+    if(old.length) out+=`<details class="hwold hwrc__old" data-k="rc-old"><summary class="hwold__s">${esc(t("hw.older"))} <span class="mono">(${_hwNum(old.length)})</span></summary><ul class="hwrc__list">${old.map(_hwRcRow).join("")}</ul></details>`;
     if(rc.unplaced.length) out+=`<p class="asu__note">${esc(t("hw.rc.unplaced").replace("{n}",_hwNum(rc.unplaced.length)).replace("{list}",rc.unplaced.map(s=>s.rt.name).join(", ")))}</p>`;
     out+=_hwWarnHtml(rc,now);
   }
@@ -7387,7 +7418,7 @@ function renderHighways(){
   let live="";
   if(HW_NEWS && HW_NEWS.length){
     const items=HW_NEWS.slice(0,8).map(n=>{
-      let when=""; try{ if(n.ts) when=new Date(n.ts).toLocaleDateString(LANG==="ne"?"ne-NP":"en-GB",{day:"numeric",month:"short"}); }catch(_){}
+      let when=""; try{ if(n.ts) when=_dateText(new Date(n.ts),{day:"numeric",month:"short"}); }catch(_){}
       return `<a class="hwnews__row" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener"><span class="hwnews__t">${esc(n.title)}</span><span class="hwnews__m mono">${esc(n.source||"")}${when?" · "+esc(when):""}</span></a>`;
     }).join("");
     live=_fold("hwlive",t("hw.live"),`<div class="hwlive"><div class="hwlive__h"><span class="hwlive__src mono">${esc(t("hw.livesrc"))}</span></div>${items}</div>`);

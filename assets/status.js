@@ -112,7 +112,7 @@
     }).join('');
     var sum;
     if (!data.mon && !data.warn) sum = b('Checking each source…', 'हरेक स्रोत जाँच्दै…');
-    else if (counts.ok === SOURCES.length) sum = b('All ' + SOURCES.length + ' sources answered in the last 30 minutes.', 'सबै ' + nd(SOURCES.length) + ' स्रोतले पछिल्लो ३० मिनेटभित्र जवाफ दिए।');
+    else if (counts.ok === SOURCES.length) sum = b('All ' + SOURCES.length + ' sources answered in the last 30 minutes. A source may be on its backup; see below.', 'सबै ' + nd(SOURCES.length) + ' स्रोतले पछिल्लो ३० मिनेटभित्र जवाफ दिए।');
     else sum = b(counts.ok + ' of ' + SOURCES.length + ' sources answered in the last 30 minutes.', nd(SOURCES.length) + ' मध्ये ' + nd(counts.ok) + ' स्रोतले पछिल्लो ३० मिनेटभित्र जवाफ दिए।');
     var when = !data.checked ? '' : '<p class="status-when">' + (data.refreshed
       ? say(['Every source was asked again ', '.'], ['हरेक स्रोतलाई ', ' फेरि सोधियो।'], data.checked, now)
