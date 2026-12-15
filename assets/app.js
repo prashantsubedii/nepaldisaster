@@ -5802,7 +5802,7 @@ Object.assign(I18N.en,{
   "about.code.issue":"Spotted a problem? Open an issue on GitHub, or contact us through the links above.",
   "page.stats.h":"Detailed situation figures","page.stats.p":"Category-wise breakdown from NDRRMA and Nepal Police, compiled from published situation reports. All figures are provisional and being revised.",
   "stats.glance":"At a glance","stats.expand":"Open all sections","stats.collapse":"Close all sections","stats.src":"Source","stats.na":"Awaiting official figures — see the NDRRMA situation report.","stats.official":"NDRRMA situation report ↗","stats.fb":"NDRRMA updates (Facebook) ↗","stats.field":"Field updates · mirvictor ↗",
-  "stats.disclaimer":"Provisional figures as of {date}. Headline numbers refresh automatically every 10 minutes from the NDRRMA rescue API, this site’s curated official feed and the Wikipedia article, in that order of authority. Totals differ between sources and are revised often. This page does not replace official NDRRMA / Nepal Police bulletins — verify before republishing.",
+  "stats.disclaimer":"These are NDRRMA's published totals: deaths, missing and rescued from 20 September, injured from 5 September. The rescue registry and deployment counts refresh from NDRRMA's own feed. All figures are provisional. Check official NDRRMA and Nepal Police bulletins before republishing.",
   "om.eye":"Official registry · NDRRMA · live","om.h":"Missing persons named by NDRRMA",
   "om.p":"Read-only mirror of the missing-persons list on the NDRRMA National Disaster Portal, refreshed automatically. These are entries the authority has published for family tracing. The official portal remains authoritative.",
   "om.count":"named in the official registry","om.search":"Search a name…","om.none":"No entries match your search.","om.loading":"Loading the official registry…","om.failed":"The NDRRMA registry could not be reached.","om.retry":"Try again",
@@ -5838,7 +5838,7 @@ Object.assign(I18N.ne,{
   "about.code.issue":"कुनै समस्या देख्नुभयो? GitHub मा issue खोल्नुहोस्, वा माथिका लिङ्कमार्फत सम्पर्क गर्नुहोस्।",
   "page.stats.h":"विस्तृत अवस्था तथ्यांक","page.stats.p":"NDRRMA र नेपाल प्रहरीका प्रकाशित प्रतिवेदनबाट वर्गअनुसार विवरण। सबै तथ्यांक प्रारम्भिक र संशोधन हुँदै।",
   "stats.glance":"एक नजरमा","stats.expand":"सबै खण्ड खोल्नुहोस्","stats.collapse":"सबै खण्ड बन्द गर्नुहोस्","stats.src":"स्रोत","stats.na":"आधिकारिक तथ्यांक प्रतीक्षामा — NDRRMA प्रतिवेदन हेर्नुहोस्।","stats.official":"NDRRMA प्रतिवेदन ↗","stats.fb":"NDRRMA अपडेट (फेसबुक) ↗","stats.field":"स्थलगत अपडेट · mirvictor ↗",
-  "stats.disclaimer":"{date} सम्मको प्रारम्भिक तथ्यांक। मुख्य संख्या हरेक १० मिनेटमा NDRRMA उद्धार API, यस साइटको आधिकारिक फिड र विकिपिडिया लेखबाट — सोही प्राथमिकता क्रममा — स्वतः अद्यावधिक हुन्छ। स्रोत अनुसार फरक पर्छ र बारम्बार संशोधन हुन्छ। आधिकारिक NDRRMA / नेपाल प्रहरी विवरणसँग रुजु गर्नुहोस्।",
+  "stats.disclaimer":"यी NDRRMA ले प्रकाशित गरेका तथ्यांक हुन्: मृत्यु, बेपत्ता र उद्धार २० सेप्टेम्बरका, घाइते ५ सेप्टेम्बरका। उद्धार अभिलेख र परिचालन संख्या NDRRMA कै फिडबाट अद्यावधिक हुन्छन्। सबै तथ्यांक प्रारम्भिक हुन्। पुनः प्रकाशन गर्नुअघि NDRRMA र नेपाल प्रहरीका आधिकारिक विज्ञप्ति जाँच्नुहोस्।",
   "om.eye":"आधिकारिक अभिलेख · NDRRMA · प्रत्यक्ष","om.h":"NDRRMA ले नाम सार्वजनिक गरेका बेपत्ता व्यक्ति",
   "om.p":"NDRRMA राष्ट्रिय विपद् पोर्टलको बेपत्ता व्यक्ति सूचीको पढ्न मात्र मिल्ने प्रतिलिपि, स्वतः अद्यावधिक। यी प्राधिकरणले परिवार खोजीका लागि प्रकाशित गरेका विवरण हुन्। आधिकारिक पोर्टल नै प्रामाणिक।",
   "om.count":"आधिकारिक अभिलेखमा दर्ता","om.search":"नाम खोज्नुहोस्…","om.none":"खोजीसँग मिल्ने विवरण भेटिएन।","om.loading":"आधिकारिक अभिलेख लोड हुँदै…","om.failed":"NDRRMA अभिलेखमा पहुँच भएन।","om.retry":"पुनः प्रयास",
@@ -5866,20 +5866,20 @@ Object.assign(I18N.ne,{
    official numbers are not yet itemised (never fabricated). NDRRMA / Nepal Police,
    compiled 27–28 Aug 2026. */
 const STATS_DETAIL=[
- {id:"deaths", sev:"danger", big:"1,344", title:{en:"Confirmed Deaths",ne:"पुष्टि मृत्यु"}, unit:{en:"Nepal side · auto-updated from live sources",ne:"नेपालतर्फ · प्रत्यक्ष स्रोतबाट स्वतः अद्यावधिक"}, src:"NDRRMA / Nepal Police",
+ {id:"deaths", sev:"danger", big:"1,451", title:{en:"Confirmed Deaths",ne:"पुष्टि मृत्यु"}, unit:{en:"Nepal side · NDRRMA, 20 Sept",ne:"नेपालतर्फ · NDRRMA, २० सेप्टेम्बर"}, src:"NDRRMA / Nepal Police",
   // Row 0 is the national total and is rewritten live. The district rows below
   // it are the last breakdown NDRRMA published by district and lag the national
   // figure — they are labelled as such rather than scaled to make them add up.
-  rows:[["Nepal — confirmed dead (NDRRMA, 5 Sept)","1,344"],["Nepal Police count at 08:00, 5 Sept","1,342"],["— adults","758"],["— children","85"],["— recovered with body parts missing","501"],["Bodies temporarily buried after procedure","1,030"],["— of these, identified and handed to families","96"],["DNA samples collected for identification","2,272"],["— from recovered bodies","1,260"],["— from relatives of the missing","1,012"],["Unidentified bodies posted online for relatives","1,270"],["By district — Nepal Police, 5 Sept",""],["Chitwan","360"],["Nawalparasi West","230"],["Nawalparasi East","222"],["Nuwakot","192"],["Rasuwa","160"],["Gorkha","73"],["Dhading","67"],["Tanahun","38"]],
-  note:{en:"NDRRMA confirms {n} deaths on the Nepal side — 758 adults, 85 children, and 501 recovered only as body parts. Nepal Police counted 1,342 at 08:00 on 5 September; the two authorities publish a few hours apart and the site labels each row with which one it came from rather than merging them. 1,030 bodies have been temporarily buried after the required procedure and only 96 have been identified and handed back to families. 2,272 DNA samples have been collected — 1,260 from bodies and 1,012 from relatives — and details of 1,270 unidentified bodies have been posted online for families to check. Chitwan, roughly 160 km downstream, has recovered the most. The national total auto-updates every 10 minutes from official sources.",ne:"NDRRMA का अनुसार नेपालतर्फ {n} मृत्यु पुष्टि — ७५८ वयस्क, ८५ बालबालिका र ५०१ शरीरका अंश मात्र प्राप्त। नेपाल प्रहरीले ५ सेप्टेम्बर बिहान ८ बजे १,३४२ गणना गरेको थियो; दुई निकायले केही घण्टाको फरकमा तथ्यांक प्रकाशित गर्ने भएकाले यहाँ दुवैलाई छुट्टाछुट्टै स्रोतसहित राखिएको छ। प्रक्रिया पूरा गरी १,०३० शव अस्थायी रूपमा गाडिएका छन् र ९६ को मात्र पहिचान भई परिवारलाई सुम्पिएको छ। पहिचानका लागि २,२७२ डीएनए नमुना संकलन गरिएको छ — १,२६० शवबाट र १,०१२ आफन्तबाट — र १,२७० अपरिचित शवको विवरण परिवारले हेर्न अनलाइनमा राखिएको छ। करिब १६० कि.मि. तल रहेको चितवनमा सबैभन्दा धेरै शव भेटिएका छन्। राष्ट्रिय संख्या हरेक १० मिनेटमा स्वतः अद्यावधिक हुन्छ।"}},
- {id:"missing", sev:"danger", big:"4,886", title:{en:"Missing and Out of Contact",ne:"बेपत्ता तथा सम्पर्कविहीन"}, unit:{en:"Nepal side only · active NDRRMA registry, 5 Sept",ne:"नेपालतर्फ मात्र · NDRRMA सक्रिय अभिलेख"}, src:"NDRRMA / Nepal Police",
-  rows:[["Nepal — missing / out of contact","4,886"],["Linked to hydropower projects (12 projects)","900"],["Upper Trishuli-1 — workers missing","576"],["Trishuli 3A alone — workers missing (IPPAN, 4 Sept)","557"],["Foreign nationals among the missing (39 countries)","589"],["Trade and transport workers (est.)","300"],["Nepalis accompanying foreign tourists","127"],["Government officials and staff, all grades","147"],["Nepali Army personnel","44"],["Nepal Police personnel","28"],["Customs office employees","15"],["Armed Police Force personnel","13"],["Immigration office employees","4"]],
-  note:{en:"NDRRMA's 5 September update puts {n} people missing or out of contact on the Nepal side — down from 5,083 on 3 September as names are matched against the rescue registry and the recovered dead. This is the one headline figure on the site that can legitimately fall. The list includes 900 workers from 12 hydropower projects (around 500 of them believed trapped in flooded tunnels) — 576 at Upper Trishuli-1 and 557 at Trishuli 3A, according to the Independent Power Producers' Association Nepal — 589 foreign nationals from 39 countries, an estimated 300 trade and transport workers who used the Gyirong crossing, and 147 government officials and staff, among them 85 security personnel on duty. Tibet's separately-counted missing (531) are not included.",ne:"NDRRMA को ५ सेप्टेम्बरको अद्यावधिकअनुसार नेपालतर्फ {n} जना बेपत्ता वा सम्पर्कविहीन छन् — नामावली उद्धार अभिलेख र प्राप्त शवसँग मिलान हुँदै जाँदा ३ सेप्टेम्बरको ५,०८३ बाट घटेको। यो साइटको एउटै त्यस्तो मुख्य संख्या हो जुन घट्नु स्वाभाविक हो। यसमा १२ जलविद्युत् आयोजनाका ९०० कामदार (करिब ५०० सुरुङभित्र फसेको अनुमान) — स्वतन्त्र ऊर्जा उत्पादकहरूको संस्था नेपालका अनुसार माथिल्लो त्रिशूली-१ मा ५७६ र त्रिशूली ३ए मा ५५७ — ३९ देशका ५८९ विदेशी नागरिक, ग्यीरोङ नाका प्रयोग गर्ने करिब ३०० व्यापार तथा यातायात कामदार र ८५ सुरक्षाकर्मीसहित १४७ सरकारी कर्मचारी समावेश छन्। तिब्बततर्फ छुट्टै रहेका ५३१ बेपत्ता यसमा समावेश छैनन्।"}},
- {id:"rescued", sev:"relief", big:"13,013", title:{en:"Rescued",ne:"उद्धार"}, unit:{en:"Nepali officials, 5 Sept · rising daily",ne:"नेपाली अधिकारीहरू, ५ सेप्टेम्बर · दैनिक बढ्दो"}, src:"Office of the PM / NDRRMA / Nepali Army",
+  rows:[["Nepal — confirmed dead (NDRRMA, 20 Sept)","1,451"],["Nepal Police count at 08:00, 5 Sept","1,342"],["— adults","758"],["— children","85"],["— recovered with body parts missing","501"],["Bodies temporarily buried after procedure","1,030"],["— of these, identified and handed to families","96"],["DNA samples collected for identification","2,272"],["— from recovered bodies","1,260"],["— from relatives of the missing","1,012"],["Unidentified bodies posted online for relatives","1,270"],["By district — Nepal Police, 5 Sept",""],["Chitwan","360"],["Nawalparasi West","230"],["Nawalparasi East","222"],["Nuwakot","192"],["Rasuwa","160"],["Gorkha","73"],["Dhading","67"],["Tanahun","38"]],
+  note:{en:"NDRRMA counted {n} deaths on the Nepal side in its 20 September update. The breakdown here is from 5 September, when the count was 1,344: 758 adults, 85 children, and 501 recovered only as body parts. Nepal Police counted 1,342 at 08:00 on 5 September; the two authorities publish a few hours apart and the site labels each row with which one it came from rather than merging them. 1,030 bodies have been temporarily buried after the required procedure and only 96 have been identified and handed back to families. 2,272 DNA samples have been collected — 1,260 from bodies and 1,012 from relatives — and details of 1,270 unidentified bodies have been posted online for families to check. Chitwan, roughly 160 km downstream, has recovered the most.",ne:"NDRRMA को २० सेप्टेम्बरको अद्यावधिकअनुसार नेपालतर्फ {n} मृत्यु पुष्टि। यहाँको विवरण ५ सेप्टेम्बरको हो, जतिबेला संख्या १,३४४ थियो: ७५८ वयस्क, ८५ बालबालिका र ५०१ शरीरका अंश मात्र प्राप्त। नेपाल प्रहरीले ५ सेप्टेम्बर बिहान ८ बजे १,३४२ गणना गरेको थियो; दुई निकायले केही घण्टाको फरकमा तथ्यांक प्रकाशित गर्ने भएकाले यहाँ दुवैलाई छुट्टाछुट्टै स्रोतसहित राखिएको छ। प्रक्रिया पूरा गरी १,०३० शव अस्थायी रूपमा गाडिएका छन् र ९६ को मात्र पहिचान भई परिवारलाई सुम्पिएको छ। पहिचानका लागि २,२७२ डीएनए नमुना संकलन गरिएको छ — १,२६० शवबाट र १,०१२ आफन्तबाट — र १,२७० अपरिचित शवको विवरण परिवारले हेर्न अनलाइनमा राखिएको छ। करिब १६० कि.मि. तल रहेको चितवनमा सबैभन्दा धेरै शव भेटिएका छन्।"}},
+ {id:"missing", sev:"danger", big:"5,786", title:{en:"Missing and Out of Contact",ne:"बेपत्ता तथा सम्पर्कविहीन"}, unit:{en:"Nepal side only · NDRRMA, 20 Sept",ne:"नेपालतर्फ मात्र · NDRRMA, २० सेप्टेम्बर"}, src:"NDRRMA / Nepal Police",
+  rows:[["Nepal — missing / out of contact (NDRRMA, 20 Sept)","5,786"],["Linked to hydropower projects (12 projects)","900"],["Upper Trishuli-1 — workers missing","576"],["Trishuli 3A alone — workers missing (IPPAN, 4 Sept)","557"],["Foreign nationals among the missing (NDRRMA, 20 Sept)","636"],["Trade and transport workers (est.)","300"],["Nepalis accompanying foreign tourists","127"],["Government officials and staff, all grades","147"],["Nepali Army personnel","44"],["Nepal Police personnel","28"],["Customs office employees","15"],["Armed Police Force personnel","13"],["Immigration office employees","4"]],
+  note:{en:"NDRRMA's 20 September update puts {n} people missing or out of contact on the Nepal side. The breakdown here is from 5 September. It includes 900 workers from 12 hydropower projects (around 500 of them believed trapped in flooded tunnels) — 576 at Upper Trishuli-1 and 557 at Trishuli 3A, according to the Independent Power Producers' Association Nepal — 589 foreign nationals from 39 countries, an estimated 300 trade and transport workers who used the Gyirong crossing, and 147 government officials and staff, among them 85 security personnel on duty. Tibet's separately-counted missing (531) are not included.",ne:"NDRRMA को २० सेप्टेम्बरको अद्यावधिकअनुसार नेपालतर्फ {n} जना बेपत्ता वा सम्पर्कविहीन छन्। यहाँको विवरण ५ सेप्टेम्बरको हो। यसमा १२ जलविद्युत् आयोजनाका ९०० कामदार (करिब ५०० सुरुङभित्र फसेको अनुमान) — स्वतन्त्र ऊर्जा उत्पादकहरूको संस्था नेपालका अनुसार माथिल्लो त्रिशूली-१ मा ५७६ र त्रिशूली ३ए मा ५५७ — ३९ देशका ५८९ विदेशी नागरिक, ग्यीरोङ नाका प्रयोग गर्ने करिब ३०० व्यापार तथा यातायात कामदार र ८५ सुरक्षाकर्मीसहित १४७ सरकारी कर्मचारी समावेश छन्। तिब्बततर्फ छुट्टै रहेका ५३१ बेपत्ता यसमा समावेश छैनन्।"}},
+ {id:"rescued", sev:"relief", big:"13,784", title:{en:"Rescued",ne:"उद्धार"}, unit:{en:"NDRRMA, 20 Sept",ne:"NDRRMA, २० सेप्टेम्बर"}, src:"Office of the PM / NDRRMA / Nepali Army",
   // NOTE: rows 0–3 are written BY INDEX from _setRescueRegistry() —
   // [0]=grand total, [1]=named registry, [2]=Nepali, [3]=foreign.
-  rows:[["Total rescued (Nepali officials, 5 Sept)","13,013"],["Named in the public registry","5,006"],["— of these, Nepali","4,596"],["— of these, foreign","410"],["Foreign nationals among those rescued","324"],["Airlifted by the Nepali Army — Nepali","3,344"],["Airlifted by the Nepali Army — foreign nationals","252"],["Rescue and relief flights flown","411"],["Logged in the NDRRMA rescue system","7,514"],["Pulled alive from tunnels, 4–5 Sept","3"]],
-  note:{en:"Nepali officials put the cumulative total rescued at {n} as of 5 September, including 324 foreign nationals. Three different official numbers describe this and they are not interchangeable: the bulletin total above, the named public registry used for family tracing (live from NDRRMA's API, and the reason that row moves on its own), and NDRRMA's internal rescue-management log, which trails both. All three are listed separately rather than merged into one figure. The Nepali Army has airlifted 3,344 Nepalis and 252 foreign nationals across 411 rescue and relief flights. Three people have been brought out of flooded hydropower tunnels alive since 4 September.",ne:"नेपाली अधिकारीहरूका अनुसार ५ सेप्टेम्बरसम्म कुल उद्धार संख्या {n} पुगेको छ, जसमा ३२४ विदेशी नागरिक छन्। यसका तीन फरक आधिकारिक संख्या छन् र ती एउटै होइनन्: माथिको विज्ञप्ति संख्या, परिवार खोजीका लागि प्रयोग हुने नामावली अभिलेख (NDRRMA को API बाट प्रत्यक्ष, त्यसैले त्यो हरफ आफैँ परिवर्तन हुन्छ), र दुवैभन्दा पछाडि रहेको NDRRMA को आन्तरिक उद्धार अभिलेख। तीनवटै छुट्टाछुट्टै देखाइएका छन्। नेपाली सेनाले ४११ उडानमार्फत ३,३४४ नेपाली र २५२ विदेशी नागरिकको हवाई उद्धार गरेको छ। ४ सेप्टेम्बरयता जलविद्युत् सुरुङबाट तीन जनालाई जीवितै निकालिएको छ।"}},
+  rows:[["Total rescued (NDRRMA, 20 Sept)","13,784"],["Named in the public registry","5,006"],["— of these, Nepali","4,596"],["— of these, foreign","410"],["Foreign nationals among those rescued","324"],["Airlifted by the Nepali Army — Nepali","3,344"],["Airlifted by the Nepali Army — foreign nationals","252"],["Rescue and relief flights flown","411"],["Logged in the NDRRMA rescue system","7,514"],["Pulled alive from tunnels, 4–5 Sept","3"]],
+  note:{en:"NDRRMA put the total rescued at {n} in its 20 September update. Three different official numbers describe this and they are not interchangeable: the bulletin total above, the named public registry used for family tracing (live from NDRRMA's API, and the reason that row moves on its own), and NDRRMA's internal rescue-management log, which trails both. All three are listed separately rather than merged into one figure. The Nepali Army has airlifted 3,344 Nepalis and 252 foreign nationals across 411 rescue and relief flights. Three people have been brought out of flooded hydropower tunnels alive since 4 September.",ne:"NDRRMA को २० सेप्टेम्बरको अद्यावधिकअनुसार कुल उद्धार संख्या {n} पुगेको छ। यसका तीन फरक आधिकारिक संख्या छन् र ती एउटै होइनन्: माथिको विज्ञप्ति संख्या, परिवार खोजीका लागि प्रयोग हुने नामावली अभिलेख (NDRRMA को API बाट प्रत्यक्ष, त्यसैले त्यो हरफ आफैँ परिवर्तन हुन्छ), र दुवैभन्दा पछाडि रहेको NDRRMA को आन्तरिक उद्धार अभिलेख। तीनवटै छुट्टाछुट्टै देखाइएका छन्। नेपाली सेनाले ४११ उडानमार्फत ३,३४४ नेपाली र २५२ विदेशी नागरिकको हवाई उद्धार गरेको छ। ४ सेप्टेम्बरयता जलविद्युत् सुरुङबाट तीन जनालाई जीवितै निकालिएको छ।"}},
  {id:"injured", sev:"watch", big:"5,300", title:{en:"Injured & Medical Care",ne:"घाइते तथा स्वास्थ्य उपचार"}, unit:{en:"Nepal side · NDRRMA, 5 Sept",ne:"नेपालतर्फ · NDRRMA, ५ सेप्टेम्बर"}, src:"NDRRMA / MOHP",
   // Row 0 is the national injured total and is rewritten live. The rows under it
   // are narrower counts — hospital admissions, still-critical cases — and are NOT
@@ -6729,115 +6729,9 @@ async function _srcLocalFeed(){
   return changed;
 }
 
-// Tier 2 — Wikipedia FULL article text (explaintext), parsed for the Nepal-only
-// casualty sentence, e.g. "At least 903 deaths and 4,247 missing were confirmed
-// in Nepal with an additional 16 dead and 546 missing in the Tibet Autonomous
-// Region." Matching that exact "…confirmed in Nepal" phrasing guarantees the
-// Nepal-side figure, never the Tibet one. The INFOBOX is deliberately not used —
-// it reports Nepal+Tibet COMBINED, which is what once inflated this Nepal-only
-// site. Wikipedia is rank 3: it fills gaps and catches up when it is AHEAD of
-// our curated feed, but it can never pull an official figure backwards.
-/* Pull the Nepal-side casualty figures out of the article prose.
-
-   This used to be three regexes, each pinned to one exact sentence shape.
-   Wikipedia rewrites those sentences constantly and every rewrite silently
-   broke the match: "3,916 missing were confirmed" became "3,916 missing
-   PERSONS were confirmed", and "1,473 were injured AND 4,247 were missing"
-   gained a whole new clause ("...11,814 people have been rescued and..."),
-   so the parser matched nothing, reported no change, and the entire site sat
-   frozen on its hand-typed baseline while the real toll moved. A silent
-   no-match is the worst failure mode here, because it looks exactly like
-   "nothing has changed".
-
-   So: don't match a sentence, scan one. Isolate the sentences that are
-   explicitly scoped to Nepal, trim off any clause where the article switches
-   to the Tibet-side figures, and then read each number together with the word
-   that says what it counts. Clause order, inserted words and brand-new
-   clauses no longer matter.  */
-const _CAS_WORD={ dead:"deaths", deaths:"deaths", death:"deaths", died:"deaths", die:"deaths",
-                  missing:"missing", injured:"injured", rescued:"rescued" };
-/* Words allowed to sit between the figure and the word it counts, e.g.
-   "11,814 PEOPLE HAVE BEEN rescued". Anything else means the number belongs to
-   a different noun ("900 BODIES found", "93,000 people were IMPACTED") and the
-   pair is dropped rather than guessed at. */
-const _CAS_FILLER=/^(?:people|person|persons|individuals|residents|others|more|than|at|least|about|around|some|were|was|are|is|had|have|has|been|being|remain|remains|remained|still|also|now|reported|confirmed|listed|declared)$/i;
-
-function _nepalCasualties(txt){
-  const out={};
-  String(txt||"").split(/(?<=[.!?])\s+/).forEach(raw=>{
-    // Nepal-scoped sentences only. "in Nepal" is the phrase the article uses to
-    // separate its Nepal figures from its Tibet ones, and mixing the two is what
-    // once inflated the toll on this Nepal-only site.
-    if(!/\bin\s+Nepal\b/i.test(raw)) return;
-    // Keep only the part before the article hands over to the Tibet side, e.g.
-    // "...confirmed in Nepal WITH AN ADDITIONAL 16 dead and 546 missing in the
-    // Tibet Autonomous Region."
-    let s=raw.split(/\b(?:with|and|plus)\s+(?:an\s+)?additional\b/i)[0]
-            .split(/\bin\s+(?:the\s+)?Tibet\b/i)[0]
-            .split(/\bTibet\s+Autonomous\b/i)[0];
-    if(/\bTibet\b|\bChina\b/i.test(s)) return;
-    // Walk every figure in the sentence and read the words that follow it. A
-    // single combined regex cannot do this: one alternative consumes the text
-    // the next reading needs ("1,114 PEOPLE died" hides "died" behind
-    // "people"), so each number is scanned forward on its own.
-    const re=/([1-9][\d,]{1,9})/g;
-    let m;
-    while((m=re.exec(s))){
-      const after=s.slice(m.index+m[0].length, m.index+m[0].length+64);
-      const words=after.split(/[^A-Za-z]+/).filter(Boolean).slice(0,4);
-      for(let i=0;i<words.length;i++){
-        const key=_CAS_WORD[words[i].toLowerCase()];
-        if(key){
-          const v=_int(m[1]);
-          // The article states the same figure more than once in different
-          // words; keep the larger reading rather than whichever sentence
-          // happened to come last.
-          if(v>0 && (out[key]==null || v>out[key])) out[key]=v;
-          break;
-        }
-        // A word that is neither a casualty word nor connective tissue means
-        // this figure counts something else ("900 BODIES", "93,000 people were
-        // IMPACTED") — stop rather than reach past it for a match.
-        if(!_CAS_FILLER.test(words[i])) break;
-      }
-    }
-  });
-  return out;
-}
-
-/* Sentences giving the rescued total are NOT tagged "in Nepal" the way the
-   casualty sentence is — the article says "Nepali officials reported that over
-   13,013 people had been rescued, including 324 foreign nationals". Demanding
-   Nepal scope there returns nothing, so this pass inverts the test: reject any
-   sentence scoped to the other side of the border, and read the rest. Only
-   three-digit-and-longer figures count, so "Two survivors were rescued" cannot
-   be mistaken for a cumulative total. */
-const _TIBET_SCOPE=/\b(Tibet|Tibetan|Gyirong|Kyirong|Nyalam|Shigatse|Lhasa|Sichuan|China|Chinese)\b/i;
-function _nepalRescued(txt){
-  const out={};
-  String(txt||"").split(/(?<=[.!?])\s+/).forEach(raw=>{
-    if(!/\brescued\b/i.test(raw)) return;
-    if(_TIBET_SCOPE.test(raw)) return;
-    const re=/([1-9][\d,]{2,9})/g;
-    let m;
-    while((m=re.exec(raw))){
-      const after=raw.slice(m.index+m[0].length, m.index+m[0].length+64);
-      const words=after.split(/[^A-Za-z]+/).filter(Boolean).slice(0,5);
-      for(let i=0;i<words.length;i++){
-        if(/^rescued$/i.test(words[i])){
-          const v=_int(m[1]);
-          if(v>0 && (out.rescued==null || v>out.rescued)) out.rescued=v;
-          break;
-        }
-        if(!_CAS_FILLER.test(words[i])) break;
-      }
-    }
-    const fg=raw.match(/rescued[^.]{0,50}?including\s+([\d][\d,]{1,7})\s+foreign/i);
-    if(fg){ const v=_int(fg[1]); if(v>0 && (out.rescuedForeign==null || v>out.rescuedForeign)) out.rescuedForeign=v; }
-  });
-  return out;
-}
-
+/* Casualty, damage and tunnel figures come only from NDRRMA (its API, and the curated feed of its bulletins).
+   Wikipedia is read for the relief fund total alone: its prose once put an Army head count on this page as
+   "injured". */
 /* The article moved. "2026 Nepal floods" is now a REDIRECT to "2026
    Nepal–Tibet floods", and the extracts API does NOT follow redirects unless
    asked: it answers 200 with an EMPTY extract, which every layer below read as
@@ -6872,40 +6766,6 @@ async function _srcSummary(){
   const txt=got.txt;
   if(!txt){ _reportSrc("wiki", false, got.why); return false; }
   let changed=false;
-  // Casualty figures come out of the prose through _nepalCasualties() below
-  // rather than a sentence-shaped regex — see the note on that function for
-  // why. Each key still goes through _setStat, so ranking and the rising-only
-  // guard on deaths/rescued apply exactly as before.
-  const cas=_nepalCasualties(txt);
-  // The rescued total is stated outside any Nepal-scoped sentence, so it gets
-  // its own pass; whichever reading is larger wins, and rising-only does the
-  // rest.
-  const resc=_nepalRescued(txt);
-  if(resc.rescued!=null && (cas.rescued==null || resc.rescued>cas.rescued)) cas.rescued=resc.rescued;
-  ["deaths","missing","injured","rescued"].forEach(k=>{
-    if(cas[k]!=null && _setStat(k,String(cas[k]),"wiki")) changed=true;
-  });
-  if(resc.rescuedForeign!=null && _setDetailRow("rescued","foreign nationals among those rescued", _fmtInt(resc.rescuedForeign))) changed=true;
-  // A parse that finds NOTHING is the failure mode this whole tier was rewritten
-  // for — the fetch succeeds, every match silently misses, and the site looks
-  // like it is up to date. Say so.
-  _reportSrc("wiki", Object.keys(cas).length>0,
-             Object.keys(cas).length ? got.title+": "+Object.keys(cas).join("/") : "fetched "+txt.length+" chars from "+got.title+" but parsed no figures");
-  // Foreign nationals among the missing. The count and the phrase are routinely
-  // separated by a clause ("583 foreign nationals FROM 38 COUNTRIES are among
-  // the missing"), so the gap is matched loosely instead of exactly.
-  const fgn=txt.match(/([\d][\d,]{1,7})\s+foreign\s+nationals?[^.]{0,60}?among\s+the\s+missing/i)
-         || txt.match(/([\d][\d,]{1,7})\s+(?:foreign\s+)?tourists?[^.]{0,60}?among\s+the\s+missing/i);
-  if(fgn && _setStat("foreign",_num(fgn[1]),"wiki")) changed=true;
-  // Hydropower tunnel figures, e.g. "900 people involved in 12 hydropower
-  // projects were reported missing, with 500 believed to be trapped in tunnels."
-  const hyd=txt.match(/([\d][\d,]{1,7})\s+(?:people|workers?)[^.]{0,60}?hydropower\s+projects?[^.]{0,40}?missing/i);
-  if(hyd && _setStat("tunnel",_num(hyd[1]),"wiki")) changed=true;
-  const trap=txt.match(/([\d][\d,]{1,7})\s+believed\s+to\s+be\s+trapped/i);
-  if(trap && _setDetailRow("tunnel","believed still inside","~"+_fmtInt(trap[1]))) changed=true;
-  // Relief-fund balance, e.g. "…Relief Fund was launched … raising over रू
-  // 5,440,000,000 by 29 August." (the currency mark is रू, not ₹). The published
-  // balance INCLUDES the government release, so store the public share.
   const fund=txt.match(/Relief Fund[^.]*?(?:रू|रु|₹|Rs\.?|NPR)\s*([\d,]{7,15})/i);
   if(fund && typeof RELIEF_COLLECTED==="object"){
     // Cumulative deposits only ever rise, so a smaller figure is an older
@@ -6919,9 +6779,7 @@ async function _srcSummary(){
       changed=true;
     }
   }
-  // Preliminary damage estimate, e.g. "…caused Rs 200 billion in damages."
-  const dmg=txt.match(/(?:Rs|रू|रु|NPR)\s*([\d,.]{1,7})\s*billion\s+in\s+damages?/i);
-  if(dmg && _setStat("damage",_num(dmg[1]),"wiki")) changed=true;
+  _reportSrc("wiki", true, got.title+": relief fund");
   return changed;
 }
 
