@@ -39,3 +39,14 @@ assert.deepStrictEqual(r.topics, ['d:kathmandu', 'd:lalitpur']);
 assert.strictEqual(W.merge([], [], 'd:').bad, true);
 
 console.log('test_dcwarn: ok');
+
+/* Both files load on the home page as plain scripts: each needs its own global, or the second one silently
+   replaces the first (the district-warning fallback broke that way). */
+{
+  const fs = require('fs'), vm = require('vm'), path = require('path');
+  const win = vm.createContext({});
+  win.self = win;
+  for (const f of ['warn-normalize.js', 'dcwarn.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'assets', f), 'utf8'), win);
+  require('assert').ok(win.NDWarn && win.NDWarn.BIPAD_ALERTS && win.NDDistWarn && win.NDDistWarn.merge, 'the two warning libraries keep separate globals');
+  console.log('ok the two warning libraries keep separate globals');
+}

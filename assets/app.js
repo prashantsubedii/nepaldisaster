@@ -3375,8 +3375,8 @@ const _dcWCan=()=>"serviceWorker" in navigator && "PushManager" in window && "No
 function _dcWLocal(){ try{ const a=JSON.parse(localStorage.getItem("nd_alert_topics")||"[]"); return Array.isArray(a)?a:[]; }catch(_){ return []; } }
 function _dcWOn(k){ return _dcWCan() && Notification.permission==="granted" && _dcWLocal().indexOf("d:"+k)>=0; }
 function _dcWarnHtml(f,name){
-  if(typeof NDWarn==="undefined") return "";
-  const k=NDWarn.key(f.properties.n), link="get-alerts.html?district="+k, on=_dcWOn(k), W=_dcW.key===k?_dcW:{msg:"",kind:"",busy:false};
+  if(typeof NDDistWarn==="undefined") return "";
+  const k=NDDistWarn.key(f.properties.n), link="get-alerts.html?district="+k, on=_dcWOn(k), W=_dcW.key===k?_dcW:{msg:"",kind:"",busy:false};
   const d=s=>esc(t(s).replace(/\{d\}/g,name));
   const btn = on ? `<a class="btn btn--sm" href="get-alerts.html">${d("dw.manage")}</a>`
     : _dcWCan() ? `<button type="button" class="btn btn--sm btn--primary" id="dcWarnBtn"${W.busy?" disabled":""}>${d("dw.btn")}</button>`
@@ -3395,8 +3395,8 @@ function _dcWKey(b64){
   return Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 }
 function _dcWarnClick(){
-  const f=_dcFind(_dcName); if(!f||_dcW.busy||typeof NDWarn==="undefined"||!_dcWCan()) return;
-  const k=NDWarn.key(f.properties.n), topic=NDWarn.topic(f.properties.n);
+  const f=_dcFind(_dcName); if(!f||_dcW.busy||typeof NDDistWarn==="undefined"||!_dcWCan()) return;
+  const k=NDDistWarn.key(f.properties.n), topic=NDDistWarn.topic(f.properties.n);
   const set=(msg,kind,busy)=>{ _dcW={key:k,msg:msg||"",kind:kind||"",busy:!!busy}; renderDistrictCard(); };
   const post=b=>fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)})
     .then(r=>r.json().then(j=>{ if(!r.ok) throw new Error(j.error||r.status); return j; }));
@@ -3410,10 +3410,10 @@ function _dcWarnClick(){
   }).then(reg=>reg.pushManager.getSubscription().then(s=>s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:_dcWKey(cfg.push.publicKey)})))
   .then(s=>{ sub=s; return post({action:"status",endpoint:s.endpoint}).catch(()=>({topics:[]})); })
   .then(st=>{
-    const m=NDWarn.merge(st.topics,_dcWLocal(),topic);
+    const m=NDDistWarn.merge(st.topics,_dcWLocal(),topic);
     if(m.full) throw new Error("full");
     return post({action:"save",subscription:sub.toJSON(),topics:m.topics,lang:LANG}).then(j=>{
-      try{ localStorage.setItem("nd_alert_topics",JSON.stringify((j.topics&&j.topics.length?j.topics:m.topics).filter(NDWarn.valid))); }catch(_){}
+      try{ localStorage.setItem("nd_alert_topics",JSON.stringify((j.topics&&j.topics.length?j.topics:m.topics).filter(NDDistWarn.valid))); }catch(_){}
     });
   }).then(()=>{ set("","",false); toast(t("dw.done").replace(/\{d\}/g,_dcLabel(f))); })
   .catch(e=>{ const m=e&&e.message; set(t(m==="denied"?"dw.denied":m==="full"?"dw.full":m==="notready"?"dw.notready":"dw.failed"),"warn",false); });
