@@ -4,7 +4,7 @@
    tools/test_dcwarn.js. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.NDWarn = factory();
+  else root.NDDistWarn = factory();   // not NDWarn: that is warn-normalize.js, loaded on the same page
 })(typeof self !== 'undefined' ? self : this, function () {
   var MAX = 5;   // the most places one device can follow (lib/alerts/subscribe.js)
   var TOPIC = /^(d:[a-z]{2,40}|r:[1-9][0-9]{0,6})$/;

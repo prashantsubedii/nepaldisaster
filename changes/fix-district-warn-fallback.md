@@ -1,0 +1,1 @@
+- Home page: if our warnings service is down, district warnings now load straight from the BIPAD portal again (two scripts were using the same name).
