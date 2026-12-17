@@ -1,6 +1,36 @@
 {
-  "at": 1797447008592,
+  "at": 1797468691538,
   "items": [
+    {
+      "title": "Weather Forecast: Western Winds Affecting Nepal",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/91194/partial-influence-of-westerly-winds-persists-possibility-of-rain-and-snowfall-in-these-6-provinces-today",
+      "date": "Thu, 17 Dec 2026 00:47:23 +0000",
+      "ts": 1797468443000,
+      "img": "https://npcdn.ratopati.com/media/news/himpat-mustang-1_yFdLjlyqe1.webp",
+      "tried": true
+    },
+    {
+      "title": "Coal mine death toll climbs to 18",
+      "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
+      "url": "https://risingnepaldaily.com/news/89860",
+      "date": "Thu, 17 Dec 2026 06:23:55 +0545",
+      "ts": 1797467935000,
+      "img": "https://risingnepaldaily.com/storage/media/113692/Untitled-1.jpg",
+      "tried": true
+    },
+    {
+      "title": "Government decides to provide tax relief on household electricity",
+      "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
+      "url": "https://risingnepaldaily.com/news/89856",
+      "date": "Thu, 17 Dec 2026 05:48:11 +0545",
+      "ts": 1797465791000,
+      "img": "https://risingnepaldaily.com/commons/place-holders/article.jpg",
+      "tried": true
+    },
     {
       "title": "A catastrophic flood in Nepal in August killed or left missing 4,627 people, the national disaster authority said on Wednesday, revising tolls for one of the worst natural disasters to hit the Himalayan nation. Read more: https://www.gmanetwork.com/news/topstories/world/1012892/nepal-confirms-4-627-dead-or-missing-from-august-flood/story/",
       "source": "Facebook",
@@ -10,12 +40,12 @@
       "ts": 1797446169000
     },
     {
-      "title": "Nepal Confirms 4,627 Dead Or Missing From August Flood",
-      "source": "Channels Television",
-      "host": "channelstv.com",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTzhzM2dRa09CalNzQ2Rwelowd3ZJQVFBSWVMenl3cFpDaFVQOUxTbjc0djVSQlQ5MTktLU51WDNtVy05RWt6T1hJM2NQbHdrNC12ZUpvNm5VdjMya0hWQ21QcWFkU05YakxTaE1KT3hKc2RuV1JjM1Z2S1VkUHNBd0JXUjJ4MkxvT3B1aVY4NzBRV0Y1TmpV?oc=5",
-      "date": "Wed, 16 Dec 2026 15:24:43 GMT",
-      "ts": 1797434683000
+      "title": "Nepal confirms 4,627 dead or missing from August flood",
+      "source": "GMA Network",
+      "host": "gmanetwork.com",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGx1d3ZYUTFJRUdqa0NPTHYzY25VUzhwaEUyMlBjNEpUUG93RU45VWYxNnJMOE5xak05Z1pSV3N6X3VwRkhCOExlZEwzeGt3UzhsN2xLeXE2SVQzN0ljdndVTUF1WEdheEpyNUt2S0ttempuUDN4cnJmNm5OYzVYYW9KZzQ4cmVnQVNremFMdFdkd09ENi1vOWxqU09WVWk4dGk2NWFadGZZaTBKbUowVy01Sk0wX3ZQQ0HSAb8BQVVfeXFMTXJuY0JYRm5yZXhqaXgxSkdwckhKbTlwSE9nM1lmQTk5OWJMZVlDRmpvRVgyVWtlT0ZsOFdSdVNmODJGdXZBYXVlWmh3SFFSM09JRGZMN3ZGZl9ZTnpLaW5ycjlyYjBrUS1MVDNkWTExeE56SHFQdHY0elFwYU8xcXZmV1NTZ1VjRzBsNHhOaDY1WnRXSy1Kb1hQSDhSaU1EdWZYdC0weGdvUUNBZVY2cWktc0NSR1JEQWdxY0FPWUE?oc=5",
+      "date": "Wed, 16 Dec 2026 18:01:26 GMT",
+      "ts": 1797444086000
     },
     {
       "title": "Six days on, search continues for seven-year-old boy missing from school in Dhankuta",
@@ -140,14 +170,6 @@
       "ts": 1797278017000
     },
     {
-      "title": "Chinese Hackers Hijack Nepal Government Email to Spread Malware Using Fake Flood Victim Appeals",
-      "source": "CyberSecurityNews",
-      "host": "cybersecuritynews.com",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1WcllnNmNpNjQ3Qk84elFEUWFoMzRYTy1SenZOMzNFUEZEN0xLMERmeGFudXF1Y2ppY2dwTldMN2xVS3VkTjdCNXl3cGpiRnMyWmZFLWxiU0MzMkhjaWY5XzhYaw?oc=5",
-      "date": "Mon, 14 Dec 2026 19:35:09 GMT",
-      "ts": 1797276909000
-    },
-    {
       "title": "China-Linked StormBamboo Hackers Target 200+ With Nepal Flood Phishing Emails Delivering Sliver Malware",
       "source": "GBHackers News",
       "host": "gbhackers.com",
@@ -240,6 +262,14 @@
       "tried": true
     },
     {
+      "title": "The glacier detective that uncovered the cause of Nepal’s killer avalanche",
+      "source": "Nature",
+      "host": "nature.com",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE15Y1ViSm5QOHktVkg4aFdxOFFSVlExWGdDSXpmTGZ0RXp5YUpXZU1YTzRhYVRDdlFCSXZ3dU53Yi1lQTQ3TlhLM0JaS3lGM3VMV01qYWduNldLc3ZjYlBn?oc=5",
+      "date": "Mon, 07 Dec 2026 18:59:04 GMT",
+      "ts": 1796669944000
+    },
+    {
       "title": "Nepal flood survivors wait for aid as winter sets in",
       "source": "Al Jazeera",
       "host": "aljazeera.com",
@@ -252,14 +282,6 @@
       "source": "ABC News - Breaking News, Latest News and Videos",
       "host": "abcnews.com",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNbVZQbzdZVHV5MUo2Sjh5Q3JlZERwQ0FwZUxWM3JYLUZXUV9rN0NyWmpaM3lWTU0zQ3JQajJoaURUb1B2dTBVYi1EQkV1MWZWSEdPWko4cC1GOE9EU1pMNFFMT0tFWHhDSTRJR1c4d1BOaEhyNl9JVUl5Y2xZR3JYNDlKU25sWGJiRTRvUG82eE5TNUdLM3djT3ZLYTM2bVlGMXfSAacBQVVfeXFMTzc0bHhTUkl2bTMxNXdhT1Z2UlRDb1ZXT3BhX0xsNnRCcjZ3TkdDNU1zQndyNjdJcHhVWTVHdWNiZ2I0cXlUMHJ3X2NnYnFwUnZDMTNyb3kybUdpTFhORjlUY0JIYXVsZF9sQmQ4U0hNSWJsT3p5TFIxSDhVT3dzR3JzWndCVzRtNm9lUHR4VVgyRUNuSHVYVGRpdnFPYkJNSnhaU0MwcG8?oc=5",
-      "date": "Sat, 05 Dec 2026 08:00:00 GMT",
-      "ts": 1796457600000
-    },
-    {
-      "title": "‘A flood without rain?’: A Nepal survivor on the ’tsunami’ that swept her home and livelihood away | Climate crisis",
-      "source": "The Guardian",
-      "host": "theguardian.com",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPMlJVZkl5aFJ4bk9WV1ZGbDROYU1sNTU5aENGSmt1T2ZlX3RSSjZ0NnV3QTA1SHNGLXYzVGt4NEZ3bWZ1MzFLRk1EQVNIeGowUjlHbFc2Z0dfeGt6YUxqengyMjFRZUhKZFJzMURxR2x2bnVZOE5faXZ6THI1aTJqUTRWNElIVDFnM2tvMngxY1Q5V3UwSWc?oc=5",
       "date": "Sat, 05 Dec 2026 08:00:00 GMT",
       "ts": 1796457600000
     },
@@ -280,18 +302,18 @@
       "ts": 1796284800000
     },
     {
-      "title": "Nepal declares nearly 4,000 missing flood victims dead as survivors face bitter Himalayan winter",
-      "source": "Fox News",
-      "host": "foxnews.com",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQT2lSR1Bkd21pRU8wSUNQTzMxRXh2cnkwU1h2RWdwVGo5ZFpwWHBYekJORGtpNzd1MDJfTHgxYWxDZW1fLU05TWc1TzFsNDJZbmdXRE5wODVNUkxyaG1oNHJ4RnpaRmpIVjE1LWs4VzU1RThQdDdoZ183a3VSNmZrQ0V3R2tBVmRCVTNfUUxFc1RmcjdZaE1CbnRRemRmTHFWdlFELVJHM0VDN1BORHlickhCZmNQZ01EMElKU1BrRdIBxAFBVV95cUxOZjhlS1VSNTJaV3lvMHZTMWVwOTByYmpVTkl5ZGtUdFhOTmRrOVZONEVSZjR1bU81QmdqQXVhTmF2azVpOEdEUkd2dDc3TG5ybmd2RFRlQUpORnByY19ySDZXcW52NjF1THdCTXhQbnBsQ1JPYURnY2VibEs0YmdESlBoQWJfQS10MDMzU3BEZG5pRXNOWDgzeWNtbzBMTDh6Z1RzSGg0YU1yS0ljUXgyVTJ4cjlVcTlGN2tMcG1jeDhxTEZF?oc=5",
-      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
-      "ts": 1796284800000
-    },
-    {
       "title": "Thousands missing after Nepal’s catastrophic August floods officially declared dead",
       "source": "CNN",
       "host": "edition.cnn.com",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRnJBdDFXbmFseTMwc3haSnY3RzRROXhiNExBamlOSXE2SlNXY3MybWJUUmE2eU9yYnhhNE1CQi0tclNTMWttcnVpc2VmR3Q1NHlyTHdpNGxoZEhYd1BTWE1ROVJJT0VkQ1J3QVhyYzZ6V2F5Y1N3dnlDbThNNnYxaVBBVkNTQQ?oc=5",
+      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "ts": 1796284800000
+    },
+    {
+      "title": "Nepal declares nearly 4,000 missing flood victims dead as survivors face bitter Himalayan winter",
+      "source": "Fox News",
+      "host": "foxnews.com",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQT2lSR1Bkd21pRU8wSUNQTzMxRXh2cnkwU1h2RWdwVGo5ZFpwWHBYekJORGtpNzd1MDJfTHgxYWxDZW1fLU05TWc1TzFsNDJZbmdXRE5wODVNUkxyaG1oNHJ4RnpaRmpIVjE1LWs4VzU1RThQdDdoZ183a3VSNmZrQ0V3R2tBVmRCVTNfUUxFc1RmcjdZaE1CbnRRemRmTHFWdlFELVJHM0VDN1BORHlickhCZmNQZ01EMElKU1BrRdIBxAFBVV95cUxOZjhlS1VSNTJaV3lvMHZTMWVwOTByYmpVTkl5ZGtUdFhOTmRrOVZONEVSZjR1bU81QmdqQXVhTmF2azVpOEdEUkd2dDc3TG5ybmd2RFRlQUpORnByY19ySDZXcW52NjF1THdCTXhQbnBsQ1JPYURnY2VibEs0YmdESlBoQWJfQS10MDMzU3BEZG5pRXNOWDgzeWNtbzBMTDh6Z1RzSGg0YU1yS0ljUXgyVTJ4cjlVcTlGN2tMcG1jeDhxTEZF?oc=5",
       "date": "Thu, 03 Dec 2026 08:00:00 GMT",
       "ts": 1796284800000
     },
@@ -318,22 +340,6 @@
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNR2VmT0R5enlGNmg5RmhEV3BvanJwNlZxTFo4cTYxb2JWazdMc1dmVWhyNHUwNmVqTlJ6YUl5Vm1fdXdCQ29MMWtzcF96MzdaV3gzRVdvNVhhelZhYkpfQkt2SjRvSnZZMjVTaW9CUnk1ZDQ4NnA5dFZpa1RIUjc2VGh4T2tEaEtUTmc1aDl1RnNuczB0NHUyWU1PaVRvTEQwa1FBaUxzbHk5eGtQ0gGyAUFVX3lxTE9nWVVrRTZuYzhMUTFJZGdWV1I1OFoyVEJYOXNCaWEyeGRjc2VVbTJieWFsQVd5ZnJkRUYtWTdnX2FmeUNqSVZ3dkVqaERfeUp6MDRFSWdOaVl5b1U2eFNCMzJTUGhyXzNzSmpDRnE1dmE1NzBCV25nYUMycWRCYVZCb1BPQUxwY1UwU3pDMnNaUllnYnlkdkhwMHF4VFA2UFZSVmFvNkNwUHdoWnJUSmpRdlE?oc=5",
       "date": "Thu, 03 Dec 2026 08:00:00 GMT",
       "ts": 1796284800000
-    },
-    {
-      "title": "Helping Families in Nepal Recover from Flooding",
-      "source": "International Medical Corps",
-      "host": "internationalmedicalcorps.org",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUUpKR1R0MkxVUHhRYmdja3V1d2FWTU56Tmh2R0h2N2ZKVXBRWG1OLWUwMWJqdUZyQWJWcV80Z1J1TGZ1M1hOZDRrR2RqQi1rZzZvTDJEQlVEZ1JmZkNQMmNSc2JIS29WLTI1V1FxMjhzNHhnREdXSXpqRzZDakFDV1Y1bnpLQWNqbEM5cmJfVQ?oc=5",
-      "date": "Wed, 02 Dec 2026 08:00:00 GMT",
-      "ts": 1796198400000
-    },
-    {
-      "title": "IAEA Uses Nuclear Science to Assess Nepal’s Water Resources After Devastating Floods",
-      "source": "International Atomic Energy Agency",
-      "host": "iaea.org",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTmVUZWdVM3pPSC1LTFN2Y1EweThRcFpRSkg3QjJWTEZSN3VTVVZEdlBkT1ZsdVowUUx4UVh4bVZDdDhtZmFkVHFaS0owTmxZZFgyU2g2bEIzcnhRQ3FObUJXVkVFYnQtMnhqaS15WmxUcXBWQ2FnN01FUUlkd3BUNUdzc2ZZTTZnUHBHRms4SlhkZmZwM2lrMkZRMzV3eGgxRWtoNFh1OGpxQXpCMlVCTmpDcXFxVVFENlU3YmxFT1ZUSENlNlNVYg?oc=5",
-      "date": "Wed, 02 Dec 2026 08:00:00 GMT",
-      "ts": 1796198400000
     },
     {
       "title": "UN aid operation underway in Nepal following fresh floods",
