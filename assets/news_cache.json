@@ -1,34 +1,14 @@
 {
-  "at": 1797468691538,
+  "at": 1797491076173,
   "items": [
     {
-      "title": "Weather Forecast: Western Winds Affecting Nepal",
+      "title": "Flood-Affected Families Find Relief Through 'Cash for Work' Program in Nuwakot",
       "source": "Ratopati English",
       "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/91194/partial-influence-of-westerly-winds-persists-possibility-of-rain-and-snowfall-in-these-6-provinces-today",
-      "date": "Thu, 17 Dec 2026 00:47:23 +0000",
-      "ts": 1797468443000,
-      "img": "https://npcdn.ratopati.com/media/news/himpat-mustang-1_yFdLjlyqe1.webp",
-      "tried": true
-    },
-    {
-      "title": "Coal mine death toll climbs to 18",
-      "source": "The Rising Nepal",
-      "host": "risingnepaldaily.com",
-      "url": "https://risingnepaldaily.com/news/89860",
-      "date": "Thu, 17 Dec 2026 06:23:55 +0545",
-      "ts": 1797467935000,
-      "img": "https://risingnepaldaily.com/storage/media/113692/Untitled-1.jpg",
-      "tried": true
-    },
-    {
-      "title": "Government decides to provide tax relief on household electricity",
-      "source": "The Rising Nepal",
-      "host": "risingnepaldaily.com",
-      "url": "https://risingnepaldaily.com/news/89856",
-      "date": "Thu, 17 Dec 2026 05:48:11 +0545",
-      "ts": 1797465791000,
-      "img": "https://risingnepaldaily.com/commons/place-holders/article.jpg",
+      "url": "http://english.ratopati.com/story/91251/relief-for-flood-victims-as-they-get-paid-by-cleaning-their-own-homes",
+      "date": "Thu, 17 Dec 2026 05:47:50 +0000",
+      "ts": 1797486470000,
+      "img": "https://npcdn.ratopati.com/media/news/rashuwa-badhi-bidur_bu0md0y9IW.webp",
       "tried": true
     },
     {
@@ -55,56 +35,6 @@
       "date": "Wed, 16 Dec 2026 14:14:17 +0000",
       "ts": 1797430457000,
       "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/Riyansh-Dhakal.jpg",
-      "tried": true
-    },
-    {
-      "title": "Flood Victims' Resettlement Uncertain Amid Land and Policy Shortages",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/91166/confusion-over-resettlement-there-is-no-land-in-rasuwa-where-will-the-300000-rupees-come-from",
-      "date": "Wed, 16 Dec 2026 12:15:00 +0000",
-      "ts": 1797423300000,
-      "img": "https://npcdn.ratopati.com/media/news/rasuwa-badhi_DeWPo1gZZB.webp",
-      "tried": true
-    },
-    {
-      "title": "Disaster Expert Shakti Gurung Highlights Policy Implementation Gap in Nepal",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/91171/lack-of-dozer-development-and-pre-hazard-studies-increased-disaster-damage-shakti-gurung",
-      "date": "Wed, 16 Dec 2026 12:00:51 +0000",
-      "ts": 1797422451000,
-      "img": "https://npcdn.ratopati.com/media/news/958278006_4630087767262720_3180816406705622894_n_e67N4PpBuB.webp",
-      "tried": true
-    },
-    {
-      "title": "Disaster Expert Advocates Local Authority for Reconstruction",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/91170/post-disaster-reconstruction-should-be-entrusted-to-local-levels-central-intervention-should-be-reduced-dr-bhusal",
-      "date": "Wed, 16 Dec 2026 12:00:10 +0000",
-      "ts": 1797422410000,
-      "img": "https://npcdn.ratopati.com/media/news/bhismakumar-bhusal_QU7zslMSek.webp",
-      "tried": true
-    },
-    {
-      "title": "National Disaster Risk Reduction Authority Reports Rs 472.66 Billion Damage from Floods",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/91168/grants-of-up-to-800000-rupees-for-private-housing-concessional-loans-of-up-to-10-million-rupees-for-businessmen",
-      "date": "Wed, 16 Dec 2026 11:50:38 +0000",
-      "ts": 1797421838000,
-      "img": "https://npcdn.ratopati.com/media/news/dharmaraj-upreti_EP9ikLdBgO.webp",
-      "tried": true
-    },
-    {
-      "title": "Cold wave disrupts daily life in the Tarai",
-      "source": "Onlinekhabar English",
-      "host": "english.onlinekhabar.com",
-      "url": "https://english.onlinekhabar.com/cold-wave-disrupts-daily-life-in-the-tarai.html",
-      "date": "Wed, 16 Dec 2026 08:34:53 +0000",
-      "ts": 1797410093000,
-      "img": "https://english.onlinekhabar.com/wp-content/uploads/2021/12/Musahar-Basti.jpg",
       "tried": true
     },
     {
@@ -168,14 +98,6 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOaEhlTnE5X2tVazFqWklvRmFGRW1oQ1ZqZWZJMkE4VEVlUl9hUy15SE10dG5HWHltbmtVRWdROF9pWU1yQlFwQW9LdlR2TXRmQTJlX3c5TC15RVZQSDU4SW44VWFoazZ6cVRzdVY2SjBxc0JIZUcxbXVYNEtCZ21ndzluOG92SFZHZmxnbzV5VFdpM0Q5NE85cEFSeFRPTmJXc05OanBsWEpGQQ?oc=5",
       "date": "Mon, 14 Dec 2026 19:53:37 GMT",
       "ts": 1797278017000
-    },
-    {
-      "title": "China-Linked StormBamboo Hackers Target 200+ With Nepal Flood Phishing Emails Delivering Sliver Malware",
-      "source": "GBHackers News",
-      "host": "gbhackers.com",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5qU3VLZTM2Y2p4Q1VWU1NHU0lzbnNDSDBSYU1ia3FjNy1ZeVZ3VW9GdzB3bnNSQXJUZ2VTcDBYNXJFWEJNVW53amExTk1zbkRjaXppbEdsTUJQMkxrT3o2bE1n0gFnQVVfeXFMTXFrS3BPWi1ZVzdlZjdBVkpFUzJIUVk3d0hFc1ZTT2RNZkhVYVBJT3ZXOGRuTVFpdkk1NHozelctUmZPWlBlWmMzQVBoWmd5aWJ3Um1IZzIwWDNlNko2THhVV2Joa0F6Zw?oc=5",
-      "date": "Mon, 14 Dec 2026 16:01:53 GMT",
-      "ts": 1797264113000
     },
     {
       "title": "Nepal Flood Survivors Find Hope, One Stitch At A Time",
@@ -262,14 +184,6 @@
       "tried": true
     },
     {
-      "title": "The glacier detective that uncovered the cause of Nepal’s killer avalanche",
-      "source": "Nature",
-      "host": "nature.com",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE15Y1ViSm5QOHktVkg4aFdxOFFSVlExWGdDSXpmTGZ0RXp5YUpXZU1YTzRhYVRDdlFCSXZ3dU53Yi1lQTQ3TlhLM0JaS3lGM3VMV01qYWduNldLc3ZjYlBn?oc=5",
-      "date": "Mon, 07 Dec 2026 18:59:04 GMT",
-      "ts": 1796669944000
-    },
-    {
       "title": "Nepal flood survivors wait for aid as winter sets in",
       "source": "Al Jazeera",
       "host": "aljazeera.com",
@@ -340,6 +254,62 @@
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNR2VmT0R5enlGNmg5RmhEV3BvanJwNlZxTFo4cTYxb2JWazdMc1dmVWhyNHUwNmVqTlJ6YUl5Vm1fdXdCQ29MMWtzcF96MzdaV3gzRVdvNVhhelZhYkpfQkt2SjRvSnZZMjVTaW9CUnk1ZDQ4NnA5dFZpa1RIUjc2VGh4T2tEaEtUTmc1aDl1RnNuczB0NHUyWU1PaVRvTEQwa1FBaUxzbHk5eGtQ0gGyAUFVX3lxTE9nWVVrRTZuYzhMUTFJZGdWV1I1OFoyVEJYOXNCaWEyeGRjc2VVbTJieWFsQVd5ZnJkRUYtWTdnX2FmeUNqSVZ3dkVqaERfeUp6MDRFSWdOaVl5b1U2eFNCMzJTUGhyXzNzSmpDRnE1dmE1NzBCV25nYUMycWRCYVZCb1BPQUxwY1UwU3pDMnNaUllnYnlkdkhwMHF4VFA2UFZSVmFvNkNwUHdoWnJUSmpRdlE?oc=5",
       "date": "Thu, 03 Dec 2026 08:00:00 GMT",
       "ts": 1796284800000
+    },
+    {
+      "title": "Helping Families in Nepal Recover from Flooding",
+      "source": "International Medical Corps",
+      "host": "internationalmedicalcorps.org",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUUpKR1R0MkxVUHhRYmdja3V1d2FWTU56Tmh2R0h2N2ZKVXBRWG1OLWUwMWJqdUZyQWJWcV80Z1J1TGZ1M1hOZDRrR2RqQi1rZzZvTDJEQlVEZ1JmZkNQMmNSc2JIS29WLTI1V1FxMjhzNHhnREdXSXpqRzZDakFDV1Y1bnpLQWNqbEM5cmJfVQ?oc=5",
+      "date": "Wed, 02 Dec 2026 08:00:00 GMT",
+      "ts": 1796198400000
+    },
+    {
+      "title": "IAEA Uses Nuclear Science to Assess Nepal’s Water Resources After Devastating Floods",
+      "source": "International Atomic Energy Agency",
+      "host": "iaea.org",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTmVUZWdVM3pPSC1LTFN2Y1EweThRcFpRSkg3QjJWTEZSN3VTVVZEdlBkT1ZsdVowUUx4UVh4bVZDdDhtZmFkVHFaS0owTmxZZFgyU2g2bEIzcnhRQ3FObUJXVkVFYnQtMnhqaS15WmxUcXBWQ2FnN01FUUlkd3BUNUdzc2ZZTTZnUHBHRms4SlhkZmZwM2lrMkZRMzV3eGgxRWtoNFh1OGpxQXpCMlVCTmpDcXFxVVFENlU3YmxFT1ZUSENlNlNVYg?oc=5",
+      "date": "Wed, 02 Dec 2026 08:00:00 GMT",
+      "ts": 1796198400000
+    },
+    {
+      "title": "Soon after Nepal's floods, children began to disappear",
+      "source": "ABC News & Headlines – Australian Broadcasting Corporation",
+      "host": "abc.net.au",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQUnhqeTJBLUwzeEVBNExvQ1Z1ajVrYlRJWjk3YmVpMmhMcWNxTzlJbmtSZElYVW1ObHRUOVYyaFBNTnQ0NkhwcUF3c29UV2xrMFJGNFBvbGNOMU5XNGxwbG1WOGVQS19Edno3ZTRFZWs3LVF6U2JVM0tvZ0dGR2hfLW1WaVBkdEdXRnoyNmJiZEdoNlR2MHA4Zw?oc=5",
+      "date": "Sun, 29 Nov 2026 08:00:00 GMT",
+      "ts": 1795939200000
+    },
+    {
+      "title": "After the flood, Nepal feared a visitor drought. Turns out the pull of the mountains is stronger than the fear of their fury",
+      "source": "CNN",
+      "host": "cnn.com",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQY1hOLWdyTnFoQWZpMU5aUUZtZ3dXbFM4M2UycnlRdVNUN1p4VGhUa0Q4WGU0X3g2a2ZULUFyMUQ2d240LVptMGtJdVdVbEpZVG0wZEU2RGFacldGU1VvSXpqNk1QM1EtWnFablJ6RUo3bjAybWhJNlotTS1ZZDNEZzZsVDhnbDdURFE?oc=5",
+      "date": "Sat, 28 Nov 2026 08:00:00 GMT",
+      "ts": 1795852800000
+    },
+    {
+      "title": "Thousands missing after Nepal floods to be declared dead | NHK WORLD-JAPAN News",
+      "source": "NHKニュース",
+      "host": "www3.nhk.or.jp",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBkazRnNlRCQmZ0WkRWR1ozMUtYLU9mQlZ6WlhHY0F2YlEwMlYzdXVNck51UWVSbmxuT0FBRGJlc0dEQjlxckVYdWFocklrZmFNbFIzNGttWVF0czA0S0dRU0U4Yw?oc=5",
+      "date": "Sat, 28 Nov 2026 08:00:00 GMT",
+      "ts": 1795852800000
+    },
+    {
+      "title": "In Nepal, experts debate future of mega-dams after August’s flood",
+      "source": "Mongabay",
+      "host": "news.mongabay.com",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNLVJNQWJxWmVQTEQwY2UzT2NDSmkzc0RDcWtjTG9pdy1YNGtEa2pMQmhsaWNEMUcyX1JlY2NPRWp6UU05MlZWd2czSElXOGx2M3F5ZWpJcXZmVll4SUtkay1jOHZuTEVjNm5ZRkNnbll4ckZiUUQ2c0NfVl90YVRWSzhLS2wzbVB5dk1mYndnU09BWHE4TTBWWTQ0TjFnUlXSAaQBQVVfeXFMT3NSODdaMk9lMTk4RUFLeTVrUmZMNnV1cHBoVlFpOFo3RHZWcGJmV0tfN1JETGtFdDJIM0wweXhZa2gyU01LY2RyZkRvdXp4cjd4cnpxNk5JcU9WVTc0UVhrRnUwNjZ3YWc1X3h3emYteWFBeGZ2LVNUYnFVcVJ0MjNzRndMS1AwR09wQTVtdWpzbnFObEdFVGtMbW5fVW9qSDlDbHc?oc=5",
+      "date": "Fri, 27 Nov 2026 08:00:00 GMT",
+      "ts": 1795766400000
+    },
+    {
+      "title": "Nepal moves to declare dead those still missing after August floods",
+      "source": "AFP.com",
+      "host": "afp.com",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcGpQNW5MRVFlQW9TS205RUtvUmVkYlh1XzVCemFVS0VyU0o0RDFybUhHY2MtYUxQajZTdy1zY2V6ekRtUjNaaFo1d184d1RVRnB1VDlvakNZdS1lc1cwc2d4WW92X0ZYVks4MzlSV0MxUDR2dU5ERWhydEV5enQ1Q3k0amdWdl9hb25fSnJ3RWI?oc=5",
+      "date": "Thu, 26 Nov 2026 08:00:00 GMT",
+      "ts": 1795680000000
     },
     {
       "title": "UN aid operation underway in Nepal following fresh floods",
