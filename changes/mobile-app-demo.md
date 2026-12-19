@@ -1,0 +1,1 @@
+- Add an Android and iPhone app demo in app/ (Capacitor wrapper around the site, bundled for offline use). The website itself is unchanged.
