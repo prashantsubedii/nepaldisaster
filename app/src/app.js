@@ -47,7 +47,7 @@
     document.querySelectorAll("[data-t]").forEach(function (n) { n.textContent = t(n.getAttribute("data-t")); });
     $("lang").textContent = t("other");
     $("title").textContent = t("appName");
-    $("sos").innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>' + esc(t("sos")) + "</span>";
+    $("sos").innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>' + esc(t("sos")) + "</span>";
     var d = mine();
     
     // The readout
@@ -80,7 +80,7 @@
 
     // Help numbers
     var nums = [["1234", "hotline"], ["100", "police"], ["101", "fire"], ["102", "amb"], ["1114", "apf"], ["1115", "health"]];
-    $("calls").innerHTML = nums.map(function (n) { return '<li><a class="row" style="padding:0;min-height:56px;flex:1" href="tel:' + n[0] + '"><span class="row__main">' + esc(t(n[1])) + '</span><span class="call num">' + nepDigits(n[0]) + "</span></a></li>"; }).join("");
+    $("calls").innerHTML = nums.map(function (n) { return '<li><a class="row" style="padding:0;min-height:48px;flex:1" href="tel:' + n[0] + '"><span class="row__main">' + esc(t(n[1])) + '</span><span class="call num">' + nepDigits(n[0]) + "</span></a></li>"; }).join("");
 
     var lastClick = null;
     $("districts").innerHTML = list.map(function (x) { return '<li><button type="button" data-slug="' + x.slug + '" aria-pressed="' + (x.slug === district) + '">' + esc(dname(x)) + "</button></li>"; }).join("");
