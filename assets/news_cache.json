@@ -1,6 +1,34 @@
 {
-  "at": 1797642574626,
+  "at": 1797666227819,
   "items": [
+    {
+      "title": "National Disaster Authority Directs Distribution of Relief to Flood Victims",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/91544/circular-to-distribute-warm-relief-to-bhotekoshi-flood-victims-by-wednesday",
+      "date": "Sat, 19 Dec 2026 06:27:59 +0000",
+      "ts": 1797661679000,
+      "img": "https://npcdn.ratopati.com/media/news/rastriya-bipad-jokhim-nyunikaran_aeOPhB8PD5.jpg",
+      "tried": true
+    },
+    {
+      "title": "Cold weather disrupts children's education",
+      "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
+      "url": "https://risingnepaldaily.com/news/89950",
+      "date": "Sat, 19 Dec 2026 09:13:05 +0545",
+      "ts": 1797650885000,
+      "img": "https://risingnepaldaily.com/storage/media/113782/Untitled-1.jpg",
+      "tried": true
+    },
+    {
+      "title": "Nepal flood disaster puts climate justice under spotlight",
+      "source": "DW.com",
+      "host": "dw.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNdkYxMXFrbHJDeGhSbnBhUVI5eXo3X2t1Wm50OFZMdTBkTWRjVFV1eE5RcHBPbkFMM2hRMlFiRjI1QlloYm1la1dIcDJwMWRUUW81SnJwcklxcGhnQlFSWS03U1BVMk9JYkNScEt1X3ZITDd1bnkwVWdKR2lGR1NVQ3l0RzRSakxQNDlWS3VoajhfeFlE0gGUAUFVX3lxTFBoLUhGWjNtSFZOaG5SX281c0REb3dsc3J2ZE1MR2dsNERqN0I5anpPa0xVX3JPM21kMzB1WEZHM2pvSGxmYmlLUEt6ZnJMMFAtUHd2Z2NMa2NDM2xzMlU2dm9Jajd2UFdVZ1AtWFEyekY5NVA2TGw4c0RHamJiRFQ2M2o1NVdGZW52Z205OW9CN3FWY2k?oc=5",
+      "date": "Sat, 19 Dec 2026 01:09:46 GMT",
+      "ts": 1797642586000
+    },
     {
       "title": "India, Nepal review defence ties, disaster relief cooperation at 17th security meet in Kathmandu",
       "source": "ANI News",
@@ -10,32 +38,12 @@
       "ts": 1797615120000
     },
     {
-      "title": "Special vaccination campaign in floods-hit areas of Dhading",
-      "source": "The Rising Nepal",
-      "host": "risingnepaldaily.com",
-      "url": "https://risingnepaldaily.com/news/89931",
-      "date": "Fri, 18 Dec 2026 21:46:59 +0545",
-      "ts": 1797609719000,
-      "img": "https://risingnepaldaily.com/storage/media/113764/vaccination.jfif",
-      "tried": true
-    },
-    {
       "title": "Nepal, India review defence, disaster-response cooperation at bilateral security meeting",
       "source": "myRepublica",
       "host": "myrepublica.nagariknetwork.com",
       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVDhvMjQ0dnpBZlFfLW4td1E3STZzNXFJRG9ScHZTSWFZWVRXaGVhVEdpQU9QajUwcnR3ak9qUFN0UHdOTU9FRG9ZbE1Wam1jazM2Yndkc2tjRElkUGRsLWFfMU9yUDgtMS1BazRETTBVVGYxUDJGa1NNRVVYTFM5UzJrOTI1WDhKVWNKYmtvenhOc2E3SVlzVy03SmpMTXQ5M19HZ25uNnk1NXFpZzJsd1dyYTRhMWhfejA1QVBfaWNCc1pBRUVZc1dR?oc=5",
       "date": "Fri, 18 Dec 2026 14:17:21 GMT",
       "ts": 1797603441000
-    },
-    {
-      "title": "Nepal Faces Economic Shocks: Economist Analyzes Impact of Disasters",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/91456/three-natural-disasters-of-the-last-decade-which-was-the-most-devastating",
-      "date": "Fri, 18 Dec 2026 13:15:00 +0000",
-      "ts": 1797599700000,
-      "img": "https://npcdn.ratopati.com/media/news/bipatti_ZAAi8C2oYL.webp",
-      "tried": true
     },
     {
       "title": "Human skeletal remains found at 15 sites during flood cleanup",
@@ -56,14 +64,6 @@
       "ts": 1797503258000,
       "img": "https://thehimalayantimes.com/thehimalayantimes/uploads/images/2026/12/17/52326.jpg",
       "tried": true
-    },
-    {
-      "title": "Nepal flood disaster puts climate justice under spotlight",
-      "source": "DW.com",
-      "host": "dw.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNdkYxMXFrbHJDeGhSbnBhUVI5eXo3X2t1Wm50OFZMdTBkTWRjVFV1eE5RcHBPbkFMM2hRMlFiRjI1QlloYm1la1dIcDJwMWRUUW81SnJwcklxcGhnQlFSWS03U1BVMk9JYkNScEt1X3ZITDd1bnkwVWdKR2lGR1NVQ3l0RzRSakxQNDlWS3VoajhfeFlE0gGUAUFVX3lxTFBoLUhGWjNtSFZOaG5SX281c0REb3dsc3J2ZE1MR2dsNERqN0I5anpPa0xVX3JPM21kMzB1WEZHM2pvSGxmYmlLUEt6ZnJMMFAtUHd2Z2NMa2NDM2xzMlU2dm9Jajd2UFdVZ1AtWFEyekY5NVA2TGw4c0RHamJiRFQ2M2o1NVdGZW52Z205OW9CN3FWY2k?oc=5",
-      "date": "Thu, 17 Dec 2026 00:26:46 GMT",
-      "ts": 1797467206000
     },
     {
       "title": "Nepal confirms 4,627 dead or missing from August flood",
@@ -124,14 +124,6 @@
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOME1hLXF5bVI3Yk1nMGoyMEJNaFQxUGZXLV9jV19FZjlxRDRrSkVaNVE2UEQ3LWI2RXhvWmdrQjRYNmU0anpnT2FKLUhXOW1hbW9LQ0p3a2E1LUF2Zll1NkhkNjZ6RGtCdHM3c3JBNGZBX0xDSUcxX2JOdlpibGVUTDlJZWZVdWFzdTRpc1F1SkVrSFVKMExFZjBNYzM3QQ?oc=5",
       "date": "Mon, 14 Dec 2026 21:09:27 GMT",
       "ts": 1797282567000
-    },
-    {
-      "title": "Hidden Seismic Data Warned of Deadly Nepal Glacier Collapse",
-      "source": "Gizmodo",
-      "host": "gizmodo.com",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNUTJzR01td3RZZTA2Y0d2OGdUaWFfSWpJaXlmTExCaENZTUNBZEFkbHRyd2ZBa29GZmZkTGlHRWlPanYyRk1UUERsSWw5WmtpYTktbE9lYlpQNDBBYmRTZzZxd1J3aXpTQ0tjWFlYZk55bC12WXEtYVd5aU93bzdLZHp5c1dDZUlScmlrUWwyQ0NEYS15UWtVUUtlcVJ5cjNYYWdJY2l6Nnd2VnJJTnpN?oc=5",
-      "date": "Mon, 14 Dec 2026 14:20:24 GMT",
-      "ts": 1797258024000
     },
     {
       "title": "After the floods, school nurses in Nepal help children heal",
@@ -220,6 +212,14 @@
       "source": "CNN",
       "host": "edition.cnn.com",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRnJBdDFXbmFseTMwc3haSnY3RzRROXhiNExBamlOSXE2SlNXY3MybWJUUmE2eU9yYnhhNE1CQi0tclNTMWttcnVpc2VmR3Q1NHlyTHdpNGxoZEhYd1BTWE1ROVJJT0VkQ1J3QVhyYzZ6V2F5Y1N3dnlDbThNNnYxaVBBVkNTQQ?oc=5",
+      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "ts": 1796284800000
+    },
+    {
+      "title": "Nepal declares thousands missing in August floods dead, clearing way for closure, death certificates",
+      "source": "AP News",
+      "host": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOVjltMDJUaWhyeXB1TEljUTR5NWFwcEhZb2c5OU1PRlVQYkwtSzNaVzB4WEhEYzlOS0I2OFozU3E1NmRiY1lWd09GUXp3Wkdwb05QSW1VN2MtVEhRY282ZzhNWWdoTVRkX0kxRFRQY2Jqa3FqNWtuT2F6ZGp1b1NRcGMwYjZOTFFVbkE?oc=5",
       "date": "Thu, 03 Dec 2026 08:00:00 GMT",
       "ts": 1796284800000
     },
