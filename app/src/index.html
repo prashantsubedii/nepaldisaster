@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://www.nepaldisaster.com; base-uri 'self'; form-action 'self'">
 <title>Nepal Disaster</title>
 <link rel="stylesheet" href="app.css">
@@ -16,9 +16,10 @@
 
 <main>
   <section class="screen on" id="s-now" aria-labelledby="title">
-    <button class="chip" id="pick" type="button" aria-haspopup="dialog"></button>
-    <div class="answer" id="answer" aria-live="polite"></div>
-    <div class="sec"><h2 data-t="nepal"></h2><ul class="list" id="nepal"></ul></div>
+    <div class="readout" id="readout" aria-live="polite"></div>
+    <div class="mapwrap"><svg class="map" id="map" viewBox="0 0 740 430" role="img" aria-labelledby="mapT"><title id="mapT"></title></svg>
+      <div class="legend" id="legend"></div></div>
+    <div class="stats" id="stats"></div>
   </section>
 
   <section class="screen" id="s-alerts">
@@ -49,7 +50,7 @@
         <a class="row" href="home.html"><span class="row__main" data-t="site"></span><span class="row__end">→</span></a>
       </div>
     </div>
-    <p class="empty" data-t="unofficial"></p>
+    <p class="unofficial" data-t="unofficial"></p>
   </section>
 </main>
 

@@ -1,1 +1,1 @@
-- Add an Android and iPhone app in app/ with its own design (district answer, always-on hotline button, Now/Alerts/Help/More tabs). The website itself is unchanged.
+- Add an Android and iPhone app in app/ with its own dark emergency design (big status word, live Nepal map, always-on hotline button). The website itself is unchanged.

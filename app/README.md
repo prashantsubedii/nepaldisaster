@@ -1,6 +1,6 @@
 # Nepal Disaster app (Android and iPhone)
 
-A Capacitor app for nepaldisaster.com with its own design (`src/`): one answer for your district, a red hotline button that is always there, and Now, Alerts, Help and More tabs. The site's pages are bundled too, so detail pages (I'm safe, missing people, floods) open with no signal. Live warnings come from the real site through `native.js`.
+A Capacitor app for nepaldisaster.com with its own dark emergency design (`src/`): one big status word for your district over a live Nepal map, a red hotline button that is always there, and Now, Alerts, Help and More tabs. The site's pages are bundled too, so detail pages (I'm safe, missing people, floods) open with no signal. Live warnings come from the real site through `native.js`.
 
 This is **not** an official government app. Do not publish it under NDRRMA's name or logo without their written permission.
 
