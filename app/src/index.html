@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://www.nepaldisaster.com; base-uri 'self'; form-action 'self'">
+<title>Nepal Disaster</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <h1 class="top__title" id="title"></h1>
+  <button class="chip" id="lang" type="button"></button>
+</header>
+
+<main>
+  <section class="screen on" id="s-now" aria-labelledby="title">
+    <button class="chip" id="pick" type="button" aria-haspopup="dialog"></button>
+    <div class="answer" id="answer" aria-live="polite"></div>
+    <div class="sec"><h2 data-t="nepal"></h2><ul class="list" id="nepal"></ul></div>
+  </section>
+
+  <section class="screen" id="s-alerts">
+    <div class="sec"><h2 data-t="districtsH"></h2><ul class="list" id="a-districts"></ul></div>
+    <div class="sec"><h2 data-t="riversH"></h2><ul class="list" id="a-rivers"></ul></div>
+  </section>
+
+  <section class="screen" id="s-help">
+    <div class="sec"><h2 data-t="callH"></h2><ul class="list" id="calls"></ul></div>
+    <div class="sec"><h2 data-t="moreH"></h2>
+      <div class="list">
+        <a class="row" href="safe.html"><span class="row__main"><b data-t="safe"></b><small data-t="safeS"></small></span><span class="row__end">→</span></a>
+        <a class="row" href="missing.html"><span class="row__main"><b data-t="missing"></b><small data-t="missingS"></small></span><span class="row__end">→</span></a>
+        <a class="row" href="prepare.html"><span class="row__main"><b data-t="prepare"></b><small data-t="prepareS"></small></span><span class="row__end">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-more">
+    <div class="sec"><h2 data-t="infoH"></h2>
+      <div class="list">
+        <a class="row" href="nepal-floods.html"><span class="row__main" data-t="floods"></span><span class="row__end">→</span></a>
+        <a class="row" href="nepal-earthquake.html"><span class="row__main" data-t="quakes"></span><span class="row__end">→</span></a>
+        <a class="row" href="nepal-landslide.html"><span class="row__main" data-t="slides"></span><span class="row__end">→</span></a>
+        <a class="row" href="highway-updates.html"><span class="row__main" data-t="roads"></span><span class="row__end">→</span></a>
+        <a class="row" href="weather.html"><span class="row__main" data-t="weather"></span><span class="row__end">→</span></a>
+        <a class="row" href="news.html"><span class="row__main" data-t="news"></span><span class="row__end">→</span></a>
+        <a class="row" href="home.html"><span class="row__main" data-t="site"></span><span class="row__end">→</span></a>
+      </div>
+    </div>
+    <p class="empty" data-t="unofficial"></p>
+  </section>
+</main>
+
+<a class="sos" href="tel:1234" id="sos"></a>
+
+<nav class="tabs" aria-label="Main">
+  <button class="tab" data-go="now" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg><span data-t="tNow"></span></button>
+  <button class="tab" data-go="alerts" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span data-t="tAlerts"></span></button>
+  <button class="tab" data-go="help" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-t="tHelp"></span></button>
+  <button class="tab" data-go="more" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span data-t="tMore"></span></button>
+</nav>
+
+<dialog id="sheet" aria-labelledby="sheetH">
+  <div class="sheet__head"><b id="sheetH" data-t="pickH"></b><button class="btn" id="close" type="button" data-t="close"></button></div>
+  <ul class="sheet__list" id="districts"></ul>
+</dialog>
+<script src="native.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

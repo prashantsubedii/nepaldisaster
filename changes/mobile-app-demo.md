@@ -1,1 +1,1 @@
-- Add an Android and iPhone app demo in app/ (Capacitor wrapper around the site, bundled for offline use). The website itself is unchanged.
+- Add an Android and iPhone app in app/ with its own design (district answer, always-on hotline button, Now/Alerts/Help/More tabs). The website itself is unchanged.

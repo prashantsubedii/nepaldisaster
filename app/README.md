@@ -1,6 +1,6 @@
 # Nepal Disaster app (Android and iPhone)
 
-A Capacitor wrapper around nepaldisaster.com. The pages are bundled inside the app, so the app opens with no signal. Live warnings, river levels, news and alerts come from the real site through `assets/native.js`.
+A Capacitor app for nepaldisaster.com with its own design (`src/`): one answer for your district, a red hotline button that is always there, and Now, Alerts, Help and More tabs. The site's pages are bundled too, so detail pages (I'm safe, missing people, floods) open with no signal. Live warnings come from the real site through `native.js`.
 
 This is **not** an official government app. Do not publish it under NDRRMA's name or logo without their written permission.
 
@@ -18,7 +18,8 @@ npx cap open ios      # needs Xcode (macOS)
 
 ## What the bundle changes
 
-- `native.js` is added as the first script on every page. It sends `/api/*`, `/lite` and `/now` to https://www.nepaldisaster.com and turns extensionless links into `.html` links.
+- The app's own screens are in `src/` and become `index.html`; the site's home page is kept as `home.html`.
+- `native.js` is added as the first script on every site page. It sends `/api/*`, `/lite` and `/now` to https://www.nepaldisaster.com and turns extensionless links into `.html` links.
 - The Content-Security-Policy in the bundled pages also allows `https://www.nepaldisaster.com`.
 - `adminprashant.html` is left out.
 

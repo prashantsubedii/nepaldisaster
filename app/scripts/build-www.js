@@ -22,8 +22,9 @@ function inject(file) {
 
 for (const f of fs.readdirSync(root)) {
   if (f.endsWith(".html") && !skipPages.has(f)) {
-    fs.copyFileSync(path.join(root, f), path.join(out, f));
-    inject(path.join(out, f));
+    const name = f === "index.html" ? "home.html" : f; // the app has its own front screen
+    fs.copyFileSync(path.join(root, f), path.join(out, name));
+    inject(path.join(out, name));
   }
 }
 fs.cpSync(path.join(root, "assets"), path.join(out, "assets"), { recursive: true });
@@ -38,4 +39,16 @@ for (const f of fs.readdirSync(dDir)) {
   fs.copyFileSync(path.join(dDir, f), path.join(out, "district", f));
   inject(path.join(out, "district", f));
 }
+
+// The app's own screens
+const src = path.join(__dirname, "..", "src");
+for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(out, f));
+fs.copyFileSync(path.join(__dirname, "..", "native.js"), path.join(out, "native.js"));
+
+// District picker list: English and Nepali names, read from the district pages
+const districts = fs.readdirSync(dDir).filter((f) => f.endsWith(".html")).map((f) => {
+  const h = fs.readFileSync(path.join(dDir, f), "utf8").match(/<h1[^>]*data-ne="([^"]*)"[^>]*>([^<]*)</);
+  return { slug: f.replace(/\.html$/, ""), en: h[2].replace(/\s*district\s*$/i, "").trim(), ne: h[1].replace(/\s*जिल्ला\s*$/, "").trim() };
+}).sort((a, b) => a.en.localeCompare(b.en));
+fs.writeFileSync(path.join(out, "districts.json"), JSON.stringify(districts));
 console.log("app/www built");
