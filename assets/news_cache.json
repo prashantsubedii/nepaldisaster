@@ -1,6 +1,14 @@
 {
-  "at": 1797786589126,
+  "at": 1797801970120,
   "items": [
+    {
+      "title": "How Pride and Politics Contributed to Nepal’s Flood Catastrophe",
+      "source": "The New York Times",
+      "host": "nytimes.com",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSWU2YnY4UVV3YXluemZWMWtNbWREQWlRREZoYm9uR1R0ZkNJMlhZWUdMeXIxX1lnZFA1YmJYRlZPTkFGQldIX0NnajRZc2xQWFllRmU4cDA0Znk0VXFQY3BKa1lFbWZBQzNvTEludTg4WUhhb2VfWWFWREllcWpnSnNR?oc=5",
+      "date": "Sun, 20 Dec 2026 18:41:30 GMT",
+      "ts": 1797792090000
+    },
     {
       "title": "Rs 285.3 million released for distributing relief to Bhote Koshi flood survivors",
       "source": "The Rising Nepal",
@@ -20,14 +28,6 @@
       "ts": 1797763500000,
       "img": "https://npcdn.ratopati.com/media/news/bulb_yIpU9Ay8di.webp",
       "tried": true
-    },
-    {
-      "title": "How Pride and Politics Contributed to Nepal’s Flood Catastrophe",
-      "source": "The New York Times",
-      "host": "nytimes.com",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSWU2YnY4UVV3YXluemZWMWtNbWREQWlRREZoYm9uR1R0ZkNJMlhZWUdMeXIxX1lnZFA1YmJYRlZPTkFGQldIX0NnajRZc2xQWFllRmU4cDA0Znk0VXFQY3BKa1lFbWZBQzNvTEludTg4WUhhb2VfWWFWREllcWpnSnNR?oc=5",
-      "date": "Sun, 20 Dec 2026 10:00:16 GMT",
-      "ts": 1797760816000
     },
     {
       "title": "Mother-in-law and daughter-in-law missing for two days found dead in Bajhang, granddaughter still missing",
@@ -58,6 +58,14 @@
       "ts": 1797746400000,
       "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2019/default/tkp-no-image-bnw.jpg",
       "tried": true
+    },
+    {
+      "title": "Nepal flood victims are finally coming home | DW News",
+      "source": "Modern Ghana",
+      "host": "modernghana.com",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE8ydldoZUlPaWdjS0NHZ0psSWdBQllVWHNnTUlpZ0dTN3lDT216NFVyVWhSMU5uSVo1aEdJX2lVMG5wem9fcGNtTUZjWVZKemtfd3FGdnhSajV5WExwcEHSAVxBVV95cUxOR2lld3o4ZTZaTWc5UnlDWFJldTFCYlF4TlJlV3J6ZVZ2dXlMLUdOWjRWWF9fTzlnX1d1Y3FOYUFGXzU1SlduNVNLTHBsVG0wUlFZbVI3UWtDbFJEVw?oc=5",
+      "date": "Sat, 19 Dec 2026 14:00:00 GMT",
+      "ts": 1797688800000
     },
     {
       "title": "Nepal flood disaster puts climate justice under spotlight",
@@ -164,18 +172,18 @@
       "tried": true
     },
     {
-      "title": "Nepal flood survivors wait for aid as winter sets in",
-      "source": "Al Jazeera",
-      "host": "aljazeera.com",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeVVoN3czUTZlNE9Rd1Nza2VyR3dPWVh1QjNxUElRUHo5TzAxcFNTbHJFRno1ZTY3cVRLdVo2VTI0RGdqMFFzZ3FlSmNvTHhDeWdBZklGSTBqVjk3UkpERmN0OG1yOGhtOW9jTm9tdnpuMjBDRTlPTmNwRFJOYkFMLXdKeXpRdGdCOHdtS25OWWVmNEtqWDM2dtIBngFBVV95cUxOQ0VicUNqX1hoX3hXN25wR2pmakFsV0ZDNG1DdlYzS0tiblBkWFFTYzljbkwwQk5UdUx3VzhvZ3ZrZzJodk9XaXZNNm04YV9lUlVLbWs4ZUdUVEl4OU05X2t1LU03U0JVM1dSYmxVN0M2ek5ycVIwbVRxTlZ1THpNcmVFMHdiMnVtdlJfbHc0RXlvTlQxdkNiR1o4YW9HZw?oc=5",
-      "date": "Mon, 07 Dec 2026 08:00:00 GMT",
-      "ts": 1796630400000
-    },
-    {
       "title": "The glacier detective that uncovered the cause of Nepal’s killer avalanche",
       "source": "Nature",
       "host": "nature.com",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE15Y1ViSm5QOHktVkg4aFdxOFFSVlExWGdDSXpmTGZ0RXp5YUpXZU1YTzRhYVRDdlFCSXZ3dU53Yi1lQTQ3TlhLM0JaS3lGM3VMV01qYWduNldLc3ZjYlBn?oc=5",
+      "date": "Mon, 07 Dec 2026 08:00:00 GMT",
+      "ts": 1796630400000
+    },
+    {
+      "title": "Nepal flood survivors wait for aid as winter sets in",
+      "source": "Al Jazeera",
+      "host": "aljazeera.com",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeVVoN3czUTZlNE9Rd1Nza2VyR3dPWVh1QjNxUElRUHo5TzAxcFNTbHJFRno1ZTY3cVRLdVo2VTI0RGdqMFFzZ3FlSmNvTHhDeWdBZklGSTBqVjk3UkpERmN0OG1yOGhtOW9jTm9tdnpuMjBDRTlPTmNwRFJOYkFMLXdKeXpRdGdCOHdtS25OWWVmNEtqWDM2dtIBngFBVV95cUxOQ0VicUNqX1hoX3hXN25wR2pmakFsV0ZDNG1DdlYzS0tiblBkWFFTYzljbkwwQk5UdUx3VzhvZ3ZrZzJodk9XaXZNNm04YV9lUlVLbWs4ZUdUVEl4OU05X2t1LU03U0JVM1dSYmxVN0M2ek5ycVIwbVRxTlZ1THpNcmVFMHdiMnVtdlJfbHc0RXlvTlQxdkNiR1o4YW9HZw?oc=5",
       "date": "Mon, 07 Dec 2026 08:00:00 GMT",
       "ts": 1796630400000
     },
@@ -322,14 +330,6 @@
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSWFGMnhtWHRlOG50NElGRWU3ajgwRVMzdVdnYk9mVnpOdENHYWpiZTUyd2RoVmF2X2FlMlVyMExtLWdORG9NOFN0UW52YTBhOHM2ZTVmSVBlbkpqdjhTa2hGTXV4NVpta3hBTU13bjRXc09UUmVqTTl2VlFVWU1OZWNicDBGZnVlNzZYLXZPd3BFbEtHZ2ZueTNwVkZvQlBycDU5XzY4THNzVEJGUU5BUHQxanB1TWRJcVE?oc=5",
       "date": "Wed, 25 Nov 2026 08:00:00 GMT",
       "ts": 1795593600000
-    },
-    {
-      "title": "India seizes Nepal flood crisis to rebuild influence as China gains ground",
-      "source": "Reuters",
-      "host": "reuters.com",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTnU2a1FSRUdHcUdRWFJ2anlnZU85a2paRkpEM29oZTdRbTlNWF8zc1R6cjlWYTBUU3BTTzVDRGczVl9IMjFFamdvRUVlVWpMNHBTTnBoc1VRLVcwb0ptTW5ZcUVqSWttZV9hYzBQMEVnN21USHp4MC1IVHZRSk9rV2ZocXZyUjJNZkstbDBxQm1CenRBYk5QTlJTbEF1WFpBZjlGOVF3NEJJckJlaEkzdTFPa2l1Z2c?oc=5",
-      "date": "Tue, 24 Nov 2026 08:00:00 GMT",
-      "ts": 1795507200000
     },
     {
       "title": "UN aid operation underway in Nepal following fresh floods",
