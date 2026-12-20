@@ -1,34 +1,82 @@
 {
-  "at": 1797746616428,
+  "at": 1797767867381,
   "items": [
     {
-      "title": "Nuwakot has enough flood relief supplies, but delivery to remote settlements delayed: CDO",
+      "title": "Rs 285.3 million released for distributing relief to Bhote Koshi flood survivors",
+      "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
+      "url": "https://risingnepaldaily.com/news/89989",
+      "date": "Sun, 20 Dec 2026 16:58:26 +0545",
+      "ts": 1797765206000,
+      "img": "https://risingnepaldaily.com/storage/media/113832/images-(1).jpg",
+      "tried": true
+    },
+    {
+      "title": "Electricity Demand Surges in Nepal Amidst Cold Weather, Causing Power Outages",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/91676/power-cuts-for-infrastructure-upgrades-or-an-excuse-for-unannounced-load-shedding",
+      "date": "Sun, 20 Dec 2026 10:45:00 +0000",
+      "ts": 1797763500000,
+      "img": "https://npcdn.ratopati.com/media/news/bulb_yIpU9Ay8di.webp",
+      "tried": true
+    },
+    {
+      "title": "How Pride and Politics Contributed to Nepal’s Flood Catastrophe",
+      "source": "The New York Times",
+      "host": "nytimes.com",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSWU2YnY4UVV3YXluemZWMWtNbWREQWlRREZoYm9uR1R0ZkNJMlhZWUdMeXIxX1lnZFA1YmJYRlZPTkFGQldIX0NnajRZc2xQWFllRmU4cDA0Znk0VXFQY3BKa1lFbWZBQzNvTEludTg4WUhhb2VfWWFWREllcWpnSnNR?oc=5",
+      "date": "Sun, 20 Dec 2026 10:00:16 GMT",
+      "ts": 1797760816000
+    },
+    {
+      "title": "Mother-in-law and daughter-in-law missing for two days found dead in Bajhang, granddaughter still missing",
       "source": "Onlinekhabar English",
       "host": "english.onlinekhabar.com",
-      "url": "https://english.onlinekhabar.com/nuwakot-enough-flood-relief-supplies.html",
-      "date": "Sun, 20 Dec 2026 05:17:42 +0000",
-      "ts": 1797743862000,
-      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/Shambhu-Prasad-Regmi-1024x698-1.jpg",
+      "url": "https://english.onlinekhabar.com/dead-in-bajhang-granddaughter-missing.html",
+      "date": "Sun, 20 Dec 2026 08:23:28 +0000",
+      "ts": 1797755008000,
+      "img": "https://english.onlinekhabar.com/wp-content/uploads/2023/02/Death_Body-1024x725-dead.png",
       "tried": true
     },
     {
-      "title": "Climber Returns Without Reaching Mera Peak Summit Due to Adverse Weather",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/91622/the-peaks-i-left-behind",
-      "date": "Sun, 20 Dec 2026 02:50:53 +0000",
-      "ts": 1797735053000,
-      "img": "https://npcdn.ratopati.com/media/news/koirela_6mwzO1ZWr8.webp",
+      "title": "KMC rescues 2,871 people living on streets",
+      "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
+      "url": "https://risingnepaldaily.com/news/89982",
+      "date": "Sun, 20 Dec 2026 13:29:21 +0545",
+      "ts": 1797752661000,
+      "img": "https://risingnepaldaily.com/storage/media/113822/images.jpg",
       "tried": true
     },
     {
-      "title": "Parbat's Jaljala Residents Face Water Crisis After Flood Damage",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/91619/drinking-water-problem-after-flood-damages-spring",
-      "date": "Sun, 20 Dec 2026 02:19:11 +0000",
-      "ts": 1797733151000,
-      "img": "https://npcdn.ratopati.com/media/news/1v5z5pQ24s.jpg",
+      "title": "Assessing the APF&#8217;s role in the Bhotekoshi disaster",
+      "source": "Onlinekhabar English",
+      "host": "english.onlinekhabar.com",
+      "url": "https://english.onlinekhabar.com/apfs-role-in-the-bhotekoshi-disaster.html",
+      "date": "Sun, 20 Dec 2026 07:42:02 +0000",
+      "ts": 1797752522000,
+      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/APF.jpg",
+      "tried": true
+    },
+    {
+      "title": "Two women found dead in river, girl missing",
+      "source": "The Kathmandu Post",
+      "host": "kathmandupost.com",
+      "url": "https://kathmandupost.com/national/2026/12/20/two-women-found-dead-in-river-girl-missing",
+      "date": "Sun, 20 Dec 2026 06:00:00 GMT",
+      "ts": 1797746400000,
+      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/bajagaccident201220260854281000x0-1797764652.png",
+      "tried": true
+    },
+    {
+      "title": "Two women found dead in Bajhang, three-year-old girl still missing",
+      "source": "The Kathmandu Post",
+      "host": "kathmandupost.com",
+      "url": "https://kathmandupost.com/national/2026/12/20/two-women-found-dead-in-bajhang-three-year-old-girl-still-missing",
+      "date": "Sun, 20 Dec 2026 06:00:00 GMT",
+      "ts": 1797746400000,
+      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2019/default/tkp-no-image-bnw.jpg",
       "tried": true
     },
     {
@@ -176,6 +224,14 @@
       "ts": 1796284800000
     },
     {
+      "title": "Thousands missing after Nepal’s catastrophic August floods officially declared dead",
+      "source": "CNN",
+      "host": "edition.cnn.com",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRnJBdDFXbmFseTMwc3haSnY3RzRROXhiNExBamlOSXE2SlNXY3MybWJUUmE2eU9yYnhhNE1CQi0tclNTMWttcnVpc2VmR3Q1NHlyTHdpNGxoZEhYd1BTWE1ROVJJT0VkQ1J3QVhyYzZ6V2F5Y1N3dnlDbThNNnYxaVBBVkNTQQ?oc=5",
+      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "ts": 1796284800000
+    },
+    {
       "title": "Nepal declares nearly 4,000 missing flood victims dead as survivors face bitter Himalayan winter",
       "source": "Fox News",
       "host": "foxnews.com",
@@ -188,14 +244,6 @@
       "source": "The Guardian",
       "host": "theguardian.com",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOdk1UNmhmNzBzbXJ2ZE5FSFY5a243QzVTRmNJVXJscy0wcjVPQVNNcnFmdG1IOXd6S090bVE5Vk1ldXAxM2hTVEJPTnJtOFRwMVNjNms3NEhUMENZRjIxcWdFYi1qaGRkZkVoRHMzcHE1d1pNcDNpVGR5UmtILXUyMmZxal9UT0ZJdkhiQ2pJT1JyMWFvMTlOYmc3N01HYnRHMFc5cHNRZw?oc=5",
-      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
-      "ts": 1796284800000
-    },
-    {
-      "title": "Thousands missing after Nepal’s catastrophic August floods officially declared dead",
-      "source": "CNN",
-      "host": "edition.cnn.com",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRnJBdDFXbmFseTMwc3haSnY3RzRROXhiNExBamlOSXE2SlNXY3MybWJUUmE2eU9yYnhhNE1CQi0tclNTMWttcnVpc2VmR3Q1NHlyTHdpNGxoZEhYd1BTWE1ROVJJT0VkQ1J3QVhyYzZ6V2F5Y1N3dnlDbThNNnYxaVBBVkNTQQ?oc=5",
       "date": "Thu, 03 Dec 2026 08:00:00 GMT",
       "ts": 1796284800000
     },
@@ -240,6 +288,14 @@
       "ts": 1796198400000
     },
     {
+      "title": "After the flood, Nepal feared a visitor drought. Turns out the pull of the mountains is stronger than the fear of their fury",
+      "source": "CNN",
+      "host": "cnn.com",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQY1hOLWdyTnFoQWZpMU5aUUZtZ3dXbFM4M2UycnlRdVNUN1p4VGhUa0Q4WGU0X3g2a2ZULUFyMUQ2d240LVptMGtJdVdVbEpZVG0wZEU2RGFacldGU1VvSXpqNk1QM1EtWnFablJ6RUo3bjAybWhJNlotTS1ZZDNEZzZsVDhnbDdURFE?oc=5",
+      "date": "Sat, 28 Nov 2026 08:00:00 GMT",
+      "ts": 1795852800000
+    },
+    {
       "title": "In Nepal, experts debate future of mega-dams after August’s flood",
       "source": "Mongabay",
       "host": "news.mongabay.com",
@@ -278,38 +334,6 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcmVINmVNQ0g5VkJxUjhJNnJtZjgzOHNlN1Y4NmhsQlJSUmo3bTg3TmJpX3FPVFdSSkdLTi0wZzA2ZGxuRXRtRUVWYUlTMXQyZnpCOFZUQmVzVTFLUnNTVGlsdWY1SEl2VGcteXJRSkpfVGdQLWdHTy05UGZ3Ykdkdk1TM2pOeWFiNUtXTGdYRFpzMHR4NGc?oc=5",
       "date": "Wed, 25 Nov 2026 08:00:00 GMT",
       "ts": 1795593600000
-    },
-    {
-      "title": "Three months on from Nepal's devastating floods, thousands of children face a new threat: winter",
-      "source": "Unicef",
-      "host": "unicef.org",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSWFGMnhtWHRlOG50NElGRWU3ajgwRVMzdVdnYk9mVnpOdENHYWpiZTUyd2RoVmF2X2FlMlVyMExtLWdORG9NOFN0UW52YTBhOHM2ZTVmSVBlbkpqdjhTa2hGTXV4NVpta3hBTU13bjRXc09UUmVqTTl2VlFVWU1OZWNicDBGZnVlNzZYLXZPd3BFbEtHZ2ZueTNwVkZvQlBycDU5XzY4THNzVEJGUU5BUHQxanB1TWRJcVE?oc=5",
-      "date": "Wed, 25 Nov 2026 08:00:00 GMT",
-      "ts": 1795593600000
-    },
-    {
-      "title": "India seizes Nepal flood crisis to rebuild influence as China gains ground",
-      "source": "Reuters",
-      "host": "reuters.com",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTnU2a1FSRUdHcUdRWFJ2anlnZU85a2paRkpEM29oZTdRbTlNWF8zc1R6cjlWYTBUU3BTTzVDRGczVl9IMjFFamdvRUVlVWpMNHBTTnBoc1VRLVcwb0ptTW5ZcUVqSWttZV9hYzBQMEVnN21USHp4MC1IVHZRSk9rV2ZocXZyUjJNZkstbDBxQm1CenRBYk5QTlJTbEF1WFpBZjlGOVF3NEJJckJlaEkzdTFPa2l1Z2c?oc=5",
-      "date": "Tue, 24 Nov 2026 08:00:00 GMT",
-      "ts": 1795507200000
-    },
-    {
-      "title": "India announces a $1.6 billion aid package for Nepal’s flood recovery",
-      "source": "AP News",
-      "host": "apnews.com",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQNTNPcnhTTndtR0F1d3haak1ZZWNEajF5eTQtb3JlV25oNlJFZ2ZCbk9xQ0x4M2ZwVnFRRWVCY1lNd1lScWp2cjJxR2pvQzRqX1gzbEREZVlTS2E4b0MyQXFRd3NPSzRRVU1ka2NtZXFGbWRxa185SkwtOWRmcFRCaXBVeS1HdWhIWFE?oc=5",
-      "date": "Mon, 23 Nov 2026 08:00:00 GMT",
-      "ts": 1795420800000
-    },
-    {
-      "title": "Lessons from the Nepal Dam Disaster: Fix, Don’t Abandon Hydropower",
-      "source": "Center for Global Development",
-      "host": "cgdev.org",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbXZCOEJpSW5MRUViaDB2SU9wejE1aURjZVBvd3JyQ2R4dFpQclhWYU0ta1JYX0c0X01ZaGdpZ0ViMmpqR1pJcjl2c2lrbms5V3N1WTB4VjgzSTItQlRlM0M5MUd3Uk44ZHFTR2NmZVdFbTNRX0JORVJXSjd6bHpJYWFhRW1RanNw?oc=5",
-      "date": "Fri, 20 Nov 2026 08:00:00 GMT",
-      "ts": 1795161600000
     },
     {
       "title": "UN aid operation underway in Nepal following fresh floods",
