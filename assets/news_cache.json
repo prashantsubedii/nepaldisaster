@@ -1,5 +1,5 @@
 {
-  "at": 1797767867381,
+  "at": 1797786589126,
   "items": [
     {
       "title": "Rs 285.3 million released for distributing relief to Bhote Koshi flood survivors",
@@ -40,26 +40,6 @@
       "tried": true
     },
     {
-      "title": "KMC rescues 2,871 people living on streets",
-      "source": "The Rising Nepal",
-      "host": "risingnepaldaily.com",
-      "url": "https://risingnepaldaily.com/news/89982",
-      "date": "Sun, 20 Dec 2026 13:29:21 +0545",
-      "ts": 1797752661000,
-      "img": "https://risingnepaldaily.com/storage/media/113822/images.jpg",
-      "tried": true
-    },
-    {
-      "title": "Assessing the APF&#8217;s role in the Bhotekoshi disaster",
-      "source": "Onlinekhabar English",
-      "host": "english.onlinekhabar.com",
-      "url": "https://english.onlinekhabar.com/apfs-role-in-the-bhotekoshi-disaster.html",
-      "date": "Sun, 20 Dec 2026 07:42:02 +0000",
-      "ts": 1797752522000,
-      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/APF.jpg",
-      "tried": true
-    },
-    {
       "title": "Two women found dead in river, girl missing",
       "source": "The Kathmandu Post",
       "host": "kathmandupost.com",
@@ -78,14 +58,6 @@
       "ts": 1797746400000,
       "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2019/default/tkp-no-image-bnw.jpg",
       "tried": true
-    },
-    {
-      "title": "Nepal flood victims are finally coming home | DW News",
-      "source": "Modern Ghana",
-      "host": "modernghana.com",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE8ydldoZUlPaWdjS0NHZ0psSWdBQllVWHNnTUlpZ0dTN3lDT216NFVyVWhSMU5uSVo1aEdJX2lVMG5wem9fcGNtTUZjWVZKemtfd3FGdnhSajV5WExwcEHSAVxBVV95cUxOR2lld3o4ZTZaTWc5UnlDWFJldTFCYlF4TlJlV3J6ZVZ2dXlMLUdOWjRWWF9fTzlnX1d1Y3FOYUFGXzU1SlduNVNLTHBsVG0wUlFZbVI3UWtDbFJEVw?oc=5",
-      "date": "Sat, 19 Dec 2026 14:00:00 GMT",
-      "ts": 1797688800000
     },
     {
       "title": "Nepal flood disaster puts climate justice under spotlight",
@@ -196,6 +168,14 @@
       "source": "Al Jazeera",
       "host": "aljazeera.com",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeVVoN3czUTZlNE9Rd1Nza2VyR3dPWVh1QjNxUElRUHo5TzAxcFNTbHJFRno1ZTY3cVRLdVo2VTI0RGdqMFFzZ3FlSmNvTHhDeWdBZklGSTBqVjk3UkpERmN0OG1yOGhtOW9jTm9tdnpuMjBDRTlPTmNwRFJOYkFMLXdKeXpRdGdCOHdtS25OWWVmNEtqWDM2dtIBngFBVV95cUxOQ0VicUNqX1hoX3hXN25wR2pmakFsV0ZDNG1DdlYzS0tiblBkWFFTYzljbkwwQk5UdUx3VzhvZ3ZrZzJodk9XaXZNNm04YV9lUlVLbWs4ZUdUVEl4OU05X2t1LU03U0JVM1dSYmxVN0M2ek5ycVIwbVRxTlZ1THpNcmVFMHdiMnVtdlJfbHc0RXlvTlQxdkNiR1o4YW9HZw?oc=5",
+      "date": "Mon, 07 Dec 2026 08:00:00 GMT",
+      "ts": 1796630400000
+    },
+    {
+      "title": "The glacier detective that uncovered the cause of Nepal’s killer avalanche",
+      "source": "Nature",
+      "host": "nature.com",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE15Y1ViSm5QOHktVkg4aFdxOFFSVlExWGdDSXpmTGZ0RXp5YUpXZU1YTzRhYVRDdlFCSXZ3dU53Yi1lQTQ3TlhLM0JaS3lGM3VMV01qYWduNldLc3ZjYlBn?oc=5",
       "date": "Mon, 07 Dec 2026 08:00:00 GMT",
       "ts": 1796630400000
     },
@@ -334,6 +314,22 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcmVINmVNQ0g5VkJxUjhJNnJtZjgzOHNlN1Y4NmhsQlJSUmo3bTg3TmJpX3FPVFdSSkdLTi0wZzA2ZGxuRXRtRUVWYUlTMXQyZnpCOFZUQmVzVTFLUnNTVGlsdWY1SEl2VGcteXJRSkpfVGdQLWdHTy05UGZ3Ykdkdk1TM2pOeWFiNUtXTGdYRFpzMHR4NGc?oc=5",
       "date": "Wed, 25 Nov 2026 08:00:00 GMT",
       "ts": 1795593600000
+    },
+    {
+      "title": "Three months on from Nepal's devastating floods, thousands of children face a new threat: winter",
+      "source": "Unicef",
+      "host": "unicef.org",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSWFGMnhtWHRlOG50NElGRWU3ajgwRVMzdVdnYk9mVnpOdENHYWpiZTUyd2RoVmF2X2FlMlVyMExtLWdORG9NOFN0UW52YTBhOHM2ZTVmSVBlbkpqdjhTa2hGTXV4NVpta3hBTU13bjRXc09UUmVqTTl2VlFVWU1OZWNicDBGZnVlNzZYLXZPd3BFbEtHZ2ZueTNwVkZvQlBycDU5XzY4THNzVEJGUU5BUHQxanB1TWRJcVE?oc=5",
+      "date": "Wed, 25 Nov 2026 08:00:00 GMT",
+      "ts": 1795593600000
+    },
+    {
+      "title": "India seizes Nepal flood crisis to rebuild influence as China gains ground",
+      "source": "Reuters",
+      "host": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTnU2a1FSRUdHcUdRWFJ2anlnZU85a2paRkpEM29oZTdRbTlNWF8zc1R6cjlWYTBUU3BTTzVDRGczVl9IMjFFamdvRUVlVWpMNHBTTnBoc1VRLVcwb0ptTW5ZcUVqSWttZV9hYzBQMEVnN21USHp4MC1IVHZRSk9rV2ZocXZyUjJNZkstbDBxQm1CenRBYk5QTlJTbEF1WFpBZjlGOVF3NEJJckJlaEkzdTFPa2l1Z2c?oc=5",
+      "date": "Tue, 24 Nov 2026 08:00:00 GMT",
+      "ts": 1795507200000
     },
     {
       "title": "UN aid operation underway in Nepal following fresh floods",
