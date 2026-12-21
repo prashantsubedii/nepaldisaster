@@ -27,10 +27,11 @@ for (const lang of ['en', 'ne']) for (const level of ['danger', 'warning']) for 
   assert.ok(s.includes(lang === 'ne' ? '१४:०५' : '14:05'), 'gives the time: ' + s);
   assert.ok(s.startsWith(lang === 'ne' ? (level === 'danger' ? 'खतरा' : 'चेतावनी') : (level === 'danger' ? 'Danger' : 'Warning')), 'starts with the level: ' + s);
   if (lang === 'ne') assert.ok(!/[0-9]/.test(s), 'Nepali uses Nepali digits: ' + s);
+  assert.ok(!/uphill|उकालो/i.test(s), 'true on flat land too: ' + s);
 }
 // The fullest wording is used when it fits.
 const full = R.sms({ lang: 'en', level: 'danger', kind: 'own', district: 'Kailali', station: 'Karnali at Chisapani', at });
-assert.strictEqual(full, 'Danger, Kailali: Karnali at Chisapani above danger level. Move uphill, away from rivers, now. Help: 1234. BIPAD/DHM 26 Aug 14:05. nepaldisaster.com');
+assert.strictEqual(full, 'Danger, Kailali: Karnali at Chisapani above danger level. Move to higher ground now, away from rivers. Help: 1234. BIPAD/DHM 26 Aug 14:05. nepaldisaster.com');
 assert.ok(R.segments(full).parts === 1);
 const shortD = R.sms({ lang: 'en', level: 'warning', kind: 'rain', district: 'Jumla', at });
 assert.ok(shortD.endsWith('nepaldisaster.com'), 'keeps the site name when there is room: ' + shortD);

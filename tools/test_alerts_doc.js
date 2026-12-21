@@ -53,10 +53,10 @@ test('station readings older than 3 hours are unknown, and the page limits match
 
 test('the example message uses the real wording', () => {
   const rules = read('lib/alertrules.js');
-  assert.ok(rules.includes("'Move uphill, away from rivers, now.'"));
+  assert.ok(rules.includes("'Move to higher ground now, away from rivers.'"));
   assert.ok(rules.includes("' DHM via BIPAD, ' + nptClock(top.ts) + ' NPT.'"));
   assert.ok(rules.includes("'Disaster hotline 1234, Police 100.'"));
-  assert.ok(doc.includes('Move uphill, away from rivers, now.') && doc.includes('Disaster hotline 1234, Police 100.'));
+  assert.ok(doc.includes('Move to higher ground now, away from rivers.') && doc.includes('Disaster hotline 1234, Police 100.'));
 });
 
 test('the sender is still off by default in the repository, as the page warns', () => {

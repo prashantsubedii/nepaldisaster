@@ -75,7 +75,7 @@ against its mark, the source and the Nepal time, then 1234 and 100. In English o
 chose. A river danger message reads like:
 
 > **Flood danger: Sindhuli**
-> Move uphill, away from rivers, now. [Station] is above its danger level: 5.6 m (danger mark 5.4 m).
+> Move to higher ground now, away from rivers. [Station] is above its danger level: 5.6 m (danger mark 5.4 m).
 > DHM via BIPAD, 14:20 NPT. Disaster hotline 1234, Police 100.
 
 (The figures and time in that example are made up. The wording is from `lib/alertrules.js`.) A tap opens that district's card on the home page, or the map at that station.
