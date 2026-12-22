@@ -30,6 +30,9 @@ test('the sender\'s limits: 10 a day, a 55-second lock, river readings reused un
   assert.strictEqual(val(n, /const RIVER_FRESH = ([\d* ]+);/) / 60000, 6);
   assert.ok(doc.includes('At most 10 messages a day per person'));
   assert.ok(doc.includes('a 55-second lock'));
+  assert.strictEqual(val(n, /const BUDGET_MS = ([\d* ]+);/) / 1000, 45);
+  assert.strictEqual(val(n, /const DUE_TTL = ([\d* ]+);/) / 3600, 3);
+  assert.ok(doc.includes('out of time (45 seconds)') && doc.includes('for up to 3 hours and only while the level is still up'));
   assert.ok(doc.includes('reused only if under 6 minutes old'));
   assert.ok(/urgency: msgs\.some\(x => x\.level === 2\) \? 'high'/.test(n), 'danger is no longer high-priority push');
 });

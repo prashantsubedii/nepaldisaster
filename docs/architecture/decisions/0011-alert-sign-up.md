@@ -27,6 +27,10 @@ level rises.
   anything.
 - **Limits.** One message per subscriber per run (several topics are combined), at most 10 a day, and a
   55-second lock so two runs never send the same warning.
+- **A waiting list, not one attempt** (added 21 December 2026). A rise is recorded as announced only after its
+  followers are on a list of who still has to be told. Before, it was recorded even when sending failed or ran
+  out of time, and those people were never told. The list holds subscriber ids, lasts 3 hours, and turning
+  alerts off removes the id from it.
 - **Least data.** A push subscription stores the browser's push endpoint, its two public keys, the topics
   and the language. A Telegram subscription stores the chat id, topics and language, never the name,
   username or phone number Telegram also sends. Nothing else, no IP. Records expire after 400 days

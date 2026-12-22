@@ -43,6 +43,7 @@ function redis(a) {
     case 'SADD': { const s = set(); let n = 0; r.forEach(x => { if (!s.has(x)) { s.add(x); n++; } }); return n; }
     case 'SREM': { const s = set(); let n = 0; r.forEach(x => { if (s.delete(x)) n++; }); return n; }
     case 'SMEMBERS': return [...(sets.get(k) || [])];
+    case 'SUNIONSTORE': { const u = new Set(r.flatMap(x => [...(sets.get(x) || [])])); u.size ? sets.set(k, u) : sets.delete(k); return u.size; }
     case 'SCARD': return (sets.get(k) || new Set()).size;
     default: throw new Error('fake redis: ' + C);
   }
@@ -398,6 +399,93 @@ test('/api/notify caps messages per subscriber per day', async () => {
     const r = await call(notify, { method: 'GET', headers: AUTH });
     assert.strictEqual(r.body.capped, 2); assert.strictEqual(sent.length, 0);
   } finally { Date.now = realNow; }
+});
+
+/* `n` browsers following Sindhuli, and which of them got a message since `sent` was last emptied. */
+async function seedMany(n) {
+  const S = require('../lib/subs'), keys = browser().keys;
+  for (let i = 0; i < n; i++) await S.save(S.pushId('https://fcm.googleapis.com/fcm/send/many' + i), { t: 'push', lang: 'en', endpoint: 'https://fcm.googleapis.com/fcm/send/many' + i, keys }, ['d:sindhuli']);
+}
+const told = () => sent.map(x => x.url).sort();
+const run = async () => (await call(notify, { method: 'GET', headers: AUTH })).body;
+
+test('/api/notify tries again on the next run when the push service fails, and then stops', async () => {
+  resetWorld();
+  await seedMany(3);
+  Date.now = () => NOW;
+  try {
+    bipadAlerts = { results: ROWS }; pushStatus = 503;
+    let r = await run();
+    assert.deepStrictEqual([r.sent.push, r.failed, r.waiting], [0, 3, 3]);
+    sent.length = 0; pushStatus = 201;
+    r = await run();
+    assert.deepStrictEqual([r.sent.push, r.waiting, told().length], [3, 0, 3], 'everyone is told once the service is back');
+    assert.ok([...kv].filter(([k]) => k.startsWith('rl:alert:')).every(([, v]) => v === '1'), 'a failed send does not use up the daily limit');
+    sent.length = 0;
+    r = await run();
+    assert.strictEqual(sent.length, 0, 'nobody is told twice');
+  } finally { Date.now = realNow; }
+});
+test('/api/notify finishes the list on the next run when time runs out: nobody skipped, nobody told twice', async () => {
+  resetWorld();
+  await seedMany(50);
+  let clock = NOW;
+  Date.now = () => clock;
+  const wire = global.fetch;
+  global.fetch = async (url, opts) => { if (String(url).startsWith('https://fcm.')) clock += 5000; return wire(url, opts); };
+  try {
+    bipadAlerts = { results: ROWS };
+    let r = await run();
+    assert.ok(r.sent.push > 0 && r.sent.push < 50, 'the first run is cut short, sent ' + r.sent.push);
+    assert.strictEqual(r.waiting, 50 - r.sent.push);
+    for (let i = 0; i < 5 && r.waiting; i++) r = await run();
+    assert.strictEqual(sent.length, 50);
+    assert.strictEqual(new Set(told()).size, 50);
+  } finally { Date.now = realNow; global.fetch = wire; }
+});
+test('/api/notify leaves out people who turned alerts off while they were waiting', async () => {
+  resetWorld();
+  await seedMany(2);
+  Date.now = () => NOW;
+  try {
+    bipadAlerts = { results: ROWS }; pushStatus = 503;
+    await run();
+    const S = require('../lib/subs'), id = S.pushId('https://fcm.googleapis.com/fcm/send/many0');
+    await S.remove(id);
+    assert.ok(![...sets.values()].some(s => s.has(id)), 'no list still holds the id');
+    sent.length = 0; pushStatus = 201;
+    await run();
+    assert.deepStrictEqual(told(), ['https://fcm.googleapis.com/fcm/send/many1']);
+  } finally { Date.now = realNow; }
+});
+test('/api/notify sends nothing late once the level is back to normal, and tells nobody if the list cannot be saved', async () => {
+  resetWorld();
+  await seedMany(2);
+  Date.now = () => NOW;
+  const wire = global.fetch;
+  try {
+    bipadAlerts = { results: ROWS }; pushStatus = 503;
+    await run();
+    sent.length = 0; pushStatus = 201; bipadAlerts = { results: [] };
+    await run();
+    assert.strictEqual(sent.length, 0);
+    bipadAlerts = { results: ROWS };
+    assert.strictEqual((await run()).sent.push, 2, 'a feed that only dropped out for a moment loses nobody');
+
+    resetWorld();
+    await seedMany(2);
+    bipadAlerts = { results: ROWS };
+    global.fetch = async (url, opts) => {
+      const r = await wire(url, opts);
+      if (!String(url).endsWith('/pipeline')) return r;
+      const cmds = JSON.parse(opts.body), out = await r.json();
+      return { ok: true, status: 200, json: async () => out.map((x, i) => cmds[i][0] === 'SUNIONSTORE' ? { error: 'full' } : x) };
+    };
+    assert.strictEqual((await run()).error, 'failed');
+    assert.ok(![...kv.keys()].some(k => k.startsWith('alertstate:')), 'not recorded as announced');
+    global.fetch = wire;
+    assert.strictEqual((await run()).sent.push, 2, 'the next run tells everyone');
+  } finally { Date.now = realNow; global.fetch = wire; }
 });
 
 test('auth: a malformed cookie does not throw', () => {

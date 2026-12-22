@@ -32,8 +32,8 @@ reading older than 3 hours counts as unknown, never as normal.
 
 1. **On the site.** The home page, the 77 district pages and the alert map read `/api/warnings` and
    `/api/monitor`. While a page is open it checks again every minute, and at once when the reader comes
-   back to the tab. The server keeps each source for 30 to 60 seconds, so many readers don't mean many
-   calls to BIPAD.
+   back to the tab. The server keeps each source for 30 to 60 seconds, and when many readers ask at once
+   only one request goes to BIPAD while the others wait for its answer (`lib/once.js`).
 2. **By sign-up.** On `/get-alerts`, or through the Telegram bot, a person follows up to 5 districts or
    river stations. `/api/notify` checks every followed topic against the same official data and sends a
    message when one rises (`lib/alerts/notify.js`).
@@ -65,6 +65,10 @@ off. The owners should confirm which scheduler is running before quoting a deliv
 - **One message per person per run.** Several topics rising together are combined, danger first.
 - **At most 10 messages a day per person.**
 - **No double sends:** a 55-second lock stops two runs from sending the same warning twice.
+- **Nobody is skipped.** Everyone who follows a risen topic goes on a waiting list before anything is sent,
+  and comes off when the push service or Telegram accepts their message. If a send fails or a run is out of
+  time (45 seconds), the next run tries the rest again, for up to 3 hours and only while the level is still up.
+  Danger goes out before warning. A push service accepting a message doesn't prove the phone showed it.
 - **A failed source is skipped.** If BIPAD doesn't answer or sends nothing, its topics keep their last
   state and nobody is told anything, least of all that things are fine.
 
@@ -113,5 +117,6 @@ chose. A river danger message reads like:
 | `lib/alerts/notify.js` | One run of the sender: lock, read sources, decide, send, tidy up |
 | `lib/alerts/subscribe.js`, `lib/subs.js` | Sign-up and what is stored (see the privacy page) |
 | `lib/webpush.js`, `lib/telegram.js` | Delivery |
+| `lib/once.js` | One request at a time to each source |
 | `assets/warn-normalize.js` | Reads BIPAD's alert feed, shared by the server and the browser |
 | `lib/monitor.js` | Reads DHM river and rain stations |
