@@ -10,6 +10,7 @@
    ago" instead of showing anything as normal. */
 
 const { cmd } = require('../lib/kv');
+const { once } = require('../lib/once');
 const M = require('../lib/monitor');
 
 const TTL = 60;                // re-check each source at most once a minute
@@ -23,6 +24,7 @@ const KEEP = 7 * 24 * 3600;    // keep the last good copy for a week: the page d
 // "Source not reachable right now" although a good copy was sitting in the store.
 // A refresh gives up on a source after DEADLINE and returns its last copy, so it always answers in time.
 const DEADLINE = Number(process.env.MONITOR_DEADLINE_MS) || 22 * 1000;   // tools/test_feeds.js shortens it
+const LOCK = 25;               // seconds one request to a source holds the others back (lib/once.js): longer than DEADLINE
 
 const JSON_UA = { 'User-Agent': 'nepaldisaster.com/1.0', Accept: 'application/json' };
 // The NSC site rejects requests that don't look like a browser.
@@ -76,7 +78,7 @@ async function getSource(id, now, refresh) {
   try { const c = await cmd(['GET', s.key]); if (c) cached = JSON.parse(c); } catch (_) { /* KV not configured */ }
   if (cached && now - cached.at < TTL * 1000) return cached;
   if (cached && !refresh) return cached;
-  try {
+  const renew = async () => {
     let timer;
     const late = new Promise((_, no) => { timer = setTimeout(() => no(new Error('deadline')), DEADLINE); });
     const items = await Promise.race([s.load(now), late]).finally(() => clearTimeout(timer));
@@ -86,6 +88,15 @@ async function getSource(id, now, refresh) {
     if (items.backup) fresh.backup = true;
     try { await cmd(['SET', s.key, JSON.stringify(fresh), 'EX', String(KEEP)]); } catch (_) {}
     return fresh;
+  };
+  const saved = async () => {
+    const j = JSON.parse(await cmd(['GET', s.key]));
+    return j && Date.now() - j.at < TTL * 1000 ? j : null;
+  };
+  try {
+    const copy = await once(s.key, LOCK, renew, saved);
+    if (!copy) throw new Error('no answer');
+    return copy;
   } catch (e) {
     if (cached) return Object.assign({}, cached, { stale: true });
     return { at: null, source: s.name, items: [], error: 'unavailable' };

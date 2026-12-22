@@ -29,6 +29,7 @@ loading or "last heard" states. That is enough for layout, text and translation 
 - `node tools/test_monitor.js`: parser tests for rivers, rain and earthquakes.
 - `node tools/test_bs.js`: Nepali (Bikram Sambat) dates. Checks the month table against known New Year days and checked dates in 2083, and that no BS date shows outside the table.
 - `node tools/test_alerts.js`: alert sign-up tests. Every outside service is faked, so nothing is sent.
+- `node tools/test_once.js`: many pages asking at once. Checks that BIPAD is asked once, also while it is failing.
 - `node tools/test_alerts_doc.js`: the how-alerts-work page. Checks every number it gives (hours, limits, caps) against the code.
 - `node tools/test_privacy.js`: the privacy page. Checks its days and limits match what the code keeps, and that every page links to it.
 - `node tools/test_open_data.js`: the open data doc. Checks every field it lists still exists in the code that builds each feed.
