@@ -58,6 +58,20 @@ test('an empty feed names no far gauge', () => {
   assert.strictEqual(ctx._dcData(F).far, null);
 });
 
+test('old readings are never "no warnings now", and the card knows how old they are', () => {
+  const old = (s, t) => Object.assign(s, { old: true, t });
+  const level = rivers => { ctx.LIVE_MON = mon(rivers); const D = ctx._dcData(F); return [D.level, D.oldAt]; };
+  assert.deepStrictEqual(level([old(st(1, 28.05, 84.6), 100), old(st(2, 28.02, 84.6), 300), old(st(3, 28.0, 86.0), 900)]), ['unknown', 300], 'its own newest reading');
+  assert.deepStrictEqual(level([old(st(1, 28.05, 84.6), 100), st(3, 28.0, 86.0)]), ['unknown', 100], 'a fresh gauge elsewhere does not speak for this district');
+  assert.deepStrictEqual(level([old(st(1, 28.05, 84.6), 100), st(2, 28.02, 84.6)]), ['calm', 0], 'one fresh gauge of its own is enough');
+  assert.deepStrictEqual(level([old(st(1, 28.0, 84.9), 100)]), ['unknown', 100], 'nearest gauge old');
+  assert.deepStrictEqual(level([old(st(1, 28.0, 86.0), 100)]), ['unknown', 100], 'no gauge near, whole feed old');
+  assert.deepStrictEqual(level([st(1, 28.0, 86.0)]), ['calm', 0], 'no gauge near, feed fresh');
+  assert.deepStrictEqual(level([]), ['unknown', 0], 'readings dropped because the copy is too old');
+  assert.strictEqual(level([old(st(1, 28.05, 84.6), 100), st(2, 28.02, 84.6, 'danger')])[0], 'danger');
+  for (const ph of ['{d}', '{ago}']) assert.strictEqual((app.match(/"dc\.h\.old":"[^"]*"/g) || []).filter(x => x.includes(ph)).length, 2, ph);
+});
+
 test('the new line is in English and Nepali with the same placeholders', () => {
   const m = app.match(/"dc\.g\.none\.far":"[^"]*"/g) || [];
   assert.strictEqual(m.length, 2, 'one English, one Nepali');
