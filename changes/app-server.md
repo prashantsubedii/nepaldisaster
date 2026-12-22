@@ -1,0 +1,1 @@
+- **The server can now answer the new phone app.** A timer calls `/api/collect` every 5 minutes, and phones read `/status.json`, `/map.json` and `/people.json`. The app can also use news, river history and "I'm safe". It uses no new function file. The website looks and works as before.
