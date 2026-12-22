@@ -198,14 +198,22 @@ test('message text names the station, its reading and the source, in English and
 test('every message opens with the one thing to do, which differs by level, and gives 1234', () => {
   const L = R.districtLevels(ROWS, NOW);
   const en = R.message('d:sindhuli', L['d:sindhuli'], 'en'), ne = R.message('d:sindhuli', L['d:sindhuli'], 'ne');
-  assert.ok(en.body.startsWith('Move uphill, away from rivers, now.'), en.body);
-  assert.ok(ne.body.startsWith('अहिले नै नदीबाट टाढा उकालो जानुहोस्।'), ne.body);
+  assert.ok(en.body.startsWith('Move to higher ground now, away from rivers.'), en.body);
+  assert.ok(ne.body.startsWith('अहिले नै नदीबाट टाढा अग्लो ठाउँमा जानुहोस्।'), ne.body);
   assert.ok(en.body.endsWith('Disaster hotline 1234, Police 100.') && ne.body.indexOf('१२३४') > 0);
   const rain = R.message('d:chitwan', L['d:chitwan'], 'en');
   assert.ok(rain.body.startsWith('Stay away from rivers and steep slopes.'), rain.body);
   const st = s => R.message('r:5', { level: s, station: { name: 'Narayani at Devghat', level: 8.1, danger: 8, warning: 7, t: NOW } }, 'en').body;
-  assert.ok(st(2).startsWith('Move uphill') && st(1).startsWith('Stay away from riverbanks'));
+  assert.ok(st(2).startsWith('Move to higher ground') && st(1).startsWith('Stay away from riverbanks'));
   assert.notStrictEqual(st(2).split('.')[0], st(1).split('.')[0]);
+});
+test('no river message says "uphill": 18 districts are flat, and a station alert does not know its ground', () => {
+  for (const d of P.DISTRICTS) for (const level of [1, 2]) for (const lang of ['en', 'ne']) {
+    const info = { level, district: d, events: [{ kind: 'river', level, ts: NOW, station: 'X', reading: 5, warning: 4, danger: 5 }] };
+    const body = R.message('d:' + d.key, info, lang).body;
+    assert.ok(!/uphill|उकालो/i.test(body), d.en + ': ' + body);
+    assert.ok(/higher ground|अग्लो ठाउँ/.test(body), d.en + ': ' + body);
+  }
 });
 test('a district message opens that district card; a station message opens the map', () => {
   const L = R.districtLevels(ROWS, NOW);

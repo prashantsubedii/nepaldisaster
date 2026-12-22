@@ -76,10 +76,10 @@
   };
   var LEVEL = { en: { danger: 'Danger', warning: 'Warning' }, ne: { danger: 'खतरा', warning: 'चेतावनी' } };
   var ACT = {
-    en: { danger: ['Move uphill, away from rivers, now.', 'Move uphill now.'],
-          warning: ['Stay away from riverbanks and plan your way uphill.', 'Stay away from rivers.'] },
-    ne: { danger: ['अहिले नै नदीबाट टाढा उकालो जानुहोस्।', 'अहिले नै उकालो जानुहोस्।'],
-          warning: ['नदी किनारबाट टाढा रहनुहोस्, उकालो जाने बाटो तय गर्नुहोस्।', 'नदीबाट टाढा रहनुहोस्।'] }
+    en: { danger: ['Move to higher ground now, away from rivers.', 'Move to higher ground now.'],
+          warning: ['Stay away from riverbanks and plan your way to higher ground.', 'Stay away from rivers.'] },
+    ne: { danger: ['अहिले नै नदीबाट टाढा अग्लो ठाउँमा जानुहोस्।', 'अहिले नै अग्लो ठाउँमा जानुहोस्।'],
+          warning: ['नदी किनारबाट टाढा रहनुहोस्, अग्लो ठाउँमा जाने बाटो तय गर्नुहोस्।', 'नदीबाट टाढा रहनुहोस्।'] }
   };
   var SITE = 'nepaldisaster.com';
 
