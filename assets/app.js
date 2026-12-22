@@ -2988,13 +2988,18 @@ function _dcData(f){
   add("dc.r.ownW",c.ownW); add("dc.r.upW",c.upW); add("dc.r.nearW",c.nearW);
   if(wd&&!wd.crit&&(wd.river||wd.rain)) reasons.push({key:"dc.r.alertW",n:(wd.river||0)+(wd.rain||0)});
   if(rainHot.some(r=>r.status==="warning")) reasons.push({key:"dc.r.rainW",n:rainHot.filter(r=>r.status==="warning").length,names:rainHot.filter(r=>r.status==="warning").map(r=>r.name)});
+  /* "No warnings now" needs a river reading inside its 3 hours, from the district's own gauges, or else the ones
+     within DC_NEAR_KM, or else any gauge in the feed. A gauge that has gone quiet is not a calm river. */
+  const gauges=own.length?own:near.length?near:rivers, fresh=gauges.some(r=>!r.old);
   let level;
   if(nDanger) level="danger";
   else if(reasons.length) level="warning";
-  else if(rivOk&&wOk) level="calm";
+  else if(fresh&&wOk) level="calm";
   else if(!LIVE_MON_TRIED||!LIVE_WARN_TRIED) level="loading";
   else level="unknown";
-  return {level, reasons, own, up, near, far, farKm, rain, wetTop, rainHot, wd, roads, rivOk, rainOk, wOk,
+  // Both feeds answered but the readings are old: when the newest one was taken, so the card can say so.
+  const oldAt=(level==="unknown"&&wOk&&!fresh)?Math.max(0,...gauges.map(r=>r.t||0)):0;
+  return {level, oldAt, reasons, own, up, near, far, farKm, rain, wetTop, rainHot, wd, roads, rivOk, rainOk, wOk,
     hours:wOk?(W.window_hours||24):24, rivAt:rivOk?mon.rivers.at:0, wAt:wOk?W.at:0};
 }
 
@@ -3109,12 +3114,15 @@ function _dcWhy(f,D){
     return t(k).replace("{n}",n(r.n)).replace("{d}",name)+(r.names&&r.names.length?": "+nm(r.names):"");
   });
 }
+function _dcUnknown(D,name){
+  return D.oldAt ? t("dc.h.old").replace("{d}",name).replace("{ago}",_monAgo(D.oldAt)) : t("dc.h.unknown").replace("{d}",name);
+}
 function _dcStatus(f,D,why){
   const name=_dcLabel(f);
   const lvlWord={danger:"dc.lv.danger",warning:"dc.lv.warning",calm:"dc.lv.calm",unknown:"dc.lv.unknown",loading:"dc.lv.loading"}[D.level];
   const shapeOf={danger:"danger",warning:"warning",calm:"normal"}[D.level]||"unknown";
   const head = D.level==="calm" ? t("dc.h.calm").replace("{d}",name)
-             : D.level==="unknown" ? t("dc.h.unknown").replace("{d}",name)
+             : D.level==="unknown" ? _dcUnknown(D,name)
              : D.level==="loading" ? t("home.loading")
              : why[0];
   const rest = (D.level==="danger"||D.level==="warning") ? why.slice(1) : [];
@@ -3310,7 +3318,7 @@ function _dcPicCard(f){
   const name=_dcLabel(f), why=_dcWhy(f,D), n=v=>toNepDigits(String(v));
   const lvWord=t({danger:"dc.lv.danger",warning:"dc.lv.warning",calm:"dc.lv.calm"}[D.level]||"dc.lv.unknown");
   const head = D.level==="calm" ? t("dc.h.calm").replace("{d}",name)
-             : D.level==="unknown" ? t("dc.h.unknown").replace("{d}",name) : why[0];
+             : D.level==="unknown" ? _dcUnknown(D,name) : why[0];
   const facts = (D.level==="danger"||D.level==="warning") ? why.slice(1) : [];
   if(D.rainOk&&D.level!=="unknown"){
     const r=D.wetTop;
@@ -3534,6 +3542,7 @@ Object.assign(I18N.en,{
   "dc.lv.danger":"Danger","dc.lv.warning":"Warning","dc.lv.calm":"No warnings now","dc.lv.unknown":"Live data unavailable","dc.lv.loading":"Checking",
   "dc.h.calm":"No river or rain warnings for {d} right now.",
   "dc.h.unknown":"The live feeds for {d} can't be reached right now. Follow the steps below, and call 1234 if you're worried.",
+  "dc.h.old":"We can't confirm the situation in {d} right now. The newest river reading is from {ago}. Call 1234 if you're worried.",
   "dc.r.ownD":"{n} river stations in {d} are above danger level","dc.r.ownD.one":"A river station in {d} is above danger level",
   "dc.r.upD":"{n} stations upstream are above danger level","dc.r.upD.one":"A station upstream is above danger level",
   "dc.r.nearD":"{n} stations near {d} are above danger level","dc.r.nearD.one":"A station near {d} is above danger level",
@@ -3601,6 +3610,7 @@ Object.assign(I18N.ne,{
   "dc.lv.danger":"खतरा","dc.lv.warning":"चेतावनी","dc.lv.calm":"अहिले चेतावनी छैन","dc.lv.unknown":"प्रत्यक्ष तथ्यांक उपलब्ध छैन","dc.lv.loading":"जाँच्दै",
   "dc.h.calm":"{d}का लागि अहिले नदी वा वर्षाको चेतावनी छैन।",
   "dc.h.unknown":"{d}का प्रत्यक्ष स्रोतमा अहिले पुग्न सकिएन। तलका कदम अपनाउनुहोस्, र चिन्ता लागे १२३४ मा फोन गर्नुहोस्।",
+  "dc.h.old":"अहिले {d}को अवस्था पुष्टि गर्न सकिएन। नदीको पछिल्लो मापन {ago}को हो। चिन्ता लागे १२३४ मा फोन गर्नुहोस्।",
   "dc.r.ownD":"{d}का {n} नदी मापन केन्द्र खतरा तहमाथि छन्","dc.r.ownD.one":"{d}को एउटा नदी मापन केन्द्र खतरा तहमाथि छ",
   "dc.r.upD":"माथिल्लो भेगका {n} मापन केन्द्र खतरा तहमाथि छन्","dc.r.upD.one":"माथिल्लो भेगको एउटा मापन केन्द्र खतरा तहमाथि छ",
   "dc.r.nearD":"{d} नजिकका {n} मापन केन्द्र खतरा तहमाथि छन्","dc.r.nearD.one":"{d} नजिकको एउटा मापन केन्द्र खतरा तहमाथि छ",

@@ -98,10 +98,47 @@ assert.ok(html.includes('No active warnings for Kaski'));
 html = render(Object.assign({}, calm, { warnings: null }), 'en', now, 'kaski');
 assert.ok(html.includes('We can&#39;t confirm the situation in Kaski'));
 
+// Old readings or old alerts are never "calm", for the country or a district, and the page says how old they are.
+const aged = JSON.parse(JSON.stringify(kaski));
+aged.warnings.roads = [];
+aged.monitor.rivers.items = kaski.monitor.rivers.items.slice(0, 1).map(r => Object.assign({}, r, { old: true, t: ago(360) }));
+for (const dk of ['', 'kaski']) {
+  html = render(aged, 'en', now, dk);
+  assert.ok(html.includes('We can&#39;t confirm') && !html.includes('No active') && !html.includes('b-calm">'), dk + ' old readings');
+  assert.ok(html.includes('The newest river reading is from 6 h ago. This does not mean all is clear.'));
+  assert.ok(!html.includes('no rivers above') && !html.includes('no river stations nearby'), dk + ' old readings are not "nothing to report"');
+  assert.ok(render(aged, 'ne', now, dk).includes('नदीको पछिल्लो मापन ६ घण्टा अघिको हो।'));
+  html = render(Object.assign({}, calm, { warnings: Object.assign({}, calm.warnings, { at: ago(180) }) }), 'en', now, dk);
+  assert.ok(html.includes('We can&#39;t confirm') && html.includes('The newest district alert data is from 3 h ago.') && !html.includes('no DHM alerts') && !html.includes('no district alerts'), dk + ' old alerts');
+  html = render(Object.assign({}, calm, { monitor: Object.assign({}, calm.monitor, { rivers: { at: ago(240), items: rivers(3).map(r => Object.assign(r, { t: ago(250) })) } }) }), 'en', now, dk);
+  assert.ok(html.includes('We can&#39;t confirm') && html.includes('from 4 h ago'), dk + ' an old copy of readings that were fresh when it was saved');
+}
+// A fresh gauge elsewhere does not speak for Kaski, whose own gauge is silent; an old warning still counts as one.
+aged.monitor.rivers.items.push(Object.assign({}, kaski.monitor.rivers.items[4], { status: 'normal' }));
+assert.ok(render(aged, 'en', now, 'kaski').includes('We can&#39;t confirm the situation in Kaski'));
+assert.ok(render(aged, 'en', now).includes('No active disaster warnings'));
+
 // Size: still small with the full district list, in both languages.
 for (const l of ['en', 'ne']) for (const dk of ['', 'kaski']) {
   const b = Buffer.byteLength(render(busy, l, now, dk));
   assert.ok(b < 30 * 1024, l + ' ' + dk + ' ' + b);
 }
 
-console.log('lite page: all checks passed');
+// Copies nobody has renewed for hours: the page asks the sources once before it answers. Recent ones: it does not.
+(async () => {
+  const asked = [], real = Date.now(), H = 3600e3;
+  let age = 5 * H;
+  const stub = (file, make) => { const p = require.resolve(file); require.cache[p] = { id: p, filename: p, loaded: true, exports: async (req, res) => { const r = req.query.refresh === '1'; asked.push(file.slice(7) + (r ? '!' : '')); res.json(make(real - (r ? 0 : age))); } }; };
+  stub('../api/warnings', at => ({ at, count: 0, critical: 0, districts: [], roads: [] }));
+  stub('../api/monitor', at => ({ rivers: { at, items: [{ id: 1, name: 'A', lat: 28, lng: 84, status: 'normal', t: at, old: false }] } }));
+  stub('../lib/updates', () => ({ items: [] }));
+  delete require.cache[require.resolve('../lib/lite')];
+  const page = () => new Promise(ok => require('../lib/lite')({ query: {} }, { setHeader() {}, status() { return this; }, send: ok }));
+  assert.ok((await page()).includes('No active disaster warnings'));
+  assert.deepStrictEqual(asked.filter(x => x.endsWith('!')), ['warnings!', 'monitor!']);
+  asked.length = 0; age = 60000;
+  assert.ok((await page()).includes('No active disaster warnings'));
+  assert.strictEqual(asked.filter(x => x.endsWith('!')).length, 0);
+  console.log('lite page: all checks passed');
+  process.exit(process.exitCode || 0);   // the page's own 9-second limits are still ticking
+})().catch(e => { console.error(e); process.exit(1); });
