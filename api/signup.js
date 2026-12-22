@@ -1,5 +1,5 @@
 'use strict';
-/* /api/subscribe, /api/telegram, /api/notify and /api/safe all run in this one function.
+/* /api/subscribe, /api/telegram, /api/notify, /api/safe, /api/collect and the app's three files all run in this one function.
 
    Why: the Vercel Hobby plan builds at most 12 functions (files in api/), and the
    site already had 12. vercel.json rewrites each public address here with ?fn=,
@@ -10,7 +10,9 @@ const handlers = {
   subscribe: require('../lib/alerts/subscribe'),
   telegram: require('../lib/alerts/telegram'),
   notify: require('../lib/alerts/notify'),
-  safe: require('../lib/safe')
+  safe: require('../lib/safe'),
+  collect: require('../lib/status/serve').collect,
+  feed: require('../lib/status/serve').feed
 };
 
 module.exports = (req, res) => {

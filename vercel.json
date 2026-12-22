@@ -17,12 +17,28 @@
     { "source": "/api/telegram", "destination": "/api/signup?fn=telegram" },
     { "source": "/api/notify", "destination": "/api/signup?fn=notify" },
     { "source": "/api/safe", "destination": "/api/signup?fn=safe" },
+    { "source": "/api/collect", "destination": "/api/signup?fn=collect" },
+    { "source": "/status.json", "destination": "/api/signup?fn=feed&f=status" },
+    { "source": "/map.json", "destination": "/api/signup?fn=feed&f=map" },
+    { "source": "/people.json", "destination": "/api/signup?fn=feed&f=people" },
     { "source": "/api/logout", "destination": "/api/login?logout=1" },
     { "source": "/adminprashant", "destination": "/adminprashant.html" },
     { "source": "/lite", "destination": "/api/news?feed=lite" },
     { "source": "/now", "destination": "/api/news?feed=now" }
   ],
   "headers": [
+    {
+      "source": "/api/news",
+      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+    },
+    {
+      "source": "/api/history",
+      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+    },
+    {
+      "source": "/assets/updates_en.json",
+      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+    },
     {
       "source": "/(.*)",
       "headers": [
