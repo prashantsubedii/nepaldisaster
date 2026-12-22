@@ -1,6 +1,84 @@
 {
-  "at": 1797899003973,
+  "at": 1797924558278,
   "items": [
+    {
+      "title": "Western Disturbance Affects Nepal: Snowfall, Rain, and Fog Expected",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/91823/the-weather-will-remain-like-this-for-five-days-due-to-the-influence-of-the-westerly-wind",
+      "date": "Tue, 22 Dec 2026 07:07:10 +0000",
+      "ts": 1797923230000,
+      "img": "https://rpcdn.ratopati.com/media/albums/winter_cold_18_aWiRurN1a5.JPG",
+      "tried": true
+    },
+    {
+      "title": "Government has failed to heed inflation and flood victims, says Khushbu Oli",
+      "source": "Onlinekhabar English",
+      "host": "english.onlinekhabar.com",
+      "url": "https://english.onlinekhabar.com/government-has-failed-khushbu-oli.html",
+      "date": "Tue, 22 Dec 2026 07:02:02 +0000",
+      "ts": 1797922922000,
+      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/08/Khushbu-Oli.jpg",
+      "tried": true
+    },
+    {
+      "title": "78 flood-affected families to receive housing and livelihood grants in Gorkha",
+      "source": "Onlinekhabar English",
+      "host": "english.onlinekhabar.com",
+      "url": "https://english.onlinekhabar.com/78-flood-affected-families-to-receive-housing-and-livelihood-grants-in-gorkha.html",
+      "date": "Tue, 22 Dec 2026 06:50:42 +0000",
+      "ts": 1797922242000,
+      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/08/Nuwakot-1.jpg",
+      "tried": true
+    },
+    {
+      "title": "Northgaya Rural Municipality Chairman Madhav Prasad Aryal Discusses Flood Recovery Efforts",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/91819/victims-should-not-be-further-tormented-by-being-bogged-down-in-paperwork",
+      "date": "Tue, 22 Dec 2026 06:47:18 +0000",
+      "ts": 1797922038000,
+      "img": "https://npcdn.ratopati.com/media/news/madhav-prasad-aryal_S7gx3E3byR.webp",
+      "tried": true
+    },
+    {
+      "title": "Bhotekoshi flood survivors need a resettlement deadline before winter deepens",
+      "source": "The Kathmandu Post",
+      "host": "kathmandupost.com",
+      "url": "https://kathmandupost.com/editorial/2026/12/22/bhotekoshi-flood-survivors-need-a-resettlement-deadline-before-winter-deepens",
+      "date": "Tue, 22 Dec 2026 06:00:00 GMT",
+      "ts": 1797919200000,
+      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/tents-1797904361.jpg",
+      "tried": true
+    },
+    {
+      "title": "Chitwan's Mustard Fields Bloom Amidst Weather Uncertainties and Wildlife Threats",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/91808/the-fields-of-pahelpur-chitwan-beauty-to-the-eyes-uncertainty-to-farmers-about-protecting-crops",
+      "date": "Tue, 22 Dec 2026 02:56:33 +0000",
+      "ts": 1797908193000,
+      "img": "https://npcdn.ratopati.com/media/news/tori-farm_QIrdU8qLOu.webp",
+      "tried": true
+    },
+    {
+      "title": "How Pride and Politics Contributed to Nepal's Flood Catastrophe",
+      "source": "Rediff.com",
+      "host": "rediff.com",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQMVN1TFZCMWQ4NjlSU3RzWnhpd1hQUWJSLTZHLWtjalZVUTJUcjFYQVExa2poZlF4TF8yRjMyOTdVMWJKV2t1NWlVVzdiRFkyWkk1ZzVpTWhoWlpSRS1ldkN0OUhiZzU1UHlVMmpmc015TjROQ2JHR1Zfa0lDTTV4OGJfLXpodFliZUNXd19HNHBPekpLalNNbjJKT2RKQ3pxOE5jY005ODlPcWVqbDlHdjBoSnMxNkFWbUtJTVRic2V0YXE2RjdaNUprTGMtdEoxWG1NRzY2UldRZVN5Yjdz?oc=5",
+      "date": "Tue, 22 Dec 2026 02:37:45 GMT",
+      "ts": 1797907065000
+    },
+    {
+      "title": "Major Road Sections Blocked Due to Landslides, Floods, and Road Maintenance",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/91802/landslides-and-road-repairs-affect-these-highways",
+      "date": "Tue, 22 Dec 2026 02:08:59 +0000",
+      "ts": 1797905339000,
+      "img": "https://npcdn.ratopati.com/media/news/ghoptevir_55VV7f1ev8.webp",
+      "tried": true
+    },
     {
       "title": "Balen Shah's Nepal First Approach: The Rescue Controversy And China's Data Gap",
       "source": "Outlook India",
@@ -8,16 +86,6 @@
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMkRpVWFfTklrUWRhNWJYUkhBdzRIMGJoSVZLOVhnQ1hVT0JJUk1TZEJYajZhMGp5VmNTNHFaRG5NRFhBRDZmei1UbGZWamN4R2x6Nk51T3ZLQi1VOUhDX29UMWlzaE5vM0twNHhVN1M1cThsUEEzWnA2ZFZOYkpEcGhhTFBWWG4wOVpDMFhnNUJLNGQxUlNsNFdFYUXSAaoBQVVfeXFMT3hEQ3c5R3piZ2RrNXo5eVJabE05Mlp1TFJmdWM0RGdXR2ZaS19mUURXWFd4UUhyLXBQSklVdmVNUUNlU1MxelQyWDd3Q1JBS3hhMmxYQTFuZHRGVEpTX1pKMW4wTC1fMld1YmFTQldzYU5mTXZTSDdFM1FNQl9NWVFsNG02ejR2cFhfcE1VTkNKazlOY2kxWXFEZ2lScWNVaWVLeEJ4dmVEblE?oc=5",
       "date": "Mon, 21 Dec 2026 10:48:55 GMT",
       "ts": 1797850135000
-    },
-    {
-      "title": "Body of missing girl found in Bajhang river",
-      "source": "Onlinekhabar English",
-      "host": "english.onlinekhabar.com",
-      "url": "https://english.onlinekhabar.com/body-of-missing-girl-found.html",
-      "date": "Mon, 21 Dec 2026 09:08:49 +0000",
-      "ts": 1797844129000,
-      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/Bajhang.jpg",
-      "tried": true
     },
     {
       "title": "Cold wave forces poor madhesh families to rely on open fires for warmth",
@@ -48,56 +116,12 @@
       "tried": true
     },
     {
-      "title": "Weary of relief camps, flood survivors have returned to their ruined neighbourhood",
-      "source": "The Kathmandu Post",
-      "host": "kathmandupost.com",
-      "url": "https://kathmandupost.com/national/2026/12/21/weary-of-relief-camps-flood-survivors-have-returned-to-their-ruined-neighbourhood",
-      "date": "Mon, 21 Dec 2026 06:00:00 GMT",
-      "ts": 1797832800000,
-      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/Mountain%20River%20Relief%20Camp.png",
-      "tried": true
-    },
-    {
-      "title": "A river ran through their lives. Nepal’s flood survivors are still waiting for help to put the pieces back",
-      "source": "ThePrint",
-      "host": "theprint.in",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPZHVXTHhFZnNFZGhCV2R4eDIwTnFpcDhkUmhQSENkQkw2cEk1TGY4NkNVdlJPVWRyaTMxX3hHUi1pZU9nQld2TzRWR1BJVkEyNF9INTgwbnpqUVRrcjVBcVowZkJ2N1FZTkltZnJpNHlSSmpUR0c5WUtVYWVlakFLRlA4REw4SmN6TXZ0T3p5cU1PQWRuREgtSkV0b0FWblllcHpZOVJHZ2lOQWNNb0xlam00OFJQZUhxQS1IMlFPWDNac1dMdEtQY1FZNTZzRkhVMmhEN1J1cmhXcFpta0pja1d30gHnAUFVX3lxTFBqS2Jfa1k4cTZRRDZQYU1Wa3NqQjZFSk9yM09mb0hLakNfUmJ1SWx2dUlEUWRJQVRmQ2g3QzhwRHFlLTYybTV3QUpjOFBUdGhhUkNlS25SUzF6QUNHVmZUTHJONG1kZl9TWVJMNjE1aFRHU29WSjVzSlFEUnRVVGVtOVBwYW91eEk4MEFRb1RqS3I5Ri1KUjBxOVAwamtRQ0c4ZHBMaUx4cUsxZHZzYUFUQlBpalI3RWNMdUJYWmswTHQ5Z21MU29hVU1qMDlyNTNicm1mN2xtU3VzRjltWFVBZ1lTeDlwZw?oc=5",
-      "date": "Mon, 21 Dec 2026 03:30:28 GMT",
-      "ts": 1797823828000
-    },
-    {
-      "title": "How Pride and Politics Contributed to Nepal’s Flood Catastrophe",
-      "source": "The New York Times",
-      "host": "nytimes.com",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSWU2YnY4UVV3YXluemZWMWtNbWREQWlRREZoYm9uR1R0ZkNJMlhZWUdMeXIxX1lnZFA1YmJYRlZPTkFGQldIX0NnajRZc2xQWFllRmU4cDA0Znk0VXFQY3BKa1lFbWZBQzNvTEludTg4WUhhb2VfWWFWREllcWpnSnNR?oc=5",
-      "date": "Sun, 20 Dec 2026 18:41:30 GMT",
-      "ts": 1797792090000
-    },
-    {
-      "title": "Two women found dead in river, girl missing",
-      "source": "The Kathmandu Post",
-      "host": "kathmandupost.com",
-      "url": "https://kathmandupost.com/national/2026/12/20/two-women-found-dead-in-river-girl-missing",
-      "date": "Sun, 20 Dec 2026 06:00:00 GMT",
-      "ts": 1797746400000,
-      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/bajagaccident201220260854281000x0-1797764652.png",
-      "tried": true
-    },
-    {
-      "title": "Nepal flood victims are finally coming home | DW News",
-      "source": "Modern Ghana",
-      "host": "modernghana.com",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE8ydldoZUlPaWdjS0NHZ0psSWdBQllVWHNnTUlpZ0dTN3lDT216NFVyVWhSMU5uSVo1aEdJX2lVMG5wem9fcGNtTUZjWVZKemtfd3FGdnhSajV5WExwcEHSAVxBVV95cUxOR2lld3o4ZTZaTWc5UnlDWFJldTFCYlF4TlJlV3J6ZVZ2dXlMLUdOWjRWWF9fTzlnX1d1Y3FOYUFGXzU1SlduNVNLTHBsVG0wUlFZbVI3UWtDbFJEVw?oc=5",
-      "date": "Sat, 19 Dec 2026 14:00:00 GMT",
-      "ts": 1797688800000
-    },
-    {
-      "title": "DW News. . More than three months after devastating floods hit Nepal, families are finally receiving the remains of their missing loved ones. For some, it means being able to perform the last rites. But hundreds of bodies remain unidentified, and many families are still waiting for closure. #dwcurrentaffairs",
-      "source": "Facebook",
-      "host": "facebook.com",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQSXNHX09pT09ySmNqLUZvYzV2SFF6STV4Z00xejRtM1NUMGhJTmNqNEM1OVFlYWhwa0dhZjNzNDlfMzN6c2hSaTFKWmxoQXdJU0VRR1V3aEQ2SFlrT2hDNmtRSFJwV0F5TkU3clZ6bndZb01LRVh5bEl4S1RpaVpISlNPSWFfWlFjWmRnX1dTMnUtSGNjRnFoVjd4a3YyT0g3bXpRR2hIQ0U1OXZpR2JGZHNnMDgycDlGUTZfSEVhX3ZGZmpTQWRRd2d1NXpKdUpsaldrWUJhVTBSTVJUTENNWlVR?oc=5",
-      "date": "Sat, 19 Dec 2026 08:02:01 GMT",
-      "ts": 1797667321000
+      "title": "Nepal’s devastating flood may open a policy window—can women help drive solutions?",
+      "source": "IFPRI",
+      "host": "ifpri.org",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMFVvT216QXplYWwzdzlPMlFVaHMyQjNwWE5ob3VrUGNQRzRGRTlNdy1qSDcyZ1lyOTZfb01qSk1Yem9GUWJfbFdOSjc3TTlhVnVpem9jbl9iQ29mcG8tY1ctSTJuUjFZVWptWng0ZVlrMHFSLUlyQ1RMZ2RQb3RuU0N4YmNDd24xRjdIZC10azUzVVF1VkhvVlVkZEpFUEdYR1ptWVlxS0lhX0Zl?oc=5",
+      "date": "Fri, 18 Dec 2026 16:43:48 GMT",
+      "ts": 1797612228000
     },
     {
       "title": "Nepal-China: Flash floods 2026",
@@ -160,14 +184,6 @@
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdWlwSzFhLUFBdTB4RmpaX2FnTU5seHdjUkhrZ09OUXNqVlBsSDk5QUFfU21EbUtFalR3cW1aV2NaTkI4Z3NVV19nbk8tSEdYSUhrQ1VwU2QyaFAyZnhDQ2JCd3lNQ3ZfZnU4TzNKcXRiVzJKQWR6aEZxTFlqQVBGUHFaU0VGME5jR0d6Nkd6Um41OFkwc1hz?oc=5",
       "date": "Fri, 11 Dec 2026 12:00:00 GMT",
       "ts": 1796990400000
-    },
-    {
-      "title": "The glacier detective that uncovered the cause of Nepal’s killer avalanche",
-      "source": "Nature",
-      "host": "nature.com",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE15Y1ViSm5QOHktVkg4aFdxOFFSVlExWGdDSXpmTGZ0RXp5YUpXZU1YTzRhYVRDdlFCSXZ3dU53Yi1lQTQ3TlhLM0JaS3lGM3VMV01qYWduNldLc3ZjYlBn?oc=5",
-      "date": "Mon, 07 Dec 2026 08:00:00 GMT",
-      "ts": 1796630400000
     },
     {
       "title": "Nepal flood survivors wait for aid as winter sets in",
