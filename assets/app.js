@@ -2469,7 +2469,10 @@ function _homeState(){
   else if(rv && rv.length && W && _feedAge(rvSrc,FEED_MAX.rivers)!=="gone" && _feedAge(W,FEED_MAX.warn)!=="gone") level="calm";
   else if(!LIVE_MON_TRIED || !LIVE_WARN_TRIED) level="loading";
   else level="unknown";
-  return {level, rv, dRiv, wRiv, manual, dCrit, dCount, hours:W?(W.window_hours||24):72};
+  // Both feeds answered, but every river reading in them is past its 3 hours: when the newest one was taken.
+  const oldAt=(level==="unknown" && rv && !rv.length && W && _feedAge(W,FEED_MAX.warn)!=="gone")
+    ? Math.max(0,...rvSrc.items.map(r=>r.t||0)) : 0;
+  return {level, rv, dRiv, wRiv, manual, dCrit, dCount, oldAt, hours:W?(W.window_hours||24):72};
 }
 let _homeLast=null, _calmPlayed=false;
 /* LAST CONFIRMED STATUS. When no live feed answers (no signal), the card still says it cannot confirm
@@ -2652,7 +2655,7 @@ function renderHome(){
     h = t("home.calm.h");
     p = t("home.calm.p").replace("{n}",n(S.rv.length)).replace("{h}",n(S.hours));
   } else if(S.level==="unknown"){
-    h = t("home.unknown.h"); p = t("home.unknown.p");
+    h = t("home.unknown.h"); p = S.oldAt ? t("home.unknown.old").replace("{ago}",_monAgo(S.oldAt)) : t("home.unknown.p");
     const lk=_lastOk(); if(lk) p += " "+t("home.last").replace("{h}",lk.h).replace("{ago}",_monAgo(lk.t));
   } else { h = t("home.loading"); }
   if(S.level==="calm"||S.level==="warning"||S.level==="danger") _saveOk(h);
@@ -2819,6 +2822,7 @@ Object.assign(I18N.en,{
   "home.calm.p":"All {n} reporting river stations are below their warning level, and DHM has issued no district alerts in the last {h} hours. Roads in the hills can still close for landslide work.",
   "home.unknown.h":"We can't confirm the situation right now","home.last":"Last confirmed on this device: {h} ({ago}).",
   "home.unknown.p":"Our live feeds can't be reached. This does not mean all is clear. Check bipadportal.gov.np, or call 100 in an emergency.",
+  "home.unknown.old":"The newest river reading is from {ago}. This does not mean all is clear. Check bipadportal.gov.np, or call 100 in an emergency.",
   "home.cta.report":"Full report","home.cta.map":"Open live map","home.cta.help":"Emergency numbers",
   "cb.h":"Call for help","cb.1234":"Disaster","cb.100":"Police","cb.102":"Ambulance","cb.1114":"Armed Police",
   "cb.n1234":"1234","cb.n100":"100","cb.n102":"102","cb.n1114":"1114","cb.lite":"Weak signal? Open the text-only page",
@@ -2866,6 +2870,7 @@ Object.assign(I18N.ne,{
   "home.calm.p":"मापन गरिरहेका सबै {n} नदी केन्द्र चेतावनी तहमुनि छन्, र पछिल्लो {h} घण्टामा DHM ले कुनै जिल्ला सूचना जारी गरेको छैन। पहाडी सडक पहिरो हटाउने कामका लागि अझै बन्द हुन सक्छन्।",
   "home.unknown.h":"अहिले अवस्था पुष्टि गर्न सकिएन","home.last":"यो उपकरणमा पछिल्लो पटक पुष्टि भएको: {h} ({ago})।",
   "home.unknown.p":"हाम्रा प्रत्यक्ष स्रोतमा पुग्न सकिएन। यसको अर्थ सबै ठीक छ भन्ने होइन। bipadportal.gov.np हेर्नुहोस्, वा आपत्कालमा १०० मा फोन गर्नुहोस्।",
+  "home.unknown.old":"नदीको पछिल्लो मापन {ago}को हो। यसको अर्थ सबै ठीक छ भन्ने होइन। bipadportal.gov.np हेर्नुहोस्, वा आपत्कालमा १०० मा फोन गर्नुहोस्।",
   "home.cta.report":"पूरा विवरण","home.cta.map":"प्रत्यक्ष नक्सा","home.cta.help":"आपत्कालीन नम्बर",
   "cb.h":"सहयोगका लागि फोन","cb.1234":"विपद्","cb.100":"प्रहरी","cb.102":"एम्बुलेन्स","cb.1114":"सशस्त्र प्रहरी",
   "cb.n1234":"१२३४","cb.n100":"१००","cb.n102":"१०२","cb.n1114":"१११४","cb.lite":"सिग्नल कमजोर छ? हल्का पेज खोल्नुहोस्",

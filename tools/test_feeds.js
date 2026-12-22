@@ -117,6 +117,16 @@ const call = async (handler, query) => {
   assert.strictEqual(level(river(4 * 60), warn(15)), 'unknown', 'past the 3 h river cutoff the card cannot confirm');
   assert.strictEqual(level(river(10), warn(3 * 60)), 'unknown', 'past the 2 h alert cutoff the card cannot confirm');
 
+  // Feeds that answer with only old readings are not "can't be reached": the card names the newest reading's age.
+  const t6 = Date.now() - 6 * H, aged = river(2);
+  aged.items = [{ name: 'Koshi', status: 'normal', old: true, t: t6 - H }, { name: 'Bagmati', status: 'normal', old: true, t: t6 }];
+  assert.strictEqual(level(aged, warn(2)), 'unknown');
+  assert.strictEqual(ctx.home().oldAt, t6, 'the newest reading, not the first');
+  level(aged, warn(3 * 60));
+  assert.strictEqual(ctx.home().oldAt, 0, 'the alerts are out of date too: say the feeds cannot be reached');
+  level({ at: null, error: 'unavailable', items: [] }, warn(2));
+  assert.strictEqual(ctx.home().oldAt, 0, 'no river feed: say the feeds cannot be reached');
+
   // A past event stops heading every page a month after its last check.
   const gs = src.indexOf('function _eventGone('), ge = src.indexOf('\n}\n', gs) + 3;
   assert.ok(gs > 0, '_eventGone not found in app.js');
