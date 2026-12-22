@@ -63,6 +63,12 @@ const reset = () => { store.clear(); Object.keys(asked).forEach(k => delete aske
   assert.strictEqual(asked.alert, 1);
   assert.ok(got.every(j => j.stale && j.at === old.at));
 
+  // Nothing kept either: the next page is told at once instead of waiting for a source that has just failed.
+  reset();
+  await call(server('../api/warnings'));
+  const t0 = Date.now(), none = await call(server('../api/warnings'));
+  assert.ok(none.error === 'unavailable' && Date.now() - t0 < 200 && asked.alert === 1, 'answered in ' + (Date.now() - t0) + ' ms');
+
   // Without a store the site still answers, straight from BIPAD.
   reset(); up = true; storeUp = false;
   const j = await call(server('../api/warnings'), {});
