@@ -18,7 +18,7 @@ require.cache[kvPath] = { id: kvPath, filename: kvPath, loaded: true, exports: {
 const asked = {};
 let up = true;
 global.fetch = async url => {
-  const name = /\/(alert|district|river|rain)\//.exec(url), k = name ? name[1] : 'quakes';
+  const name = /\/(alert|district|river|rain)(?:-stations)?\//.exec(url), k = name ? name[1] : 'quakes';
   asked[k] = (asked[k] || 0) + 1;
   await new Promise(r => setTimeout(r, 300));
   if (!up) return { ok: false, status: 503 };

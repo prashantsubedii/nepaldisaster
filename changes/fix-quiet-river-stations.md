@@ -1,0 +1,1 @@
+- River stations no longer disappear when they stop reporting. The site read the newest 400 river readings, which cover about half an hour, so a quiet station vanished and its district could look calm or say it had no station. It now reads the full station list. A quiet station stays, marked as an old reading, for seven days.

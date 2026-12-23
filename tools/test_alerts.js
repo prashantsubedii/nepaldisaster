@@ -56,7 +56,7 @@ global.fetch = async (url, opts) => {
   if (url === 'https://kv.test') return json({ result: redis(JSON.parse(opts.body)) });
   if (url === 'https://kv.test/pipeline') return json(JSON.parse(opts.body).map(a => ({ result: redis(a) })));
   if (url.startsWith('https://bipadportal.gov.np/api/v1/alert/')) return bipadAlerts ? json(bipadAlerts) : json({}, 503);
-  if (url.startsWith('https://bipadportal.gov.np/api/v1/river/')) return bipadRivers ? json(bipadRivers) : json({}, 503);
+  if (url.startsWith('https://bipadportal.gov.np/api/v1/river-stations/')) return bipadRivers ? json(bipadRivers) : json({}, 503);
   if (url.startsWith('https://fcm.googleapis.com/')) { sent.push({ kind: 'push', url, opts }); return json({}, pushStatus); }
   if (url.startsWith('https://api.telegram.org/')) { sent.push({ kind: 'tg', url, body: JSON.parse(opts.body) }); return json({ ok: true }); }
   throw new Error('unexpected fetch ' + url);

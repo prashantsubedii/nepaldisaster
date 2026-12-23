@@ -21,6 +21,13 @@ assert.strictEqual(rivers.length, 2);
 assert.deepStrictEqual([rivers[0].name, rivers[0].level, rivers[0].status, rivers[0].trend, rivers[0].old], ['West Rapti at Kusum', 1.5, 'normal', 'steady', false]);
 assert.strictEqual(rivers[1].old, true);
 
+// The station list: the id is the station; one silent for more than a week is left out.
+const listed = M.parseRivers([
+  { id: 20, title: 'Quiet since yesterday', point: { coordinates: [83.9, 28.3] }, waterLevel: 1.9, warningLevel: 3.4, waterLevelOn: '2026-11-29T06:00:00+05:45' },
+  { id: 118, title: 'Stopped in August', point: { coordinates: [80.9, 29.2] }, waterLevel: 4, waterLevelOn: '2026-08-18T06:10:00+05:45' }
+], now);
+assert.deepStrictEqual(listed.map(s => [s.id, s.old]), [[20, true]]);
+
 // Rain: interval totals and the alert flags.
 const rain = M.parseRain([
   { station: 582, title: 'Yangjakot', point: { coordinates: [84.1, 28.26] }, measuredOn: '2026-11-30T04:00:00+05:45', status: 'BELOW WARNING LEVEL',
