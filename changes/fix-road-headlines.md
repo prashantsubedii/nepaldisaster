@@ -1,0 +1,1 @@
+- Road headlines about other countries (a Beirut protest was one) are left out.

@@ -1,0 +1,1 @@
+- On a narrow phone the river level label no longer spills past its outline.

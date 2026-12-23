@@ -3696,6 +3696,7 @@ a.upd__row:hover .upd__go{ text-decoration-color: currentColor; }
 .dcrows, .dcfacts{ list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .dcrow{ padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .dcrow__top{ display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dcrow__top .dctag{ flex: none; }   /* the level label keeps its width; the station name wraps instead */
 .dcrow__n{ min-width: 0; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
 .dcrow__m{ margin-top: 2px; font-size: 0.875rem; color: var(--muted); }
 .dcrow .gmeter{ margin: 8px 0 2px; }
