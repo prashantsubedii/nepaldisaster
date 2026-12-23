@@ -33,6 +33,10 @@ test('official figures say "Official"', () => {
   assert.strictEqual(count(/class="dcard__src mono">\$\{kindTag\("official"\)\}/g), 2, 'district cards');
   assert.strictEqual(count(/class="rwarn__src">\$\{kindTag\("official"\)\}/g), 3, 'warnings');
 });
+test('the backup earthquake centre is not called official', () => {
+  assert.strictEqual(count(/if\(src\.backup\) return `<p class="mon__src[^>]*>\$\{esc\(t\("mon\.eq\.backup"\)\)\}/g), 1, 'quake row');
+  assert.strictEqual(count(/src\.startsWith\("EMSC"\)\?`<span class="tile__src">\$\{esc\(src\)\}/g), 1, 'home tile');
+});
 test('news says "News report"', () => {
   assert.strictEqual(count(/class="news__src">\$\{kindTag\("news"\)\}/g), 1);
   assert.strictEqual(count(/class="nrow__src">\$\{kindTag\("news"\)\}/g), 1);

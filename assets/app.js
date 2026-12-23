@@ -1664,7 +1664,7 @@ function _warnLiveBody(W){
     </div>`;
   const sec=(title,body,extra)=>body?`<div class="wsec"><h4 class="wsec__h">${esc(title)}${extra?`<span class="wsec__x">${esc(extra)}</span>`:""}</h4>${body}</div>`:"";
   return head
-    + sec(t("warn.h.districts"), (W.districts||[]).length?`<div class="wchips">${_warnDistrictChips(W.districts)}</div>`:`<p>${esc(t("map.none"))}</p>`)
+    + sec(t("warn.h.districts"), (W.districts||[]).length?`<div class="wchips">${_warnDistrictChips(W.districts)}</div>`:`<p>${esc(t("map.none").replace("{h}",toNepDigits(String(W.window_hours||24))))}</p>`)
     + sec(t("warn.h.rivers"), (W.rivers||[]).length?`<div class="wrivs">${(W.rivers||[]).map(_warnRiverRow).join("")}</div>`:"", t("warn.h.rivers.x"))
     + sec(t("warn.h.roads"), (W.roads||[]).length?`<div class="wrows">${_warnSimpleList(W.roads,"road")}</div>`:"")
     + sec(t("warn.h.rain"), (W.rain||[]).length?`<div class="wrows">${_warnSimpleList(W.rain,"rain")}</div>`:"");
@@ -1958,6 +1958,11 @@ function initMap(){
   _warnLayer=L.layerGroup().addTo(_map);
   _cooperative(_map, el);
   _fullscreenControl(_map, el);
+  // A station near the edge needs the map to move to show its box, and the map's limits pulled it straight back.
+  // Tapping from one station to the next closes a box and opens another: the limits come back only when none is open.
+  const limits=_map.options.maxBounds; let boxOpen=false;
+  _map.on("popupopen",()=>{ boxOpen=true; _map.setMaxBounds(null); });
+  _map.on("popupclose",()=>{ boxOpen=false; setTimeout(()=>{ if(!boxOpen) _map.setMaxBounds(limits); }); });
   _freshCtl=L.control({position:"topleft"}); _freshCtl.onAdd=()=>L.DomUtil.create("div","mfresh"); _freshCtl.addTo(_map);
   _loadGeo().then(()=>{
     _drawBase();
@@ -2051,7 +2056,7 @@ function renderWarnMap(){
         <span class="arow__sev">${esc(t("sev."+lv))}</span>
         <span class="arow__n">${esc(LANG==="ne"&&d.ne?d.ne:d.name)}</span>
         <span class="arow__m">${esc(toNepDigits(String(n)))} ${esc(t(n===1?"map.alert":"map.alerts"))} · ${esc(_warnAgo(d.ts))}</span></button>`;
-    }).join("") || `<p class="arow__msg">${esc(t("map.none"))}</p>`;
+    }).join("") || `<p class="arow__msg">${esc(t("map.none").replace("{h}",toNepDigits(String(LIVE_WARN.window_hours||24))))}</p>`;
     $$("#alertList .arow").forEach(b=>b.addEventListener("click",()=>{
       const m=_markers[b.dataset.d]; if(!m) return;
       _map.flyTo(m.getLatLng(),9,{duration:.8}); setTimeout(()=>m.openPopup(),850);
@@ -2081,7 +2086,7 @@ Object.assign(I18N.en,{
   "mon.rain.h":"Rain, last 24 hours","mon.rain.alert":"stations at alert level","mon.rain.wet":"of {n} stations had rain",
   "mon.rain.none":"No rain recorded at any of the {n} reporting stations in the last 24 hours.",
   "mon.rain.1h":"1 h","mon.rain.3h":"3 h","mon.rain.24h":"last 24 h",
-  "mon.eq.h":"Recent earthquakes","mon.eq.one":"Earthquake","mon.eq.feel":"Did you feel it?",
+  "mon.eq.h":"Recent earthquakes","mon.eq.one":"Earthquake","mon.eq.backup":"EMSC, a European centre (Nepal's centre can't be reached)","mon.eq.feel":"Did you feel it?",
   "mon.eq.note":"Earthquakes cannot be predicted. These were recorded after they happened.",
   "mon.eq.tip.h":"In an earthquake:","mon.eq.tip":"Drop, cover and hold on. Stay away from windows and walls that can fall. Go outside only when the shaking stops.",
   "map.layers":"Show on map","map.hint.ctrl":"Hold Ctrl and scroll to zoom the map","map.hint.mac":"Hold ⌘ and scroll, or pinch, to zoom the map","map.hint.touch":"Use two fingers to move the map",
@@ -2103,7 +2108,7 @@ Object.assign(I18N.ne,{
   "mon.rain.h":"पछिल्लो २४ घण्टाको वर्षा","mon.rain.alert":"सतर्कता तहका केन्द्र","mon.rain.wet":"{n} केन्द्रमध्ये वर्षा भएका",
   "mon.rain.none":"पछिल्लो २४ घण्टामा {n} वटा केन्द्रमध्ये कतै पनि वर्षा रेकर्ड भएको छैन।",
   "mon.rain.1h":"१ घण्टा","mon.rain.3h":"३ घण्टा","mon.rain.24h":"पछिल्लो २४ घण्टा",
-  "mon.eq.h":"पछिल्ला भूकम्प","mon.eq.one":"भूकम्प","mon.eq.feel":"तपाईंले महसुस गर्नुभयो?",
+  "mon.eq.h":"पछिल्ला भूकम्प","mon.eq.one":"भूकम्प","mon.eq.backup":"EMSC, युरोपेली केन्द्र (नेपालको केन्द्रमा पुग्न सकिएन)","mon.eq.feel":"तपाईंले महसुस गर्नुभयो?",
   "mon.eq.note":"भूकम्पको पूर्वानुमान गर्न सकिँदैन। यी भूकम्प गइसकेपछि रेकर्ड गरिएका हुन्।",
   "mon.eq.tip.h":"भूकम्प गएमा:","mon.eq.tip":"घुँडा टेक्नुहोस्, टाउको छोप्नुहोस् र समात्नुहोस्। झ्याल र ढल्न सक्ने पर्खालबाट टाढा रहनुहोस्। हल्लाइ रोकिएपछि मात्र बाहिर निस्कनुहोस्।",
   "map.layers":"नक्सामा देखाउनुहोस्","map.hint.ctrl":"नक्सा ठूलो-सानो गर्न Ctrl थिचेर स्क्रोल गर्नुहोस्","map.hint.mac":"नक्सा ठूलो-सानो गर्न ⌘ थिचेर स्क्रोल वा पिन्च गर्नुहोस्","map.hint.touch":"नक्सा सार्न दुई औंला प्रयोग गर्नुहोस्",
@@ -2259,7 +2264,10 @@ function _monSrcLine(src){
   if(!src) return "";
   if(!src.at) return `<p class="mon__src mon__src--off">${esc(t("mon.src.off"))}</p>`;
   const quiet = Date.now()-src.at > MON_SOURCE_OLD || (src.stale && Date.now()-src.at > 5*60000);
-  return `<p class="mon__src${quiet?" mon__src--off":""}">${kindTag("official")} · ${esc(src.source)} · ${esc(quiet?t("mon.src.quiet").replace("{ago}",_monAgo(src.at)):t("mon.src.ok").replace("{ago}",_monAgo(src.at)))}</p>`;
+  const age=esc(quiet?t("mon.src.quiet").replace("{ago}",_monAgo(src.at)):t("mon.src.ok").replace("{ago}",_monAgo(src.at)));
+  // The backup earthquake feed is a European centre, so it is not marked "Official".
+  if(src.backup) return `<p class="mon__src${quiet?" mon__src--off":""}">${esc(t("mon.eq.backup"))} · ${age}</p>`;
+  return `<p class="mon__src${quiet?" mon__src--off":""}">${kindTag("official")} · ${esc(src.source)} · ${age}</p>`;
 }
 const _monRank=s=>s==="danger"?3:s==="warning"?2:s==="normal"?1:0;
 function _monRiverRow(r){
@@ -2746,7 +2754,7 @@ function _renderHomeTiles(S){
       <span class="tile__l">${esc(label)}</span>
       <span class="tile__v">${big}</span>
       <span class="tile__s">${_tileSub(sub)}</span>${pv||""}
-      <span class="tile__src">${kindTag("official")} · ${esc(src)}</span></a>`;
+      ${src.startsWith("EMSC")?`<span class="tile__src">${esc(src)}</span>`:`<span class="tile__src">${kindTag("official")} · ${esc(src)}</span>`}</a>`;
   // A source that has not answered shows its last reading with its age; past the feed's cutoff it says so.
   const wait=(label,src,k)=>`<div class="tile tile--wait"${k?` data-k="${k}"`:""}><span class="tile__l">${esc(label)}</span><span class="tile__s">${esc(
     !LIVE_MON_TRIED ? t("home.tile.load") : src&&src.at ? t("feed.gone").replace("{ago}",_monAgo(src.at)) : t("home.tile.off"))}</span></div>`;
@@ -4537,7 +4545,7 @@ function trackVisit(){
 }
 /* -------------------- WEATHER + RAINFALL-WARNING i18n -------------------- */
 Object.assign(I18N.en,{
-  "map.alerts":"alerts","map.alert":"alert","map.none":"No district warnings in the last 72 hours.","map.list":"Districts warned",
+  "map.alerts":"alerts","map.alert":"alert","map.none":"No district warnings in the last {h} hours.","map.list":"Districts warned",
   "map.size":"Disc size = number of alerts · dots = reporting stations",
   "wind.eye":"Live · ECMWF model via Windy.com","wind.h":"Live wind map","wind.open":"Open on Windy ↗",
   "wind.p":"Animated surface wind and pressure over Nepal and the Bay of Bengal, from the ECMWF weather model. It is a forecast model, not a warning.",
@@ -4563,7 +4571,7 @@ Object.assign(I18N.en,{
   "page.weather.h":"Weather & rainfall warning","page.weather.p":"A 5-day rain forecast for eight towns across Nepal, and DHM's heavy-rain warning whenever one is out.",
   });
 Object.assign(I18N.ne,{
-  "map.alerts":"सूचना","map.alert":"सूचना","map.none":"हालको अवधिमा कुनै जिल्ला चेतावनी छैन।","map.list":"चेतावनी भएका जिल्ला",
+  "map.alerts":"सूचना","map.alert":"सूचना","map.none":"पछिल्लो {h} घण्टामा कुनै जिल्ला चेतावनी छैन।","map.list":"चेतावनी भएका जिल्ला",
   "map.size":"वृत्तको आकार = सूचनाको संख्या · थोप्ला = मापन केन्द्र",
   "wind.eye":"प्रत्यक्ष · Windy.com मार्फत ECMWF मोडेल","wind.h":"प्रत्यक्ष हावा नक्सा","wind.open":"Windy मा खोल्नुहोस् ↗",
   "wind.p":"नेपाल र बंगालको खाडीको सतही हावा र वायुचापको एनिमेटेड नक्सा, ECMWF मौसम मोडेलबाट। यो पूर्वानुमान मोडेल हो, चेतावनी होइन।",
