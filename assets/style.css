@@ -3542,6 +3542,7 @@ html[lang="ne"] .mlab--prov span{ letter-spacing: 0; text-transform: none; font-
   background: var(--paper-2); color: var(--ink); border: 1px solid var(--rule-2); box-shadow: 0 1px 4px rgba(0,0,0,.15); }
 .mfull:hover{ background: var(--paper-3); }
 .mfull:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+#map:has(.leaflet-popup) .mfresh{ visibility: hidden; }   /* the "Rivers ... ago" note sat on top of a tapped station's box */
 .mfresh{ background: var(--paper-2); color: var(--ink-2); border: 1px solid var(--rule); border-radius: 6px; padding: 3px 8px; font: 500 0.875rem/1.3 var(--b-mono); clear: none; margin: 10px 0 0 8px !important; }
 .leaflet-top.leaflet-left{ display: flex; align-items: flex-start; }
 .leaflet-control-attribution{ font-size: 0.75rem !important; /* readable-allow: the map's credit line (Leaflet attribution, DESIGN_RULES.md); raised from 10px, bigger covers the map. */ max-width: 70%; white-space: normal; line-height: 1.3; }
@@ -3558,7 +3559,20 @@ html.map-full-open, html.map-full-open body{ overflow: hidden; }
 .mk--normal:hover, .mk--unknown:hover{ opacity: 1; }
 /* Nepal is wide and short: on a phone, a shorter map shows the whole country without empty sky. */
 @media (max-width: 640px){
-  #map.homemap, .hmap__map #map.homemap, .mapwrap #map{ height: min(52vh, 330px) !important; }
+  /* Not in full screen: these beat #map.is-full and kept a phone's full-screen map 330px tall. */
+  #map.homemap:not(.is-full), .hmap__map #map.homemap:not(.is-full), .mapwrap #map:not(.is-full){ height: min(52vh, 330px) !important; }
+  /* A tapped station's box is as tall as the small map: the buttons covered it. */
+  #map:has(.leaflet-popup) .leaflet-top{ visibility: hidden; }
+  /* The map page: map first, so a phone shows it without scrolling past the switches. Below zero, so
+     the rest of the page, which shares this box, stays after them. */
+  .wrap:has(> #mapLayers){ display: flex; flex-direction: column; }
+  .wrap:has(> #mapLayers) > .mapwrap{ display: contents; }
+  .wrap:has(> #mapLayers) > #mapSummary{ order: -5; }
+  .wrap:has(> #mapLayers) #map{ order: -4; flex: none; }
+  .wrap:has(> #mapLayers) > #mapLayers{ order: -3; min-width: 0; margin-top: 8px; }
+  .wrap:has(> #mapLayers) > .mnotes{ order: -2; }
+  .wrap:has(> #mapLayers) .alist{ order: -1; margin-top: 8px; }
+  .wrap:has(> #mapLayers) > .legend{ order: -1; }
 }
 @media (max-width: 640px){ .leaflet-control-attribution{ font-size: 0.75rem !important; /* readable-allow: the map's credit line; raised from 9px. */ max-width: 100%; } }
 
