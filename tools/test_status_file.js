@@ -95,7 +95,7 @@ ok('station names are cleaned for the map', drawn.rivers[0].name.includes('('), 
     const u = String(url);
     if (!up) throw new Error('down');
     if (u.includes('/alert/')) return { ok: true, json: async () => ({ results: [{ referenceType: 'road', title: 'Road at x, Chitwan', createdOn: new Date(clock).toISOString() }] }) };
-    if (u.includes('/river/')) return { ok: true, json: async () => ({ results: rows }) };
+    if (u.includes('/river-stations/')) return { ok: true, json: async () => ({ results: rows }) };
     if (u.includes('/rain/')) return { ok: true, json: async () => ({ results: [] }) };
     return { ok: false };
   };
