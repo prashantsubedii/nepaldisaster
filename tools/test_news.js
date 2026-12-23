@@ -50,4 +50,8 @@ assert.deepStrictEqual(merged.map(t => t.slice(0, 20)), ['India announces a $1',
 assert.strictEqual(onTopic(story('Nepal Army deploys troops to rescue flood victims in Rasuwa', 'https://thehimalayantimes.com/nepal/x')), true);
 assert.strictEqual(onTopic(story('Rain stops Nepal cricket match against UAE', 'https://kathmandupost.com/national/x')), false);
 
+// A Nepali outlet's story about another country is not a Nepal road notice (23 Dec 2026).
+assert.strictEqual(onTopic(story('Hezbollah Supporters Block Beirut Roads in Protest', 'http://english.ratopati.com/story/1/hezbollah')), false);
+assert.ok(/isNepalStory\(x\) && onTopic\(x\)/.test(require('fs').readFileSync(require('path').join(__dirname, '..', 'api/highways.js'), 'utf8')), 'the live road feed applies the topic rule');
+
 console.log('news filter: ' + (OFF.length + ON.length + 4) + ' checks passed');
