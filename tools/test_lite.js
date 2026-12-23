@@ -39,6 +39,11 @@ busy.warnings.count = 2; busy.warnings.critical = 1;
 busy.warnings.districts = [{ name: 'Rasuwa', ne: 'रसुवा', crit: 1, river: 2, rain: 0, road: 1 }, { name: 'Nuwakot', crit: 0, river: 1, rain: 1, road: 0 }];
 busy.warnings.roads = [{ place: 'Betrawati', district: 'Rasuwa', reason: '<b>Blocked</b> by flood' }];
 busy.monitor.quakes.items = [{ t: ago(90), mag: 4.6, place: 'Dolakha' }];
+// A day-old reading is counted in hours, like the rest of the site: never "1 days ago".
+for (const [mins, lang, words] of [[30 * 60, 'en', '30 h ago'], [30 * 60, 'ne', '३० घण्टा अघि'], [50 * 60, 'en', '2 days ago']]) {
+  const h = render(Object.assign({}, calm, { monitor: { rivers: { at: ago(mins), items: rivers(5).map(r => Object.assign(r, { old: true, t: ago(mins) })) } } }), lang, now);
+  assert.ok(h.includes(words) && !/1 days/.test(h), words);
+}
 html = render(busy, 'en', now);
 assert.ok(html.includes('1 river above danger level'));
 assert.ok(html.indexOf('Trishuli at Betrawati') < html.indexOf('Bagmati at Khokana'));
