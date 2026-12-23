@@ -1664,7 +1664,7 @@ function _warnLiveBody(W){
     </div>`;
   const sec=(title,body,extra)=>body?`<div class="wsec"><h4 class="wsec__h">${esc(title)}${extra?`<span class="wsec__x">${esc(extra)}</span>`:""}</h4>${body}</div>`:"";
   return head
-    + sec(t("warn.h.districts"), (W.districts||[]).length?`<div class="wchips">${_warnDistrictChips(W.districts)}</div>`:`<p>${esc(t("map.none").replace("{h}",toNepDigits(String(W.window_hours||24))))}</p>`)
+    + sec(t("warn.h.districts"), (W.districts||[]).length?`<div class="wchips">${_warnDistrictChips(W.districts)}</div>`:`<p>${esc(t(_riverHigh().length?"map.none.riv":"map.none").replace("{h}",toNepDigits(String(W.window_hours||24))))}</p>`)
     + sec(t("warn.h.rivers"), (W.rivers||[]).length?`<div class="wrivs">${(W.rivers||[]).map(_warnRiverRow).join("")}</div>`:"", t("warn.h.rivers.x"))
     + sec(t("warn.h.roads"), (W.roads||[]).length?`<div class="wrows">${_warnSimpleList(W.roads,"road")}</div>`:"")
     + sec(t("warn.h.rain"), (W.rain||[]).length?`<div class="wrows">${_warnSimpleList(W.rain,"rain")}</div>`:"");
@@ -1997,9 +1997,17 @@ function _districtPopup(d){
     <span class="mpop__w">${esc(toNepDigits(String(n)))} ${esc(t(n===1?"map.alert":"map.alerts"))} — ${esc(parts)}</span>
     <div class="mpop__t">${esc(_warnAgo(d.ts))}</div></div>`;
 }
+const _noDistricts=()=>t(_riverHigh().length?"map.none.riv":"map.none").replace("{h}",toNepDigits(String(LIVE_WARN.window_hours||24)));
+function _mapSummary(){
+  const none=$("#alertList [data-none]"); if(none && LIVE_WARN) none.textContent=_noDistricts();
+  const sum=$("#mapSummary"); if(!sum || !LIVE_WARN) return;
+  const c=_sitCounts(), n=v=>c&&v!=null?toNepDigits(String(v)):"—";
+  sum.innerHTML=["crit","warn","adv"].map(k=>`<span class="msum2 msum2--${k}"><b>${n(c&&c[k])}</b> ${esc(t("sit."+k))}</span>`).join("")
+    +`<span class="msum2__src mono">${esc(t("sit.src").replace("{h}",toNepDigits(String(LIVE_WARN.window_hours||24))))} · ${esc(_warnAgo(LIVE_WARN.at))}</span>`;
+}
 function renderWarnMap(){
   _updateFresh();
-  const list=$("#alertList"), cnt=$("#alertCount"), sum=$("#mapSummary");
+  const list=$("#alertList"), cnt=$("#alertCount");
   if(!_map || !_warnLayer){
     if(list && !LIVE_WARN) list.innerHTML=`<p class="arow__msg">${esc(LIVE_WARN_TRIED?_warnOff():t("sit.load"))}</p>`;
     return;
@@ -2042,13 +2050,7 @@ function renderWarnMap(){
     el.dataset.fitted="1";
   }
   if(cnt) cnt.textContent=toNepDigits(String(ds.length));
-  if(sum){
-    const c=_sitCounts();
-    sum.innerHTML=`<span class="msum2 msum2--crit"><b>${toNepDigits(String(c.crit))}</b> ${esc(t("sit.crit"))}</span>
-      <span class="msum2 msum2--warn"><b>${toNepDigits(String(c.warn))}</b> ${esc(t("sit.warn"))}</span>
-      <span class="msum2 msum2--adv"><b>${toNepDigits(String(c.adv))}</b> ${esc(t("sit.adv"))}</span>
-      <span class="msum2__src mono">${esc(t("sit.src").replace("{h}",toNepDigits(String(c.hours))))} · ${esc(_warnAgo(c.at))}</span>`;
-  }
+  _mapSummary();
   if(list){
     list.innerHTML=ds.map(d=>{
       const lv=_warnLevel(d), n=d.river+d.rain+d.road;
@@ -2056,7 +2058,7 @@ function renderWarnMap(){
         <span class="arow__sev">${esc(t("sev."+lv))}</span>
         <span class="arow__n">${esc(LANG==="ne"&&d.ne?d.ne:d.name)}</span>
         <span class="arow__m">${esc(toNepDigits(String(n)))} ${esc(t(n===1?"map.alert":"map.alerts"))} · ${esc(_warnAgo(d.ts))}</span></button>`;
-    }).join("") || `<p class="arow__msg">${esc(t("map.none").replace("{h}",toNepDigits(String(LIVE_WARN.window_hours||24))))}</p>`;
+    }).join("") || `<p class="arow__msg" data-none>${esc(_noDistricts())}</p>`;
     $$("#alertList .arow").forEach(b=>b.addEventListener("click",()=>{
       const m=_markers[b.dataset.d]; if(!m) return;
       _map.flyTo(m.getLatLng(),9,{duration:.8}); setTimeout(()=>m.openPopup(),850);
@@ -2233,11 +2235,11 @@ async function fetchMonitor(){
   try{ LIVE_MON=_monMerge(await get("/api/monitor")); }
   catch(_){ if(LIVE_MON) LIVE_MON=_monMerge(null); /* offline: keep the last copy, its times show its age */ }
   LIVE_MON_TRIED=true;
-  renderMonitor(); renderHome();
+  renderMonitor(); renderHome(); _riskChanged();
   // 2. if that copy is over a minute old, ask the server to re-read the sources. It waits for them
   //    (about 5 s); nothing on the page does, and the figures update when it answers.
-  if(!LIVE_MON || !LIVE_MON.rivers.at || Date.now()-LIVE_MON.rivers.at>60000){
-    try{ LIVE_MON=_monMerge(await get("/api/monitor?refresh=1")); renderMonitor(); renderHome(); }catch(_){}
+  if(_showsRivers() && (!LIVE_MON || !LIVE_MON.rivers.at || Date.now()-LIVE_MON.rivers.at>60000)){
+    try{ LIVE_MON=_monMerge(await get("/api/monitor?refresh=1")); renderMonitor(); renderHome(); _riskChanged(); }catch(_){}
   }
 }
 function _monAgo(ts){
@@ -4029,17 +4031,35 @@ function renderRainWarn(){
    Critical = a river station above its DANGER level in that district.
    Warning  = river above its warning level, none above danger.
    Advisory = rainfall or road alerts only. */
+/* Stations above a mark right now: the same fresh readings the home card uses. */
+function _riverHigh(){
+  const s=LIVE_MON&&LIVE_MON.rivers;
+  return (s&&!s.error&&!s.gone) ? (s.items||[]).filter(r=>!r.old&&(r.status==="danger"||r.status==="warning")) : [];
+}
+/* A district counts from its alerts AND from a high river inside it: the alerts alone showed
+   "0 Critical" while the home card was red. null = not worked out, shown as "—". */
 function _sitCounts(){
   if(!LIVE_WARN) return null;
-  const d=LIVE_WARN.districts||[];
-  return { crit:d.filter(x=>x.crit).length,
-           warn:d.filter(x=>!x.crit && x.sev==="danger").length,
-           adv:d.filter(x=>x.sev!=="danger").length,
+  const hi=_riverHigh();
+  if(hi.length && !_geo){ _loadGeo().then(g=>{ if(g) _riskChanged(); }); return null; }
+  const lv={}, rank={adv:1,warn:2,crit:3}, put=(k,v)=>{ if(!lv[k]||rank[v]>rank[lv[k]]) lv[k]=v; };
+  (LIVE_WARN.districts||[]).forEach(x=>put(_dcKey(x.name), x.crit?"crit":x.sev==="danger"?"warn":"adv"));
+  hi.forEach(r=>{
+    const f=_geo.districts.features.find(f=>_dcIn(f,r.lat,r.lng));
+    put(f?_dcKey(f.properties.n):"station "+r.id, r.status==="danger"?"crit":"warn");
+  });
+  const count=v=>Object.values(lv).filter(x=>x===v).length;
+  const riv=LIVE_MON&&LIVE_MON.rivers, known=!!(riv&&!riv.error&&!riv.gone&&(riv.items||[]).some(r=>!r.old));
+  // With no current river reading, a zero would read as "no river is high".
+  return { crit:count("crit")||(known?0:null), warn:count("warn")||(known?0:null), adv:count("adv"),
            hours:LIVE_WARN.window_hours||24, at:LIVE_WARN.at };
 }
+/* Pages that show river figures keep re-reading them. */
+function _showsRivers(){ return !!($("#monitorRoot") || $("#nowRoot") || $("#dpRoot")); }
+function _riskChanged(){ renderTodayWarningsSection(); renderSituation(); _mapSummary(); renderNotifs(); }
 function renderSituation(){
   const g=$("#sitCounts"); if(!g) return;
-  const c=_sitCounts(), n=v=>c?toNepDigits(String(v)):"—";
+  const c=_sitCounts(), n=v=>v!=null?toNepDigits(String(v)):"—";
   const tile=(cls,v,k)=>`<a class="sit sit--${cls}" href="alerts.html">
       <span class="sit__n">${v}</span><span class="sit__l">${esc(t("sit."+k))}</span><span class="sit__s">${esc(t("sit."+k+".s"))}</span></a>`;
   g.innerHTML=tile("crit",n(c&&c.crit),"crit")+tile("warn",n(c&&c.warn),"warn")+tile("adv",n(c&&c.adv),"adv");
@@ -4499,7 +4519,7 @@ function wire(){
     renderMonitor(); fetchMonitor();
     whileVisible(fetchMonitor, 60000);
     document.addEventListener("visibilitychange",()=>{ if(!document.hidden) fetchMonitor(); });
-  }
+  } else fetchMonitor();                                          // other pages: one read, so the bell knows about a high river
   if($("#districtRoot")) wireDistrictCard();                    // homepage — district action card (picker, optional location)
   if($("#dpRoot")) wireDistrictPage();                          // district pages — the card's live reading for one district
   if($("#updRoot")){                                              // homepage — latest official notice from NDRRMA
@@ -4545,14 +4565,14 @@ function trackVisit(){
 }
 /* -------------------- WEATHER + RAINFALL-WARNING i18n -------------------- */
 Object.assign(I18N.en,{
-  "map.alerts":"alerts","map.alert":"alert","map.none":"No district warnings in the last {h} hours.","map.list":"Districts warned",
+  "map.alerts":"alerts","map.alert":"alert","map.none":"No district warnings in the last {h} hours.","map.none.riv":"No district alerts in the last {h} hours, but a river is high. See Rivers below.","map.list":"Districts warned",
   "map.size":"Disc size = number of alerts · dots = reporting stations",
   "wind.eye":"Live · ECMWF model via Windy.com","wind.h":"Live wind map","wind.open":"Open on Windy ↗",
   "wind.p":"Animated surface wind and pressure over Nepal and the Bay of Bengal, from the ECMWF weather model. It is a forecast model, not a warning.",
   "page.alerts.h":"Live alert map","page.alerts.p":"Districts with a live river, rain or road alert, updated every minute. Turn more layers on or off with the switches below.",
   "sit.h":"Current situation","sit.crit":"Critical","sit.warn":"Warnings","sit.adv":"Advisories",
   "sit.crit.s":"districts with a river above danger level","sit.warn.s":"districts with a river above warning level","sit.adv.s":"districts with rainfall or road alerts",
-  "sit.src":"District alerts · BIPAD portal (NDRRMA) · last {h} h","sit.off":"Live district feed unreachable — counts unavailable, see the Alert Map","sit.load":"Loading live district alerts…",
+  "sit.src":"District alerts (last {h} h) and river readings · BIPAD portal (NDRRMA)","sit.off":"Live district feed unreachable — counts unavailable, see the Alert Map","sit.load":"Loading live district alerts…",
   "sev.crit":"Critical","sev.warn":"Warning","sev.adv":"Advisory","sev.safe":"Resolved",
   "la.h":"Latest Alerts","la.eye":"Warnings · Live","la.more":"All alerts →","la.details":"View details →",
   "la.rain":"Heavy rain","la.river":"River level","la.road":"Road","la.national":"Nationwide · DHM",
@@ -4571,14 +4591,14 @@ Object.assign(I18N.en,{
   "page.weather.h":"Weather & rainfall warning","page.weather.p":"A 5-day rain forecast for eight towns across Nepal, and DHM's heavy-rain warning whenever one is out.",
   });
 Object.assign(I18N.ne,{
-  "map.alerts":"सूचना","map.alert":"सूचना","map.none":"पछिल्लो {h} घण्टामा कुनै जिल्ला चेतावनी छैन।","map.list":"चेतावनी भएका जिल्ला",
+  "map.alerts":"सूचना","map.alert":"सूचना","map.none":"पछिल्लो {h} घण्टामा कुनै जिल्ला चेतावनी छैन।","map.none.riv":"पछिल्लो {h} घण्टामा कुनै जिल्ला सूचना छैन, तर नदीको सतह बढेको छ। तल नदी हेर्नुहोस्।","map.list":"चेतावनी भएका जिल्ला",
   "map.size":"वृत्तको आकार = सूचनाको संख्या · थोप्ला = मापन केन्द्र",
   "wind.eye":"प्रत्यक्ष · Windy.com मार्फत ECMWF मोडेल","wind.h":"प्रत्यक्ष हावा नक्सा","wind.open":"Windy मा खोल्नुहोस् ↗",
   "wind.p":"नेपाल र बंगालको खाडीको सतही हावा र वायुचापको एनिमेटेड नक्सा, ECMWF मौसम मोडेलबाट। यो पूर्वानुमान मोडेल हो, चेतावनी होइन।",
   "page.alerts.h":"प्रत्यक्ष अलर्ट नक्सा","page.alerts.p":"नदी, वर्षा वा सडकको प्रत्यक्ष सूचना भएका जिल्ला, हरेक मिनेट अद्यावधिक। तलका स्विचले थप तह देखाउनुहोस् वा लुकाउनुहोस्।",
   "sit.h":"हालको अवस्था","sit.crit":"गम्भीर","sit.warn":"चेतावनी","sit.adv":"सूचना",
   "sit.crit.s":"खतराको तहभन्दा माथि नदी भएका जिल्ला","sit.warn.s":"चेतावनी तहभन्दा माथि नदी भएका जिल्ला","sit.adv.s":"वर्षा वा सडक सूचना भएका जिल्ला",
-  "sit.src":"जिल्ला सूचना · विपद् पोर्टल (NDRRMA) · पछिल्लो {h} घण्टा","sit.off":"प्रत्यक्ष जिल्ला फिड उपलब्ध छैन — संख्या देखाउन सकिएन, अलर्ट नक्सा हेर्नुहोस्","sit.load":"प्रत्यक्ष जिल्ला सूचना लोड हुँदै…",
+  "sit.src":"जिल्ला सूचना (पछिल्लो {h} घण्टा) र नदी मापन · विपद् पोर्टल (NDRRMA)","sit.off":"प्रत्यक्ष जिल्ला फिड उपलब्ध छैन — संख्या देखाउन सकिएन, अलर्ट नक्सा हेर्नुहोस्","sit.load":"प्रत्यक्ष जिल्ला सूचना लोड हुँदै…",
   "sev.crit":"गम्भीर","sev.warn":"चेतावनी","sev.adv":"सूचना","sev.safe":"समाधान",
   "la.h":"पछिल्ला सूचना","la.eye":"चेतावनी · प्रत्यक्ष","la.more":"सबै सूचना →","la.details":"विवरण हेर्नुहोस् →",
   "la.rain":"भारी वर्षा","la.river":"नदीको सतह","la.road":"सडक","la.national":"देशव्यापी · DHM",
@@ -4608,7 +4628,7 @@ Object.assign(I18N.en,{
   "theme.light":"Light mode · switch to dark","theme.dark":"Dark mode · switch to light",
   "theme.sw.light":"Switch to light colours","theme.sw.dark":"Switch to dark colours",
   "agt.live":"News",
-  "notif.h":"Warnings","notif.eye":"Right now","notif.clear":"Clear all","notif.empty":"No active warnings.","notif.count":"active","notif.enable":"Get warnings",
+  "notif.h":"Warnings","notif.eye":"Right now","notif.clear":"Clear all","notif.empty":"No active warnings.","notif.riv.danger":"{n}: above danger level.","notif.riv.warning":"{n}: above warning level.","notif.dist":"District alerts are active. See the alert map.","notif.unsure":"We can't check right now. This does not mean all is clear.","notif.count":"active","notif.enable":"Get warnings",
   "fpop.red":"Red · severe","fpop.orange":"Orange · risky","fpop.title":"Flood alert — Nepal",
   "fpop.source":"Source","fpop.report":"View official report ↗",
   "fpop.dismiss":"Dismiss","fpop.view":"See all warnings","fpop.live":"Live",
@@ -4816,7 +4836,7 @@ Object.assign(I18N.ne,{
   "theme.light":"उज्यालो मोड · अँध्यारोमा बदल्नुहोस्","theme.dark":"अँध्यारो मोड · उज्यालोमा बदल्नुहोस्",
   "agt.live":"समाचार",
   "theme.sw.light":"उज्यालो रङमा बदल्नुहोस्","theme.sw.dark":"अँध्यारो रङमा बदल्नुहोस्",
-  "notif.h":"चेतावनी","notif.eye":"अहिले","notif.clear":"सबै हटाउनुहोस्","notif.empty":"कुनै सक्रिय चेतावनी छैन।","notif.count":"सक्रिय","notif.enable":"चेतावनी पाउनुहोस्",
+  "notif.h":"चेतावनी","notif.eye":"अहिले","notif.clear":"सबै हटाउनुहोस्","notif.empty":"कुनै सक्रिय चेतावनी छैन।","notif.riv.danger":"{n}: सतह खतराको तहभन्दा माथि।","notif.riv.warning":"{n}: सतह चेतावनी तहभन्दा माथि।","notif.dist":"जिल्ला सूचना सक्रिय छन्। अलर्ट नक्सा हेर्नुहोस्।","notif.unsure":"अहिले जाँच गर्न सकिएन। यसको अर्थ सबै सुरक्षित छ भन्ने होइन।","notif.count":"सक्रिय","notif.enable":"चेतावनी पाउनुहोस्",
   "fpop.red":"रातो · गम्भीर","fpop.orange":"सुन्तला · जोखिमपूर्ण","fpop.title":"बाढी अलर्ट — नेपाल",
   "fpop.source":"स्रोत","fpop.report":"आधिकारिक रिपोर्ट हेर्नुहोस् ↗",
   "fpop.dismiss":"हटाउनुहोस्","fpop.view":"सबै चेतावनी हेर्नुहोस्","fpop.live":"प्रत्यक्ष",
@@ -5696,7 +5716,7 @@ function liveAlertCount(){
   // Only the live feed counts. The built-in bulletin (WARNINGS) is from 1 Sept 2026,
   // so it must never stand in for a feed that has not answered yet or has failed.
   const districts=LIVE_WARN ? (LIVE_WARN.count||0) : 0;
-  return events+districts;
+  return events+districts+_riverHigh().length;
 }
 function renderNotifs(){
   const live=LIVE_ALERTS.filter(n=>!NOTIF_CLEARED.has(n.id));
@@ -5704,7 +5724,7 @@ function renderNotifs(){
   const total=liveAlertCount();
   const badge=$("#bellBadge");
   if(badge){ badge.textContent=toNepDigits(String(total)); badge.toggleAttribute("hidden",total===0); }
-  const cnt=$("#notifCount"); if(cnt) cnt.textContent=live.length;
+  const cnt=$("#notifCount"); if(cnt) cnt.textContent=toNepDigits(String(total));
   const list=$("#notifList"); if(!list) return;
   const row=n=>`
     <div class="nrow nrow--${n.sev}">
@@ -5712,7 +5732,17 @@ function renderNotifs(){
       <div class="nrow__msg">${esc(TL(n.msg))}</div>
       <div class="nrow__src">${kindTag("news")} · ${esc(n.src)}${n.url?` · <a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener" style="color:var(--crimson-text)">${esc(t("news.source"))}</a>`:""}</div>
     </div>`;
-  list.innerHTML=(live.length?live.map(row).join(""):`<div class="nrow nrow--empty">${esc(t("notif.empty"))}</div>`)
+  const rivers=_riverHigh().map(r=>`
+    <div class="nrow nrow--${r.status==="danger"?"danger":"watch"}">
+      <div class="nrow__t"><span class="nrow__tag">${esc(t(r.status==="danger"?"sev.crit":"sev.warn"))}</span><span class="nrow__time mono">${esc(_warnAgo(r.t))}</span></div>
+      <div class="nrow__msg"><a href="alerts.html">${esc(t("notif.riv."+r.status).replace("{n}",r.name))}</a></div>
+      <div class="nrow__src">DHM · BIPAD</div>
+    </div>`);
+  const rows=rivers.concat(live.map(row));
+  if(LIVE_WARN && LIVE_WARN.count) rows.push(`<div class="nrow nrow--watch"><div class="nrow__msg"><a href="alerts.html">${esc(t("notif.dist"))}</a></div></div>`);
+  // "No active warnings" only when the home card's own rule can say so.
+  const empty=t(_homeState().level==="calm"?"notif.empty":"notif.unsure");
+  list.innerHTML=(rows.length?rows.join(""):`<div class="nrow nrow--empty">${esc(empty)}</div>`)
     // The September 2026 flood notices are three months old and describe a situation that has moved on
     // (people trapped, villages road-cut). Under "Alerts" they read as current, so the drawer points to
     // the flood overview page instead of listing them.
