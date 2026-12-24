@@ -1,6 +1,58 @@
 {
-  "at": 1798106698185,
+  "at": 1798132286084,
   "items": [
+    {
+      "title": "Nepal Flood Death Toll Nears 6,000 as 541 More Missing People Declared Dead",
+      "source": "INDIA New England News",
+      "host": "indianewengland.com",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdUVLb01haE9yVm1zeUdsUTFKS3BMdWFqRnlCd1k2dl9NbWQxQk93SktHbGl6NXZQQ2k2WUZIQTJTTzRMd1NzZWJHbjNuOFFocnhSYXFrZ24wSGZpNWQ3LVJDc1doNlJob0NkcW9hNHV1WVlsWXNBcmNaQlRNaTVjMjNOUTBqbzBwQ3J0d0t3bEVzRVowNU4zOEluYUNSZmJPeGZIRWZB?oc=5",
+      "date": "Thu, 24 Dec 2026 16:17:52 GMT",
+      "ts": 1798129072000
+    },
+    {
+      "title": "Nepal flood death toll rises to 4,568 after missing declared dead | Tap to know more | Inshorts",
+      "source": "Inshorts",
+      "host": "inshorts.com",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNcEpkTlZLbjVwcW41dUt6N1VPcGNvZFpPa1EycjloSG05VmFBUW1XOFQxbjZKaE0zOHVZRXpUcTZEdjhueUpzOTdBTnMwUWdmSVljcHVaTGphYWJFOUE4WExNbkRFR0F5N1hIZzZ4ay1VMnJJcXZsZk81Q0JpbGtPdGVJSDQ2cEYyVlUyWG1YRHFPTzg1VnFkR2FLTk9TLW5haWx1SHdYVUI3TndZ0gGyAUFVX3lxTE1mWXJfZzNELVdTVXE2ZDlSWmRMaElxaVZ4WmpIM3JCLUdXSm5lb0xCbzdtYzdIeUU2Tm1sYmJVenk3QWZFTVU4d00yajdTNTRIYkZzQ1dxUUpjREJyTFFxVUF5RHJpWGVoU19GMVJFYlZxNERZSEVqTjNIbzVJWGJ3THUtSzF1LVo3YkpQTkJkZFg0eURyck5RYkNOOEZQSFduSXR2dDRNR091NFdRX2R3Nmc?oc=5",
+      "date": "Thu, 24 Dec 2026 15:46:48 GMT",
+      "ts": 1798127208000
+    },
+    {
+      "title": "Nepal Flood Death Toll Rises to 4,568 as Hundreds of Missing People Declared Dead",
+      "source": "The Diplomatic Insight",
+      "host": "thediplomaticinsight.com",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE4yRFVxcFJ6MkJYMXY1ZUJ5OGVqR2FhUGc5VExveGdzaHY3Z0VJeDM5Y3BxcFFGa2dYZnhoUnF2YWtkdEZYQkZ0cWZ1azFGc0RyZ0VGanJuMExSeGk0U09zc2ZUaEc5ak5iY0N3ekRyNjhIVnZlQ3dPWUhB?oc=5",
+      "date": "Thu, 24 Dec 2026 12:01:54 GMT",
+      "ts": 1798113714000
+    },
+    {
+      "title": "Red Cross Society reaches disaster-affected families with humanitarian aid",
+      "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
+      "url": "https://risingnepaldaily.com/news/90171",
+      "date": "Thu, 24 Dec 2026 17:00:51 +0545",
+      "ts": 1798110951000,
+      "img": "https://risingnepaldaily.com/storage/media/114043/308057318_420929876830901_7523381996482280209_n.jpg",
+      "tried": true
+    },
+    {
+      "title": "Nepal Flood Death Toll Reaches 5,907 After 541 More Missing Declared Dead",
+      "source": "The Wave Andaman",
+      "host": "thewaveandaman.com",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNQU9RdjFBNk85T2YxZ2w1cVgyQ0pQNWxHSG1YMEJ0SzkwT2tjTmhFTXNJSkl0VWlvYnB1NnVtWDJfcFNmaEFlbm1WQWNnS1MxWmRDRUtDRklEMlkwNHZIWTIwRmViaUtjenBNaVlsQUZhTkNYRW8xdGgwcVdmRjF6WjQtN2pNLXZ4?oc=5",
+      "date": "Thu, 24 Dec 2026 10:54:26 GMT",
+      "ts": 1798109666000
+    },
+    {
+      "title": "Devghat Jungle Witnesses Emotional Farewell as DNA Confirms Identities of Flood Victims",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/92057/tears-dug-up-from-the-grave",
+      "date": "Thu, 24 Dec 2026 10:45:24 +0000",
+      "ts": 1798109124000,
+      "img": "https://npcdn.ratopati.com/media/news/d_0Z5T2yQyUr.webp",
+      "tried": true
+    },
     {
       "title": "India and Nepal need a shared architecture for disaster management",
       "source": "The Himalayan Times",
@@ -54,86 +106,6 @@
       "tried": true
     },
     {
-      "title": "Flood Victims in Rasuwa, Nuwakot, and Dhading Experience Lingering Trauma and Seek Psychosocial Support",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/92046/mental-panic-among-bhotekoshi-flood-victims-even-hearing-loud-noises-evokes-flashbacks-of-flood",
-      "date": "Thu, 24 Dec 2026 08:37:45 +0000",
-      "ts": 1798101465000,
-      "img": "https://npcdn.ratopati.com/media/news/rasuwa-flood_mustang-gumba-holding-center--3149_ZONlHfp2LP.webp",
-      "tried": true
-    },
-    {
-      "title": "Home Secretary claims no delay in relief distribution to flood and landslide victims",
-      "source": "Onlinekhabar English",
-      "host": "english.onlinekhabar.com",
-      "url": "https://english.onlinekhabar.com/home-secretary-no-delay-relief-distribution.html",
-      "date": "Thu, 24 Dec 2026 08:29:38 +0000",
-      "ts": 1798100978000,
-      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/Kedarnath-Sharma.jpg",
-      "tried": true
-    },
-    {
-      "title": "Home Minister directs authorities to develop integrated township plan for Bhotekoshi displaced community",
-      "source": "The Rising Nepal",
-      "host": "risingnepaldaily.com",
-      "url": "https://risingnepaldaily.com/news/90163",
-      "date": "Thu, 24 Dec 2026 14:08:22 +0545",
-      "ts": 1798100602000,
-      "img": "https://risingnepaldaily.com/storage/media/114035/Sudan-Gurung-samsad-speech.jpg",
-      "tried": true
-    },
-    {
-      "title": "Home Minister directs authorities to prepare integrated township plan for Bhotekoshi flood-displaced people",
-      "source": "Onlinekhabar English",
-      "host": "english.onlinekhabar.com",
-      "url": "https://english.onlinekhabar.com/integrated-township-plan-bhotekoshi.html",
-      "date": "Thu, 24 Dec 2026 08:17:07 +0000",
-      "ts": 1798100227000,
-      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/sudhan-gurung-3-1024x500-1.jpg",
-      "tried": true
-    },
-    {
-      "title": "Home Minister Sudhan Gurung Directs Integrated Township Development for Bhote Koshi Flood Victims",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/92039/home-minister-directs-to-develop-integrated-townships-in-disaster-affected-areas",
-      "date": "Thu, 24 Dec 2026 07:49:03 +0000",
-      "ts": 1798098543000,
-      "img": "https://npcdn.ratopati.com/media/news/CeeoLsaCab.jpg",
-      "tried": true
-    },
-    {
-      "title": "Morang Investigation Widens in Missing Land Title Deed Case",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/92038/secret-bribe-of-17-million-rupees-pencil-note-in-fieldbook-dhada-disappears",
-      "date": "Thu, 24 Dec 2026 07:40:19 +0000",
-      "ts": 1798098019000,
-      "img": "https://npcdn.ratopati.com/media/news/jagga_Z6QjXhlqsY.webp",
-      "tried": true
-    },
-    {
-      "title": "MP Dhruvaraj Rai Urges Scientific Reconstruction Plan for Flood-Affected Areas",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/92034/mp-rai-urges-scientific-and-practical-reconstruction-in-flood-affected-areas",
-      "date": "Thu, 24 Dec 2026 07:17:47 +0000",
-      "ts": 1798096667000,
-      "img": "https://npcdn.ratopati.com/media/news/dhurba-raj-rai_UPOkNAgSOs.webp",
-      "tried": true
-    },
-    {
-      "title": "Communist Party MP Tamang Demands Re-verification of Flood Victims for Relief",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/92033/mp-tamang-demands-re-verification-of-affected-families-left-out-of-relief-list",
-      "date": "Thu, 24 Dec 2026 07:14:42 +0000",
-      "ts": 1798096482000,
-      "img": "https://npcdn.ratopati.com/media/news/957153669_29613841608280819_4019362513848593411_n_nyIIrmhMnK.webp",
-      "tried": true
-    },
-    {
       "title": "Nepal flood death toll rises to 4,568 as 541 missing people are declared dead",
       "source": "Antigua News",
       "host": "antigua.news",
@@ -148,6 +120,22 @@
       "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPN3Z5RDAybVMzN1FyZnNfMkV5SXQtUjFsTXR3d29yMjJIY0NFcElKYy15R2dmQm5CYzNzM0hvdkFYMG9yUjRTUXd6QWxDZlBZVHIxUjVVeWMxN3BFdkhFTkZoMnNiUlJBZmdTRUVfcGgyMHhXZmdKazJYc0JKdjFLVHhNa0dta2VBN1llamk5dzNFM2NKaE9TWFY4dUt5eWlwR1g1VTRQVEpZdzJOMy1POG5VU01Ja0RETnJrUG02S1VIcl9EYUtJcWMtNDlwZ3Z3MGp5T0Rrc2didlk?oc=5",
       "date": "Thu, 24 Dec 2026 06:25:25 GMT",
       "ts": 1798093525000
+    },
+    {
+      "title": "Nepal flood death toll reaches 4,568 as hundreds of missing people declared dead",
+      "source": "The Business Standard",
+      "host": "tbsnews.net",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSVZNQThqbGo4RHFZSXdWVndzU0JYY1pBOEVqQzA5cHBnay1vS0o0QjBDbkIycnE0Y19hY3E1UUp5LXQydkg0WG5temlYeWhvS3ZPVEFvVjdpOVYyV2JhR1o2blNqN0N3UkphN09BcEU0Y1FYalF1OWtYTWp3TE81YmhpSi14dTRmZGJVbERfdm5xQk1NSmppakxwQ3FOUU10LTZXallEVzVUNlhKQTZjVFBIZWZxQjhVaXhv?oc=5",
+      "date": "Thu, 24 Dec 2026 06:12:48 GMT",
+      "ts": 1798092768000
+    },
+    {
+      "title": "Nepal flood toll reaches 4568 as missing declared dead",
+      "source": "The Senior",
+      "host": "thesenior.com.au",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQX3VTMlJRcVhmME15QVR1aUlfRXpCaUQtV19jMGFsYVpGT3dHczRhY3Ftd0lEUlRPM2tqaFpZUmFPU3Fna3RnVW9vWWhPdDQzYVdrdEpTQUM5YjFhUVg0SFZwaEpqTXplOVJOUDV4LVV1Y1lYaHdoWGxwR0FfNDBhanlaWTFXVmZhQ2NFMF9iRWVid1kwUGNERElYMGlNZW8?oc=5",
+      "date": "Thu, 24 Dec 2026 06:03:08 GMT",
+      "ts": 1798092188000
     },
     {
       "title": "Flood-hit pipeline leaves thousands in Bidur without regular water supply",
@@ -170,28 +158,12 @@
       "tried": true
     },
     {
-      "title": "Nepal flood death toll reaches 4,568 as hundreds of missing people declared dead",
-      "source": "The Business Standard",
-      "host": "tbsnews.net",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSVZNQThqbGo4RHFZSXdWVndzU0JYY1pBOEVqQzA5cHBnay1vS0o0QjBDbkIycnE0Y19hY3E1UUp5LXQydkg0WG5temlYeWhvS3ZPVEFvVjdpOVYyV2JhR1o2blNqN0N3UkphN09BcEU0Y1FYalF1OWtYTWp3TE81YmhpSi14dTRmZGJVbERfdm5xQk1NSmppakxwQ3FOUU10LTZXallEVzVUNlhKQTZjVFBIZWZxQjhVaXhv?oc=5",
-      "date": "Thu, 24 Dec 2026 06:00:00 GMT",
-      "ts": 1798092000000
-    },
-    {
       "title": "Nepal flood death toll rises to 4,568 — Channel NewsAsia",
       "source": "UA.NEWS",
       "host": "ua.news",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUFdySW9ORnNjb3JPMVlLSkRjTVVTbUNvU0N2Q1pkVGVXNW1wT0hwbEZYOHZnTzFtUGJaLWJvY3hrUkVWRmRrY0k5UkxsUmlRVUFzYkVjaldMX013MmtjNTVVeUpKYk40R3c2Wkxfb05CaXpwMUhDbzc4Yzhnd1VnZXRtRmhHTWd4NFVQS2JwSVBMVmJzR3NvbXBrSQ?oc=5",
       "date": "Thu, 24 Dec 2026 05:33:51 GMT",
       "ts": 1798090431000
-    },
-    {
-      "title": "Nepal flood toll reaches 4568 as missing declared dead",
-      "source": "Yass Tribune",
-      "host": "yasstribune.com.au",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOY25hODZxYlRzOVVRSVlwWjdiaVpVdFRnbXJoTktvVmhoMjFvaVRfY0t4R0xHYnBRb2pNUEFwWmZuNm9IRzhzX2N3bTJSemg2TDlqTE1BTjlLQkgyVk00WXpLcnZMM0pCc05qV3VBUzNtcWliQzFXYm84M1hXdFBrN2t4bnRKYkh0UmROSHdjMTZzMzg5Q3NpdDI5OU90ZUJUdVE?oc=5",
-      "date": "Thu, 24 Dec 2026 05:32:28 GMT",
-      "ts": 1798090348000
     },
     {
       "title": "Nepal flood death toll reaches 4,568 as hundreds missing declared dead",
@@ -201,16 +173,6 @@
       "date": "Thu, 24 Dec 2026 13:20:57 +0800",
       "ts": 1798089657000,
       "img": "https://dam.mediacorp.sg/image/upload/s--Mzx_aIUv--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-24T041337Z_1_LYNXMPEMBN07G_RTROPTP_3_NEPAL-FLOODS-DEATHS.JPG?itok=6V2d320z",
-      "tried": true
-    },
-    {
-      "title": "Bhotekoshi mudslide: Officials to handover 13 dead bodies recovered in Chitwan",
-      "source": "The Rising Nepal",
-      "host": "risingnepaldaily.com",
-      "url": "https://risingnepaldaily.com/news/90158",
-      "date": "Thu, 24 Dec 2026 11:03:31 +0545",
-      "ts": 1798089511000,
-      "img": "https://risingnepaldaily.com/storage/media/114027/bhotekoshi.jpg",
       "tried": true
     },
     {
@@ -302,14 +264,6 @@
       "ts": 1797907065000
     },
     {
-      "title": "Balen Shah's Nepal First Approach: The Rescue Controversy And China's Data Gap",
-      "source": "Outlook India",
-      "host": "outlookindia.com",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMkRpVWFfTklrUWRhNWJYUkhBdzRIMGJoSVZLOVhnQ1hVT0JJUk1TZEJYajZhMGp5VmNTNHFaRG5NRFhBRDZmei1UbGZWamN4R2x6Nk51T3ZLQi1VOUhDX29UMWlzaE5vM0twNHhVN1M1cThsUEEzWnA2ZFZOYkpEcGhhTFBWWG4wOVpDMFhnNUJLNGQxUlNsNFdFYUXSAaoBQVVfeXFMT3hEQ3c5R3piZ2RrNXo5eVJabE05Mlp1TFJmdWM0RGdXR2ZaS19mUURXWFd4UUhyLXBQSklVdmVNUUNlU1MxelQyWDd3Q1JBS3hhMmxYQTFuZHRGVEpTX1pKMW4wTC1fMld1YmFTQldzYU5mTXZTSDdFM1FNQl9NWVFsNG02ejR2cFhfcE1VTkNKazlOY2kxWXFEZ2lScWNVaWVLeEJ4dmVEblE?oc=5",
-      "date": "Mon, 21 Dec 2026 10:48:55 GMT",
-      "ts": 1797850135000
-    },
-    {
       "title": "Cold wave forces poor madhesh families to rely on open fires for warmth",
       "source": "The Himalayan Times",
       "host": "thehimalayantimes.com",
@@ -326,6 +280,14 @@
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZjE2Snh2SmtsOHpSRFVpM1NZQXQxY3pwSUl6TjNkUTNtM2hMSk5RNVZQVjRJNzdOX01ldkRTVnI2SDA2eVA1cFZLT0g4TFY2bDNWblJWb1oxdmJpMlZ4dHRKcWZYYnZraU1uVjB3c0lrbDExMkZWb0c3OWJhci05ZjkwWUVSU2x3WTJWSw?oc=5",
       "date": "Fri, 18 Dec 2026 22:25:50 GMT",
       "ts": 1797632750000
+    },
+    {
+      "title": "Nepal-China: Flash floods 2026",
+      "source": "PreventionWeb.net",
+      "host": "preventionweb.net",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBHV0Y2WnBJaXgtZ0U0MDdDM0RUcm9KMDdyQkVZVkVJSDNRYllUNlY2c3kySFNpOVU4V0pBSUczc1lHZ1ZEeUpOQVFkRVpYYk1hQXc5cWdSZ1lpLVlLY3F2TkNKblZIVEFPOWNYSHV6T3RCYTJhd1dza3dyVQ?oc=5",
+      "date": "Fri, 18 Dec 2026 08:00:00 GMT",
+      "ts": 1797580800000
     },
     {
       "title": "74,000 children to receive measles-rubella vaccines in five flood-hit districts",
@@ -356,6 +318,30 @@
       "ts": 1797408566000,
       "img": "https://thehimalayantimes.com/thehimalayantimes/uploads/images/2026/12/16/52301.jpg",
       "tried": true
+    },
+    {
+      "title": "Nepal’s flood took his colleagues. Now, he’s helping their families.",
+      "source": "The Christian Science Monitor",
+      "host": "csmonitor.com",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPOHZLS2V5UHQxekZKd3IwOGhoNjF3UXZFbHVKVWZCc1dHQnBmaWRWN0JxSWZhUU1hOTdkbm9zb2RPWmNfOV9IVjI2Q0xmNFNpSTlzeEE0a1l3bGVjcVkyaTh4cV8tM1BTV005RVN5Rlh4Ny11MTBBMWN4dHNIZDBja1VDU3ZydDFBcThoZWM1QQ?oc=5",
+      "date": "Tue, 15 Dec 2026 05:00:00 GMT",
+      "ts": 1797310800000
+    },
+    {
+      "title": "After the floods, school nurses in Nepal help children heal",
+      "source": "World Health Organization (WHO)",
+      "host": "who.int",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZTFzcmxfemF3RWhkWkM0YXRZOEgwdXdRb05tYjRmTlI1YkhKSVNCakhUbXZBa3JRNU9zOW52VXBOUVRUX0xhdjdWSmpFM0FUTXM4akEwUklLM00tRmtXNnFma0VFMldnWC1zbnlHUnRmLW9COXMtajRFeGNOZFNqVnpmMjNMRGc5MXotXzczVUd0c0xxcDQ1UWFQMFpmRkhsdWhCSTZsdGlkNlB0SUhNVVYyTF8wZlE?oc=5",
+      "date": "Sun, 13 Dec 2026 12:20:49 GMT",
+      "ts": 1797164449000
+    },
+    {
+      "title": "After the floods: How WFP helped Nepal's farmers move harvests to markets",
+      "source": "UN World Food Programme",
+      "host": "wfp.org",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdWlwSzFhLUFBdTB4RmpaX2FnTU5seHdjUkhrZ09OUXNqVlBsSDk5QUFfU21EbUtFalR3cW1aV2NaTkI4Z3NVV19nbk8tSEdYSUhrQ1VwU2QyaFAyZnhDQ2JCd3lNQ3ZfZnU4TzNKcXRiVzJKQWR6aEZxTFlqQVBGUHFaU0VGME5jR0d6Nkd6Um41OFkwc1hz?oc=5",
+      "date": "Fri, 11 Dec 2026 08:00:00 GMT",
+      "ts": 1796976000000
     },
     {
       "title": "UN aid operation underway in Nepal following fresh floods",
