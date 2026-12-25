@@ -3183,7 +3183,7 @@ function _dcStatus(f,D,why){
              : why[0];
   const rest = (D.level==="danger"||D.level==="warning") ? why.slice(1) : [];
   const blind=D.rivOk && D.level!=="danger" && D.level!=="loading" && !D.own.some(r=>!r.old);
-  return `<div class="dcard__status">
+  return `<div class="dcard__status${D.level==="loading"?" dcard__status--load":""}">
       <p class="dcard__eye"><span class="dctag dctag--lv">${_shape(shapeOf,13)} ${esc(t(lvlWord))}</span><span class="dcard__dn">${esc(name)}</span></p>
       <h3 class="dcard__h">${esc(head)}</h3>
       ${rest.length?`<ul class="dcard__why">${rest.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
@@ -4240,7 +4240,7 @@ function renderWeather(){
             <span class="mono">${esc(t("wx.now.rain"))} ${esc(toNepDigits(String(cur.precipitation||0)))}mm · ${esc(t("wx.now.hum"))} ${esc(toNepDigits(String(Math.round(cur.relative_humidity_2m))))}%</span>
           </span>
         </div>
-        ${_fold("wx-"+i,t("fold.days"),`<p class="wx-card__key">${esc(t("wx.hi"))} / ${esc(t("wx.lo"))} · ${esc(t("wx.rain"))} · ${esc(t("wx.pop"))}</p><div class="wx-card__days">${days}</div>`,i===0||matchMedia("(min-width: 901px)").matches)}
+        ${_fold("wx-"+i,t("fold.days"),`<p class="wx-card__key">${esc(t("wx.hi"))} / ${esc(t("wx.lo"))} · ${esc(t("wx.rain"))} · ${esc(t("wx.pop"))}</p><div class="wx-card__days">${days}</div>`,i===0||matchMedia("(min-width: 721px)").matches)}
       </article>`;
     }).join("");
   } else if(WEATHER_TRIED){

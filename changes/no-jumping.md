@@ -1,0 +1,5 @@
+- Pages no longer jump while they load.
+- Rows of cards fill evenly on tablets: the flood and earthquake steps, the link boxes, the number boxes and the map cards.
+- Six bulletins on the disaster information page, so no card is left alone.
+- On a middle-sized screen both forecasts in a row open together.
+- Headings that changed after loading now show the right words at once.
