@@ -147,7 +147,7 @@
     if (kids) h += '<p class="ppl__msg ppl__kids">' + esc(kids === 1 ? tr('ppl.kid1') : tr('ppl.kids').replace('{n}', nep(kids, L))) + '</p>';
     if (!hits.length) h += '<p class="ppl__msg">' + esc(tr(list === 'm' ? 'ppl.none.m' : 'ppl.none.r') + ' ' + tr('ppl.none')) + '</p>';
     if (list === 'm') h += scope(tr);
-    if (list === 'r') h += latest(tr);
+    if (list === 'r') h += '<p class="ppl__msg">' + esc(tr('ppl.nokids')) + '</p>' + latest(tr);
     return h;
   }
 

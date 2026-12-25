@@ -4353,7 +4353,7 @@ Object.assign(I18N.en,{
   "ppl.none":"Check the spelling, try the name in Nepali, or search by place.",
   "ppl.kids":"{n} children under 18 on this list match. For a child, call 100 or 1234.",
   "ppl.kid1":"1 child under 18 on this list matches. For a child, call 100 or 1234.",
-  "ppl.latest.r":"See the latest full list","ppl.saved.r":"This search uses the rescued list saved on {d}.",
+  "ppl.nokids":"Children under 18 are not listed. For a child, call 100 or 1234.","ppl.latest.r":"See the latest full list","ppl.saved.r":"This search uses the rescued list saved on {d}.",
   "ppl.more":"Load more","ppl.retry":"Retry",
   "ppl.fail.m":"The missing list did not load. The signal may be weak.","ppl.fail.r":"The rescued list did not load. The signal may be weak.",
   "ppl.phone.h":"This looks like a phone number",
@@ -4383,7 +4383,7 @@ Object.assign(I18N.ne,{
   "ppl.none":"हिज्जे जाँच्नुहोस्, नाम नेपालीमा लेखेर हेर्नुहोस्, वा ठाउँको नामले खोज्नुहोस्।",
   "ppl.kids":"यस सूचीमा १८ वर्षमुनिका {n} जना बालबालिका मिले। बालबालिकाका लागि १०० वा १२३४ मा फोन गर्नुहोस्।",
   "ppl.kid1":"यस सूचीमा १८ वर्षमुनिको १ जना बालबालिका मिल्यो। बालबालिकाका लागि १०० वा १२३४ मा फोन गर्नुहोस्।",
-  "ppl.latest.r":"पछिल्लो पूरा सूची हेर्नुहोस्","ppl.saved.r":"यो खोजीले {d} मा सुरक्षित गरिएको उद्धार सूची प्रयोग गर्छ।",
+  "ppl.nokids":"१८ वर्षमुनिका बालबालिका सूचीमा देखाइँदैनन्। बालबालिकाका लागि १०० वा १२३४ मा फोन गर्नुहोस्।","ppl.latest.r":"पछिल्लो पूरा सूची हेर्नुहोस्","ppl.saved.r":"यो खोजीले {d} मा सुरक्षित गरिएको उद्धार सूची प्रयोग गर्छ।",
   "ppl.more":"थप देखाउनुहोस्","ppl.retry":"फेरि प्रयास गर्नुहोस्",
   "ppl.fail.m":"बेपत्ता सूची खुलेन। नेटवर्क कमजोर हुन सक्छ।","ppl.fail.r":"उद्धार सूची खुलेन। नेटवर्क कमजोर हुन सक्छ।",
   "ppl.phone.h":"यो फोन नम्बर जस्तो देखिन्छ",
@@ -6269,7 +6269,7 @@ async function _rescueLive(){
       const j=await pr.json(); const list=j.results||j;
       if(Array.isArray(list) && list.length){
         RESCUE={ live:true, fetched_at:new Date().toISOString(),
-          persons:list.map(p=>({name:p.name||"",name_ne:p.name_ne||"",age:p.age,gender:p.gender||"",nationality:p.nationality||"",location:(p.rescued_location&&p.rescued_location.title)||"",location_ne:(p.rescued_location&&p.rescued_location.title_ne)||"",date:p.rescued_date||"",status:(p.status&&p.status.title)||"",status_ne:(p.status&&p.status.title_ne)||""}))
+          persons:list.map(p=>({name:p.name||"",name_ne:p.name_ne||"",age:p.age,gender:p.gender||"",nationality:p.nationality||"",location:(p.rescued_location&&p.rescued_location.title)||"",location_ne:(p.rescued_location&&p.rescued_location.title_ne)||"",date:p.rescued_date||"",status:(p.status&&p.status.title)||"",status_ne:(p.status&&p.status.title_ne)||""})).filter(_adultRescued)
         };
         let counts=null; try{ if(cr && cr.ok) counts=await cr.json(); }catch(e){}
         RESCUE.total  = (counts&&counts.total_count)   || RESCUE.persons.length;   // NAMED registry (what this page lists)
@@ -6293,10 +6293,17 @@ async function _rescueLive(){
    searches only this one and never starts the 2 MB live list; it links to rescue.html for the latest. One fetch at
    a time: a second caller while it is on its way gets the same fetch. */
 let _rescueSavedRun=null;
+/* Children are counted, never listed. The same rule as isMinor in assets/people.js: no age is an adult,
+   an age that cannot be read is a child. */
+function _adultRescued(p){
+  const a=String(p.age==null?"":p.age).trim(); if(!a) return true;
+  const m=a.replace(/[०-९]/g,c=>"०१२३४५६७८९".indexOf(c)).match(/\d+(\.\d+)?/);
+  return !!m && +m[0]>=18;
+}
 function loadRescueSaved(){
   if(RESCUE) return Promise.resolve(RESCUE);
   if(!_rescueSavedRun){
-    const run=fetch("assets/rescues.json").then(r=>r.ok?r.json():null).then(j=>{ if(j&&!RESCUE) RESCUE=j; return RESCUE; }, ()=>RESCUE);
+    const run=fetch("assets/rescues.json").then(r=>r.ok?r.json():null).then(j=>{ if(j&&!RESCUE){ if(j.persons) j.persons=j.persons.filter(_adultRescued); RESCUE=j; } return RESCUE; }, ()=>RESCUE);
     _rescueSavedRun=run;
     run.then(()=>{ if(_rescueSavedRun===run) _rescueSavedRun=null; });
   }
@@ -6445,6 +6452,7 @@ async function renderRescuePage(){
         </div>
         <div class="regsearch rescue__search"><input type="search" id="rescueSearch" placeholder="${esc(t("rescue.search"))}" value="${esc(RESCUE_STATE.q)}"></div>
       </div>
+      <p class="verify">${esc(t("ppl.nokids"))}</p>
       <div class="rescue__tablewrap">
         <table class="rescue__table">
           <thead><tr>
