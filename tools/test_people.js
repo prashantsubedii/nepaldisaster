@@ -144,11 +144,18 @@ test('children are never listed: each list says only how many match and who to c
   const one = P.listHtml('r', P.search(rRecs(), 'माया'), 'en', en, 20);
   assert.ok(one.includes(P.esc(en('ppl.kid1'))) && !one.includes('माया') && !one.includes('धुुन्चे'), 'one child: no name and no place');
   assert.strictEqual(P.entry(P.fromRescued(rescued[1], ''), 'en', en), '', 'a child is never an entry');
-  // the real list: no child it holds is ever an entry
+  // the saved list, which anyone can download, holds no child at all; it only says how many were left out
   const data = JSON.parse(read('assets/rescues.json'));
-  const kids = data.persons.map(p => P.fromRescued(p, '')).filter(r => r.minor);
-  assert.ok(kids.length > 0);
-  for (const r of kids) assert.strictEqual(P.entry(r, 'ne', ne), '');
+  assert.strictEqual(data.persons.map(p => P.fromRescued(p, '')).filter(r => r.minor).length, 0, 'no child in the public file');
+  assert.ok(data.children > 0, 'the number of children is kept');
+  // the live NDRRMA list is cut the same way, by the same rule
+  const app = read('assets/app.js'), ctx = {};
+  require('vm').runInNewContext(app.slice(app.indexOf('function _adultRescued(p){'), app.indexOf('function loadRescueSaved(){')), ctx);
+  for (const age of ['', null, undefined, 0, 5, '17', '18', 45, '15 years', '१५ वर्ष', '१८', '15.5', 'unknown', 'बच्चा'])
+    assert.strictEqual(ctx._adultRescued({ age }), !P.isMinor({ age }), 'age ' + age);
+  assert.ok(app.includes('.filter(_adultRescued)'), 'the live list is filtered');
+  // the rescued results say why a child is not found, and who to call
+  for (const L of ['en', 'ne']) assert.ok(P.listHtml('r', [], L, L === 'ne' ? ne : en, 20).includes(P.esc((L === 'ne' ? ne : en)('ppl.nokids'))), L);
   // no age given: the name is shown
   assert.ok(P.entry(P.fromMissing(missing[2], ''), 'en', en).includes('Jean Dupont'));
 });
@@ -318,7 +325,7 @@ test('the hub never starts the live rescued list; it searches only the saved cop
   vm.runInContext('let RESCUE=null;' + body + ';this.get=()=>RESCUE;', ctx);
   return Promise.all([ctx.loadRescueSaved(), ctx.loadRescueSaved()]).then(() => {
     assert.deepStrictEqual(ctx.fetches, ['assets/rescues.json'], 'one fetch of the saved copy, shared');
-    assert.strictEqual(ctx.get().persons.length, rescued.length);
+    assert.strictEqual(ctx.get().persons.length, rescued.filter(p => !P.isMinor(p)).length, 'children are dropped from the saved copy too');
   });
 });
 

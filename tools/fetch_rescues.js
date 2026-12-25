@@ -11,6 +11,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
+const { isMinor } = require("../assets/people.js");   // the website's own rule for who is a child
 
 const BASE = "https://ndrrma.gov.np/api/v1/rescues";
 const OUT = path.join(__dirname, "..", "assets", "rescues.json");
@@ -27,7 +28,7 @@ async function getJSON(url){
   const list = raw.results || raw;
 
   // Keep only the fields the public portal shows — no coordinates, no internals.
-  const persons = list.map(p => ({
+  const all = list.map(p => ({
     name: p.name || "",
     name_ne: p.name_ne || "",
     age: (p.age === 0 || p.age) ? p.age : "",
@@ -39,6 +40,8 @@ async function getJSON(url){
     status: (p.status && p.status.title) || "",
     status_ne: (p.status && p.status.title_ne) || ""
   }));
+  // Children are counted, never listed: their names never reach the saved file, which anyone can download.
+  const persons = all.filter(p => !isMinor(p));
 
   const snapshot = {
     source: "https://ndrrma.gov.np/np/rescue",
@@ -50,6 +53,7 @@ async function getJSON(url){
     status_counts: (counts.status_counts || []).map(s => ({
       title: s.title, title_ne: s.title_ne, count: s.count
     })),
+    children: all.length - persons.length,
     persons
   };
 
