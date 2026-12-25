@@ -3314,8 +3314,8 @@ html[lang="ne"] .season{ font-family: var(--f-np); }
    (3 Dec 2026). Tokens only; type scale, radii and motion from DESIGN_RULES.md.
    ========================================================================= */
 .hacc{ padding: 8px 0 24px; }
-.acc{ background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); margin: 0 0 12px; }
-.acc > summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 14px 20px; border-radius: var(--r-lg); }
+.acc{ border-top: 1px solid var(--rule); margin: 0; }
+.acc > summary{ list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 2px; }
 .acc > summary::-webkit-details-marker{ display: none; }
 .acc > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; transition: none; }
 .acc__t{ margin: 0; font-size: 1.25rem; }
@@ -3324,7 +3324,7 @@ html[lang="ne"] .season{ font-family: var(--f-np); }
 .acc[open] > summary .acc__chev{ transform: rotate(90deg); }
 .acc__chev{ flex: none; width: 20px; height: 20px; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 150ms var(--ease); margin-left: auto; }
 .acc__hint + .acc__chev{ margin-left: 0; }
-.acc__body{ padding: 0 20px 12px; }
+.acc__body{ padding: 0 2px 12px; }
 .acc__note{ margin: 0 0 12px; font-size: 0.875rem; color: var(--ink-2); }
 .media__chips{ display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
 .media__list{ display: block; }
@@ -3345,8 +3345,6 @@ html[lang="ne"] .season{ font-family: var(--f-np); }
 html[lang="ne"] .acc__t{ line-height: 1.5; }
 @media (max-width: 900px){ .acc__hint{ display: none; } .acc__hint + .acc__chev{ margin-left: auto; } }
 @media (max-width: 560px){
-  .acc > summary{ padding: 12px 16px; }
-  .acc__body{ padding: 0 16px 8px; }
   .past__row{ flex-direction: column; gap: 2px; }
   .past__w{ text-align: left; }
 }
@@ -4540,10 +4538,12 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
   .foot__top > div:first-child p{ margin: 0; line-height: 1.45; }
   .foot__top > div:not(:first-child){ display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
   .foot__top h4{ grid-column: 1 / -1; margin: 0; }
-  .foot .foot__top > div:not(:first-child) a, .foot .foot__contact a{ min-height: 40px; }
+  .foot .foot__top > div:not(:first-child) a, .foot .foot__contact a{ min-height: 36px; }
   .foot__pages{ padding-top: 8px; }
   .foot__contact{ margin-top: 8px; }
-  .foot .foot__bar{ flex-direction: row; justify-content: flex-start; text-align: left; gap: 2px 12px !important; padding-top: 10px !important; padding-bottom: 14px !important; }
+  .foot .foot__bar{ flex-direction: row; justify-content: flex-start; text-align: left; gap: 0 12px !important; padding-top: 8px !important; padding-bottom: 10px !important; }
+  .foot__bar span{ line-height: 1.4; }
+  .foot__contact{ line-height: 1.4; }
 }
 .dp__do{ margin-top: 14px; }
 .dp__do h3{ margin-top: 0; }
@@ -4783,7 +4783,7 @@ html[lang="ne"] .dp__head h1, html[lang="ne"] .dp__h2, html[lang="ne"] .dp__note
    Fold the detail: one arrow row for everything that is "more" (14 Dec 2026)
    ========================================================================= */
 details.fold{ margin: 10px 0 0; min-width: 0; }
-details.fold > summary{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule-2); border-radius: var(--r); font-size: 0.875rem; font-weight: 500; cursor: pointer; list-style: none; }
+details.fold > summary{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 2px; border: 0; border-top: 1px solid var(--rule); border-radius: 0; font-size: 0.875rem; font-weight: 500; cursor: pointer; list-style: none; }
 details.fold > summary::-webkit-details-marker{ display: none; }
 details.fold > summary::after{ content: ""; flex: none; width: 8px; height: 8px; margin-right: 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s var(--ease); }
 details.fold[open] > summary::after{ transform: rotate(-135deg); }
@@ -4796,7 +4796,7 @@ details.fold.fold--sec > summary{ padding: 6px 0; border: 0; border-bottom: 1px 
 .fold--sec > summary > .panel__h, .fold--sec > summary > .relief-block__h{ flex: 1; margin: 0; border: 0; background: none; }
 section:has(> .wrap > details.fold--sec:not([open])){ padding-block: 12px; }
 .prep-part:has(> details.fold:not([open])){ margin-bottom: 0; }
-.foot__pages details.fold > summary{ border-color: rgba(255,255,255,.28); color: var(--on-accent); }
+.foot__pages details.fold > summary{ border-top: 0; color: var(--on-accent); }
 .newsindex > details.fold{ grid-column: 1 / -1; }
 .missing-grid{ grid-template-columns: minmax(0,1fr); }
 .windlink{ margin: 24px 0 0; font-size: 0.875rem; }
