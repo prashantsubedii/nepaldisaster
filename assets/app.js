@@ -2664,6 +2664,8 @@ function renderHome(){
   } else if(S.level==="calm"){
     h = t("home.calm.h");
     p = t("home.calm.p").replace("{n}",n(S.rv.length)).replace("{h}",n(S.hours));
+    const quiet=((LIVE_MON&&LIVE_MON.rivers&&LIVE_MON.rivers.items)||[]).filter(r=>r.old).length;
+    if(quiet) p += " "+t("home.calm.quiet").replace("{o}",n(quiet));
   } else if(S.level==="unknown"){
     h = t("home.unknown.h"); p = S.oldAt ? t("home.unknown.old").replace("{ago}",_monAgo(S.oldAt)) : t("home.unknown.p");
     const lk=_lastOk(); if(lk) p += " "+t("home.last").replace("{h}",lk.h).replace("{ago}",_monAgo(lk.t));
@@ -2827,6 +2829,7 @@ Object.assign(I18N.en,{
   "home.warn.dist":"Alerts in {n} districts","home.warn.dist.one":"Alert in 1 district",
   "home.warn.do":"Stay away from riverbanks and check the live map for your area.",
   "home.calm.h":"No active disaster warnings",
+  "home.calm.quiet":"{o} other stations are not reporting. No reading does not mean safe.",
   "home.calm.after":"The 26 August 2026 Rasuwa–Bhotekoshi flood is over, but relief and recovery go on, so you will still see news and notices about it.",
   "home.calm.after.go":"Flood overview →",
   "home.calm.p":"All {n} reporting river stations are below their warning level, and DHM has issued no district alerts in the last {h} hours. Roads in the hills can still close for landslide work.",
@@ -2875,6 +2878,7 @@ Object.assign(I18N.ne,{
   "home.warn.riv":"{n} नदी चेतावनी तहमाथि","home.warn.dist":"{n} जिल्लामा सूचना",
   "home.warn.do":"नदी किनारबाट टाढा रहनुहोस् र आफ्नो क्षेत्रका लागि प्रत्यक्ष नक्सा हेर्नुहोस्।",
   "home.calm.h":"कुनै सक्रिय विपद् चेतावनी छैन",
+  "home.calm.quiet":"अन्य {o} केन्द्रबाट मापन आइरहेको छैन। मापन नआउनुको अर्थ सुरक्षित भन्ने होइन।",
   "home.calm.after":"२०२६ अगस्ट २६ को रसुवा–भोटेकोशी बाढी सकिएको छ, तर राहत र पुनर्लाभ जारी छ, त्यसैले त्यसबारे समाचार र सूचना अझै देखिन्छन्।",
   "home.calm.after.go":"बाढी विवरण →",
   "home.calm.p":"मापन गरिरहेका सबै {n} नदी केन्द्र चेतावनी तहमुनि छन्, र पछिल्लो {h} घण्टामा DHM ले कुनै जिल्ला सूचना जारी गरेको छैन। पहाडी सडक पहिरो हटाउने कामका लागि अझै बन्द हुन सक्छन्।",
@@ -3506,7 +3510,11 @@ function renderDistrictPage(){
   const down=_dpDownstream(f,D);
   const downHtml=down.length?`<h4 class="dcard__h4">${esc(t("dp.down.h"))}</h4><p class="dcard__note">${esc(t("dp.down.note").replace(/\{d\}/g,name))}</p>
     <ul class="dp__chips">${down.map(g=>`<li><a href="district/${esc(_dcSlug(g.properties.n))}">${esc(_dcLabel(g))} →</a></li>`).join("")}</ul>`:"";
-  root.innerHTML=`${_dcStatus(f,D,_dcWhy(f,D))}${C.html}${downHtml}${C.src.length?`<p class="dcard__src mono">${kindTag("official")} · ${esc(C.src.join(" · "))}</p>`:""}`;
+  const act=D.level==="danger"||D.level==="warning"||D.level==="unknown";
+  const todo=act?`<div class="dp__do"><h3 class="dcard__h3">${esc(t("dc.s.do"))}</h3>
+    <ol class="dcdo">${_dcDoKeys(D.level,f.properties.n).map(k=>`<li>${esc(t(k).replace("{d}",name))}</li>`).join("")}</ol>
+    <p class="dp__call">${["1234","100"].map((c,i)=>`<a class="btn${i?"":" btn--primary"}" href="tel:${c}">${esc(t("dp.call").replace("{n}",LANG==="ne"?toNepDigits(c):c))}</a>`).join("")}</p></div>`:"";
+  root.innerHTML=`${_dcStatus(f,D,_dcWhy(f,D))}${todo}${C.html}${downHtml}${C.src.length?`<p class="dcard__src mono">${kindTag("official")} · ${esc(C.src.join(" · "))}</p>`:""}`;
 }
 function wireDistrictPage(){
   const b=$("[data-dp-save]"), root=$("#dpRoot");
@@ -3517,7 +3525,7 @@ Object.assign(I18N.en,{
   "dp.h":"{d} district","dp.prov":"{p} Province","dp.all":"All 77 districts",
   "hx.dists":"All 77 districts","hx.dists.s":"Rivers and warnings for each district",
   "dp.idx.h":"All 77 districts","dp.find.l":"Find a district","dp.find.ph":"Find a district, for example Rasuwa","dp.find.none":"No district by that name. Check the spelling, or look through the list.","dp.idx.p":"Choose a district to see its live river and rain warnings, its main roads and past disasters there.",
-  "dp.save":"Make this my district","dp.saved":"This is your district",
+  "dp.call":"Call {n}","dp.town":"{t} is in {d} district.","dp.nbs":"Neighbouring districts","dp.save":"Make this my district","dp.saved":"This is your district",
   "dp.down.h":"Downstream districts",
   "dp.down.note":"Districts with a river station further down the same river as a station in {d}, or on a river it flows into. Water from {d} can reach them later. A rough guide, not a forecast.",
   "dp.open":"Open the {d} page",
@@ -3533,7 +3541,7 @@ Object.assign(I18N.ne,{
   "dp.h":"{d} जिल्ला","dp.prov":"{p} प्रदेश","dp.all":"सबै ७७ जिल्ला",
   "hx.dists":"सबै ७७ जिल्ला","hx.dists.s":"हरेक जिल्लाका नदी र चेतावनी",
   "dp.idx.h":"सबै ७७ जिल्ला","dp.find.l":"जिल्ला खोज्नुहोस्","dp.find.ph":"जिल्ला खोज्नुहोस्, जस्तै रसुवा","dp.find.none":"यो नामको जिल्ला भेटिएन। हिज्जे जाँच्नुहोस्, वा सूचीमा हेर्नुहोस्।","dp.idx.p":"जिल्लाको प्रत्यक्ष नदी र वर्षा चेतावनी, मुख्य सडक र त्यहाँका विगतका विपद् हेर्न जिल्ला छान्नुहोस्।",
-  "dp.save":"यसलाई मेरो जिल्ला बनाउनुहोस्","dp.saved":"यो तपाईंको जिल्ला हो",
+  "dp.call":"{n} मा फोन गर्नुहोस्","dp.town":"{t} {d} जिल्लामा पर्छ।","dp.nbs":"छिमेकी जिल्ला","dp.save":"यसलाई मेरो जिल्ला बनाउनुहोस्","dp.saved":"यो तपाईंको जिल्ला हो",
   "dp.down.h":"तल्लो तटका जिल्ला",
   "dp.down.note":"{d}को मापन केन्द्रभन्दा तल, उही नदी वा त्यो मिसिने नदीमा मापन केन्द्र भएका जिल्ला। {d}को पानी पछि यी जिल्लामा पुग्न सक्छ। यो मोटो अनुमान हो, पूर्वानुमान होइन।",
   "dp.open":"{d}को पृष्ठ खोल्नुहोस्",
@@ -4315,7 +4323,7 @@ Object.assign(I18N.en,{
   "hx.call":"Call","hx.call.h":"Tap a number to call",
   "hx.c.1234":"Disaster hotline","hx.c.100":"Police","hx.c.101":"Fire brigade","hx.c.102":"Ambulance",
   "hx.c.103":"Traffic police","hx.c.1114":"Armed Police Force","hx.c.1115":"Health helpline",
-  "hx.dist.none":"Your district","hx.dist.aria":"Your district: {d}. Change it on the home page.","hx.dist.pick":"Choose your district on the home page",
+  "hx.dist.none":"Your district","hx.dist.aria":"Your district: {d}. Open its page.","hx.dist.pick":"Find your district",
   "hx.safe":"I'm safe","hx.safe.s":"Tell your family you are safe, or look for someone",
   "hx.news.s":"Latest reports from Nepali news sites","hx.getal":"Get warnings","hx.getal.s":"Sign up for warnings for your district or river",
   "hx.ndinfo":"Nepal disaster information","hx.lite":"Text-only page","hx.lite.s":"Loads on a weak signal",
@@ -4329,7 +4337,7 @@ Object.assign(I18N.ne,{
   "hx.call":"फोन","hx.call.h":"फोन गर्न नम्बर थिच्नुहोस्",
   "hx.c.1234":"विपद् हटलाइन","hx.c.100":"प्रहरी","hx.c.101":"दमकल","hx.c.102":"एम्बुलेन्स",
   "hx.c.103":"ट्राफिक प्रहरी","hx.c.1114":"सशस्त्र प्रहरी बल","hx.c.1115":"स्वास्थ्य हेल्पलाइन",
-  "hx.dist.none":"तपाईंको जिल्ला","hx.dist.aria":"तपाईंको जिल्ला: {d}। गृहपृष्ठमा बदल्नुहोस्।","hx.dist.pick":"गृहपृष्ठमा आफ्नो जिल्ला छान्नुहोस्",
+  "hx.dist.none":"तपाईंको जिल्ला","hx.dist.aria":"तपाईंको जिल्ला: {d}। यसको पृष्ठ खोल्नुहोस्।","hx.dist.pick":"आफ्नो जिल्ला खोज्नुहोस्",
   "hx.safe":"म सुरक्षित छु","hx.safe.s":"परिवारलाई आफू सुरक्षित भएको खबर दिनुहोस्, वा कसैलाई खोज्नुहोस्",
   "hx.news.s":"नेपाली समाचार साइटका पछिल्ला खबर","hx.getal":"चेतावनी पाउनुहोस्","hx.getal.s":"आफ्नो जिल्ला वा नदीको चेतावनीका लागि दर्ता गर्नुहोस्",
   "hx.ndinfo":"नेपाल विपद् जानकारी","hx.lite":"सादा पाठ पृष्ठ","hx.lite.s":"कमजोर नेटमा पनि खुल्छ",
@@ -4419,6 +4427,7 @@ function renderHxDist(){
   const label=a.querySelector("[data-hxdist-name]");
   if(label) label.textContent=name||t("hx.dist.none");
   a.toggleAttribute("data-empty",!name);
+  a.setAttribute("href", en ? "district/"+en.toLowerCase().replace(/[^a-z0-9]+/g,"-") : "districts.html");
   a.setAttribute("aria-label", name ? t("hx.dist.aria").replace("{d}",name) : t("hx.dist.pick"));
 }
 function renderHxFrame(){
@@ -7546,23 +7555,35 @@ if("serviceWorker" in navigator && (location.protocol==="https:" || location.hos
   window.addEventListener("load",()=>{ navigator.serviceWorker.register("/sw.js").catch(()=>{}); });
 }
 
-/* All 77 districts: type to narrow the list. Matches the English or the Nepali name anywhere in it,
-   hides provinces left empty, and says so when nothing matches. */
+/* Towns people search by, and other ways a district is spelt: [district page, name in English, in Nepali] or [district page, spelling]. */
+const DIST_TOWNS=[["kaski","Pokhara","पोखरा"],["morang","Biratnagar","विराटनगर"],["sunsari","Dharan","धरान"],["sunsari","Itahari","इटहरी"],["chitwan","Bharatpur","भरतपुर"],["chitwan","Narayangarh","नारायणगढ"],["chitwan","Mugling","मुग्लिन"],["rupandehi","Butwal","बुटवल"],["rupandehi","Bhairahawa","भैरहवा"],["parsa","Birgunj","वीरगञ्ज"],["dhanusa","Janakpur","जनकपुर"],["banke","Nepalgunj","नेपालगञ्ज"],["banke","Kohalpur","कोहलपुर"],["kailali","Dhangadhi","धनगढी"],["makwanpur","Hetauda","हेटौँडा"],["lalitpur","Patan","पाटन"],["dolakha","Charikot","चरिकोट"],["dolakha","Jiri","जिरी"],["solukhumbu","Namche","नाम्चे"],["solukhumbu","Salleri","सल्लेरी"],["solukhumbu","Lukla","लुक्ला"],["kavrepalanchok","Dhulikhel","धुलिखेल"],["kavrepalanchok","Banepa","बनेपा"],["kavrepalanchok","Kavre","काभ्रे"],["dang","Ghorahi","घोराही"],["dang","Tulsipur","तुलसीपुर"],["jhapa","Damak","दमक"],["jhapa","Birtamod","बिर्तामोड"],["palpa","Tansen","तानसेन"],["mustang","Jomsom","जोमसोम"],["surkhet","Birendranagar","वीरेन्द्रनगर"],["kanchanpur","Mahendranagar","महेन्द्रनगर"],["lamjung","Besisahar","बेसीसहर"],["rasuwa","Dhunche","धुन्चे"],["rasuwa","Langtang","लाङटाङ"],["nuwakot","Bidur","विदुर"],["nawalparasi-east","Gaindakot","गैँडाकोट"],["kathmandu","Kirtipur","कीर्तिपुर"],["tanahu","Damauli","दमौली"],["gorkha","Barpak","बारपाक"],["myagdi","Beni","बेनी"]];
+const DIST_SPELT=[["kathmandu","काठमाडौं"],["kathmandu","काठमाडौँ"],["chitwan","Chitawan"],["sindhupalchok","Sindhupalchowk"],["kavrepalanchok","Kavrepalanchowk"],["tanahu","Tanahun"],["dhanusa","Dhanusha"],["makwanpur","Makawanpur"],["kapilbastu","Kapilvastu"],["terhathum","Terathum"],["nawalparasi-east","Nawalpur"],["nawalparasi-west","Parasi"]];
+/* All 77 districts: type to narrow the list. Matches the English or the Nepali name anywhere in it, another
+   spelling, or the start of a town's name (from 3 letters, never a near guess), hides provinces left empty,
+   and says so when nothing matches. */
 function wireDistrictFind(){
   const q=document.getElementById("dpFind"); if(!q) return;
-  const none=document.getElementById("dpNone");
-  const norm=v=>String(v||"").toLowerCase().replace(/\s+/g," ").trim();
+  const none=document.getElementById("dpNone"), hit=document.getElementById("dpHit");
+  const norm=v=>String(v||"").normalize("NFC").toLowerCase().replace(/\s+/g," ").trim();
   q.addEventListener("input",()=>{
     const v=norm(q.value); let shown=0;
+    const long=v.length>=3, starts=w=>norm(w).startsWith(v);
+    const towns=long?DIST_TOWNS.filter(x=>starts(x[1])||starts(x[2])):[];
+    const also=new Set(towns.map(x=>x[0]).concat(long?DIST_SPELT.filter(x=>starts(x[1])).map(x=>x[0]):[]));
+    const said=[];
     document.querySelectorAll(".dp__prov").forEach(sec=>{
       let n=0;
       sec.querySelectorAll(".dp__index li").forEach(li=>{
-        const ok=!v || norm(li.textContent).includes(v);
+        const slug=li.querySelector("a").getAttribute("href").split("/").pop();
+        const ok=!v || norm(li.textContent).includes(v) || also.has(slug);
         li.hidden=!ok; if(ok) n++;
+        towns.filter(x=>x[0]===slug).forEach(x=>said.push(t("dp.town")
+          .replace("{t}",LANG==="ne"?x[2]:x[1]).replace("{d}",li.querySelector(LANG==="ne"?"small":"b").textContent)));
       });
       sec.hidden=n===0; shown+=n;
     });
     if(none) none.hidden=shown>0;
+    if(hit){ hit.hidden=!said.length; hit.textContent=said.slice(0,3).join(" "); }
   });
 }
 if(document.readyState!=="loading") wireDistrictFind(); else document.addEventListener("DOMContentLoaded",wireDistrictFind);

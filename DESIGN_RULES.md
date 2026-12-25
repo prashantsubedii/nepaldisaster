@@ -20,8 +20,8 @@ below disagree, these exceptions win; everything else below still applies.
 - **Light or dark follows the device** (from 11 Dec 2026; dark was forced from 8 Dec). A choice saved with the sun and moon button, or with the switch in the phone menu, always wins. `assets/theme.js` sets it in `<head>` before the first paint.
 - **Capitals** on page titles and the status card headline only, in English only. Menu items, labels, eyebrows and buttons are sentence case in the text face with normal spacing (easier to read, 11 Dec 2026).
 - **Coloured top or left edge** on the status card and the four live readings. The words still state the status.
-- **A LIVE strip** of headlines that glides slowly to the left, about 40 px a second (back since 12 Dec 2026, at a reader's request; kept on purpose in the 14 Dec review). This is the one exception to "Never: looping animation". It moves the row's own scroll position, so it can still be swiped, and it holds still while the pointer or focus is on it, for a few seconds after a touch, while the tab is hidden, and always under reduced motion (`assets/august.js`).
-- **Current section on desktop is a filled red pill** (`assets/august.css`, kept on purpose in the 14 Dec review). It replaces the 2 px underline in Navigation below. The tab bar on phones keeps the red icon and label.
+- **No moving headline strip** (hidden from 25 Dec 2026). It showed other outlets' death tolls beside our official figures. The headlines stay under Media reports.
+- **Current section on desktop is a filled red pill** (`assets/august.css`, kept on purpose in the 14 Dec review). It replaces the 2 px underline in Navigation below. On phones the menu marks the current page in red.
 - **The alert map opens with the earthquake layer on** (kept on purpose in the 14 Dec review). Recent quakes are the one hazard a reader cannot see coming, so the map shows them without a tap.
 - **A "Just in" card**, once per visit until closed, never shown during a danger warning.
 - **No photo behind words.** The status card shows a live river map beside the text.
@@ -91,13 +91,13 @@ Use these names. Light values are listed, and dark values are defined beside the
 
 - **Main sections:** Now, Map, Weather, Roads, News, then More. Five at most on phones. Everything else lives in the More panel.
 - **Desktop:** one bar with the brand, the sections, the Nepal time, the language button, the theme button and Alerts.
-- **Phones:** a slim top bar (brand, language, theme, Alerts) and a bottom tab bar (Now, Map, Roads, News, More). No hamburger menu: hidden navigation is found less often and slows tasks (Nielsen Norman Group). Weather moves into More on phones.
-- **Current section:** a crimson icon and label on the tab bar. On desktop the August style uses a filled red pill (see the August exceptions above); outside it, a 2 px crimson underline.
+- **Phones:** a top bar (brand, Call, menu, district, language, warnings) and no bottom bar (removed 25 Dec 2026 at the owner's request). The menu starts with Now, Map, Roads, People and Learn.
+- **Current section:** crimson in the phone menu. On desktop the August style uses a filled red pill (see the August exceptions above); outside it, a 2 px crimson underline.
 - **Alerts count:** what is live now (GDACS events plus today's district warnings). Hidden at zero. Old notices are listed in the drawer under their own heading and are not counted.
 - **Language button:** shows the other language ("नेपाली" or "English"), not both.
 - **More panel:** opens on click or tap, never on hover. Esc, a click outside, a link, or moving focus out closes it. Opened from the keyboard, it takes focus.
-- **Icons:** Lucide (ISC), 1.8 px stroke, 18 px in the bar and 22 px in the tab bar. Brand icons are the exception (see Copy).
-- **Fixed things on phones** (toasts, corner cards) sit above the tab bar, using `--tabbar-h`.
+- **Icons:** Lucide (ISC), 1.8 px stroke, 18 px in the bar and 22 px in the menu. Brand icons are the exception (see Copy).
+- **Fixed things on phones** (toasts, corner cards) sit at the bottom edge; `--tabbar-h` is 0.
 
 ### Shape
 

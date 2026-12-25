@@ -1,0 +1,7 @@
+- Phones no longer have a bar at the bottom. Now, Map, Roads, People and Learn are at the top of the menu.
+- The home page says how many river stations are not reporting, and that no reading does not mean safe.
+- The moving news strip is hidden. Media reports stay.
+- A district page that is in danger, under a warning or unable to tell now shows what to do, with buttons to call 1234 and 100.
+- "Your district" in the header opens your saved district's page, or the district search.
+- The district search finds towns and other spellings.
+- Links to other pages are one tidy list, neighbouring districts are a row of names, and the footer is shorter on phones.
