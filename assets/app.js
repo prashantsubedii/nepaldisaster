@@ -2443,7 +2443,7 @@ function renderMonitorMap(){
     if(asked===+r.id && !_askedClosed) _loadGeo().then(()=>setTimeout(()=>{
       if(!_askedShown){ _askedShown=true; _map.setView([r.lat,r.lng],10); $("#map").scrollIntoView({block:"center"}); }
       mark.openPopup();
-      mark.on("popupclose",()=>{ if(mark._map) _askedClosed=true; });   // closed by the reader, not by a redraw
+      mark.on("popupclose",()=>setTimeout(()=>{ if(mark._map) _askedClosed=true; }));   // a redraw takes the marker off the map first; the reader does not
     },400));
   });
   // Only stations at DHM's alert level go on the map (13 Dec 2026): drawing every station that had any rain filled

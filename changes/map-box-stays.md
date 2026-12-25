@@ -1,0 +1,1 @@
+- The station box on the alert map no longer closes by itself when the map updates.
