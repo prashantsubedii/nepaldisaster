@@ -3202,7 +3202,10 @@ main > section{ padding: clamp(26px, 4vw, 46px) 0; }
 .mrow--warning .mrow__gap, .mrow--danger .mrow__gap{ color: var(--sev-crit-t); }
 .meq__mag{ flex: none; min-width: 2.6em; text-align: center; padding: 1px 6px; border-radius: var(--r-sm); background: var(--paper-3); font-weight: 500; font-size: 0.875rem; }
 .mrow--recent .meq__mag{ background: var(--eq); color: var(--white); }
-@media (max-width: 760px){ .mon__grid{ grid-template-columns: 1fr 1fr; } .mon__grid > :nth-child(3):last-child{ grid-column: 1 / -1; } }
+@media (max-width: 980px){ .mon__grid{ grid-template-columns: 1fr 1fr; }
+  /* the third card takes the whole row, with its map kept to the size of the other two */
+  .mon__grid > :nth-child(3):last-child{ grid-column: 1 / -1; }
+  .mon__grid > :nth-child(3):last-child svg{ max-width: 420px; margin-inline: auto; } }
 @media (max-width: 640px){ .mon__grid{ grid-template-columns: 1fr; } }
 
 /* ---------- Station charts (assets/chart.js) ---------- */
