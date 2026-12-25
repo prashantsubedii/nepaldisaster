@@ -1011,6 +1011,7 @@ function setLang(lang,save){
   document.documentElement.setAttribute("lang",LANG);
   $$("[data-i18n]").forEach(el=>{ el.textContent = applyTokens(t(el.getAttribute("data-i18n"))); });
   $$("[data-i18n-ph]").forEach(el=>{ el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
+  $$('a[href="/lite"], a[href="/lite?lang=ne"]').forEach(a=>a.setAttribute("href",LANG==="ne"?"/lite?lang=ne":"/lite"));
   const lb=$("#langBtn"); if(lb){ lb.textContent=LANG==="ne"?"English":"नेपाली"; lb.setAttribute("lang",LANG==="ne"?"en":"ne"); lb.setAttribute("aria-label",t("hx.lang.aria")); }
   renderAll();
   renderHxFrame();
@@ -1830,7 +1831,7 @@ function _shape(kind, px){
 const _SHAPE_PX={normal:9, advisory:14, warning:18, danger:22, unknown:9};
 function _shapeIcon(kind){
   const s=_SHAPE_PX[kind]||12;
-  return window.L.divIcon({className:"mk mk--"+kind, html:_shape(kind,s), iconSize:[s,s], iconAnchor:[s/2,s/2], popupAnchor:[0,-s/2]});
+  return window.L.divIcon({className:"mk mk--"+kind, html:_shape(kind,s), iconSize:[Math.max(s,24),Math.max(s,24)], iconAnchor:[Math.max(s,24)/2,Math.max(s,24)/2], popupAnchor:[0,-s/2]});
 }
 function _warnLevel(d){ return d.crit?"crit":(d.sev==="danger"?"warn":"adv"); }
 function _isDark(){
@@ -2415,6 +2416,7 @@ function renderMonitor(){
   _monMountCharts();
 }
 /* Map layers. Only on the alerts page (it has the layer switches). */
+let _askedShown=false;
 function renderMonitorMap(){
   _updateFresh();
   if(!_map || !$("#mapLayers") || !window.L) return;
@@ -2431,12 +2433,14 @@ function renderMonitorMap(){
   if(!LIVE_MON) return;
   const M=LIVE_MON;
   _monLayers.rivers.clearLayers(); _monLayers.rain.clearLayers(); _monLayers.quakes.clearLayers();
+  const asked=+new URLSearchParams(location.search).get("station");
   (M.rivers.items||[]).forEach(r=>{
     const st=r.old?"unknown":r.status;
-    L.marker([r.lat,r.lng],{icon:_shapeIcon(st), title:r.name+" · "+(r.old?t("mon.st.old"):_monStatus(r.status)), zIndexOffset:st==="danger"?1000:st==="warning"?500:0})
+    const mark=L.marker([r.lat,r.lng],{icon:_shapeIcon(st), title:r.name+" · "+(r.old?t("mon.st.old"):_monStatus(r.status)), zIndexOffset:st==="danger"?1000:st==="warning"?500:0})
       .addTo(_monLayers.rivers)
       .bindTooltip(`<b>${esc(r.name)}</b><br>${esc(r.old?t("mon.st.old"):_monStatus(r.status))}${r.level!=null?" · "+esc(_monNum(r.level,2))+" m":""}`,{direction:"top",offset:[0,-6],className:"mtip",opacity:1})
       .bindPopup(`<div class="mpop mpop--${st==="danger"?"crit":st==="warning"?"warn":"adv"}"><span class="mpop__sev">${esc(r.old?t("mon.st.old"):_monStatus(r.status))} · ${esc(t("la.river"))}</span><strong>${esc(r.name)}</strong>${r.basin?`<span class="mpop__w">${esc(r.basin)}</span>`:""}<div class="mpop__read"><b>${esc(_monNum(r.level,2))} m</b>${r.warning!=null?` · ${esc(t("warn.lvl.warn"))} ${esc(_monNum(r.warning,1))}`:""}${r.danger!=null?` · ${esc(t("warn.lvl.dngr"))} ${esc(_monNum(r.danger,1))}`:""}</div><div class="mpop__t">${esc(_monAgo(r.t))}</div></div>`);
+    if(asked===r.id && !_askedShown){ _askedShown=true; _loadGeo().then(()=>setTimeout(()=>{ _map.setView([r.lat,r.lng],10); mark.openPopup(); $("#map").scrollIntoView({block:"center"}); },400)); }
   });
   // Only stations at DHM's alert level go on the map (13 Dec 2026): drawing every station that had any rain filled
   // the map with blue circles on a day with no warnings. Every station's reading is still in the list below the map.
@@ -2515,6 +2519,7 @@ function _pl(key,c){ const k1=key+".one"; const k=(c===1 && I18N[LANG] && I18N[L
    is drawn. Picture, headline and link all come from the outlet's own feed. */
 function _topPick(){ return _mediaStories().find(x=>_okImg(x.img) && x.url && x.ts && Date.now()-x.ts<7*864e5); }
 function _topStory(level){
+  if(level==="danger") return "";   // nothing sits under a danger headline but what to do
   const g=_topPick();
   if(!g) return "";
   const lead=g.lead||g.outlets[0]||"";
@@ -2656,6 +2661,9 @@ function renderHome(){
     h = S.dRiv.length ? _pl("home.danger.riv",S.dRiv.length)
       : S.manual ? TL(S.manual.title) : _pl("home.danger.dist",S.dCrit);
     p = S.dRiv.length ? names(S.dRiv)+". "+t("home.danger.do") : t("home.danger.do");
+    // Most people know their district, not the station's name.
+    const all=_dcList(), where=[...new Set(S.dRiv.map(r=>{ const f=all.find(g=>_dcIn(g,r.lat,r.lng)); return f?_dcLabel(f):""; }).filter(Boolean))];
+    if(where.length) h = t("home.danger.in").replace("{d}",names(where.map(name=>({name}))));
   } else if(S.level==="warning"){
     h = S.wRiv.length ? _pl("home.warn.riv",S.wRiv.length)
       : S.dCount ? _pl("home.warn.dist",S.dCount) : TL(S.manual.title);
@@ -2823,6 +2831,7 @@ Object.assign(I18N.en,{
   "ws.people":"About {n} people live in this area (census).","ws.relay":"Pass it on: SMS, radio script, notice","ws.src":"Source:","ws.call":"Emergency 100","ws.more":"{n} more on the alert map","mon.eq.days":"days ago","mon.eq.now":"now","pic.file":"File photo","pic.credits":"File photos are not from the stories; they show the topic. Credits:","home.top":"Top story","home.top.calm":"In the news · not a warning","home.loading":"Checking the live feeds…","home.more":"and {n} more",
   "home.danger.riv":"{n} rivers above danger level","home.danger.riv.one":"1 river above danger level",
   "home.danger.dist":"Critical alerts in {n} districts","home.danger.dist.one":"Critical alert in 1 district",
+  "home.danger.in":"Danger: {d}",
   "home.danger.do":"If you are near these rivers, move to higher ground now and follow local authorities.",
   "home.warn.riv":"{n} rivers above warning level","home.warn.riv.one":"1 river above warning level",
   "home.warn.dist":"Alerts in {n} districts","home.warn.dist.one":"Alert in 1 district",
@@ -2833,8 +2842,8 @@ Object.assign(I18N.en,{
   "home.calm.after.go":"Flood overview →",
   "home.calm.p":"All {n} reporting river stations are below their warning level, and DHM has issued no district alerts in the last {h} hours. Roads in the hills can still close for landslide work.",
   "home.unknown.h":"We can't confirm the situation right now","home.last":"Last confirmed on this device: {h} ({ago}).",
-  "home.unknown.p":"Our live feeds can't be reached. This does not mean all is clear. Check bipadportal.gov.np, or call 100 in an emergency.",
-  "home.unknown.old":"The newest river reading is from {ago}. This does not mean all is clear. Check bipadportal.gov.np, or call 100 in an emergency.",
+  "home.unknown.p":"Our live feeds can't be reached. This does not mean all is clear. Check bipadportal.gov.np. In an emergency, call 1234 or 100.",
+  "home.unknown.old":"The newest river reading is from {ago}. This does not mean all is clear. Check bipadportal.gov.np. In an emergency, call 1234 or 100.",
   "home.cta.report":"Full report","home.cta.map":"Open live map","home.cta.help":"Emergency numbers",
   "cb.h":"Call for help","cb.1234":"Disaster","cb.100":"Police","cb.102":"Ambulance","cb.1114":"Armed Police",
   "cb.n1234":"1234","cb.n100":"100","cb.n102":"102","cb.n1114":"1114","cb.lite":"Weak signal? Open the text-only page",
@@ -2873,6 +2882,7 @@ Object.assign(I18N.ne,{
   "ws.act.danger":"अहिले नै नदीबाट टाढा, अग्लो ठाउँमा जानुहोस्।","ws.act.warn":"नदी किनारबाट टाढा रहनुहोस्। जान तयार रहनुहोस्।",
   "ws.people":"यो क्षेत्रमा करिब {n} मानिस बस्छन् (जनगणना)।","ws.relay":"अरूलाई भन्नुहोस्: एसएमएस, रेडियोमा पढ्ने, सूचना","ws.src":"स्रोत:","ws.call":"आपत्कालीन १००","ws.more":"थप {n} अलर्ट नक्सामा","mon.eq.days":"दिन अघि","mon.eq.now":"अहिले","pic.file":"संग्रह तस्बिर","pic.credits":"संग्रह तस्बिरहरू समाचारका होइनन्, विषय देखाउन मात्र हुन्। श्रेय:","home.top":"मुख्य समाचार","home.top.calm":"समाचारमा · चेतावनी होइन","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
   "home.danger.riv":"{n} नदी खतरा तहमाथि","home.danger.dist":"{n} जिल्लामा गम्भीर सूचना",
+  "home.danger.in":"खतरा: {d}",
   "home.danger.do":"यी नदी नजिक हुनुहुन्छ भने तुरुन्त अग्लो स्थानमा जानुहोस् र स्थानीय निकायको निर्देशन मान्नुहोस्।",
   "home.warn.riv":"{n} नदी चेतावनी तहमाथि","home.warn.dist":"{n} जिल्लामा सूचना",
   "home.warn.do":"नदी किनारबाट टाढा रहनुहोस् र आफ्नो क्षेत्रका लागि प्रत्यक्ष नक्सा हेर्नुहोस्।",
@@ -2882,8 +2892,8 @@ Object.assign(I18N.ne,{
   "home.calm.after.go":"बाढी विवरण →",
   "home.calm.p":"मापन गरिरहेका सबै {n} नदी केन्द्र चेतावनी तहमुनि छन्, र पछिल्लो {h} घण्टामा DHM ले कुनै जिल्ला सूचना जारी गरेको छैन। पहाडी सडक पहिरो हटाउने कामका लागि अझै बन्द हुन सक्छन्।",
   "home.unknown.h":"अहिले अवस्था पुष्टि गर्न सकिएन","home.last":"यो उपकरणमा पछिल्लो पटक पुष्टि भएको: {h} ({ago})।",
-  "home.unknown.p":"हाम्रा प्रत्यक्ष स्रोतमा पुग्न सकिएन। यसको अर्थ सबै ठीक छ भन्ने होइन। bipadportal.gov.np हेर्नुहोस्, वा आपत्कालमा १०० मा फोन गर्नुहोस्।",
-  "home.unknown.old":"नदीको पछिल्लो मापन {ago}को हो। यसको अर्थ सबै ठीक छ भन्ने होइन। bipadportal.gov.np हेर्नुहोस्, वा आपत्कालमा १०० मा फोन गर्नुहोस्।",
+  "home.unknown.p":"हाम्रा प्रत्यक्ष स्रोतमा पुग्न सकिएन। यसको अर्थ सबै ठीक छ भन्ने होइन। bipadportal.gov.np हेर्नुहोस्, वा आपत्कालमा १२३४ वा १०० मा फोन गर्नुहोस्।",
+  "home.unknown.old":"नदीको पछिल्लो मापन {ago}को हो। यसको अर्थ सबै ठीक छ भन्ने होइन। bipadportal.gov.np हेर्नुहोस्, वा आपत्कालमा १२३४ वा १०० मा फोन गर्नुहोस्।",
   "home.cta.report":"पूरा विवरण","home.cta.map":"प्रत्यक्ष नक्सा","home.cta.help":"आपत्कालीन नम्बर",
   "cb.h":"सहयोगका लागि फोन","cb.1234":"विपद्","cb.100":"प्रहरी","cb.102":"एम्बुलेन्स","cb.1114":"सशस्त्र प्रहरी",
   "cb.n1234":"१२३४","cb.n100":"१००","cb.n102":"१०२","cb.n1114":"१११४","cb.lite":"सिग्नल कमजोर छ? हल्का पेज खोल्नुहोस्",
@@ -3144,10 +3154,12 @@ function _dcStatus(f,D,why){
              : D.level==="loading" ? t("home.loading")
              : why[0];
   const rest = (D.level==="danger"||D.level==="warning") ? why.slice(1) : [];
+  const blind=D.rivOk && D.level!=="danger" && D.level!=="loading" && !D.own.some(r=>!r.old);
   return `<div class="dcard__status">
       <p class="dcard__eye"><span class="dctag dctag--lv">${_shape(shapeOf,13)} ${esc(t(lvlWord))}</span><span class="dcard__dn">${esc(name)}</span></p>
       <h3 class="dcard__h">${esc(head)}</h3>
       ${rest.length?`<ul class="dcard__why">${rest.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      ${blind?`<p class="dcard__blind"><strong>${esc(t("dc.blind"))}</strong> ${esc(t("dc.blind.do"))}</p>`:""}
     </div>`;
 }
 /* map: false leaves out the small station map (a district page already shows its outline). */
@@ -3561,6 +3573,7 @@ Object.assign(I18N.en,{
   "dc.gps.fail":"Couldn't get your location. Choose your district from the list.",
   "dc.intro":"Choose your district to see the rivers upstream and what to do now.",
   "dc.nogeo":"The district list couldn't load. In an emergency, call 1234 or 100.",
+  "dc.blind":"A flood here can start with no warning.","dc.blind.do":"No river station in this district is reporting. Watch the water yourself.",
   "dc.lv.danger":"Danger","dc.lv.warning":"Warning","dc.lv.calm":"No warnings now","dc.lv.unknown":"Live data unavailable","dc.lv.loading":"Checking",
   "dc.h.calm":"No river or rain warnings for {d} right now.",
   "dc.h.unknown":"The live feeds for {d} can't be reached right now. Follow the steps below, and call 1234 if you're worried.",
@@ -3629,6 +3642,7 @@ Object.assign(I18N.ne,{
   "dc.gps.fail":"तपाईंको स्थान पाउन सकिएन। सूचीबाट आफ्नो जिल्ला छान्नुहोस्।",
   "dc.intro":"माथिल्लो भेगका नदी र अहिले के गर्ने हेर्न आफ्नो जिल्ला छान्नुहोस्।",
   "dc.nogeo":"जिल्ला सूची खुल्न सकेन। आपत्कालमा १२३४ वा १०० मा फोन गर्नुहोस्।",
+  "dc.blind":"यहाँ चेतावनीविनै बाढी आउन सक्छ।","dc.blind.do":"यो जिल्लाको कुनै नदी मापन केन्द्रबाट मापन आइरहेको छैन। पानी आफैँ हेर्दै गर्नुहोस्।",
   "dc.lv.danger":"खतरा","dc.lv.warning":"चेतावनी","dc.lv.calm":"अहिले चेतावनी छैन","dc.lv.unknown":"प्रत्यक्ष तथ्यांक उपलब्ध छैन","dc.lv.loading":"जाँच्दै",
   "dc.h.calm":"{d}का लागि अहिले नदी वा वर्षाको चेतावनी छैन।",
   "dc.h.unknown":"{d}का प्रत्यक्ष स्रोतमा अहिले पुग्न सकिएन। तलका कदम अपनाउनुहोस्, र चिन्ता लागे १२३४ मा फोन गर्नुहोस्।",
@@ -4580,7 +4594,7 @@ Object.assign(I18N.en,{
   "page.alerts.h":"Live alert map","page.alerts.p":"Districts with a live river, rain or road alert, updated every minute. Turn more layers on or off with the switches below.",
   "sit.h":"Current situation","sit.crit":"Critical","sit.warn":"Warnings","sit.adv":"Advisories",
   "sit.crit.s":"districts with a river above danger level","sit.warn.s":"districts with a river above warning level","sit.adv.s":"districts with rainfall or road alerts",
-  "sit.src":"District alerts (last {h} h) and river readings · BIPAD portal (NDRRMA)","sit.off":"Live district feed unreachable — counts unavailable, see the Alert Map","sit.load":"Loading live district alerts…",
+  "sit.src":"District alerts (last {h} h) and river readings · BIPAD portal (NDRRMA)","sit.off":"District alerts can't be reached. Check bipadportal.gov.np, or call 1234.","sit.load":"Loading live district alerts…",
   "sev.crit":"Critical","sev.warn":"Warning","sev.adv":"Advisory","sev.safe":"Resolved",
   "la.h":"Latest Alerts","la.eye":"Warnings · Live","la.more":"All alerts →","la.details":"View details →",
   "la.rain":"Heavy rain","la.river":"River level","la.road":"Road","la.national":"Nationwide · DHM",
@@ -4606,7 +4620,7 @@ Object.assign(I18N.ne,{
   "page.alerts.h":"प्रत्यक्ष अलर्ट नक्सा","page.alerts.p":"नदी, वर्षा वा सडकको प्रत्यक्ष सूचना भएका जिल्ला, हरेक मिनेट अद्यावधिक। तलका स्विचले थप तह देखाउनुहोस् वा लुकाउनुहोस्।",
   "sit.h":"हालको अवस्था","sit.crit":"गम्भीर","sit.warn":"चेतावनी","sit.adv":"सूचना",
   "sit.crit.s":"खतराको तहभन्दा माथि नदी भएका जिल्ला","sit.warn.s":"चेतावनी तहभन्दा माथि नदी भएका जिल्ला","sit.adv.s":"वर्षा वा सडक सूचना भएका जिल्ला",
-  "sit.src":"जिल्ला सूचना (पछिल्लो {h} घण्टा) र नदी मापन · विपद् पोर्टल (NDRRMA)","sit.off":"प्रत्यक्ष जिल्ला फिड उपलब्ध छैन — संख्या देखाउन सकिएन, अलर्ट नक्सा हेर्नुहोस्","sit.load":"प्रत्यक्ष जिल्ला सूचना लोड हुँदै…",
+  "sit.src":"जिल्ला सूचना (पछिल्लो {h} घण्टा) र नदी मापन · विपद् पोर्टल (NDRRMA)","sit.off":"जिल्ला सूचनामा पुग्न सकिएन। bipadportal.gov.np हेर्नुहोस्, वा १२३४ मा फोन गर्नुहोस्","sit.load":"प्रत्यक्ष जिल्ला सूचना लोड हुँदै…",
   "sev.crit":"गम्भीर","sev.warn":"चेतावनी","sev.adv":"सूचना","sev.safe":"समाधान",
   "la.h":"पछिल्ला सूचना","la.eye":"चेतावनी · प्रत्यक्ष","la.more":"सबै सूचना →","la.details":"विवरण हेर्नुहोस् →",
   "la.rain":"भारी वर्षा","la.river":"नदीको सतह","la.road":"सडक","la.national":"देशव्यापी · DHM",
@@ -5878,7 +5892,7 @@ async function newsDetail(root,id){
 Object.assign(I18N.en,{
   "stat.tap":I18N.en["stat.tap"]||"Tap for breakdown →",
   "news.back2":"← Back","news.prev":"‹ Prev","news.next":"Next ›",
-  "sync.updated":"Synced","sync.auto":"live · every 10 min","nav.stats":"Details",
+  "sync.updated":"Page checked","sync.auto":"checks again every 10 min","nav.stats":"Details",
   "about.eyebrow":"About","about.h":"The people behind it","about.p":"NepalDisaster.com is an independent service built by volunteers. Warnings and flood figures come from official sources; news and history are labelled with their own source. It is not run by the government.",
   "about.team":"Team","about.how":"How we work",
   "about.how1.h":"Official data only","about.how1.p":"Every figure comes from a government agency or a recognised international service, and names its source.",
@@ -5889,7 +5903,7 @@ Object.assign(I18N.en,{
   "about.code.issue":"Spotted a problem? Open an issue on GitHub, or contact us through the links above.",
   "page.stats.h":"Detailed situation figures","page.stats.p":"Category-wise breakdown from NDRRMA and Nepal Police, compiled from published situation reports. All figures are provisional and being revised.",
   "stats.glance":"At a glance","stats.expand":"Open all sections","stats.collapse":"Close all sections","stats.src":"Source","stats.na":"Awaiting official figures — see the NDRRMA situation report.","stats.official":"NDRRMA situation report ↗","stats.fb":"NDRRMA updates (Facebook) ↗","stats.field":"Field updates · mirvictor ↗",
-  "stats.disclaimer":"These are NDRRMA's published totals: deaths, missing and rescued from 20 September, injured from 5 September. The rescue registry and deployment counts refresh from NDRRMA's own feed. All figures are provisional. Check official NDRRMA and Nepal Police bulletins before republishing.",
+  "stats.disclaimer":"Last official total: 20 September 2026. These are NDRRMA's published totals: deaths, missing and rescued from 20 September, injured from 5 September. The rescue registry and deployment counts refresh from NDRRMA's own feed. All figures are provisional. Check official NDRRMA and Nepal Police bulletins before republishing.",
   "om.eye":"Official registry · NDRRMA · live","om.h":"Missing persons named by NDRRMA",
   "om.p":"Read-only mirror of the missing-persons list on the NDRRMA National Disaster Portal, refreshed automatically. These are entries the authority has published for family tracing. The official portal remains authoritative.",
   "om.count":"named in the official registry","om.search":"Search a name…","om.none":"No entries match your search.","om.loading":"Loading the official registry…","om.failed":"The NDRRMA registry could not be reached.","om.retry":"Try again",
@@ -5914,7 +5928,7 @@ Object.assign(I18N.en,{
 });
 Object.assign(I18N.ne,{
   "news.back2":"← फर्कनुहोस्","news.prev":"‹ अघिल्लो","news.next":"अर्को ›",
-  "sync.updated":"सिंक","sync.auto":"प्रत्यक्ष · हरेक १० मिनेट","nav.stats":"विवरण",
+  "sync.updated":"पेज जाँचिएको","sync.auto":"हरेक १० मिनेटमा फेरि जाँच","nav.stats":"विवरण",
   "about.eyebrow":"हाम्रोबारे","about.h":"यसका पछाडिका मानिसहरू","about.p":"NepalDisaster.com स्वयंसेवकहरूले बनाएको स्वतन्त्र सेवा हो। यसले आधिकारिक जानकारी मात्र प्रवाह गर्छ। यो सरकारले सञ्चालन गरेको होइन।",
   "about.team":"टोली","about.how":"हामी कसरी काम गर्छौं",
   "about.how1.h":"आधिकारिक तथ्यांक मात्र","about.how1.p":"हरेक तथ्यांक सरकारी निकाय वा मान्यताप्राप्त अन्तर्राष्ट्रिय सेवाबाट आउँछ, र त्यसले आफ्नो स्रोत खुलाउँछ।",
@@ -5925,7 +5939,7 @@ Object.assign(I18N.ne,{
   "about.code.issue":"कुनै समस्या देख्नुभयो? GitHub मा issue खोल्नुहोस्, वा माथिका लिङ्कमार्फत सम्पर्क गर्नुहोस्।",
   "page.stats.h":"विस्तृत अवस्था तथ्यांक","page.stats.p":"NDRRMA र नेपाल प्रहरीका प्रकाशित प्रतिवेदनबाट वर्गअनुसार विवरण। सबै तथ्यांक प्रारम्भिक र संशोधन हुँदै।",
   "stats.glance":"एक नजरमा","stats.expand":"सबै खण्ड खोल्नुहोस्","stats.collapse":"सबै खण्ड बन्द गर्नुहोस्","stats.src":"स्रोत","stats.na":"आधिकारिक तथ्यांक प्रतीक्षामा — NDRRMA प्रतिवेदन हेर्नुहोस्।","stats.official":"NDRRMA प्रतिवेदन ↗","stats.fb":"NDRRMA अपडेट (फेसबुक) ↗","stats.field":"स्थलगत अपडेट · mirvictor ↗",
-  "stats.disclaimer":"यी NDRRMA ले प्रकाशित गरेका तथ्यांक हुन्: मृत्यु, बेपत्ता र उद्धार २० सेप्टेम्बरका, घाइते ५ सेप्टेम्बरका। उद्धार अभिलेख र परिचालन संख्या NDRRMA कै फिडबाट अद्यावधिक हुन्छन्। सबै तथ्यांक प्रारम्भिक हुन्। पुनः प्रकाशन गर्नुअघि NDRRMA र नेपाल प्रहरीका आधिकारिक विज्ञप्ति जाँच्नुहोस्।",
+  "stats.disclaimer":"अन्तिम आधिकारिक कुल: २० सेप्टेम्बर २०२६। यी NDRRMA ले प्रकाशित गरेका तथ्यांक हुन्: मृत्यु, बेपत्ता र उद्धार २० सेप्टेम्बरका, घाइते ५ सेप्टेम्बरका। उद्धार अभिलेख र परिचालन संख्या NDRRMA कै फिडबाट अद्यावधिक हुन्छन्। सबै तथ्यांक प्रारम्भिक हुन्। पुनः प्रकाशन गर्नुअघि NDRRMA र नेपाल प्रहरीका आधिकारिक विज्ञप्ति जाँच्नुहोस्।",
   "om.eye":"आधिकारिक अभिलेख · NDRRMA · प्रत्यक्ष","om.h":"NDRRMA ले नाम सार्वजनिक गरेका बेपत्ता व्यक्ति",
   "om.p":"NDRRMA राष्ट्रिय विपद् पोर्टलको बेपत्ता व्यक्ति सूचीको पढ्न मात्र मिल्ने प्रतिलिपि, स्वतः अद्यावधिक। यी प्राधिकरणले परिवार खोजीका लागि प्रकाशित गरेका विवरण हुन्। आधिकारिक पोर्टल नै प्रामाणिक।",
   "om.count":"आधिकारिक अभिलेखमा दर्ता","om.search":"नाम खोज्नुहोस्…","om.none":"खोजीसँग मिल्ने विवरण भेटिएन।","om.loading":"आधिकारिक अभिलेख लोड हुँदै…","om.failed":"NDRRMA अभिलेखमा पहुँच भएन।","om.retry":"पुनः प्रयास",

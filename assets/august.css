@@ -124,6 +124,7 @@ html[lang="ne"] .now__h, html[lang="ne"] .pagehead h1{ text-transform:none; line
 /* small header controls get a bigger tap area without looking bigger */
 .hxdist, .hx__lang, .hx__icon, .hx__alerts, .hxcall__btn{ position: relative; }
 .hxdist::after, .hx__lang::after, .hx__icon::after, .hx__alerts::after, .hxcall__btn::after{ content: ""; position: absolute; inset: -6px -2px; }
+.hx__icon::after, .hx__alerts::after{ inset: -6px; }
 html{ scroll-padding-top: 100px; }
 @media (max-width: 900px){
   html{ scroll-padding-bottom: 80px; }

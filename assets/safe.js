@@ -159,9 +159,9 @@
     msg: '', msgKind: '', busy: false,
     qPhone: '', qPin: '', result: null, qMsg: '', qKind: '', qBusy: false, canDelete: false
   };
-  // A number handed over from the People page (safe.html#look=98XXXXXXXX) fills the look-up box. Only the number:
-  // a PIN is never read from the address, and nothing is looked up until the reader taps Look up. The number is
-  // then taken out of the address bar, so it doesn't stay in the browser's history.
+  // A number handed over from the People page (safe.html#look=98XXXXXXXX) is looked up at once: the reader already
+  // pressed Search there. Only the number: a PIN is never read from the address. The number is then taken out of
+  // the address bar, so it doesn't stay in the browser's history.
   var handed = (String(location.hash).match(/^#look=([0-9]{7,15})$/) || [])[1] || '';
   if (handed) {
     S.qPhone = handed;
@@ -194,9 +194,13 @@
     return npDigits(s) + ' ' + t('npt');
   }
 
+  // Don't ask the server about an empty or half-typed number.
+  function hasNumber(v) { return asciiDigits(v).replace(/[^0-9]/g, '').length >= 7; }
+
   function leave() {
     var pin = asciiDigits(S.pin).trim();
     if (pin && !/^[0-9]{4,6}$/.test(pin)) { S.msg = t('pinFormat'); S.msgKind = 'warn'; render(); return; }
+    if (!hasNumber(S.phone)) { S.msg = t('badPhone'); S.msgKind = 'warn'; render(); return; }
     S.busy = true; S.msg = t('working'); S.msgKind = ''; render();
     api({ action: 'post', phone: asciiDigits(S.phone), status: S.status, district: S.district || undefined, note: S.note || undefined, pin: pin || undefined })
       .then(function (j) {
@@ -209,6 +213,7 @@
   function look() {
     var pin = asciiDigits(S.qPin).trim();
     if (pin && !/^[0-9]{4,6}$/.test(pin)) { S.qMsg = t('pinFormat'); S.qKind = 'warn'; S.result = null; render(); return; }
+    if (!hasNumber(S.qPhone)) { S.qMsg = t('badPhone'); S.qKind = 'warn'; S.result = null; render(); return; }
     S.qBusy = true; S.qMsg = t('working'); S.qKind = ''; S.result = null; render();
     api({ action: 'read', phone: asciiDigits(S.qPhone), pin: pin || undefined })
       .then(function (j) {
@@ -393,6 +398,7 @@
 
   render();
   if (location.hash === '#find') { var f = document.getElementById('find'); if (f) f.scrollIntoView(); }
+  if (handed) look();
   if (handed) { var qBox = document.getElementById('safeQPhone'); if (qBox && qBox.scrollIntoView) qBox.scrollIntoView({ block: 'center' }); }
   fetch('/api/subscribe').then(function (r) { return r.json(); }).then(function (j) {
     districts = (j && j.districts) || [];
