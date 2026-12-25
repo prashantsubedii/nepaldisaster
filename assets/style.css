@@ -4536,8 +4536,9 @@ html[lang="ne"] .safe__mnote, html[lang="ne"] .safe__help{ line-height: 1.6; }
   .foot .foot__top{ grid-template-columns: 1fr; gap: 10px !important; padding-top: 18px !important; padding-bottom: 6px !important; }
   .foot__brand{ margin-bottom: 6px; }
   .foot__top > div:first-child p{ margin: 0; line-height: 1.45; }
-  .foot__top > div:not(:first-child){ display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
-  .foot__top h4{ grid-column: 1 / -1; margin: 0; }
+  .foot__top > div:not(:first-child){ display: flex; flex-wrap: wrap; column-gap: 20px; }
+  .foot__top h4{ flex-basis: 100%; margin: 0; }
+  .foot__top > div:not(:first-child) a{ white-space: nowrap; }
   .foot .foot__top > div:not(:first-child) a, .foot .foot__contact a{ min-height: 36px; }
   .foot__pages{ padding-top: 8px; }
   .foot__contact{ margin-top: 8px; }
