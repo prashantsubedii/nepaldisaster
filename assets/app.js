@@ -2396,11 +2396,10 @@ function renderMonitor(){
         <h3 id="monEqH" class="mcard__h">${esc(t("mon.eq.h"))}</h3>
         ${_monSrcLine(M.quakes)}
         <p class="mon__note">${esc(t("mon.eq.note"))}</p>
-        ${qk.length?_monQuakeMap(qk)+_monQuakeStrip(qk)+((qRow)=>`<ul class="mlist">${qk.slice(0,3).map(qRow).join("")}</ul>${qk.length>3?_fold("eq",t("fold.quakes").replace("{n}",n(qk.length-3)),`<ul class="mlist">${qk.slice(3).map(qRow).join("")}</ul>`):""}`)(q=>`<li class="mrow mrow--eq${q.t&&Date.now()-q.t<86400000?" mrow--recent":""}">
+        ${qk.length?_monQuakeMap(qk)+_monQuakeStrip(qk)+((qRow)=>`<ul class="mlist">${qk.slice(0,1).map(qRow).join("")}</ul><p class="mon__tip"><strong>${esc(t("mon.eq.tip.h"))}</strong> ${esc(t("mon.eq.tip"))}</p>${qk.length>1?_fold("eq",t("fold.quakes").replace("{n}",n(qk.length-1)),`<ul class="mlist">${qk.slice(1).map(qRow).join("")}</ul>`):""}`)(q=>`<li class="mrow mrow--eq${q.t&&Date.now()-q.t<86400000?" mrow--recent":""}">
             <div class="mrow__top"><span class="meq__mag meq__mag--${_monMagClass(q.mag)} mono">${esc(_monNum(q.mag,1))}</span><strong class="mrow__n">${esc(q.place)}</strong></div>
             <div class="mrow__meta mono">${esc(_monDate(q.t))} · ${esc(_monAgo(q.t))}${q.feel?` · <a href="${esc(safeUrl(q.feel))}" target="_blank" rel="noopener">${esc(t("mon.eq.feel"))}</a>`:""}</div></li>`)
         :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
-        <p class="mon__tip"><strong>${esc(t("mon.eq.tip.h"))}</strong> ${esc(t("mon.eq.tip"))}</p>
       </article>
     </div>
   </section>`;
@@ -6029,7 +6028,7 @@ function renderStatsPage(){
       return `
       <details class="sd" id="${s.id}"${_sdOpen.has(s.id)?" open":""}>
         <summary class="sd__head sd--${s.sev}">
-          ${s.big?`<div class="sd__n mono">${esc(toNepDigits(s.big))}</div>`:""}
+          <div class="sd__n mono">${s.big?esc(toNepDigits(s.big)):""}</div>
           <div class="sd__tt"><div class="sd__t">${esc(TL(s.title))}</div>${s.unit?`<div class="sd__u mono">${esc(TL(s.unit).replace(/\{n\}/g, toNepDigits(s.big||"")))}</div>`:""}</div>
           <svg class="sd__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </summary>

@@ -144,6 +144,8 @@ html[lang="ne"] .prep{ font-family: var(--f-np); }
 .prep-quake__t a{ font-size: 0.875rem; }
 .prep-quake--off{ display: block; color: var(--ink); }
 .prep-links{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.prep-links li, .prep-nums li{ display: flex; }
+.prep-links a, .prep-num{ flex: 1; }
 .prep-links a{ display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; min-height: 64px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); text-decoration: none; }
 .prep-links a:hover{ border-color: var(--rule-2); }
 .prep-links b{ font-weight: 500; color: var(--ink); }
