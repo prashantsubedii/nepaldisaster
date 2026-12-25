@@ -2664,6 +2664,8 @@ function renderHome(){
   } else if(S.level==="calm"){
     h = t("home.calm.h");
     p = t("home.calm.p").replace("{n}",n(S.rv.length)).replace("{h}",n(S.hours));
+    const quiet=((LIVE_MON&&LIVE_MON.rivers&&LIVE_MON.rivers.items)||[]).filter(r=>r.old).length;
+    if(quiet) p += " "+t("home.calm.quiet").replace("{o}",n(quiet));
   } else if(S.level==="unknown"){
     h = t("home.unknown.h"); p = S.oldAt ? t("home.unknown.old").replace("{ago}",_monAgo(S.oldAt)) : t("home.unknown.p");
     const lk=_lastOk(); if(lk) p += " "+t("home.last").replace("{h}",lk.h).replace("{ago}",_monAgo(lk.t));
@@ -2827,6 +2829,7 @@ Object.assign(I18N.en,{
   "home.warn.dist":"Alerts in {n} districts","home.warn.dist.one":"Alert in 1 district",
   "home.warn.do":"Stay away from riverbanks and check the live map for your area.",
   "home.calm.h":"No active disaster warnings",
+  "home.calm.quiet":"{o} other stations are not reporting. No reading does not mean safe.",
   "home.calm.after":"The 26 August 2026 Rasuwa–Bhotekoshi flood is over, but relief and recovery go on, so you will still see news and notices about it.",
   "home.calm.after.go":"Flood overview →",
   "home.calm.p":"All {n} reporting river stations are below their warning level, and DHM has issued no district alerts in the last {h} hours. Roads in the hills can still close for landslide work.",
@@ -2875,6 +2878,7 @@ Object.assign(I18N.ne,{
   "home.warn.riv":"{n} नदी चेतावनी तहमाथि","home.warn.dist":"{n} जिल्लामा सूचना",
   "home.warn.do":"नदी किनारबाट टाढा रहनुहोस् र आफ्नो क्षेत्रका लागि प्रत्यक्ष नक्सा हेर्नुहोस्।",
   "home.calm.h":"कुनै सक्रिय विपद् चेतावनी छैन",
+  "home.calm.quiet":"अन्य {o} केन्द्रबाट मापन आइरहेको छैन। मापन नआउनुको अर्थ सुरक्षित भन्ने होइन।",
   "home.calm.after":"२०२६ अगस्ट २६ को रसुवा–भोटेकोशी बाढी सकिएको छ, तर राहत र पुनर्लाभ जारी छ, त्यसैले त्यसबारे समाचार र सूचना अझै देखिन्छन्।",
   "home.calm.after.go":"बाढी विवरण →",
   "home.calm.p":"मापन गरिरहेका सबै {n} नदी केन्द्र चेतावनी तहमुनि छन्, र पछिल्लो {h} घण्टामा DHM ले कुनै जिल्ला सूचना जारी गरेको छैन। पहाडी सडक पहिरो हटाउने कामका लागि अझै बन्द हुन सक्छन्।",

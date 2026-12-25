@@ -4625,6 +4625,10 @@ html[lang="ne"] .ppl__hint, html[lang="ne"] .ppl__where, html[lang="ne"] .ppl__w
    which showed as an empty band above its heading. Cards have their own inner spacing. */
 section.panel{ padding: 0; }
 
+/* Phones: no bar at the bottom. The same pages are in the menu at the top. */
+.hx__main{ display: none; }
+@media (max-width: 900px){ :root{ --tabbar-h: 0px; } .hx__tabs{ display: none; } .hx__main{ display: block; } }
+
 /* =========================================================================
    Part 31: Event pages (11 Dec 2026)
    One layout for every disaster event page (flood-details.html, nepal-floods.html, and stats.html as the
@@ -4794,3 +4798,5 @@ section:has(> .wrap > details.fold--sec:not([open])){ padding-block: 12px; }
 .rwarn--recent .rwarn__prec li::before{ background: var(--faint); }
 .rwarn--recent .rwarn__prec .eyebrow{ color: var(--muted) !important; }
 ::placeholder{ color: var(--faint); opacity: 1; }
+
+/* Phones: no bar at the bottom. The same pages are in the menu at the top. */

@@ -152,7 +152,9 @@ function menu(page) {
       (p.sKey ? '<small data-i18n="' + p.sKey + '">' + p.sEn + '</small>' : '') + '</span></a></li>').join('');
     return '<div class="hx__col"><p class="hx__h" data-i18n="' + g.menuKey + '">' + g.menuEn + '</p><ul>' + items + '</ul></div>';
   }).join('\n        ');
-  return '<div class="hx__menu" id="hxMore" hidden>\n      <div class="wrap hx__menu-in">\n        ' + themeSwitch() + '\n        ' + cols + '\n      </div>\n    </div>';
+  // On a phone the menu starts with the main pages: there is no bar at the bottom.
+  const main = '<div class="hx__col hx__main"><ul>' + TABS.map(t => '<li><a class="hx__mi hx__top" href="' + t.href + '"' + cur(t.href, page) + '>' + SVG(ICON[t.id]) + '<span><b data-i18n="' + t.key + '">' + t.en + '</b></span></a></li>').join('') + '</ul></div>';
+  return '<div class="hx__menu" id="hxMore" hidden>\n      <div class="wrap hx__menu-in">\n        ' + themeSwitch() + '\n        ' + main + '\n        ' + cols + '\n      </div>\n    </div>';
 }
 
 // Light or dark colours, inside the phone menu: on phones the header has no room for the sun/moon button.

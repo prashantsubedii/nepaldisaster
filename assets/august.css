@@ -158,3 +158,6 @@ html{ scroll-padding-top: 100px; }
 .htl__img{ position: relative; }
 .htl__file{ position: absolute; left: 4px; bottom: 4px; padding: 1px 6px; border-radius: 4px; background: var(--paper); color: var(--ink); font-size: 0.875rem; line-height: 1.3; }
 .htl .stock-credits{ margin-top: 8px; }
+
+/* The moving news strip is off: it showed figures that are not ours. Media reports stay. */
+.agt{ display: none; }
