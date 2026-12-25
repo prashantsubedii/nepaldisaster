@@ -189,10 +189,11 @@ function page(f) {
     '</div></section>');
 
   // 7. keep going: the neighbouring districts (shared borders), the safety guides and the list of all districts
-  const keep = near.map(g => '<li><a href="' + DISTRICT_DIR + '/' + slug(g.properties.n) + '">' + bi('b', { en: g.properties.n, ne: g.properties.ne || g.properties.n }) + i18n('small', 'dp.nb') + '</a></li>').join('') +
-    '<li><a href="prepare.html">' + i18n('b', 'hx.prep') + i18n('small', 'hx.prep.s') + '</a></li>' +
+  const nbs = near.map(g => '<li><a href="' + DISTRICT_DIR + '/' + slug(g.properties.n) + '">' + bi('span', { en: g.properties.n, ne: g.properties.ne || g.properties.n }) + '</a></li>').join('');
+  const keep = '<li><a href="prepare.html">' + i18n('b', 'hx.prep') + i18n('small', 'hx.prep.s') + '</a></li>' +
     '<li><a href="districts.html">' + i18n('b', 'dp.all') + i18n('small', 'hx.dists.s') + '</a></li>';
-  parts.push('<section class="keep" aria-labelledby="keepH"><div class="wrap">' + i18n('h2', 'keep.h', 'class="keep__h" id="keepH"') + '<ul class="keep__list">' + keep + '</ul></div></section>');
+  parts.push('<section class="keep" aria-labelledby="keepH"><div class="wrap">' + i18n('h2', 'keep.h', 'class="keep__h" id="keepH"') +
+    i18n('p', 'dp.nbs', 'class="keep__sub"') + '<ul class="dp__chips keep__nbs">' + nbs + '</ul><ul class="keep__list">' + keep + '</ul></div></section>');
 
   const main = '<main id="main">\n' + parts.join('\n') + '\n</main>';
   const title = en + ' district: floods, landslides and alerts | NepalDisaster.com';
