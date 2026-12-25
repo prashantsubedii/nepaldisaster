@@ -853,7 +853,7 @@ const HISTORY = [
   {id:"eq2015", year:"2015", kind:{en:"Earthquake",ne:"भूकम्प"}, stat:"~8,970", title:{en:"Gorkha Earthquake",ne:"गोरखा भूकम्प"}, desc:{en:"M7.8 quake devastated the Kathmandu Valley and 14 districts.",ne:"७.८ म्याग्निच्युडको भूकम्पले काठमाडौं उपत्यका र १४ जिल्ला ध्वस्त।"}, wiki:"April 2015 Nepal earthquake"},
   {id:"sn2014", year:"2014", kind:{en:"Blizzard",ne:"हिमपात"}, stat:"43+", title:{en:"Annapurna Snowstorm",ne:"अन्नपूर्ण हिमपात विपद्"}, desc:{en:"A sudden blizzard on the Annapurna Circuit killed trekkers and guides.",ne:"अन्नपूर्ण पदमार्गमा अचानक आएको हिमपातले पदयात्री र गाइडको ज्यान लियो।"}, wiki:"2014 Nepal snowstorm disaster"},
   {id:"ls2014", year:"2014", kind:{en:"Landslide",ne:"पहिरो"}, stat:"156", title:{en:"Jure Landslide",ne:"जुरे पहिरो"}, desc:{en:"A landslide in Sindhupalchok dammed the Sunkoshi river.",ne:"सिन्धुपाल्चोकको पहिरोले सुनकोशी नदी थुनियो।"}, wiki:"2014 Sunkoshi blockage"},
-  {id:"fl1993", year:"1993", kind:{en:"Flood",ne:"बाढी"}, stat:"1,336", title:{en:"Southern Nepal Floods",ne:"दक्षिणी नेपाल बाढी"}, desc:{en:"Catastrophic monsoon flooding across central and southern Nepal.",ne:"मध्य र दक्षिणी नेपालमा विनाशकारी मनसुनी बाढी।"}, wiki:"1993 Nepal floods"},
+  {id:"fl1993", year:"1993", kind:{en:"Flood",ne:"बाढी"}, stat:"1,336", title:{en:"Southern Nepal Floods",ne:"दक्षिणी नेपाल बाढी"}, desc:{en:"Catastrophic monsoon flooding across central and southern Nepal.",ne:"मध्य र दक्षिणी नेपालमा विनाशकारी मनसुनी बाढी।"}, wiki:""},
   {id:"eq1988", year:"1988", kind:{en:"Earthquake",ne:"भूकम्प"}, stat:"721", title:{en:"Udayapur Earthquake",ne:"उदयपुर भूकम्प"}, desc:{en:"M6.9 quake damaged tens of thousands of homes in eastern Nepal.",ne:"६.९ म्याग्निच्युडको भूकम्पले पूर्वी नेपालमा हजारौं घर क्षति।"}, wiki:"1988 Nepal earthquake"},
   {id:"eq1934", year:"1934", kind:{en:"Earthquake",ne:"भूकम्प"}, stat:"~10,700", title:{en:"Nepal–Bihar Earthquake",ne:"नेपाल–बिहार भूकम्प"}, desc:{en:"M8.0 quake flattened much of the Kathmandu Valley.",ne:"८.० म्याग्निच्युडको भूकम्पले काठमाडौं उपत्यकाको ठूलो भाग ध्वस्त।"}, wiki:"1934 Nepal–India earthquake"}
 ];
@@ -2398,7 +2398,7 @@ function renderMonitor(){
         ${_monSrcLine(M.quakes)}
         <p class="mon__note">${esc(t("mon.eq.note"))}</p>
         ${qk.length?_monQuakeMap(qk)+_monQuakeStrip(qk)+((qRow)=>`<ul class="mlist">${qk.slice(0,1).map(qRow).join("")}</ul><p class="mon__tip"><strong>${esc(t("mon.eq.tip.h"))}</strong> ${esc(t("mon.eq.tip"))}</p>${qk.length>1?_fold("eq",t("fold.quakes").replace("{n}",n(qk.length-1)),`<ul class="mlist">${qk.slice(1).map(qRow).join("")}</ul>`):""}`)(q=>`<li class="mrow mrow--eq${q.t&&Date.now()-q.t<86400000?" mrow--recent":""}">
-            <div class="mrow__top"><span class="meq__mag meq__mag--${_monMagClass(q.mag)} mono">${esc(_monNum(q.mag,1))}</span><strong class="mrow__n">${esc(q.place)}</strong></div>
+            <div class="mrow__top"><span class="meq__mag meq__mag--${_monMagClass(q.mag)} mono">${esc(_monNum(q.mag,1))}</span><strong class="mrow__n">${esc(_placeName(q.place))}</strong></div>
             <div class="mrow__meta mono">${esc(_monDate(q.t))} · ${esc(_monAgo(q.t))}${q.feel?` · <a href="${esc(safeUrl(q.feel))}" target="_blank" rel="noopener">${esc(t("mon.eq.feel"))}</a>`:""}</div></li>`)
         :`<p class="mon__empty">${esc(t("mon.src.off"))}</p>`}
       </article>
@@ -2453,7 +2453,7 @@ function renderMonitorMap(){
     const recent=q.t && Date.now()-q.t<86400000;
     L.circleMarker([q.lat,q.lng],{radius:3+q.mag*2.2,color:"#7C3AED",weight:2,fillColor:"#7C3AED",fillOpacity:recent?.55:.12})
       .addTo(_monLayers.quakes)
-      .bindPopup(`<div class="mpop"><span class="mpop__sev">${esc(t("mon.eq.one"))}</span><strong>${esc(_monNum(q.mag,1))} ML · ${esc(q.place)}</strong><div class="mpop__t">${esc(toNepDigits(q.date))} ${esc(toNepDigits(q.local))} NPT · ${esc(_monAgo(q.t))}</div></div>`);
+      .bindPopup(`<div class="mpop"><span class="mpop__sev">${esc(t("mon.eq.one"))}</span><strong>${esc(_monNum(q.mag,1))} ML · ${esc(_placeName(q.place))}</strong><div class="mpop__t">${esc(toNepDigits(q.date))} ${esc(toNepDigits(q.local))} NPT · ${esc(_monAgo(q.t))}</div></div>`);
   });
 }
 
@@ -2650,7 +2650,27 @@ function _renderSeason(level){
     <ul class="season__list">${ids.map(id=>{ const L=HOME_SEASON.lines[id]; return L?`<li><a class="season__row" href="${esc(L.href)}"><span class="season__ico" aria-hidden="true">${_seasonIcon(L.icon)}</span><span class="season__t">${esc(t(L.key))}</span><span class="season__go" aria-hidden="true">→</span></a></li>`:""; }).join("")}</ul>
   </div></div>`;
 }
+/* The flood warnings page: the rivers above warning or danger level, worst first. A failed feed never reads as "none". */
+function renderFloodLive(){
+  const root=$("#flwLive"); if(!root) return;
+  const src=LIVE_MON&&LIVE_MON.rivers, items=(src&&!src.error&&!src.gone&&src.items)||[];
+  const fresh=items.filter(r=>!r.old), n=v=>toNepDigits(String(v));
+  if(!fresh.length || _feedAge(src,FEED_MAX.rivers)==="gone"){
+    root.innerHTML=`<p class="flw__say">${esc(t(!LIVE_MON_TRIED?"home.loading":"flw.off"))}</p>`; return; }
+  if(!_dcList().length) _loadGeo().then(()=>{ if(_dcList().length) renderFloodLive(); });
+  const hot=fresh.filter(r=>r.status==="danger"||r.status==="warning").sort((a,b)=>_monRank(b.status)-_monRank(a.status));
+  const where=r=>{ const f=_dcList().find(g=>_dcIn(g,r.lat,r.lng)); return f?_dcLabel(f):""; };
+  const quiet=items.length-fresh.length;
+  root.innerHTML=(hot.length
+    ? `<ul class="keep__list">${hot.map(r=>`<li><a href="alerts.html?station=${encodeURIComponent(r.id)}"><b>${esc(r.name)}</b><small>${esc([t(r.status==="danger"?"dc.lv.danger":"dc.lv.warning"),where(r)].filter(Boolean).join(" · "))}</small></a></li>`).join("")}</ul>`
+    : `<p class="flw__say">${esc(t("flw.none").replace("{n}",n(fresh.length)))}</p>`)
+    +(quiet?`<p class="flw__say">${esc(t("home.calm.quiet").replace("{o}",n(quiet)))}</p>`:"");
+}
+/* The earthquake centres name the district in English. In Nepali we show our own district name. */
+function _placeNe(p){ const f=_dcList().find(g=>_dcKey(g.properties.n)===_dcKey(p)); return f&&f.properties.ne?f.properties.ne:p; }
+function _placeName(p){ return LANG==="ne"?_placeNe(p):p; }
 function renderHome(){
+  renderFloodLive();
   renderDistrictPage();   // a district page (district/<name>) reads the same feeds; it re-renders with them
   renderDistrictChart();
   const root=$("#nowRoot"); if(!root) return;
@@ -2800,7 +2820,7 @@ function _renderHomeTiles(S){
     const q=M.quakes.items[0];
     html+=old(tile("alerts.html#monitorRoot",t("home.tile.eq"),
       `${n(q.mag.toFixed(1))} <small>${M.quakes.backup?"M":"ML"}</small>`,"eq",
-      q.place+" · "+_monDate(q.t)+" · "+_monAgo(q.t),
+      _placeName(q.place)+" · "+_monDate(q.t)+" · "+_monAgo(q.t),
       (M.quakes.backup?"EMSC":"NSC")+" · "+(_feedAge(M.quakes,FEED_MAX.quakes)==="old"?ago(M.quakes,FEED_MAX.quakes):t("home.tile.eq.note"))),M.quakes,FEED_MAX.quakes);
   } else html+=wait(t("home.tile.eq"),M&&M.quakes);
   // Roads: closure notices from the Department of Roads (via BIPAD), never a news headline.
@@ -2832,6 +2852,8 @@ Object.assign(I18N.en,{
   "home.danger.riv":"{n} rivers above danger level","home.danger.riv.one":"1 river above danger level",
   "home.danger.dist":"Critical alerts in {n} districts","home.danger.dist.one":"Critical alert in 1 district",
   "home.danger.in":"Danger: {d}",
+  "flw.off":"River levels can't be reached right now. This does not mean the rivers are safe. In an emergency, call 1234 or 100.",
+  "flw.none":"No river is above warning level right now. {n} stations are reporting.",
   "home.danger.do":"If you are near these rivers, move to higher ground now and follow local authorities.",
   "home.warn.riv":"{n} rivers above warning level","home.warn.riv.one":"1 river above warning level",
   "home.warn.dist":"Alerts in {n} districts","home.warn.dist.one":"Alert in 1 district",
@@ -2883,6 +2905,8 @@ Object.assign(I18N.ne,{
   "ws.people":"यो क्षेत्रमा करिब {n} मानिस बस्छन् (जनगणना)।","ws.relay":"अरूलाई भन्नुहोस्: एसएमएस, रेडियोमा पढ्ने, सूचना","ws.src":"स्रोत:","ws.call":"आपत्कालीन १००","ws.more":"थप {n} अलर्ट नक्सामा","mon.eq.days":"दिन अघि","mon.eq.now":"अहिले","pic.file":"संग्रह तस्बिर","pic.credits":"संग्रह तस्बिरहरू समाचारका होइनन्, विषय देखाउन मात्र हुन्। श्रेय:","home.top":"मुख्य समाचार","home.top.calm":"समाचारमा · चेतावनी होइन","home.loading":"प्रत्यक्ष स्रोत जाँच्दै…","home.more":"र अरू {n}",
   "home.danger.riv":"{n} नदी खतरा तहमाथि","home.danger.dist":"{n} जिल्लामा गम्भीर सूचना",
   "home.danger.in":"खतरा: {d}",
+  "flw.off":"अहिले नदीको सतह हेर्न सकिएन। यसको अर्थ नदी सुरक्षित छन् भन्ने होइन। आपत्कालमा १२३४ वा १०० मा फोन गर्नुहोस्।",
+  "flw.none":"अहिले कुनै नदी चेतावनी तहमाथि छैन। {n} केन्द्रबाट मापन आइरहेको छ।",
   "home.danger.do":"यी नदी नजिक हुनुहुन्छ भने तुरुन्त अग्लो स्थानमा जानुहोस् र स्थानीय निकायको निर्देशन मान्नुहोस्।",
   "home.warn.riv":"{n} नदी चेतावनी तहमाथि","home.warn.dist":"{n} जिल्लामा सूचना",
   "home.warn.do":"नदी किनारबाट टाढा रहनुहोस् र आफ्नो क्षेत्रका लागि प्रत्यक्ष नक्सा हेर्नुहोस्।",
@@ -4332,7 +4356,7 @@ Object.assign(I18N.ne,{
    reads the name the district card saved. The card also saves the Nepali name, so pages without the map
    (which carries the Nepali names) can still show it in Nepali. */
 Object.assign(I18N.en,{
-  "hx.people":"People","hx.learn":"Learn","hx.menu":"Menu","hx.latest":"Latest flood",
+  "hx.people":"People","hx.learn":"Learn","hx.menu":"Menu","hx.latest":"Warnings and floods",
   "hx.call":"Call","hx.call.h":"Tap a number to call",
   "hx.c.1234":"Disaster hotline","hx.c.100":"Police","hx.c.101":"Fire brigade","hx.c.102":"Ambulance",
   "hx.c.103":"Traffic police","hx.c.1114":"Armed Police Force","hx.c.1115":"Health helpline",
@@ -4346,7 +4370,7 @@ Object.assign(I18N.en,{
   "hx.ndinfo.s":"Helplines, warnings and relief in one place","nav.highway.s":"Which highways are closed or blocked now"
 });
 Object.assign(I18N.ne,{
-  "hx.people":"मानिस","hx.learn":"सिकाइ","hx.menu":"मेनु","hx.latest":"पछिल्लो बाढी",
+  "hx.people":"मानिस","hx.learn":"सिकाइ","hx.menu":"मेनु","hx.latest":"चेतावनी र बाढी",
   "hx.call":"फोन","hx.call.h":"फोन गर्न नम्बर थिच्नुहोस्",
   "hx.c.1234":"विपद् हटलाइन","hx.c.100":"प्रहरी","hx.c.101":"दमकल","hx.c.102":"एम्बुलेन्स",
   "hx.c.103":"ट्राफिक प्रहरी","hx.c.1114":"सशस्त्र प्रहरी बल","hx.c.1115":"स्वास्थ्य हेल्पलाइन",
@@ -5799,11 +5823,11 @@ function _paras(text,max){
 }
 async function loadHistBody(h){
   const body=$("#histBody"); if(!body) return;
-  const link="https://en.wikipedia.org/wiki/"+encodeURIComponent(h.wiki);
+  const link=h.wiki?"https://en.wikipedia.org/wiki/"+encodeURIComponent(h.wiki):"";
   try{
     const [summary, secs] = await Promise.all([
-      fetchWiki(h.wiki).catch(()=>null),
-      fetchWikiSections(h.wiki).catch(()=>[])
+      h.wiki?fetchWiki(h.wiki).catch(()=>null):null,
+      h.wiki?fetchWikiSections(h.wiki).catch(()=>[]):[]
     ]);
     const thumb = summary&&summary.thumbnail&&summary.thumbnail.source
       ? `<figure class="histview__fig"><img alt="" src="${esc(summary.thumbnail.source)}" data-fallback="npopthumb"><figcaption>${esc(TL(h.title))} · Wikipedia</figcaption></figure>` : "";
@@ -5820,7 +5844,7 @@ async function loadHistBody(h){
       ${LANG==="ne"?`<p class="histview__load">${esc(t("hist.enonly"))}</p>`:""}
       <p class="histview__lead">${esc(lead)}</p>
       ${sectionHtml}
-      <a class="btn btn--primary btn--sm histview__more" href="${esc(safeUrl(link))}" target="_blank" rel="noopener">${esc(t("hist.readmore"))}</a>`;
+      ${link?`<a class="btn btn--primary btn--sm histview__more" href="${esc(safeUrl(link))}" target="_blank" rel="noopener">${esc(t("hist.readmore"))}</a>`:""}`;
   }catch(err){
     body.innerHTML=`
       <p>${esc(TL(h.desc))}</p>
@@ -6999,7 +7023,8 @@ async function liveRefresh(isManual){
     // NDRRMA (rank 1) and the curated feed (rank 2) are awaited first so they
     // claim their keys before Wikipedia (rank 3) is allowed to fill the gaps.
     const primary = await Promise.allSettled([_srcNDRRMA(), _srcLocalFeed()]);
-    const rest    = await Promise.allSettled([_srcSummary(), _srcMissingRegistry()]);
+    const wantList = !!($("#officialMissing")||$("#missingSummary"));   // only the pages that show it download it
+    const rest    = await Promise.allSettled([_srcSummary(), wantList ? _srcMissingRegistry() : Promise.resolve(false)]);
     const changed = primary.concat(rest).some(r=>r.status==="fulfilled" && r.value===true);
     // "Answered" is not "changed": a source repeating yesterday's number is
     // healthy, a source saying nothing at all is not. Only the first justifies

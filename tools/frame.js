@@ -71,16 +71,16 @@ const CALLS = [
 // The menu (desktop "More", phone menu button) and the footer list share these groups.
 const P = (href, key, en, sKey, sEn) => ({ href, key, en, sKey, sEn });
 const GROUPS = [
-  { key: 'hx.now', en: 'Now', menuKey: 'hx.latest', menuEn: 'Latest flood', pages: [
+  { key: 'hx.now', en: 'Now', menuKey: 'hx.latest', menuEn: 'Warnings and floods', pages: [
     P('index.html', 'nav.home', 'Home', 'hx.home.s', "Warnings now, your district and today's weather"),
+    P('weather.html', 'hx.weather.full', 'Weather and rain warning', 'nav.wx.fc.s', '5-day forecast · DHM warning · live wind'),
+    P('get-alerts.html', 'hx.getal', 'Get warnings', 'hx.getal.s', 'Sign up for warnings for your district or river'),
+    P('nepal-flood-warning.html', 'hx.flw', 'Flood warnings', 'hx.flw.s', 'River levels now and what to do in a flood'),
     P('flood-details.html', 'hx.bg', 'Budhi Gandaki flood report', 'hx.bg.s', '11 Oct 2026 · full report and safety'),
     P('nepal-floods.html', 'nav.fl.ov', 'Flood overview', 'nav.fl.ov.s', 'Cause, timeline & affected districts'),
     P('stats.html', 'nav.fl.stats', 'Situation details', 'nav.stats.s', 'Deaths, missing, rescued — official figures'),
     P('news.html', 'nav.news', 'Live news', 'hx.news.s', 'Latest reports from Nepali news sites'),
-    P('weather.html', 'hx.weather.full', 'Weather and rain warning', 'nav.wx.fc.s', '5-day forecast · DHM warning · live wind'),
-    P('get-alerts.html', 'hx.getal', 'Get warnings', 'hx.getal.s', 'Sign up for warnings for your district or river'),
     P('nepal-disaster.html', 'hx.ndinfo', 'Nepal disaster information', 'hx.ndinfo.s', 'Helplines, warnings and relief in one place'),
-    P('nepal-flood-warning.html', 'hx.flw', 'Flood warnings', 'hx.flw.s', 'River levels now and what to do in a flood'),
   ] },
   { key: 'hx.map', en: 'Map', pages: [P('alerts.html', 'nav.alerts', 'Alert map', 'nav.alerts.s', 'Every warned district, plotted automatically')] },
   { key: 'hx.roads', en: 'Roads', pages: [P('highway-updates.html', 'nav.highway', 'Highway updates', 'nav.highway.s', 'Which highways are closed or blocked now')] },
@@ -146,7 +146,9 @@ function nav(page) {
 }
 
 function menu(page) {
-  const cols = GROUPS.filter(g => g.menuKey).map(g => {
+  // Warnings first, then the guides, then finding people.
+  const ORDER = ['hx.now', 'hx.learn', 'hx.people'];
+  const cols = ORDER.map(k => GROUPS.find(g => g.key === k)).map(g => {
     const items = g.pages.filter(p => !MENU_SKIP.has(p.href)).map(p =>
       '<li><a class="hx__mi" href="' + p.href + '"' + cur(p.href, page) + '>' + SVG(MENU_ICON[p.href]) + '<span><b data-i18n="' + p.key + '">' + p.en + '</b>' +
       (p.sKey ? '<small data-i18n="' + p.sKey + '">' + p.sEn + '</small>' : '') + '</span></a></li>').join('');
@@ -154,7 +156,7 @@ function menu(page) {
   }).join('\n        ');
   // On a phone the menu starts with the main pages: there is no bar at the bottom.
   const main = '<div class="hx__col hx__main"><ul>' + TABS.map(t => '<li><a class="hx__mi hx__top" href="' + t.href + '"' + cur(t.href, page) + '>' + SVG(ICON[t.id]) + '<span><b data-i18n="' + t.key + '">' + t.en + '</b></span></a></li>').join('') + '</ul></div>';
-  return '<div class="hx__menu" id="hxMore" hidden>\n      <div class="wrap hx__menu-in">\n        ' + themeSwitch() + '\n        ' + main + '\n        ' + cols + '\n      </div>\n    </div>';
+  return '<div class="hx__menu" id="hxMore" hidden>\n      <div class="wrap hx__menu-in">\n        ' + main + '\n        ' + cols + '\n        ' + themeSwitch() + '\n      </div>\n    </div>';
 }
 
 // Light or dark colours, inside the phone menu: on phones the header has no room for the sun/moon button.

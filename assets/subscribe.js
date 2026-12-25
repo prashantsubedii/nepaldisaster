@@ -106,6 +106,22 @@
   }
   function drop(topic) { chosen = chosen.filter(function (x) { return x !== topic; }); keep(); render(); }
 
+  // "Kosi" finds Koshi, नारायणी finds Narayani, and a town finds the stations in its district.
+  var RIVER_NE = { 'नारायणी': 'narayani', 'कोशी': 'koshi', 'कोसी': 'koshi', 'गण्डकी': 'gandaki', 'कर्णाली': 'karnali', 'बागमती': 'bagmati',
+    'राप्ती': 'rapti', 'महाकाली': 'mahakali', 'सेती': 'seti', 'त्रिशूली': 'trishuli', 'मर्स्याङ्दी': 'marsyangdi', 'तमोर': 'tamor',
+    'अरुण': 'arun', 'कमला': 'kamala', 'मेची': 'mechi', 'कन्काई': 'kankai', 'बबई': 'babai', 'भोटेकोशी': 'bhote' };
+  function norm(v) { return String(v || '').normalize('NFC').toLowerCase().replace(/sh/g, 's').replace(/\s+/g, ' ').trim(); }
+  function riverHits(q) {
+    var ne = q.length >= 3 && Object.keys(RIVER_NE).filter(function (k) { return k.indexOf(q) === 0; })[0];
+    var want = norm(ne ? RIVER_NE[ne] : q);
+    var hits = stations.filter(function (s) { return norm(s.name + ' ' + (s.basin || '')).indexOf(want) >= 0; });
+    if (hits.length || want.length < 3 || typeof DIST_TOWNS === 'undefined') return hits;
+    var town = DIST_TOWNS.filter(function (x) { return norm(x[1]).indexOf(want) === 0 || norm(x[2]).indexOf(want) === 0; })[0];
+    var f = _dcFind(town ? town[0] : q);
+    if (!f && !_dcList().length) _loadGeo().then(function () { if (_dcList().length) render(); });
+    return f ? stations.filter(function (s) { return _dcIn(f, s.lat, s.lng); }) : [];
+  }
+
   function loadStations() {
     if (stationsState !== 'idle') return;
     stationsState = 'loading'; render();
@@ -195,7 +211,7 @@
       if (stationsState === 'failed') { matches.appendChild(el('p', { class: 'asu__note', text: t('failS') })); return; }
       var q = query.trim().toLowerCase();
       if (!stations || q.length < 2) return;
-      var hits = stations.filter(function (s) { return (String(s.name) + ' ' + String(s.basin || '')).toLowerCase().indexOf(q) >= 0; }).slice(0, 8);
+      var hits = riverHits(q).slice(0, 8);
       if (!hits.length) { matches.appendChild(el('p', { class: 'asu__note', text: t('noS') })); return; }
       hits.forEach(function (s) {
         matches.appendChild(el('div', { class: 'asu__row' }, [

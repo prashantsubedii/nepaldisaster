@@ -41,7 +41,7 @@
       var feel = feelUrl(e.feel);
       return '<li class="prep-quake">' +
         '<span class="prep-quake__m mono">' + both("M" + esc(mag), "M" + nep(esc(mag))) + '</span>' +
-        '<span class="prep-quake__t"><b>' + esc(e.place || "") + '</b>' +
+        '<span class="prep-quake__t"><b>' + both(esc(e.place || ""), esc(typeof _placeNe === "function" ? _placeNe(e.place || "") : e.place || "")) + '</b>' +
         '<small class="mono">' + both(when + " NPT", nep(when) + " नेपाली समय") + '</small>' +
         (feel ? '<a href="' + esc(feel) + '" target="_blank" rel="noopener">' + both("Did you feel it? Tell the centre ↗", "महसुस गर्नुभयो? केन्द्रलाई भन्नुहोस् ↗") + '</a>' : '') +
         '</span></li>';
