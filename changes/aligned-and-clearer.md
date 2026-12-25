@@ -1,0 +1,10 @@
+- Boxes that sit side by side now end on the same line, and the situation figures are one tidy list.
+- A danger headline on the home page names the district, and no news sits under it.
+- A district with no river station reporting says a flood can start with no warning.
+- "See this station on the map" opens that station.
+- The flood warnings page shows the rivers above warning or danger level.
+- River search finds other spellings, Nepali river names and towns.
+- "I'm safe" asks for a phone number before it sends anything, and a number from the People page is looked up at once.
+- The menu starts with warnings, then guides, then people.
+- In an emergency the site now says to call 1234 or 100. The not-found page lists 1234.
+- Old flood totals are gone from search descriptions, and the figures page says when the last official total was.

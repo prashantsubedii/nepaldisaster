@@ -3686,6 +3686,7 @@ a.upd__row:hover .upd__go{ text-decoration-color: currentColor; }
 .dcard__blind{ margin: 10px 0 0; color: var(--ink); line-height: 1.5; }
 .mapnojs{ margin: 12px 0 0; }
 .flw{ margin-bottom: 16px; }
+.flw .keep__list{ margin-bottom: 8px; }
 .flw__say{ margin: 0 0 8px; color: var(--ink); }
 .dctag{ display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); font-family: var(--f-body); font-size: 0.875rem; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 .dctag--lv{ font-size: 0.875rem; color: var(--ink); padding: 3px 12px; }
@@ -4669,7 +4670,8 @@ section.panel{ padding: 0; }
 
 /* Rescued totals: three equal columns on a phone. */
 @media (max-width: 640px){
-  .rescue__kpis{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rescue__kpis{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .sd__head > .sd__n{ font-size: 1.5rem; }
   .rescue__kpi--grand{ grid-column: 1 / -1; }
   .rescue__chips{ grid-column: 1 / -1; margin-left: 0; }
 }

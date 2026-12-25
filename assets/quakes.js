@@ -56,6 +56,10 @@
 
   fetch("/api/monitor", { headers: { Accept: "application/json" } })
     .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(d){ render(d && d.quakes); })
+    .then(function(d){
+      // The district outlines carry the Nepali names.
+      var names = typeof _loadGeo === "function" ? _loadGeo() : Promise.resolve();
+      return names.then(function(){ render(d && d.quakes); });
+    })
     .catch(offline);
 })();

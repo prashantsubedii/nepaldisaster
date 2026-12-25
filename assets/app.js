@@ -2416,7 +2416,7 @@ function renderMonitor(){
   _monMountCharts();
 }
 /* Map layers. Only on the alerts page (it has the layer switches). */
-let _askedShown=false;
+let _askedShown=false, _askedClosed=false;
 function renderMonitorMap(){
   _updateFresh();
   if(!_map || !$("#mapLayers") || !window.L) return;
@@ -2440,7 +2440,11 @@ function renderMonitorMap(){
       .addTo(_monLayers.rivers)
       .bindTooltip(`<b>${esc(r.name)}</b><br>${esc(r.old?t("mon.st.old"):_monStatus(r.status))}${r.level!=null?" · "+esc(_monNum(r.level,2))+" m":""}`,{direction:"top",offset:[0,-6],className:"mtip",opacity:1})
       .bindPopup(`<div class="mpop mpop--${st==="danger"?"crit":st==="warning"?"warn":"adv"}"><span class="mpop__sev">${esc(r.old?t("mon.st.old"):_monStatus(r.status))} · ${esc(t("la.river"))}</span><strong>${esc(r.name)}</strong>${r.basin?`<span class="mpop__w">${esc(r.basin)}</span>`:""}<div class="mpop__read"><b>${esc(_monNum(r.level,2))} m</b>${r.warning!=null?` · ${esc(t("warn.lvl.warn"))} ${esc(_monNum(r.warning,1))}`:""}${r.danger!=null?` · ${esc(t("warn.lvl.dngr"))} ${esc(_monNum(r.danger,1))}`:""}</div><div class="mpop__t">${esc(_monAgo(r.t))}</div></div>`);
-    if(asked===r.id && !_askedShown){ _askedShown=true; _loadGeo().then(()=>setTimeout(()=>{ _map.setView([r.lat,r.lng],10); mark.openPopup(); $("#map").scrollIntoView({block:"center"}); },400)); }
+    if(asked===+r.id && !_askedClosed) _loadGeo().then(()=>setTimeout(()=>{
+      if(!_askedShown){ _askedShown=true; _map.setView([r.lat,r.lng],10); $("#map").scrollIntoView({block:"center"}); }
+      mark.openPopup();
+      mark.on("popupclose",()=>{ if(mark._map) _askedClosed=true; });   // closed by the reader, not by a redraw
+    },400));
   });
   // Only stations at DHM's alert level go on the map (13 Dec 2026): drawing every station that had any rain filled
   // the map with blue circles on a day with no warnings. Every station's reading is still in the list below the map.
