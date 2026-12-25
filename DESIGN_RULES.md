@@ -108,6 +108,10 @@ Use these names. Light values are listed, and dark values are defined beside the
 - **Borders:** 1 px, `--rule` or `--rule-2`.
 - **Shadows:** only on things that float: dropdown menus, the alerts drawer, toasts, map tooltips, map controls and the full-screen map button.
 
+- **Side by side means the same height (25 Dec 2026).** Boxes next to each other start and end on the same line. When their content differs too much for that, stack them full width, so no column is left short.
+- **Lists of figures are one column (25 Dec 2026),** with every number in the same slot, so the titles line up.
+- **Nothing sits under a danger headline but what to do (25 Dec 2026).** The headline names the district, because most people know their district and not the station.
+
 ### Motion
 
 - Interface transitions take 100–200 ms. Exits are faster than entries. Easing is `--ease` (`cubic-bezier(.22,.61,.36,1)`), never overshoot.

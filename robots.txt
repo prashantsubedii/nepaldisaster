@@ -1,4 +1,4 @@
-# NepalDisaster.com — National Emergency Information Service
+# NepalDisaster.com — Independent disaster information for Nepal
 # Public emergency information. Crawling is welcome and encouraged.
 
 User-agent: *

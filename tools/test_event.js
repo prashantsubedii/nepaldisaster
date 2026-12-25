@@ -112,12 +112,13 @@ for (const [page, want] of Object.entries(PAGES)) {
     const meta = figs.match(/<p class="ev__meta">([\s\S]*?)<\/p>/);
     assert.ok(meta && /Source/.test(textOf(meta[1])) && /As of \d{1,2} [A-Z][a-z]+ 2026/.test(textOf(meta[1])), 'source and date line');
     // The figures are the ones the site already publishes, never new ones.
+    const stats = app.slice(app.indexOf('let STATS = ['), app.indexOf('];', app.indexOf('let STATS = [')));
+    // The August figures are kept with the detailed sections; the Budhi Gandaki ones in STATS.
+    for (const m of items) assert.ok(want.event === 'aug' ? app.includes('"' + m[2] + '"') : stats.includes('n:"' + m[2] + '"'), m[2] + ' is not one of the published figures');
+    // Search descriptions carry no figures: they would go on showing old totals.
     if (want.event === 'aug') {
       const desc = head.match(/<meta name="description" content="([^"]+)"/)[1];
-      for (const m of items) assert.ok(desc.includes(m[2]), m[2] + ' is not in the published figures: ' + desc);
-    } else {
-      const stats = app.slice(app.indexOf('let STATS = ['), app.indexOf('];', app.indexOf('let STATS = [')));
-      for (const m of items) assert.ok(stats.includes('n:"' + m[2] + '"'), m[2] + ' is not one of the Budhi Gandaki figures in STATS');
+      for (const m of items) assert.ok(!desc.includes(m[2]), m[2] + ' is in the search description');
     }
   });
 

@@ -1,4 +1,4 @@
-# NepalDisaster.com — National Emergency Information Service
+# NepalDisaster.com — Independent disaster information for Nepal
 
 An independent, bilingual (English and Nepali) site that gathers official hazard and emergency
 information for Nepal into one place: district warnings, river and rain stations, earthquakes,
