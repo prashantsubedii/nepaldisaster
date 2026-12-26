@@ -1,0 +1,1 @@
+- The home page no longer moves on a computer while it loads.
