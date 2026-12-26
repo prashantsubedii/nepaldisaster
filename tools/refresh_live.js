@@ -1,7 +1,7 @@
 'use strict';
 /* tools/refresh_live.js — scheduled snapshot refresher.
  *
- * Runs on a schedule from .github/workflows/refresh.yml (hourly). It fetches the
+ * Runs on a schedule from .github/workflows/refresh.yml (once a day). It fetches the
  * same Google News RSS feeds the /api/news and /api/highways serverless routes
  * use, parses them to clean JSON, and writes two committed snapshots:
  *     assets/news_cache.json

@@ -2,7 +2,7 @@
 'use strict';
 /* tools/build_seo.js — keep the crawler-facing HTML and sitemap in step.
  *
- * Runs from .github/workflows/refresh.yml after refresh_live.js (hourly), and
+ * Runs from .github/workflows/refresh.yml after refresh_live.js (once a day), and
  * can be run by hand:   node tools/build_seo.js        (write)
  *                       node tools/build_seo.js --dry  (report only)
  *

@@ -1096,7 +1096,7 @@ function newsDate(n){
 /* Try the live serverless endpoint first; if it is not reachable (e.g. the site
    is served as plain static files with no /api), fall back to the committed
    snapshot in assets/news_cache.json, which a scheduled GitHub Action refreshes
-   every hour and pushes to the repo. Either way the headlines keep moving on
+   once a day and pushes to the repo. Either way the headlines keep moving on
    their own without anyone editing this file. */
 async function _getFeed(apiPath, cachePath){
   try{
