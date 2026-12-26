@@ -30,7 +30,7 @@ when we last heard from it. It never falls back to "all clear".
 |---|---|---|---|
 | Outlets' own RSS feeds (list in `lib/outlets.js`) | Real article address, title, date, sometimes a picture | Public RSS, no key | World outlets are kept only if the story names Nepal. Kathmandu Post gives no date; it is read from the address |
 | The article page's `og:image` / `twitter:image` | The story's preview picture | Public page `<head>`, first 250 KB only | Shown small, credited, linked to the article. Loaded from the outlet, not copied |
-| The outlet's site icon (`apple-touch-icon` or favicon) | The logo on the card | Public page `<head>` | Saved once into `assets/logos/` by the hourly job; `index.json` maps site to file |
+| The outlet's site icon (`apple-touch-icon` or favicon) | The logo on the card | Public page `<head>` | Saved once into `assets/logos/` by the daily job; `index.json` maps site to file |
 | Google News RSS | Headlines with no picture | Public RSS | Backfill only. Its links are redirects, so these cards show the outlet's logo instead of a picture |
 
 Tried and not used: Google's undocumented link-resolver (it would give every Google story a picture, but it

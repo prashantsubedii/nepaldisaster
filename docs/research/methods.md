@@ -19,7 +19,7 @@ Each endpoint is described in [../reference/api.md](../reference/api.md).*
   miss. Each story shows the picture its own page offers as a social-preview image, credited and linked.
 - **Polite access.** Server functions read each source at most once a minute and cache the
   result in Redis (Upstash), so readers never hit a government server directly.
-- **Scheduled snapshots.** A GitHub Actions workflow runs hourly. It refreshes the news and
+- **Scheduled snapshots.** A GitHub Actions workflow runs once a day. It refreshes the news and
   highway snapshots, rebuilds the crawler-facing HTML and sitemap, and deploys.
 
 ## 2. Checking data
