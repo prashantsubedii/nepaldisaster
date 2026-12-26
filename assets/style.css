@@ -3202,7 +3202,10 @@ main > section{ padding: clamp(26px, 4vw, 46px) 0; }
 .mrow--warning .mrow__gap, .mrow--danger .mrow__gap{ color: var(--sev-crit-t); }
 .meq__mag{ flex: none; min-width: 2.6em; text-align: center; padding: 1px 6px; border-radius: var(--r-sm); background: var(--paper-3); font-weight: 500; font-size: 0.875rem; }
 .mrow--recent .meq__mag{ background: var(--eq); color: var(--white); }
-@media (max-width: 980px){ .mon__grid{ grid-template-columns: 1fr 1fr; } }
+@media (max-width: 980px){ .mon__grid{ grid-template-columns: 1fr 1fr; }
+  /* the third card takes the whole row, with its map kept to the size of the other two */
+  .mon__grid > :nth-child(3):last-child{ grid-column: 1 / -1; }
+  .mon__grid > :nth-child(3):last-child svg{ max-width: 420px; margin-inline: auto; } }
 @media (max-width: 640px){ .mon__grid{ grid-template-columns: 1fr; } }
 
 /* ---------- Station charts (assets/chart.js) ---------- */
@@ -4675,6 +4678,22 @@ section.panel{ padding: 0; }
   .rescue__kpi--grand{ grid-column: 1 / -1; }
   .rescue__chips{ grid-column: 1 / -1; margin-left: 0; }
 }
+
+/* Parts that arrive late keep their space, so the page does not jump under a reader's thumb. */
+/* Only when scripts run, and only for 8 seconds: if a script never arrives, the page closes up again. */
+@keyframes let-go{ to{ min-height: 0; } }
+@keyframes wait-for-map{ from{ visibility: hidden; } }
+@media (scripting: enabled){
+  /* until the map is drawn; a card that could not check keeps its own height */
+  #nowRoot:not(:has(.agm)):not(:has(.now--unknown)),
+  #safeApp:has(> .asu__note),
+  #dpRoot:not(:has(.dcard__status:not(.dcard__status--load))){ min-height: 100vh; animation: let-go 0s 8s forwards; }
+  /* the news card under the map waits for the map, so it is not pushed down as it is being read */
+  #nowRoot:not(:has(.agm)):not(:has(.now--unknown)) .wrap:has(> .tstory){ animation: wait-for-map 0s 8s backwards; }
+}
+#mapSummary:empty{ display: block; min-height: 50px; }
+@media (max-width: 980px){ #mapSummary:empty{ min-height: 82px; } }
+@media (max-width: 640px){ #mapSummary:empty{ min-height: 127px; } #mapLayers{ min-height: 164px; } }
 
 /* =========================================================================
    Part 31: Event pages (11 Dec 2026)

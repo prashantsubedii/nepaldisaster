@@ -111,6 +111,8 @@ Use these names. Light values are listed, and dark values are defined beside the
 - **Side by side means the same height (25 Dec 2026).** Boxes next to each other start and end on the same line. When their content differs too much for that, stack them full width, so no column is left short.
 - **Lists of figures are one column (25 Dec 2026),** with every number in the same slot, so the titles line up.
 - **Nothing sits under a danger headline but what to do (25 Dec 2026).** The headline names the district, because most people know their district and not the station.
+- **A row is never three and one (25 Dec 2026).** Four boxes make two rows of two or one row of four. An odd last box takes the full width.
+- **Late parts keep their space (25 Dec 2026).** A part filled by a script holds its height until it arrives, so nothing moves under a reader's thumb.
 
 ### Motion
 
