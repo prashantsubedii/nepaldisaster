@@ -1127,6 +1127,7 @@ async function _applyNews(items){
   // Offer the newest headline as a corner card, after the priming pass above.
   if(!firstLoad || NEWSPOP_SEEN.size) maybeNewsPopup();
 }
+let NEWS_TRIED=false;
 async function fetchLiveNews(){
   try{
     // First paint: the hourly snapshot is a plain file and answers at once. The live endpoint can be slow
@@ -1139,13 +1140,14 @@ async function fetchLiveNews(){
     const j=await _getFeed(_emergency()?"/api/news?fast=1":"/api/news","assets/news_cache.json");
     if(j && Array.isArray(j.items) && j.items.length) await _applyNews(j.items);
   }catch(_){ /* keep built-in bulletins */ }
+  finally{ if(!NEWS_TRIED){ NEWS_TRIED=true; if(!LIVE_NEWS) renderHome(); } }
 }
 const OKICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 function renderEvent(){
   const eas=$(".eas"), hero=$(".hero"), lab=$(".eas__label"), note=$(".hero__note");
   if(NATIONAL.normal){
     $$("[data-eas]").forEach(e=>e.textContent=TL(EVENT.eas));
-    $$("[data-event-title]").forEach(e=>e.textContent=TL(NATIONAL.headline));
+    $$("[data-event-title]").forEach(e=>{ e.textContent=TL(NATIONAL.headline); e.hidden=false; });
     $$("[data-event-region]").forEach(e=>e.textContent=TL(NATIONAL.sub));
     if(lab) lab.textContent=t("eas.status");
     if(note) note.textContent=applyTokens(t("hero.note.ok"));
@@ -1159,7 +1161,7 @@ function renderEvent(){
     $$("[data-eas]").forEach(e=>e.textContent=RAINWARN_STALE
       ? TL(RAINWARN.title)+" — "+toNepDate(RAINWARN.window)
       : TL(EVENT.strip||EVENT.eas));
-    $$("[data-event-title]").forEach(e=>e.textContent=TL(EVENT.title));
+    $$("[data-event-title]").forEach(e=>{ e.textContent=TL(EVENT.title); e.hidden=false; });
     $$("[data-event-region]").forEach(e=>e.textContent=TL(EVENT.region));
     if(lab) lab.textContent=t(RAINWARN_STALE?"eas.recent":"eas.label");
     // Static "Active Event" kickers: re-key them so language switches keep it right.
@@ -2525,7 +2527,8 @@ function _topPick(){ return _mediaStories().find(x=>_okImg(x.img) && x.url && x.
 function _topStory(level){
   if(level==="danger") return "";   // nothing sits under a danger headline but what to do
   const g=_topPick();
-  if(!g) return "";
+  // until the news has answered, keep the card's place, so what is under it does not move when it arrives
+  if(!g) return (LIVE_NEWS||NEWS_TRIED) ? "" : `<div class="wrap" aria-hidden="true"><div class="tstory tstory--wait"><span class="pic pic--story"></span></div></div>`;
   const lead=g.lead||g.outlets[0]||"";
   return `<div class="wrap"><a class="tstory" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener">
     ${_pic(g.img,g.host,lead,"pic--story",g.title)}
@@ -2727,7 +2730,7 @@ function renderHome(){
     ${p?`<p class="now__p">${esc(p)}</p>`:""}
     ${S.level==="calm"?`<p class="now__after">${esc(t("home.calm.after"))} <a href="nepal-floods.html">${esc(t("home.calm.after.go"))}</a></p>`:""}
     ${acts}
-  </div></div>${(S.level==="warning"||S.level==="danger")?`<div class="wrap">${_warnScreenHtml(LIVE_WARN,4)}</div>`:""}${_topStory(S.level)}`;
+  </div></div>${(S.level==="warning"||S.level==="danger")?`<div class="wrap">${_warnScreenHtml(LIVE_WARN,4)}</div>`:""}${_topStory(S.level)}${(LIVE_WARN||LIVE_WARN_TRIED)?"":`<span class="wait-warn" hidden></span>`}`;
   _applyHomeMode(S.level);
   _renderSeason(S.level);
   _renderHomeTiles(S);
@@ -6476,7 +6479,7 @@ async function renderRescuePage(){
     || null;
   const when=(data.fetched_at||"").slice(0,10);
   const chips=(data.status_counts||[]).filter(s=>s.count>0).map(s=>{
-    const lbl=LANG==="ne"&&s.title_ne?s.title_ne:s.title;
+    const lbl=LANG==="ne"&&s.title_ne?s.title_ne.replace(/उद्दार/g,"उद्धार"):String(s.title||"").replace(/^obtained rescued name list$/i,"On the rescued name list");
     return `<span class="rescue__chip"><b class="mono">${esc(toNepDigits(s.count))}</b> ${esc(lbl)}</span>`;
   }).join("");
   root.innerHTML=`

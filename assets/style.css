@@ -464,6 +464,7 @@ html[lang="ne"] .histview__kind { text-transform: none; letter-spacing: 0; font-
 html[lang="ne"] .histview__t { font-family: var(--f-np); }
 .histview__lede { color: var(--ink-2); font-size: 1rem; margin: 0 0 16px; max-width: 70ch; }
 .histview__facts { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 420px){ .histview__facts > .hfact { flex: 1 1 0; min-width: 0; } }
 .hfact { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 14px; min-width: 92px; }
 .hfact__n { font-weight: 500; font-size: 1.125rem; }
 .hfact__l { font-size: 0.875rem; color: var(--muted); font-weight: 500; margin-top: 2px; }
@@ -1058,14 +1059,14 @@ html[lang="ne"] .rescue__kpi .l { text-transform: none; letter-spacing: 0; font-
   font-family: var(--f-mono); font-size: 0.875rem; padding: 5px 9px;
 }
 html[lang="ne"] .rescue__chip { font-family: var(--f-np); }
-.rescue__chip b { color: var(--relief); }
+.rescue__chip b { color: var(--ink); }
 .rescue__bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
 .news--live { text-decoration: none; color: inherit; display: block; }
 .news--live .news__read { color: var(--crimson-text); font-weight: 500; }
 .rescue__filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .rescue__statussel { font-family: var(--f-mono); font-size: 0.875rem; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper); color: var(--ink); cursor: pointer; }
 .rescue__statussel:focus { outline: 2px solid var(--crimson); outline-offset: 1px; }
-.rescue__search { margin-left: auto; flex: 1; min-width: 180px; max-width: 320px; }
+.rescue__search { margin-left: auto; flex: 1; min-width: 220px; max-width: 320px; }
 .rescue__tablewrap {
   border: 1px solid var(--line); background: var(--paper-2);
 }
@@ -2963,6 +2964,7 @@ html[lang="ne"] .news__cover-k, html[lang="ne"] .news__cover-t{ font-family: var
 .msum2 b{ font-size: 1.25rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .msum2--crit{ border-left-color: var(--sev-crit); } .msum2--crit b{ color: var(--danger); }
 .msum2--warn{ border-left-color: var(--sev-warn); }
+@media (max-width: 420px){ .msum2{ flex: 1 1 0; min-width: 0; flex-direction: column; align-items: center; gap: 0; padding: 8px 4px; text-align: center; } }
 .msum2__src{ margin-left: auto; font-size: 0.875rem; color: var(--muted); }
 #map{ position: relative; border: 1px solid var(--rule); border-radius: var(--r-lg); }
 .mapwrap #map{ height: min(68vh, 580px); }
@@ -3267,7 +3269,8 @@ main > section{ padding: clamp(26px, 4vw, 46px) 0; }
 :root[data-theme="dark"] .now--warning{ background: rgba(247,144,9,.08); }
 :root[data-theme="dark"] .now--danger{ background: rgba(217,45,32,.10); }
 
-.tiles__grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.tiles__grid{ display: flex; flex-wrap: wrap; gap: 14px; }
+.tiles__grid > *{ flex: 1 1 230px; min-width: 0; }
 .tile{ background: var(--paper-2); border: 1px solid var(--rule); padding: 18px; display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; min-width: 0; transition: border-color 150ms ease; }
 a.tile:hover{ border-color: var(--rule-2); }
 a.tile:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -3298,7 +3301,7 @@ body:has(#nowRoot .agm) #homeTiles [data-k="riv"]{ display: none; }
    app.js): home--alert puts the status card, the call row, "Your district" and the helplines first; home--calm
    keeps the written order and adds "This season". The season card is a neutral reminder: no severity colours. */
 .season[hidden]{ display: none; }
-.season__card{ max-width: 40rem; background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 18px 20px; }
+.season__card{ background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 18px 20px; }
 .season__list{ list-style: none; margin: 0; padding: 0; }
 .season__list li + li{ border-top: 1px solid var(--rule); }
 .season__card{ padding-top: 6px; padding-bottom: 6px; }
@@ -4084,6 +4087,8 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
 .tstory:hover{ border-color: var(--rule-2); }
 .tstory:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; transition: none; }
 .pic--story{ aspect-ratio: 16 / 9; width: 100%; }
+.tstory--wait{ visibility: hidden; }
+@media (max-width: 640px){ .tstory--wait{ display: none; } }
 .tstory__b{ display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .tstory__eye{ font-size: 0.875rem; font-weight: 500; color: var(--crimson-text); }
 .tstory__t{ font-size: clamp(1.0625rem, 2.2vw, 1.375rem); font-weight: 500; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -4160,7 +4165,8 @@ html[lang="ne"] .htl__t{ font-family: var(--f-np); }
    ========================================================================= */
 .wscreen{ margin-top: 16px; }
 .wscreen__h{ margin: 0 0 10px; font-size: 1.125rem; font-weight: 500; }
-.wscreen__g{ display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.wscreen__g{ display: flex; flex-wrap: wrap; gap: 12px; }
+.wscreen__g > *{ flex: 1 1 320px; }
 .wscreen__src{ margin: 10px 0 0; font-size: 0.875rem; color: var(--muted); }
 .wscreen__src a{ color: inherit; text-decoration: underline; }
 .ws{ background: var(--paper-2); border: 1px solid var(--rule); border-left: 5px solid var(--sev-warn); border-radius: 14px; padding: 14px 16px; min-width: 0; display: grid; gap: 10px; }
@@ -4673,7 +4679,9 @@ section.panel{ padding: 0; }
 
 /* Rescued totals: three equal columns on a phone. */
 @media (max-width: 640px){
-  .rescue__kpis{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .rescue__kpis{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .rescue__filters{ width: 100%; }
+  .rescue__statussel, .rescue__search{ flex: 1 1 100%; max-width: none; margin-left: 0; }
   .sd__head > .sd__n{ font-size: 1.5rem; }
   .rescue__kpi--grand{ grid-column: 1 / -1; }
   .rescue__chips{ grid-column: 1 / -1; margin-left: 0; }
@@ -4688,10 +4696,19 @@ section.panel{ padding: 0; }
   #nowRoot:not(:has(.agm)):not(:has(.now--unknown)),
   #safeApp:has(> .asu__note),
   #dpRoot:not(:has(.dcard__status:not(.dcard__status--load))){ min-height: 100vh; animation: let-go 0s 8s forwards; }
+  /* lists that are built after the page opens hold a screen until they arrive */
+  #newsRoot:not(:has(.newsindex)),
+  #weatherRoot:not(:has(.wx-card)),
+  #rescueRoot:not(:has(.rescue)),
+  #histList:not(:has(.histwrap)),
+  #statusRoot:not(:has(.status-list)){ display: block; min-height: 100vh; animation: let-go 0s 8s forwards; }
   /* the news card under the map waits for the map, so it is not pushed down as it is being read */
   #nowRoot:not(:has(.agm)):not(:has(.now--unknown)) .wrap:has(> .tstory){ animation: wait-for-map 0s 8s backwards; }
   /* and so does everything under the card, so it does not slide up when the held space is let go */
   #nowRoot:not(:has(.agm)):not(:has(.now--unknown)) ~ *{ animation: wait-for-map 0s 8s backwards; }
+  /* and until the district warnings have answered, because their list goes right under the card */
+  #nowRoot:has(.wait-warn) .wrap:has(> .tstory),
+  #nowRoot:has(.wait-warn) ~ *{ animation: wait-for-map 0s 8s backwards; }
 }
 #mapSummary:empty{ display: block; min-height: 50px; }
 @media (max-width: 980px){ #mapSummary:empty{ min-height: 82px; } }

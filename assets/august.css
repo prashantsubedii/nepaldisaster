@@ -94,7 +94,7 @@ html[lang="ne"] .now__h, html[lang="ne"] .pagehead h1{ text-transform:none; line
 
 /* the same shapes on every page */
 .btn, .relief__actions a, main .btn--sm{ border-radius:999px !important; }
-.rescue__kpi{ border-radius:14px !important; }
+.rescue__kpi{ border-radius:0 !important; }
 .stats-glance > *, .sglance > *{ border-radius:14px !important; border-left:4px solid var(--rule-2) !important; }
 .trv-sec section{ padding:0 !important; margin:0 !important; }
 .trv-sec{ padding-bottom:0 !important; }

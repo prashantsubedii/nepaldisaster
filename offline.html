@@ -3,18 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <!-- The offline page. sw.js keeps it on the phone and shows it only when a page is opened with no signal and that
-     page was never saved. No scripts (default-src 'none'); the one style block below is allowed by its hash, so
-     after editing the style, put the new hash in this policy (tools/test_offline_share.js checks it). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; style-src 'sha256-SVNhuuVCXIWJZzMMnE6jTCrZTkXsgvVeSHNtkpPJZH4='">
+     page was never saved. One script, this site's own theme.js, so the light/dark button counts here too. The one
+     style block below is allowed by its hash, so after editing the style, put the new hash in this policy
+     (tools/test_offline_share.js checks it). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'; img-src 'self'; style-src 'sha256-oYSXzrzB7MilNOCDx3vLKLmfGxg27RvD8yTOrKYE5K4='">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0B1F33">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex" />
 <title>No signal | NepalDisaster.com</title>
+<script src="/assets/theme.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
 <style>
 :root{ color-scheme: light dark; --ink:#10202f; --muted:#4a5866; --paper:#ffffff; --paper2:#f3f5f7; --line:#c9d1d9; --accent:#0b1f33; }
-@media (prefers-color-scheme: dark){ :root{ --ink:#e8edf2; --muted:#b4bfca; --paper:#0b1520; --paper2:#13212f; --line:#3a4b5c; --accent:#e8edf2; } }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --ink:#e8edf2; --muted:#b4bfca; --paper:#0b1520; --paper2:#13212f; --line:#3a4b5c; --accent:#e8edf2; } }
+:root[data-theme="dark"]{ color-scheme: dark; --ink:#e8edf2; --muted:#b4bfca; --paper:#0b1520; --paper2:#13212f; --line:#3a4b5c; --accent:#e8edf2; }
+:root[data-theme="light"]{ color-scheme: light; }
 *{ box-sizing: border-box; }
 body{ margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif; }
 main{ max-width: 40rem; margin: 0 auto; padding: 20px 16px 40px; }
