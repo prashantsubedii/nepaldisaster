@@ -11,7 +11,7 @@
    With no signal, a page that was never saved opens offline.html instead: the emergency numbers to tap and call,
    the pages saved on this phone, and a "try again" link. Only when the network fails; a page that loads is never
    swapped for it. */
-const VERSION = 'nd-v9';
+const VERSION = 'nd-v10';
 const SHELL = VERSION + '-shell', RUN = VERSION + '-run', TILES = VERSION + '-tiles';
 const PAGES = ['/', '/alerts', '/news', '/weather', '/highway-updates', '/relief', '/missing', '/rescue', '/history', '/stats', '/flood-details', '/prepare', '/safe', '/people', '/offline',
   '/nepal-emergency-numbers', '/nepal-earthquake', '/nepal-flood-warning', '/nepal-landslide'];
