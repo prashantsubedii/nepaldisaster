@@ -186,4 +186,4 @@ html[lang="ne"] .prep{ font-family: var(--f-np); }
 
 /* Numbers fill their row: one alone, or the odd last one, takes the full width. */
 .prep-nums:has(> li:only-child){ grid-template-columns: 1fr; }
-@media (min-width: 620px) and (max-width: 899px){ .prep-nums > li:nth-child(odd):last-child{ grid-column: 1 / -1; } }
+@media (min-width: 620px) and (max-width: 879px){ .prep-nums > li:nth-child(odd):last-child{ grid-column: 1 / -1; } }
