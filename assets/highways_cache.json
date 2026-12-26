@@ -1,5 +1,5 @@
 {
-  "at": 1798238660160,
+  "at": 1798253622139,
   "items": [
     {
       "title": "Rising crashes expose deep road safety blind spots",
@@ -58,6 +58,14 @@
       "ts": 1797820673000
     },
     {
+      "title": "Lack of slope management raises risks of dry landslide",
+      "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA5XzhYM21GMjNZelI0d1BZalJ2U2RsdUV0ZnZXVGRrT1JxTE9lWW42dGx3Ym1wbHQxbUdDVExEYjNDSFhMc3lHNXljRmREcWE5?oc=5",
+      "date": "Sat, 19 Dec 2026 23:54:14 GMT",
+      "ts": 1797724454000
+    },
+    {
       "title": "Road along Siddhababa Tunnel construction site to remain closed for seven hours daily from December 22",
       "source": "Nepalnews.com",
       "host": "english.nepalnews.com",
@@ -80,22 +88,6 @@
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9hVm9tQklFRzh2Yml5MENuRVpmdzdmeV9qVjVEX2dhZGExWGh3WG1xbFZjbjBlS2EzcTI4XzlBM0tfWHFJOVI4UG55LU1HajNz?oc=5",
       "date": "Sat, 19 Dec 2026 02:54:40 GMT",
       "ts": 1797648880000
-    },
-    {
-      "title": "‘Severe flooding in Nepal after river blocked by avalanche in Tibet suddenly opens; remain on high alert for the next 24 hours’",
-      "source": "TechPana",
-      "host": "techpana.com",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMTdteEFNMUJ5VTRCVkRSNUFEN2lRWW8zTG1DWTRSXzIzUHFSdE43aTR6b1R3VzdaUTJ0WklFYjh1bjZWcVZWQllWOEZrQ1BoVkdFRGZiZTZGQTc3dTZndldPd1FYQ3NCWU1VM1dWTHRRYk1VaWtzNGpHcXpwenBjbDBvbWp4N2pIYUVYUWJ2akRwQXpleFAydA?oc=5",
-      "date": "Sat, 19 Dec 2026 00:40:26 GMT",
-      "ts": 1797640826000
-    },
-    {
-      "title": "Heavy snowfall hits normal life in Upper Mustang, disrupts Jomsom–Korala road",
-      "source": "nepalkhabar",
-      "host": "en.nepalkhabar.com",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBrZU5Vbm1lOGdWdDE2a1NNck9LNGdiUll6cnA1QWVOcmtNMG5pR3hYekx1cVdsRkNuQ05RYzFRQ09YVnZBbXo2SEoxMUNhT3YxMHVBRUZWN3U?oc=5",
-      "date": "Sat, 19 Dec 2026 00:00:00 GMT",
-      "ts": 1797638400000
     }
   ]
 }

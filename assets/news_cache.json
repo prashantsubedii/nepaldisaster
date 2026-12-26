@@ -1,6 +1,16 @@
 {
-  "at": 1798238659793,
+  "at": 1798253621794,
   "items": [
+    {
+      "title": "Winter storm triggers travel chaos",
+      "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
+      "url": "https://risingnepaldaily.com/news/90234",
+      "date": "Sat, 26 Dec 2026 07:02:58 +0545",
+      "ts": 1798247878000,
+      "img": "https://risingnepaldaily.com/storage/media/114111/Untitled-1.jpg",
+      "tried": true
+    },
     {
       "title": "Australian charities raise $20 million for Nepal flood recovery",
       "source": "The Indian Sun",
@@ -24,16 +34,6 @@
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOc2xxS2lRTk5GcXVCTGs1dHh3VFJEai1Bb0JlbXNWX1VLbVZkODJhQWJjVTZMLWszVWt3UGRxWmw0VXZxbTJxNFlDRDVuR2drbXAzRFlETGpTaTlmNFNUM2tBMlhYT2V1T2plTWtfQ2ttWGlBd094MEhZWUxjR3JXQ2IzRkZWa0FzZFFucDIyM29oUS1KTzgyc281bHhRSWc5cE12S19jOUVwbkxTSFNtbUFrLU9vWUNkQTBtNXJ6UFJLZnl1TFIzU1c4STBLMUJwSVB3Zw?oc=5",
       "date": "Fri, 25 Dec 2026 13:30:43 GMT",
       "ts": 1798205443000
-    },
-    {
-      "title": "Bhotekoshi floods: 23 remains of deceased handed over to families.",
-      "source": "The Rising Nepal",
-      "host": "risingnepaldaily.com",
-      "url": "https://risingnepaldaily.com/news/90223",
-      "date": "Fri, 25 Dec 2026 17:49:23 +0545",
-      "ts": 1798200263000,
-      "img": "https://risingnepaldaily.com/storage/media/114103/Chitwan.jpg",
-      "tried": true
     },
     {
       "title": "Bagmati Province Government Fails to Rebuild Homes for Flood Victims After Four Months",
@@ -71,26 +71,6 @@
       "date": "Fri, 25 Dec 2026 08:12:32 +0000",
       "ts": 1798186352000,
       "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/myagdi.jpg",
-      "tried": true
-    },
-    {
-      "title": "15 Bodies Recovered from Bhote Koshi Flood Handed Over to Families in Chitwan",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/92146/bodies-of-15-people-swept-away-in-bhotekoshi-flood-handed-over-to-families",
-      "date": "Fri, 25 Dec 2026 07:44:24 +0000",
-      "ts": 1798184664000,
-      "img": "https://npcdn.ratopati.com/media/news/dead-body-identification-6_Mos8LyZjKL.webp",
-      "tried": true
-    },
-    {
-      "title": "Five Bills Registered in Federal Parliament After Monsoon Session End",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/92143/four-amendments-and-one-new-bill-registered-in-parliament-after-the-end-of-the-previous-session",
-      "date": "Fri, 25 Dec 2026 07:37:17 +0000",
-      "ts": 1798184237000,
-      "img": "https://npcdn.ratopati.com/media/news/sansad-sachiwalaya_qzQ1ooY2Ir.jpg",
       "tried": true
     },
     {
@@ -266,14 +246,36 @@
       "ts": 1798102401000
     },
     {
-      "title": "Flood-hit pipeline leaves thousands in Bidur without regular water supply",
-      "source": "The Kathmandu Post",
-      "host": "kathmandupost.com",
-      "url": "https://kathmandupost.com/province-no-3/2026/12/24/flood-hit-pipeline-leaves-thousands-in-bidur-without-regular-water-supply",
-      "date": "Thu, 24 Dec 2026 06:00:00 GMT",
-      "ts": 1798092000000,
-      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/eeee-1798088443.jpg",
-      "tried": true
+      "title": "Nepal flood death toll rises to 4,568 as 541 missing people are declared dead",
+      "source": "Antigua News",
+      "host": "antigua.news",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUHJ3anlYY0pGZW5oelRFUmg2Q0tIUDkyWkx0SWE3RW5MZlRkY2R0SENnNXdIUGpCaTRrMmdlNVNlYlY4NDJ0VHpleXB6MGN6XzBDaEdmUnZTeFhNNElTVFozYXA1bkFRN2oxSkxxMFp5dk9GQzRReEtZM2RKY0FEeUVGWjlsZkVE?oc=5",
+      "date": "Thu, 24 Dec 2026 06:56:43 GMT",
+      "ts": 1798095403000
+    },
+    {
+      "title": "Nepal Declares Hundreds Missing After Flood Dead, Raising Toll To 4,568: 7 outlets compared",
+      "source": "NewsCord",
+      "host": "newscord.org",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPN3Z5RDAybVMzN1FyZnNfMkV5SXQtUjFsTXR3d29yMjJIY0NFcElKYy15R2dmQm5CYzNzM0hvdkFYMG9yUjRTUXd6QWxDZlBZVHIxUjVVeWMxN3BFdkhFTkZoMnNiUlJBZmdTRUVfcGgyMHhXZmdKazJYc0JKdjFLVHhNa0dta2VBN1llamk5dzNFM2NKaE9TWFY4dUt5eWlwR1g1VTRQVEpZdzJOMy1POG5VU01Ja0RETnJrUG02S1VIcl9EYUtJcWMtNDlwZ3Z3MGp5T0Rrc2didlk?oc=5",
+      "date": "Thu, 24 Dec 2026 06:25:25 GMT",
+      "ts": 1798093525000
+    },
+    {
+      "title": "Nepal flood death toll reaches 4,568 as hundreds of missing people declared dead",
+      "source": "The Business Standard",
+      "host": "tbsnews.net",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSVZNQThqbGo4RHFZSXdWVndzU0JYY1pBOEVqQzA5cHBnay1vS0o0QjBDbkIycnE0Y19hY3E1UUp5LXQydkg0WG5temlYeWhvS3ZPVEFvVjdpOVYyV2JhR1o2blNqN0N3UkphN09BcEU0Y1FYalF1OWtYTWp3TE81YmhpSi14dTRmZGJVbERfdm5xQk1NSmppakxwQ3FOUU10LTZXallEVzVUNlhKQTZjVFBIZWZxQjhVaXhv?oc=5",
+      "date": "Thu, 24 Dec 2026 06:12:48 GMT",
+      "ts": 1798092768000
+    },
+    {
+      "title": "Nepal flood toll reaches 4568 as missing declared dead",
+      "source": "The Senior",
+      "host": "thesenior.com.au",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQX3VTMlJRcVhmME15QVR1aUlfRXpCaUQtV19jMGFsYVpGT3dHczRhY3Ftd0lEUlRPM2tqaFpZUmFPU3Fna3RnVW9vWWhPdDQzYVdrdEpTQUM5YjFhUVg0SFZwaEpqTXplOVJOUDV4LVV1Y1lYaHdoWGxwR0FfNDBhanlaWTFXVmZhQ2NFMF9iRWVid1kwUGNERElYMGlNZW8?oc=5",
+      "date": "Thu, 24 Dec 2026 06:03:08 GMT",
+      "ts": 1798092188000
     },
     {
       "title": "Nepal flood death toll reaches 4,568 as hundreds missing declared dead",
@@ -283,16 +285,6 @@
       "date": "Thu, 24 Dec 2026 13:20:57 +0800",
       "ts": 1798089657000,
       "img": "https://dam.mediacorp.sg/image/upload/s--Mzx_aIUv--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-24T041337Z_1_LYNXMPEMBN07G_RTROPTP_3_NEPAL-FLOODS-DEATHS.JPG?itok=6V2d320z",
-      "tried": true
-    },
-    {
-      "title": "Nepal flood death toll crosses 4,500 as hundreds missing declared dead",
-      "source": "The Hindu",
-      "host": "thehindu.com",
-      "url": "https://www.thehindu.com/news/international/nepal-flood-death-toll-crosses-4500-as-hundreds-missing-declared-dead/article71851516.ece",
-      "date": "Thu, 24 Dec 2026 10:24:59 +0530",
-      "ts": 1798088099000,
-      "img": "https://th-i.thgim.com/public/incoming/wv0ja0/article71851538.ece/alternates/LANDSCAPE_1200/2026-12-03T074434Z_1659314984_RC2LTOAQ89ZV_RTRMADP_3_NEPAL-FLOODS-DEATHS.JPG",
       "tried": true
     },
     {
