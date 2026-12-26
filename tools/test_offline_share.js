@@ -1,6 +1,6 @@
 // Run: node tools/test_offline_share.js
 // Checks layout step 10. The offline page (offline.html): the emergency numbers are written into the page as
-// tap-to-call links with 1234 first, in English and Nepali, with no scripts, a "try again" link and links only to
+// tap-to-call links with 1234 first, in English and Nepali, with no inline scripts, a "try again" link and links only to
 // pages sw.js really keeps. The service worker (sw.js): keeps offline.html, and shows it only when a page can't
 // load and was never saved; a page that loads, even slowly, or a server's error page is shown as it is, and
 // scripts, styles and live feeds are untouched. The "Share this page" box (assets/app.js initPageShare): on the
@@ -48,11 +48,12 @@ test('the numbers carry the same words as the safety guides, in English and Nepa
   for (const w of words('hx.c.1234')) assert.ok(hot.includes(w), '1234: ' + w);
 });
 
-test('the offline page needs no script: none in it, and its policy allows none', () => {
-  assert.ok(!/<script/i.test(off), 'no <script>');
+test('the offline page needs no script to be read: only theme.js, kept by sw.js, and nothing inline', () => {
+  assert.deepStrictEqual(off.match(/<script[^>]*>[\s\S]*?<\/script>/gi), ['<script src="/assets/theme.js"></script>']);
+  assert.ok(sw.includes("'/assets/theme.js'"), 'theme.js is kept for offline');
   assert.ok(!/\son[a-z]+=/i.test(off), 'no inline handlers');
   const csp = off.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
-  assert.ok(/default-src 'none'/.test(csp) && !/script-src/.test(csp), csp);
+  assert.ok(/default-src 'none'/.test(csp) && /script-src 'self';/.test(csp), csp);
 });
 
 test('the style block matches the hash in the page policy (update the hash after editing the style)', () => {
