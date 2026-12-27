@@ -1,15 +1,81 @@
 {
-  "at": 1798301637796,
+  "at": 1798349744082,
   "items": [
     {
-      "title": "Flood Victims Face Bureaucratic Hurdles and Emotional Distress",
+      "title": "Government inaction stalls $21.6 million flood grant to Nepal",
+      "source": "The Kathmandu Post",
+      "host": "kathmandupost.com",
+      "url": "https://kathmandupost.com/national/2026/12/27/government-inaction-stalls-21-6-million-flood-grant-to-nepal",
+      "date": "Sun, 27 Dec 2026 06:00:00 GMT",
+      "ts": 1798351200000,
+      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/Nepal-1798333243.jpg",
+      "tried": true
+    },
+    {
+      "title": "How Aussies are helping Nepal back from flood disaster",
+      "source": "https://aapnews.aap.com.au/",
+      "host": "aapnews.aap.com.au",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPclU5RTZ3YUhJWHZUZWpBc1RlNVZOeGJHZzdVZXptNWp5UUdhUFZjT3UxdExjdmNuYkZkX01Kb2N4T2ctS0FrVnpuaGtKNXEzbXYxYVc2YWoyNlFyQmlJTEFBVlVfcnpqUTcxRFB6YldVallGSXdXRlh2RGlkc0xfMEVPZ3N6d1pKcnkweng0OA?oc=5",
+      "date": "Sun, 27 Dec 2026 05:27:24 GMT",
+      "ts": 1798349244000
+    },
+    {
+      "title": "Western low-pressure system to bring cloudy weather, rain and snowfall across nation",
+      "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
+      "url": "https://risingnepaldaily.com/news/90286",
+      "date": "Sun, 27 Dec 2026 10:04:32 +0545",
+      "ts": 1798345172000,
+      "img": "https://risingnepaldaily.com/storage/media/114167/mausam_1.jpg",
+      "tried": true
+    },
+    {
+      "title": "Fire in Iwanai City, Hokkaido; Five Missing",
       "source": "Ratopati English",
       "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/92216/the-flood-washed-away-everything-the-government-machinery-is-searching-for-solid-evidence-step-by-step",
-      "date": "Sat, 26 Dec 2026 12:15:00 +0000",
-      "ts": 1798287300000,
-      "img": "https://npcdn.ratopati.com/media/news/bb_wpvAhJE3yH.webp",
+      "url": "http://english.ratopati.com/story/92243/five-missing-in-hokkaido-residential-area-fire-in-japan",
+      "date": "Sun, 27 Dec 2026 03:55:14 +0000",
+      "ts": 1798343714000,
+      "img": "https://npcdn.ratopati.com/media/news/aago_f3qhjSGlfF.webp",
       "tried": true
+    },
+    {
+      "title": "Nationwide Cloud Cover, Snowfall in Karnali's Himalayas",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/92241/rain-and-snowfall-begin-in-karnali-province",
+      "date": "Sun, 27 Dec 2026 03:49:47 +0000",
+      "ts": 1798343387000,
+      "img": "https://rpcdn.ratopati.com/media/albums/humla-himpat_15_5WUmQyQvls.jpg",
+      "tried": true
+    },
+    {
+      "title": "Major Highways Affected by Landslides and Road Maintenance",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/92237/main-highways-affected-by-road-repairs-and-upgrades-when-will-which-roads-reopen",
+      "date": "Sun, 27 Dec 2026 02:12:08 +0000",
+      "ts": 1798337528000,
+      "img": "https://npcdn.ratopati.com/media/news/dhulikhel-khawa-road-construction---6444_zcNby6LA2V.webp",
+      "tried": true
+    },
+    {
+      "title": "Weather Forecast: Partial Influence of Western Low-Pressure System Across Nepal",
+      "source": "Ratopati English",
+      "host": "english.ratopati.com",
+      "url": "http://english.ratopati.com/story/92230/cloudy-weather-continues-across-the-country-possibility-of-rain-and-snowfall-in-the-mountainous-regions",
+      "date": "Sun, 27 Dec 2026 00:40:38 +0000",
+      "ts": 1798332038000,
+      "img": "https://npcdn.ratopati.com/media/news/mustang-snow_LrsWMguh0c.jpg",
+      "tried": true
+    },
+    {
+      "title": "Direct Relief Surpasses $6 Million in Aid to Nepal After Devastating Floods",
+      "source": "Direct Relief",
+      "host": "directrelief.org",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNb2pTMmg3QUdJek14cXNCbzdQNDd2cW9tb2NQWFRYODRqQ2Y4ZTc0aWRQcmpFeTJZSmRoV3NYWmVGcW5vcTAzQnN3SUtKUGxxaFA1dmlmd3RIeWsyb216X1ViNlFSalhXTnVZMTN5RW0xZlUwaVhsQ2M5U3M5VFF4aVpQNjJNdw?oc=5",
+      "date": "Sat, 26 Dec 2026 10:59:00 GMT",
+      "ts": 1798282740000
     },
     {
       "title": "NEET protests to Nepal floods — ThePrint’s best photographs of 2026",
@@ -26,14 +92,6 @@
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPak00QVZsOEtIS24ySTBVSFB3WHE5R0xfNExWOERDVnBUTkFxRFFXZERndzdPUWg2dzllRm9leEtqRDd6WGlEY29ESTA3TXZ5Y2pXWG9qTlpqWDl3d1oyY21zMFRkWWI5RWFuSW1sVFM3UDFoeXdacUNkZTB0YjhKUTBUN3JhaWdIT1h4WFlVMVZqQQ?oc=5",
       "date": "Sat, 26 Dec 2026 02:30:00 GMT",
       "ts": 1798252200000
-    },
-    {
-      "title": "Australian charities raise $20 million for Nepal flood recovery",
-      "source": "The Indian Sun",
-      "host": "theindiansun.com.au",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNHdfQlJoNE5vcVVTMkZDbXZsT211ZVVmQ3Ewa2dleGw3Y01mR3dKalRlLXJqVVExeGJ0aVdTSnNwSFo4b2pHVVJEY1BKRUlpVFBfakpDMGZfaGJHZmVQdFNYUFdzVHUyZEhZWGFBX0Jya3BCUGZkSDNHODVmVDVKYl9xZER1NU1WeHFaS0JKTnE3eFBPb1FOTWxQY0hIalVVNnZ1andlTy1wQQ?oc=5",
-      "date": "Fri, 25 Dec 2026 22:00:11 GMT",
-      "ts": 1798236011000
     },
     {
       "title": "The New York Times. . More than three months after one of Nepal’s worst natural disasters, in which thousands died in catastrophic floods, people are using shovels and wheelbarrows to dig mud from their homes as winter begins. Anupreeta Das, our South Asia correspondent, reports on the uncertain recovery.",
@@ -62,16 +120,6 @@
       "ts": 1798193962000
     },
     {
-      "title": "Flood-hit Chinakhet stream in Myagdi restored to its original course",
-      "source": "Onlinekhabar English",
-      "host": "english.onlinekhabar.com",
-      "url": "https://english.onlinekhabar.com/flood-hit-chinakhet-stream-in-myagdi-restored-to-its-original-course.html",
-      "date": "Fri, 25 Dec 2026 08:12:32 +0000",
-      "ts": 1798186352000,
-      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/myagdi.jpg",
-      "tried": true
-    },
-    {
       "title": "Nepal flood survivors face a winter without homes as rebuilding stalls",
       "source": "dukagjini.com",
       "host": "dukagjini.com",
@@ -80,20 +128,10 @@
       "ts": 1798180474000
     },
     {
-      "title": "Families claim remains of Bhotekoshi flood victims after DNA identification",
-      "source": "The Kathmandu Post",
-      "host": "kathmandupost.com",
-      "url": "https://kathmandupost.com/national/2026/12/25/families-claim-remains-of-bhotekoshi-flood-victims-after-dna-identification",
-      "date": "Fri, 25 Dec 2026 06:00:00 GMT",
-      "ts": 1798178400000,
-      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/relatives-1798178497.jpg",
-      "tried": true
-    },
-    {
       "title": "India and Nepal need a shared architecture for disaster management",
       "source": "The Himalayan Times",
       "host": "thehimalayantimes.com",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTjB5cC1XbGZTM05LZER2YU4zR2dqMEVXc1VjZUIyMnJkbnVLUzdfTnU5VTJDUGFnU1lHeFlIT2RYNUpHNjB3UzEwZlNmQVpOelFsUmFielBiOFgzeFJWWTNiRXYwcGZQTDU5ZmZFWmhDWjdZNE5NNm1NU1FGeDJkZkRxVjNpY0ozWFJRV1l5RnY5R2RMaUNtRjByVklubG1qZS1HUkQ1WQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTjB5cC1XbGZTM05LZER2YU4zR2dqMEVXc1VjZUIyMnJkbnVLUzdfTnU5VTJDUGFnU1lHeFlIT2RYNUpHNjB3UzEwZlNmQVpOelFsUmFielBiOFgzeFJWWTNiRXYwcGZQTDU5ZmZFWmhDWjdZNE5NNm1NU1FGeDJkZkRxVjNpY0ozWFJRV1l5RnY5R2RMaUNtRjByVklubG1qZS1HUkQ1WdIBXEFVX3lxTFBzaGpVYV9OT3BaRjRCdnVsNEFPZUdST09zazdQMDhUNzVaM1V4WlFEVHMtdGs5WlA2bXJCcFhiWHFzTzNrM3RnVl9HSEF4RVd0dV9TUVdfVDViS0FU?oc=5",
       "date": "Fri, 25 Dec 2026 05:20:01 GMT",
       "ts": 1798176001000
     },
@@ -248,22 +286,6 @@
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQX3VTMlJRcVhmME15QVR1aUlfRXpCaUQtV19jMGFsYVpGT3dHczRhY3Ftd0lEUlRPM2tqaFpZUmFPU3Fna3RnVW9vWWhPdDQzYVdrdEpTQUM5YjFhUVg0SFZwaEpqTXplOVJOUDV4LVV1Y1lYaHdoWGxwR0FfNDBhanlaWTFXVmZhQ2NFMF9iRWVid1kwUGNERElYMGlNZW8?oc=5",
       "date": "Thu, 24 Dec 2026 06:03:08 GMT",
       "ts": 1798092188000
-    },
-    {
-      "title": "Nepal flood death toll rises to 4,568 — Channel NewsAsia",
-      "source": "UA.NEWS",
-      "host": "ua.news",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUFdySW9ORnNjb3JPMVlLSkRjTVVTbUNvU0N2Q1pkVGVXNW1wT0hwbEZYOHZnTzFtUGJaLWJvY3hrUkVWRmRrY0k5UkxsUmlRVUFzYkVjaldMX013MmtjNTVVeUpKYk40R3c2Wkxfb05CaXpwMUhDbzc4Yzhnd1VnZXRtRmhHTWd4NFVQS2JwSVBMVmJzR3NvbXBrSQ?oc=5",
-      "date": "Thu, 24 Dec 2026 05:33:51 GMT",
-      "ts": 1798090431000
-    },
-    {
-      "title": "Flood toll crosses 4,500 as Nepal declares hundreds of missing dead",
-      "source": "The Independent",
-      "host": "independent.co.uk",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNeGRWeFR4UXN4UGl3TWM1YlRRQUIxNWZBZHNMNndRTmVqSGFtcWVEeHM4RU9LdjJfcS16a2JlMWVzWldMRW1RSDVpNWd2T0Jzd2NqVjVpaU9KT2ZWQXVLX21fV2VUSjcydllvNVhaOGVnTnhNTjkyd1hrOGFrWkRuSy1heERzcDZpNzJ4UTBPejljWDAyOHVNZXFId2I4Zw?oc=5",
-      "date": "Thu, 24 Dec 2026 04:52:00 GMT",
-      "ts": 1798087920000
     },
     {
       "title": "Hospitals withstood Nepal flood, but system wobbled",
