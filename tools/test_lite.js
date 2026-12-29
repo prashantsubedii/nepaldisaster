@@ -1,6 +1,6 @@
 // Run: node tools/test_lite.js — checks the lite page (lib/lite.js) on made-up feeds.
 const assert = require('assert');
-const { render } = require('../lib/lite');
+const { render, answer } = require('../lib/lite');
 const now = Date.parse('2026-12-04T10:00:00+05:45');
 const ago = m => now - m * 60000;
 
@@ -122,6 +122,23 @@ for (const dk of ['', 'kaski']) {
 aged.monitor.rivers.items.push(Object.assign({}, kaski.monitor.rivers.items[4], { status: 'normal' }));
 assert.ok(render(aged, 'en', now, 'kaski').includes('We can&#39;t confirm the situation in Kaski'));
 assert.ok(render(aged, 'en', now).includes('No active disaster warnings'));
+
+// Stations that are not reporting are counted wherever the page says there is no warning.
+const some = n => Object.assign({}, calm, { monitor: Object.assign({}, calm.monitor, { rivers: { at: ago(12),
+  items: rivers(60).concat(rivers(n).map(r => Object.assign(r, { id: 100 + r.id, old: true, t: ago(600) }))) } }) });
+assert.ok(render(some(18), 'en', now).includes('18 other stations are not reporting. No reading does not mean safe.'));
+assert.ok(render(some(1), 'en', now).includes('1 other station is not reporting. No reading does not mean safe.'));
+assert.ok(render(some(18), 'ne', now).includes('अन्य १८ केन्द्रबाट मापन आइरहेको छैन।'));
+assert.ok(!render(calm, 'en', now).includes('not reporting'), 'none silent, nothing said');
+assert.ok(answer(some(18)).en.p.includes('18 other stations are not reporting.'), 'the early home card too');
+assert.ok(!answer(calm).en.p.includes('not reporting'));
+const half = JSON.parse(JSON.stringify(calm));
+half.monitor.rivers.items = [kaski.monitor.rivers.items[0],
+  Object.assign({}, kaski.monitor.rivers.items[1], { old: true, status: 'normal', t: ago(600) })];
+html = render(half, 'en', now, 'kaski');
+assert.ok(html.includes('No active warnings for Kaski') && html.includes('The 1 reporting river station in and upstream of Kaski is below warning level'));
+assert.ok(html.includes('1 river station for this district is not reporting. No reading does not mean safe.'));
+assert.ok(render(half, 'ne', now, 'kaski').includes('यो जिल्लासँग जोडिएका १ नदी केन्द्रबाट मापन आइरहेको छैन।'));
 
 // Size: still small with the full district list, in both languages.
 for (const l of ['en', 'ne']) for (const dk of ['', 'kaski']) {

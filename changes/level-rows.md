@@ -1,5 +1,3 @@
-# Level rows and pages that stay still
-
 - News, weather, rescued, history, data status, missing, alerts and relief pages no longer jump while they load.
 - Home tiles, map counts, rescued totals and filters, and history facts line up with no box left alone on a row.
 - A single active warning on Home fills its row.

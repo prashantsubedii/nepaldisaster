@@ -2671,7 +2671,7 @@ function renderFloodLive(){
   root.innerHTML=(hot.length
     ? `<ul class="keep__list">${hot.map(r=>`<li><a href="alerts.html?station=${encodeURIComponent(r.id)}"><b>${esc(r.name)}</b><small>${esc([t(r.status==="danger"?"dc.lv.danger":"dc.lv.warning"),where(r)].filter(Boolean).join(" · "))}</small></a></li>`).join("")}</ul>`
     : `<p class="flw__say">${esc(t("flw.none").replace("{n}",n(fresh.length)))}</p>`)
-    +(quiet?`<p class="flw__say">${esc(t("home.calm.quiet").replace("{o}",n(quiet)))}</p>`:"");
+    +(quiet?`<p class="flw__say">${esc(_pl("home.calm.quiet",quiet))}</p>`:"");
 }
 /* The earthquake centres name the district in English. In Nepali we show our own district name. */
 function _placeNe(p){ const f=_dcList().find(g=>_dcKey(g.properties.n)===_dcKey(p)); return f&&f.properties.ne?f.properties.ne:p; }
@@ -2699,7 +2699,7 @@ function renderHome(){
     h = t("home.calm.h");
     p = t("home.calm.p").replace("{n}",n(S.rv.length)).replace("{h}",n(S.hours));
     const quiet=((LIVE_MON&&LIVE_MON.rivers&&LIVE_MON.rivers.items)||[]).filter(r=>r.old).length;
-    if(quiet) p += " "+t("home.calm.quiet").replace("{o}",n(quiet));
+    if(quiet) p += " "+_pl("home.calm.quiet",quiet);
   } else if(S.level==="unknown"){
     h = t("home.unknown.h"); p = S.oldAt ? t("home.unknown.old").replace("{ago}",_monAgo(S.oldAt)) : t("home.unknown.p");
     const lk=_lastOk(); if(lk) p += " "+t("home.last").replace("{h}",lk.h).replace("{ago}",_monAgo(lk.t));
@@ -2866,7 +2866,8 @@ Object.assign(I18N.en,{
   "home.warn.dist":"Alerts in {n} districts","home.warn.dist.one":"Alert in 1 district",
   "home.warn.do":"Stay away from riverbanks and check the live map for your area.",
   "home.calm.h":"No active disaster warnings",
-  "home.calm.quiet":"{o} other stations are not reporting. No reading does not mean safe.",
+  "home.calm.quiet":"{n} other stations are not reporting. No reading does not mean safe.",
+  "home.calm.quiet.one":"{n} other station is not reporting. No reading does not mean safe.",
   "home.calm.after":"The 26 August 2026 Rasuwa–Bhotekoshi flood is over, but relief and recovery go on, so you will still see news and notices about it.",
   "home.calm.after.go":"Flood overview →",
   "home.calm.p":"All {n} reporting river stations are below their warning level, and DHM has issued no district alerts in the last {h} hours. Roads in the hills can still close for landslide work.",
@@ -2918,7 +2919,7 @@ Object.assign(I18N.ne,{
   "home.warn.riv":"{n} नदी चेतावनी तहमाथि","home.warn.dist":"{n} जिल्लामा सूचना",
   "home.warn.do":"नदी किनारबाट टाढा रहनुहोस् र आफ्नो क्षेत्रका लागि प्रत्यक्ष नक्सा हेर्नुहोस्।",
   "home.calm.h":"कुनै सक्रिय विपद् चेतावनी छैन",
-  "home.calm.quiet":"अन्य {o} केन्द्रबाट मापन आइरहेको छैन। मापन नआउनुको अर्थ सुरक्षित भन्ने होइन।",
+  "home.calm.quiet":"अन्य {n} केन्द्रबाट मापन आइरहेको छैन। मापन नआउनुको अर्थ सुरक्षित भन्ने होइन।",
   "home.calm.after":"२०२६ अगस्ट २६ को रसुवा–भोटेकोशी बाढी सकिएको छ, तर राहत र पुनर्लाभ जारी छ, त्यसैले त्यसबारे समाचार र सूचना अझै देखिन्छन्।",
   "home.calm.after.go":"बाढी विवरण →",
   "home.calm.p":"मापन गरिरहेका सबै {n} नदी केन्द्र चेतावनी तहमुनि छन्, र पछिल्लो {h} घण्टामा DHM ले कुनै जिल्ला सूचना जारी गरेको छैन। पहाडी सडक पहिरो हटाउने कामका लागि अझै बन्द हुन सक्छन्।",
@@ -3176,6 +3177,8 @@ function _dcWhy(f,D){
 function _dcUnknown(D,name){
   return D.oldAt ? t("dc.h.old").replace("{d}",name).replace("{ago}",_monAgo(D.oldAt)) : t("dc.h.unknown").replace("{d}",name);
 }
+/* This district's own, upstream or nearby stations that sent nothing. */
+const _dcQuiet=D=>D.own.concat(D.up,D.near).filter(r=>r.old).length;
 function _dcStatus(f,D,why){
   const name=_dcLabel(f);
   const lvlWord={danger:"dc.lv.danger",warning:"dc.lv.warning",calm:"dc.lv.calm",unknown:"dc.lv.unknown",loading:"dc.lv.loading"}[D.level];
@@ -3189,6 +3192,7 @@ function _dcStatus(f,D,why){
   return `<div class="dcard__status${D.level==="loading"?" dcard__status--load":""}">
       <p class="dcard__eye"><span class="dctag dctag--lv">${_shape(shapeOf,13)} ${esc(t(lvlWord))}</span><span class="dcard__dn">${esc(name)}</span></p>
       <h3 class="dcard__h">${esc(head)}</h3>
+      ${D.level==="calm"&&_dcQuiet(D)?`<p class="dcard__note">${esc(_pl("dc.quiet",_dcQuiet(D)))}</p>`:""}
       ${rest.length?`<ul class="dcard__why">${rest.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
       ${blind?`<p class="dcard__blind"><strong>${esc(t("dc.blind"))}</strong> ${esc(t("dc.blind.do"))}</p>`:""}
     </div>`;
@@ -3387,6 +3391,7 @@ function _dcPicCard(f){
       : r ? t("dc.f.rain.top").replace("{mm}",_monNum(r.h24,1)).replace("{s}",r.name)
       : t("dc.f.rain.dry").replace("{n}",n(D.rain.length))));
   }
+  if(D.level==="calm"&&_dcQuiet(D)) facts.push(_pl("dc.quiet",_dcQuiet(D)));
   if(D.wOk&&!D.wd&&D.level==="calm") facts.push(t("dc.f.alerts")+": "+t("dc.f.alerts.none").replace("{h}",n(D.hours)));
   const at=D.rivAt||D.wAt||Date.now();
   const when=(typeof NDRelay!=="undefined"&&NDRelay.when)?NDRelay.when(at,LANG):new Date(at).toLocaleString();
@@ -3607,6 +3612,8 @@ Object.assign(I18N.en,{
   "dc.blind":"A flood here can start with no warning.","dc.blind.do":"No river station in this district is reporting. Watch the water yourself.",
   "dc.lv.danger":"Danger","dc.lv.warning":"Warning","dc.lv.calm":"No warnings now","dc.lv.unknown":"Live data unavailable","dc.lv.loading":"Checking",
   "dc.h.calm":"No river or rain warnings for {d} right now.",
+  "dc.quiet":"{n} river stations for this district are not reporting. No reading does not mean safe.",
+  "dc.quiet.one":"{n} river station for this district is not reporting. No reading does not mean safe.",
   "dc.h.unknown":"The live feeds for {d} can't be reached right now. Follow the steps below, and call 1234 if you're worried.",
   "dc.h.old":"We can't confirm the situation in {d} right now. The newest river reading is from {ago}. Call 1234 if you're worried.",
   "dc.r.ownD":"{n} river stations in {d} are above danger level","dc.r.ownD.one":"A river station in {d} is above danger level",
@@ -3676,6 +3683,7 @@ Object.assign(I18N.ne,{
   "dc.blind":"यहाँ चेतावनीविनै बाढी आउन सक्छ।","dc.blind.do":"यो जिल्लाको कुनै नदी मापन केन्द्रबाट मापन आइरहेको छैन। पानी आफैँ हेर्दै गर्नुहोस्।",
   "dc.lv.danger":"खतरा","dc.lv.warning":"चेतावनी","dc.lv.calm":"अहिले चेतावनी छैन","dc.lv.unknown":"प्रत्यक्ष तथ्यांक उपलब्ध छैन","dc.lv.loading":"जाँच्दै",
   "dc.h.calm":"{d}का लागि अहिले नदी वा वर्षाको चेतावनी छैन।",
+  "dc.quiet":"यो जिल्लासँग जोडिएका {n} नदी केन्द्रबाट मापन आइरहेको छैन। मापन नआउनुको अर्थ सुरक्षित भन्ने होइन।",
   "dc.h.unknown":"{d}का प्रत्यक्ष स्रोतमा अहिले पुग्न सकिएन। तलका कदम अपनाउनुहोस्, र चिन्ता लागे १२३४ मा फोन गर्नुहोस्।",
   "dc.h.old":"अहिले {d}को अवस्था पुष्टि गर्न सकिएन। नदीको पछिल्लो मापन {ago}को हो। चिन्ता लागे १२३४ मा फोन गर्नुहोस्।",
   "dc.r.ownD":"{d}का {n} नदी मापन केन्द्र खतरा तहमाथि छन्","dc.r.ownD.one":"{d}को एउटा नदी मापन केन्द्र खतरा तहमाथि छ",
