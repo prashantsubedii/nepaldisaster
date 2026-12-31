@@ -1,6 +1,46 @@
 {
-  "at": 1798610930240,
+  "at": 1798697247961,
   "items": [
+    {
+      "title": "Snowfall boosts Rara’s tourism appeal",
+      "source": "The Rising Nepal",
+      "host": "risingnepaldaily.com",
+      "url": "https://risingnepaldaily.com/news/90460",
+      "date": "Thu, 31 Dec 2026 09:52:54 +0545",
+      "ts": 1798690074000,
+      "img": "https://risingnepaldaily.com/storage/media/114368/Untitled-1.jpg",
+      "tried": true
+    },
+    {
+      "title": "Gandaki Speaker urges equal priority for reconstruction in Trishuli and Budhi Gandaki areas",
+      "source": "Onlinekhabar English",
+      "host": "english.onlinekhabar.com",
+      "url": "https://english.onlinekhabar.com/gandaki-speaker-urges-equal-priority-for-reconstruction-in-trishuli-and-budhi-gandaki-areas.html",
+      "date": "Wed, 30 Dec 2026 09:55:32 +0000",
+      "ts": 1798624532000,
+      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/krishna-dhital-1024x500-1.jpg",
+      "tried": true
+    },
+    {
+      "title": "Four months on, experts still divided over name and cause of Bhotekoshi disaster",
+      "source": "The Kathmandu Post",
+      "host": "kathmandupost.com",
+      "url": "https://kathmandupost.com/national/2026/12/30/four-months-on-experts-still-divided-over-name-and-cause-of-bhotekoshi-disaster",
+      "date": "Wed, 30 Dec 2026 06:00:00 GMT",
+      "ts": 1798610400000,
+      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/news/flood15920260632301000x0-1798644010.jpg",
+      "tried": true
+    },
+    {
+      "title": "Heavy snowfall blocks Mid-Hill Highway in Rukum East",
+      "source": "The Kathmandu Post",
+      "host": "kathmandupost.com",
+      "url": "https://kathmandupost.com/province-no-5/2026/12/30/heavy-snowfall-blocks-mid-hill-highway-in-rukum-east",
+      "date": "Wed, 30 Dec 2026 06:00:00 GMT",
+      "ts": 1798610400000,
+      "img": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/snowfall-1798613057.jpg",
+      "tried": true
+    },
     {
       "title": "Eleven years after quake, Dalit families in Barpak still live in makeshift shelters",
       "source": "The Kathmandu Post",
@@ -12,36 +52,6 @@
       "tried": true
     },
     {
-      "title": "Rural Municipalities Federation Demands Local Government Leadership in Disaster Reconstruction",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/92429/federation-of-rural-municipalities-demands-that-local-governments-be-given-leadership-in-the-reconstruction-of-the-bhotekoshi-and-kaligandaki-corridors",
-      "date": "Wed, 30 Dec 2026 05:34:19 +0000",
-      "ts": 1798608859000,
-      "img": "https://npcdn.ratopati.com/media/news/parbati-sunwar_vS8rqr52TG.webp",
-      "tried": true
-    },
-    {
-      "title": "Weather forecast: Westerly winds to bring cloudy skies, chances of snowfall",
-      "source": "The Rising Nepal",
-      "host": "risingnepaldaily.com",
-      "url": "https://risingnepaldaily.com/news/90423",
-      "date": "Wed, 30 Dec 2026 10:23:08 +0545",
-      "ts": 1798605488000,
-      "img": "https://risingnepaldaily.com/storage/media/114326/Untitled-1-(1).png",
-      "tried": true
-    },
-    {
-      "title": "Northern India Hit by Heavy Snowfall, Avalanches, and Landslides",
-      "source": "Ratopati English",
-      "host": "english.ratopati.com",
-      "url": "http://english.ratopati.com/story/92417/snowfall-and-avalanches-disrupt-life-in-north-india-five-workers-missing-in-chamba",
-      "date": "Wed, 30 Dec 2026 03:09:31 +0000",
-      "ts": 1798600171000,
-      "img": "https://npcdn.ratopati.com/media/news/himpat_rg36mOnOvl.webp",
-      "tried": true
-    },
-    {
       "title": "Beyond the Headlines: Dr. Sambridhi brings Nepal earthquake documentary to Oakleigh",
       "source": "Medianet News Hub",
       "host": "newshub.medianet.com.au",
@@ -50,14 +60,12 @@
       "ts": 1798572568000
     },
     {
-      "title": "Kagbeni-Muktinath road reopens after snowfall",
-      "source": "Onlinekhabar English",
-      "host": "english.onlinekhabar.com",
-      "url": "https://english.onlinekhabar.com/kagbeni-muktinath-road-reopens-after-snowfall.html",
-      "date": "Tue, 29 Dec 2026 10:15:20 +0000",
-      "ts": 1798539320000,
-      "img": "https://english.onlinekhabar.com/wp-content/uploads/2026/12/Mustang-himpat.jpeg",
-      "tried": true
+      "title": "As Nepal Updated Its Flood Death Toll, Tibet’s Figures Remained Unchanged",
+      "source": "The Diplomat – Asia-Pacific Current Affairs Magazine",
+      "host": "thediplomat.com",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeWxzX2E0QVo3OThuVS1BMlNKQ1ZXWlAtbUpGMkk4QmRncFRoWVhTZnF5blpBUkNQMWJrN0tIMXoyNnB0XzRXSTdiTDRPcjZtaWJsdTZvMEVseUViQThyTGQzMjNsdzF6WVhBMWctNVRXYTJ5RUdjRzcyRlVDLUk5akdydzN4ZThFUEFVNnh2VmlxcFBaYXJQTWhLblhQOV9uTmdLSEJLVQ?oc=5",
+      "date": "Tue, 29 Dec 2026 14:42:57 GMT",
+      "ts": 1798555377000
     },
     {
       "title": "Snowfall blocks Muktinath, Korala roads in Mustang",
@@ -70,14 +78,6 @@
       "tried": true
     },
     {
-      "title": "US-based KairosHelix raises $15,000 for Nepal flood relief",
-      "source": "myRepublica",
-      "host": "myrepublica.nagariknetwork.com",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMWpYR0Y2SF9wc1k5d3pvbm1YOEFkRnJ0UDJjQXRIdzktb2FUSGlkVnl2T2t3OUJMYXdiRm5TYV9WN3RScXFSNThwTDY5SXBsVVBxQ3dsQjUwb0FkS19IbktmSW5LaWJYSGJYMy1ZdHNlM3hxQm41dUhUN0QyczI3bEFtNkYwNEI3M0MxeUhiMjJYeDl1ZXd2SEF1SFZpQ1dEeU5xRkRxSUI2YjJ6UWJGeA?oc=5",
-      "date": "Tue, 29 Dec 2026 03:05:22 GMT",
-      "ts": 1798513522000
-    },
-    {
       "title": "Nepali-origin entrepreneur, supporters raise $15,000 for Nepal flood relief",
       "source": "The Himalayan Times",
       "host": "thehimalayantimes.com",
@@ -86,14 +86,6 @@
       "ts": 1798440049000,
       "img": "https://thehimalayantimes.com/thehimalayantimes/uploads/images/2026/12/28/52529.jpeg",
       "tried": true
-    },
-    {
-      "title": "428 killed in disasters across Nepal since Mid-April, excluding Bhotekoshi Floods",
-      "source": "OnlineKhabar English News",
-      "host": "english.onlinekhabar.com",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQclgzQTRISlBBZnF2U3dMUlprVjBpZlpFMFZ5OXRJNjVNMHNSdXB2YjA5MndXb0I3MnJmOEVvQVhrME9ZT3hVSGRLaFZCb2Z1V1FlcFBoS2pMUWdHa1hHN2lJZVAzRGFkdVcyOWd4cXZ1UlctVW9welM0M0hRWWFBU2dVTGFCS1ZBV2IyZ2VDT3E0c0NkWFRCRUN4NXlWN01Da3NmY294MTNOTG9rRHFWLWJOaG1kVWZROUE?oc=5",
-      "date": "Sun, 27 Dec 2026 07:37:17 GMT",
-      "ts": 1798357037000
     },
     {
       "title": "How Aussies are helping Nepal back from flood disaster",
@@ -112,14 +104,6 @@
       "ts": 1798282740000
     },
     {
-      "title": "NEET protests to Nepal floods — ThePrint’s best photographs of 2026",
-      "source": "ThePrint",
-      "host": "theprint.in",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcmpBWDRJY1NhN3R5bzJQdFM1V2x0YV9Ocm1Yc1hCRUhWTGVvV0tlcHpZQ0c2N0Nod1haQjQxSl9oSTZYN3hiRFc3alVma0N6Z2hZTG1USnFxdTRIckdTUXhNckNQcU5iYVF2LWR3eVJ0S2hLZUtyb1phZHdEeE91aW1PWnB3Sm5vYjl3TTVJNHBEaXBRS0t3dlJMa3BsXzN4SWFr0gGoAUFVX3lxTE5ybTZjTzNHalY5cVZYWUU4QTlTcDlxXzh3amhxQU9PTm42ZUxTd3k1dms5UGx4Wk01V3JCUGFZYXhlN2VYV2xKOFQwU2RiLTBDeVFLV1RlZVN2X1dxQUQtUzdpMFlBa3FlVDhWRDZfNG9lSjdib1NrSXI1cjRnU3hWdkEzUVR5djNOUzFpSjJKME1rRk1XRFV1cDI5Q1FRR0lNRzRxNUNtTQ?oc=5",
-      "date": "Sat, 26 Dec 2026 04:00:19 GMT",
-      "ts": 1798257619000
-    },
-    {
       "title": "No money, no homes, no hope: Nepal flood survivors despair at slow progress",
       "source": "The Guardian",
       "host": "theguardian.com",
@@ -136,20 +120,12 @@
       "ts": 1798205443000
     },
     {
-      "title": "Nepal raises August flood toll to 4,568 as 541 more are declared dead",
-      "source": "MLQ.ai",
-      "host": "mlq.ai",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOcGZVMHpORjRvZ0JhQ19YTTJJWW1mOG5vM01tSnlsVW5ZdzV5NEhQSURXLV9yZGxCR2RxYnJ4S1BaTFplUXJfSzNQc3p3NFl6REZmd2Q5MG5MVUJmcWhYVnlJWFBJWGtHSmJsLU4xTXd6aUpkaVVXOU5IVHZENjVLNnNTeTVFZUp5RVlJaTQ1bV9icGM?oc=5",
-      "date": "Fri, 25 Dec 2026 10:19:22 GMT",
-      "ts": 1798193962000
-    },
-    {
-      "title": "Nepal flood survivors face a winter without homes as rebuilding stalls",
-      "source": "dukagjini.com",
-      "host": "dukagjini.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVHJXWTZNb2NlcEZaQldFTVVwVTJUd3NEdjlxamZVNm1Cejg0SkdubW9vQ2VqdjhxYkZQdzA2VW40QzdwZWZsdWxSMDdma0lSaFd4ZGV0UlZFOHNXeTFmZ1JzMGE3SG55eTAxSVVUdC1fdllHSXl5LXRCWUlNd3lIY1hzMU8wUm51RmR4Sk9iM0FTNDV2?oc=5",
-      "date": "Fri, 25 Dec 2026 06:34:34 GMT",
-      "ts": 1798180474000
+      "title": "In a Roar of Rock and Mud From Nepal’s Flood, She Was Orphaned",
+      "source": "The New York Times",
+      "host": "nytimes.com",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5EbTlGejk5RTZKTFBnZndvMWRxRDZXZ1dmaUFwVnhZOFhkZlRSZVNRVTZBLTJneS1NVG5TU29oWFhJa09RcEdfWUtBTUdaaXBmdGstUk10aDZzZ0pwdnZoY1NpdzZmMDZ1SWdWUmFnNXF0QV9rU0ZZeklrcw?oc=5",
+      "date": "Fri, 25 Dec 2026 08:00:00 GMT",
+      "ts": 1798185600000
     },
     {
       "title": "Video: What Nepal’s Flood Survivors Need to Rebuild",
@@ -166,14 +142,6 @@
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNWllTbFFOSkFzV0tZeGxoal9DYXJ5d3pDeXBLMTItYVVQS1pCdHhhS2duTVlleE43MVNNVTI4SV9KRUMyUzFUSFp3NlpSN2Qxa1FqU2tqTkd2MnZZWDhNSkVZOVF4ckpGdkpEbVRYRU5aY2V5cGZPS084ZUZxLWRnVVFn?oc=5",
       "date": "Fri, 25 Dec 2026 05:01:18 GMT",
       "ts": 1798174878000
-    },
-    {
-      "title": "Nepal declares over 540 more missing flood victims dead | NHK WORLD-JAPAN News",
-      "source": "NHKニュース",
-      "host": "www3.nhk.or.jp",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9FSEZ4WWIwWndHUlBsbkZXb1ZRdGFlTWc5T0Y4ckdYSHZibTBLUFVsQk9hTURIZDVlNGE2cHYxUU1Fdi1ad3ZMcEx1OG5QZm4ydGR0NElMMmRjd2Jwc3Q1ejcwdw?oc=5",
-      "date": "Thu, 24 Dec 2026 23:25:24 GMT",
-      "ts": 1798154724000
     },
     {
       "title": "Nepal’s Official Death Toll From Summer Floods Stands at More Than 4,500",
@@ -296,6 +264,62 @@
       "source": "BBC",
       "host": "bbc.com",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ROHBqcUk3MVBZV25GY3JkQ256RGVMOXZoaUlKamd4RzlFZlp4TndFVk1YbDl4WEh3ak9jN0JFZGE4OGJOV2g0TFVyZ2R6RFN4b25fS1NiZnJmeEk?oc=5",
+      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "ts": 1796284800000
+    },
+    {
+      "title": "Nepal declares 3,915 people dead months after a flash flood devastated its Himalayan border region",
+      "source": "DW.com",
+      "host": "dw.com",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPNDU4OUhqRklJRDlmTE9xeGF2MVpYSWR1d1I2NU82UmpleDJ1WFU1eGM3U29sV2F0OFdOSG1tTkI4YnNrNlpHdlZIMXBoNzhfRjRmR1JPT0xJWUhNbmhJVFFqLTNoT3BOT29sSFBuMEtRYy1NT1hONHdZUG1QalIzenZWN0lxUG13dzVsZG1mTWtIZkd1bzNvYS1wMzNHVmlsT3JHclByRWx4RkdkSzktSU96dElPWGw4WENDdW94QWlZZ3ZKSWtWZXA1NnhoOWFXVS1qT3h0WjZsTXh5SFI40gHfAUFVX3lxTE4wclVZQXhJeTJjWEY4bzVkbHY2U1lLUkZoUVhwczhjeHd1T1d5TmJFTFktTTZvdUFNVDNVY2tpWXQwcTJmRzdCckRxakZ2U0I3S2gxNVljUVVGRUpjQXQ4SGZlT0JldWhxdEpkNTUxcVJrY3ZlbFpmOWQxaTVRc3RFX1ROZHNWNHJ6VVVaSXZNd0VQSkh2d0pDdTB3bk5aUmYyZEVjTElHVGxDc29Ga0RzdDRMeldjcFRTTFh0aUNoc3JqTE5SY2wwcVlHRkRjS1h4aU5VXzBFZmlFOFd5Q1E?oc=5",
+      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "ts": 1796284800000
+    },
+    {
+      "title": "Nepal declares nearly 4,000 missing flood victims dead as survivors face bitter Himalayan winter",
+      "source": "Fox News",
+      "host": "foxnews.com",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQT2lSR1Bkd21pRU8wSUNQTzMxRXh2cnkwU1h2RWdwVGo5ZFpwWHBYekJORGtpNzd1MDJfTHgxYWxDZW1fLU05TWc1TzFsNDJZbmdXRE5wODVNUkxyaG1oNHJ4RnpaRmpIVjE1LWs4VzU1RThQdDdoZ183a3VSNmZrQ0V3R2tBVmRCVTNfUUxFc1RmcjdZaE1CbnRRemRmTHFWdlFELVJHM0VDN1BORHlickhCZmNQZ01EMElKU1BrRdIBxAFBVV95cUxOZjhlS1VSNTJaV3lvMHZTMWVwOTByYmpVTkl5ZGtUdFhOTmRrOVZONEVSZjR1bU81QmdqQXVhTmF2azVpOEdEUkd2dDc3TG5ybmd2RFRlQUpORnByY19ySDZXcW52NjF1THdCTXhQbnBsQ1JPYURnY2VibEs0YmdESlBoQWJfQS10MDMzU3BEZG5pRXNOWDgzeWNtbzBMTDh6Z1RzSGg0YU1yS0ljUXgyVTJ4cjlVcTlGN2tMcG1jeDhxTEZF?oc=5",
+      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "ts": 1796284800000
+    },
+    {
+      "title": "Thousands missing since Nepal flood disaster declared dead",
+      "source": "The Guardian",
+      "host": "theguardian.com",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOdk1UNmhmNzBzbXJ2ZE5FSFY5a243QzVTRmNJVXJscy0wcjVPQVNNcnFmdG1IOXd6S090bVE5Vk1ldXAxM2hTVEJPTnJtOFRwMVNjNms3NEhUMENZRjIxcWdFYi1qaGRkZkVoRHMzcHE1d1pNcDNpVGR5UmtILXUyMmZxal9UT0ZJdkhiQ2pJT1JyMWFvMTlOYmc3N01HYnRHMFc5cHNRZw?oc=5",
+      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "ts": 1796284800000
+    },
+    {
+      "title": "Thousands missing after Nepal’s catastrophic August floods officially declared dead",
+      "source": "CNN",
+      "host": "edition.cnn.com",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRnJBdDFXbmFseTMwc3haSnY3RzRROXhiNExBamlOSXE2SlNXY3MybWJUUmE2eU9yYnhhNE1CQi0tclNTMWttcnVpc2VmR3Q1NHlyTHdpNGxoZEhYd1BTWE1ROVJJT0VkQ1J3QVhyYzZ6V2F5Y1N3dnlDbThNNnYxaVBBVkNTQQ?oc=5",
+      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "ts": 1796284800000
+    },
+    {
+      "title": "Nepal declares thousands missing in August floods dead, clearing way for closure, death certificates",
+      "source": "AP News",
+      "host": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOVjltMDJUaWhyeXB1TEljUTR5NWFwcEhZb2c5OU1PRlVQYkwtSzNaVzB4WEhEYzlOS0I2OFozU3E1NmRiY1lWd09GUXp3Wkdwb05QSW1VN2MtVEhRY282ZzhNWWdoTVRkX0kxRFRQY2Jqa3FqNWtuT2F6ZGp1b1NRcGMwYjZOTFFVbkE?oc=5",
+      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "ts": 1796284800000
+    },
+    {
+      "title": "Nepal declares dead thousands missing since August floods",
+      "source": "Reuters",
+      "host": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPeVZHWWwzZWxzS1h1Rm02WlpwWGJ0Q3NyQ1FfQmo0STRBZEVKZzkxVTZWYlJxWC1QazFtSU9pQ2xFb0gtS2dBaENuV1dEZG5MWnoxSEJjdjVQMWFfY2FEWHlQYmZGZmtRTUxXTWt3d3JfTUR4RmhjZm1US2VjNW53bGdGR0dPcHZ2MVRsdV9LR0lpVDhtbm4yMzhiVWpNamVoQ3o4RWFRNGZ5N3ZFOTlBdExtVW4?oc=5",
+      "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "ts": 1796284800000
+    },
+    {
+      "title": "Nepal declares dead thousands of people missing after August floods",
+      "source": "Al Jazeera",
+      "host": "aljazeera.com",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNR2VmT0R5enlGNmg5RmhEV3BvanJwNlZxTFo4cTYxb2JWazdMc1dmVWhyNHUwNmVqTlJ6YUl5Vm1fdXdCQ29MMWtzcF96MzdaV3gzRVdvNVhhelZhYkpfQkt2SjRvSnZZMjVTaW9CUnk1ZDQ4NnA5dFZpa1RIUjc2VGh4T2tEaEtUTmc1aDl1RnNuczB0NHUyWU1PaVRvTEQwa1FBaUxzbHk5eGtQ0gGyAUFVX3lxTE9nWVVrRTZuYzhMUTFJZGdWV1I1OFoyVEJYOXNCaWEyeGRjc2VVbTJieWFsQVd5ZnJkRUYtWTdnX2FmeUNqSVZ3dkVqaERfeUp6MDRFSWdOaVl5b1U2eFNCMzJTUGhyXzNzSmpDRnE1dmE1NzBCV25nYUMycWRCYVZCb1BPQUxwY1UwU3pDMnNaUllnYnlkdkhwMHF4VFA2UFZSVmFvNkNwUHdoWnJUSmpRdlE?oc=5",
       "date": "Thu, 03 Dec 2026 08:00:00 GMT",
       "ts": 1796284800000
     },
