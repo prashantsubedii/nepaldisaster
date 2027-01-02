@@ -1,6 +1,14 @@
 {
-  "at": 1798785745159,
+  "at": 1798869463458,
   "items": [
+    {
+      "title": "Several highways blocked amid maintenance works",
+      "source": "Khabarhub",
+      "host": "english.khabarhub.com",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE14SDNDVURSdHJMeTFiUmZpVjZuZGM1RDF4U2c1V1VkY3FJZUxWQ1pKM3BlZHpNdmRUTld3aHJMQVVsS1JqdkJWZ3ZqemE0bWxoaE9nUUVyWXA?oc=5",
+      "date": "Sat, 02 Jan 2027 05:34:18 GMT",
+      "ts": 1798868058000
+    },
     {
       "title": "Road Department Modernizes Bridge Management System",
       "source": "Ratopati",
@@ -120,14 +128,6 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE13Tkp0Uzh2SlQwX005cFNHNnhjMDE5Zl9WT1hJQWJGdGl0clNvVWZkV1Uxczlia1gzUlZ0djJMeF9fR2hGajBnUGZBNno5NTVlTnptMHIxX2c?oc=5",
       "date": "Tue, 29 Dec 2026 03:48:44 GMT",
       "ts": 1798516124000
-    },
-    {
-      "title": "Mustang Roads Blocked by Snowfall",
-      "source": "Ratopati",
-      "host": "english.ratopati.com",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9SbDlqLTYtM3M1eDAwWHpZYmp5OGo4OEpGdnQybm9KV2tIUV9tbjI4R3hDOXF1a3d4VGJSRF9ZWFFzcHVVSndLMm1JczVmZ1YteU5pel8xaEZOdG1va0lQZU15WWdiTVU4eThIS0lCXzh0NExVb1FUYUhxWjZwaEU?oc=5",
-      "date": "Tue, 29 Dec 2026 03:43:29 GMT",
-      "ts": 1798515809000
     }
   ]
 }
