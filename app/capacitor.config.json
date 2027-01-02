@@ -1,0 +1,10 @@
+{
+  "appId": "com.nepaldisaster.app",
+  "appName": "Nepal Disaster",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "SplashScreen": { "launchShowDuration": 0 }
+  }
+}

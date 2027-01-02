@@ -1,0 +1,19 @@
+{
+  "name": "nepaldisaster-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Android and iPhone wrapper for nepaldisaster.com (Capacitor). Not an official government app.",
+  "scripts": {
+    "build:www": "node scripts/build-www.js",
+    "sync": "npm run build:www && cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4"
+  }
+}
